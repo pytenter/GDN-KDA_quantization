@@ -1,0 +1,166 @@
+# GDN 与 KDA 的固定 Hadamard 混合精度写回
+
+本目录包含两套现有 checkpoint 的写回实现、校准、留出验证和端点评测。数据输出在服务器同目录的 run 下。各命令均从本目录执行，使用实验服务器已有运行环境。每个阶段可以单独执行。
+
+## 当前实验面板
+
+| 模型 | 固定 Hadamard 与全 INT8 对照 | 正式面板 | 每条作答的长度预算 |
+|---|---|---|---|
+| Qwen3.5-9B / GDN | 沿 K 旋转，C128 按 V 列存 scale | 8 个配置 × 30 道题 × 2 个 seed，共 480 条 | 最多生成 81,920 个 token |
+| Ling-3.0-tiny / KDA | 沿 V 旋转，R128 按 K 行存 scale | 9 个配置 × 30 道题 × 2 个 seed，共 540 条 | 180,224 减去 prompt 长度，再预留 512 个 token |
+
+两组都用生成种子 1 和 2。表中数量是实验设计。KDA 的 176K 面板先运行第 11–30 题的 seed 1，扩展面板沿用这 180 条的位置，再为其余 360 条分配任务。正式配置名与两个模型的预算见 [面板配置](config/panel.json)。实现入口为 [初始协议](endpoint_protocol.py) 和 [KDA 扩展面板](kda_canonical60/prepare.py)。
+
+## 从代码仓库开始
+
+有 Python 3 和 PyTorch 的机器可以直接运行以下检查。它们在 CPU 上核对紧凑状态、舍入和字节数，无需模型权重。
+
+```bash
+python check.py gdn --device cpu
+python check.py kda --device cpu
+```
+
+完整模型回放与正式生成使用 Linux、CUDA 和项目固定的模型及推理环境。主要依赖包括 Qwen3.5-9B、Ling-3.0-tiny、实验使用的 SGLang v0.5.19 源码树，以及原实验的无答案题单、校准文档、采样器和 CPU 评分器。资产布局见 [study.py](study.py)、[模型清单代码](manifest.py) 和 [协议入口](endpoint_protocol.py)。机器上的权重、校准产物、标准答案和逐题作答保存在实验存储中。
+
+独立运行的源码保留了原实验的 GPU 与输入哈希检查。部署模板使用示例主机名、挂载目录和 GPU UUID。按目标设备填写站点配置后，下面的命令会在新目录生成部署副本。原实验中绑定源码和协议字节的资格记录对应原站点配置。新站点应运行相应的资格检查。
+
+```bash
+cp config/site.example.json config/site.local.json
+# 填写 config/site.local.json，GPU 字段填 nvidia-smi 显示的 UUID，去掉 GPU- 前缀
+python tools/render_site.py config/site.local.json ../gdn-kda-site
+```
+
+GDN 的融合解码在 [gdn_fast_state.py](gdn_fast_state.py)，KDA 的融合解码在 [kda_fast_state.py](kda_fast_state.py)。[decode_ab](decode_ab/) 保存单独测试的加速候选。GDN 和 KDA 的 CUDA Graph 各有实现、验证与切换入口。[GDN CUDA Graph](gdn_cuda_graph/README.md) · [KDA CUDA Graph](kda_cuda_graph/README.md)
+
+[代码清单](CODE_INVENTORY.md) 给出了行数和各部分边界。多机运行以本仓库的调度脚本为底本，部署间有差异的版本以补丁保存在 [deployment_variants](deployment_variants/README.md)。
+
+## KDA 的 176K 首批 20 题
+
+Ling 的 9 个配置各做 `aime26_11` 至 `aime26_30`，生成种子均为 1。SGLang 的上下文长度和总 token 预算均为 180224。每题最多生成 `180224 − prompt token 数 − 512` 个 token。YaRN 参数、采样器、冻结名单和融合内核沿用 256K 实验。
+
+```bash
+cd /srv/recurrent-assets/experiments/GDN_KDA_HADAMARD_MIXED_WRITEBACK_20261128
+python3 -Bu kda_176k.py prepare
+python3 -Bu kda_176k.py run
+```
+
+`run` 等当前 256K 样本正常结束并评分，在请求边界接管 GPU 1。它使用 176K 容量核对原实现与融合内核，并对比两种长度下 9 个配置的短生成 token，然后启动 180 条全新正式作答。续跑使用同一命令。每题的 token、终止原因和分数在 `cohorts/kda_176k/run/kda/endpoints/formal/`。`cohorts/kda_176k/build.json` 记录两版源码、协议和逐题预算，`transfer/` 记录交接。原 256K 样本保存在 `run/kda/endpoints/formal/`。
+
+## 重现
+
+```bash
+cd /srv/recurrent-assets/experiments/GDN_KDA_HADAMARD_MIXED_WRITEBACK_20261128
+python3 -u manifest.py gdn
+python3 -u manifest.py kda
+bash run.sh gdn check --device cuda
+bash run.sh kda check --device cuda
+```
+
+各分支从真实模型抓取 FP 参考状态，再决定名单。下面的示例在一张卡上串行运行；另一张卡可独立执行另一个分支。
+
+```bash
+kind=gdn   # 也可设为 kda
+bash run.sh "$kind" capture
+bash run.sh "$kind" fit
+python3 endpoint_protocol.py "$kind"
+CUDA_VISIBLE_DEVICES='' bash run.sh "$kind" export_masks
+bash run.sh "$kind" replay
+bash run.sh "$kind" offline
+CUDA_VISIBLE_DEVICES='' bash run.sh "$kind" summarize
+```
+
+历史答题面板可用下面的命令接续。先执行 12 个输出 token 的短测，再跑同一道题的完整自由生成，随后补齐历史种子。每个正式样本使用原本的输出上限。脚本按配置、题号、种子检查已经完成的记录，遇到重复活跃请求会退出。恢复中断样本会从头生成该样本。两套模型各用一张卡。
+
+```bash
+bash gdn_sglang_panel.sh
+bash historical_panel.sh kda
+```
+
+单独选择一组配置或分批恢复时，已有面板驱动应先结束，避免在同一张卡重复占用显存。
+
+```bash
+flock -n run/gdn.gpu.lock bash gdn_sglang.sh formal \
+  --questions 1 2 --seeds 1 2 --methods H8 H_col_16 H_row_c_16
+flock -n run/kda.gpu.lock bash run.sh kda generate --mode formal \
+  --questions 11 12 --seeds 1 --methods H8 H_row_r_16 DAMP16 H_G32_16
+CUDA_VISIBLE_DEVICES='' bash run.sh gdn score --sglang
+CUDA_VISIBLE_DEVICES='' bash run.sh kda score
+flock -n run/gdn.gpu.lock bash gdn_sglang.sh readouts
+bash run.sh kda paired_readouts
+CUDA_VISIBLE_DEVICES='' /srv/recurrent-assets/.conda/envs/ling-sglang-aime26/bin/python gdn_sglang_summary.py
+CUDA_VISIBLE_DEVICES='' bash run.sh kda summarize
+```
+
+指定额外生成种子时使用同一个 --seeds 列表执行所有待比配置。不同种子是同一题上的重复采样。Qwen 的历史 Canonical60 是第 1–30 题、种子 1 和 2；Ling 的历史 256K 面板是第 11–30 题、种子 1。默认仅排入这些已核实的种子。抽随机保护名单另有三个固定种子 11939、23143、38713。
+
+## Qwen 正式生成的 SGLang 后端
+
+GDN 的新作答使用物理 GPU 0、SGLang 0.5.19 和单请求解码。原生 Triton chunk prefill 在整段 prompt 末产生 FP32 状态。程序在这唯一一次状态提交时转换基底并写入物理分区。随后每个 token 的融合 Triton 内核直接读上一步的 FP16、INT8 和 FP32 scale，计算原递推和当步读出，再重算 scale 并写回。K-H 在同一内核内对归一化 q/k 做七级快速 Walsh–Hadamard 变换。DAMP 使用原冻结的逐 head SR 排列与缩放。FP 对照走 SGLang 原生 FP32 recurrent 内核。启动分配的稠密状态池在第一条实验请求之前释放；每个 FP32 对照请求按需保留自己的全精度状态。
+
+端点由原 Qwen 采样器读取 SGLang 的原始 logits。题面、冻结名单、每题最多 81,920 个输出 token、终止 ID 和 FrozenV4 评分与原协议一致。跨后端的浮点结果可以有差异。SGLang 全套成绩在 run/gdn_sglang 下独立配对。run/gdn 中的 Transformers 先导作答、校准与既有留出实验仍分别标注其运行后端。
+
+速度表中的 persistent_one_layer 统计跨 token 的数值状态。当前单请求 SGLang 实现还在请求内创建固定索引。保护 16 个方向时，每层 high/low 索引和方向映射合计有 49,152 个逻辑字节。CUDA 实测这三个张量占用的底层存储合计为 77,824 字节，因为 low_indices 仍引用 nonzero 结果的两列。H8 每层索引实存 81,920 字节，DAMP16 加上 SR 缩放、排列和逆排列后每层 159,744 字节。全请求另有一个 8 字节的状态槽号。归一化 H128 的 FP32 矩阵占 65,536 字节，按模型共享。逐层实测值见 run/gdn_sglang/qualification/index_storage.json。
+
+下列命令适用于独占本实验 GDN 工作槽时单独复查。整组接续入口 gdn_sglang_panel.sh 会自行加锁，逐题逐 seed 继续。
+
+```bash
+flock -n run/gdn.gpu.lock bash gdn_sglang.sh fixture
+flock -n run/gdn.gpu.lock bash gdn_sglang.sh hf-bench
+flock -n run/gdn.gpu.lock bash gdn_sglang.sh qualify
+```
+
+run/gdn_sglang/qualification 内的 kernel_cuda.json 保存参考量化的逐字节比较，actual_layer_checks.json 保存真实模型的逐层误差，hf_speed.json 与 sglang_speed.json 保存相同固定 token 的实测速度。正式逐题生成、终止和独立 CPU 评分位于 run/gdn_sglang/endpoints/formal。
+
+## 校准与留出回放的真实运算
+
+- Qwen3.5-9B 使用原 Transformers 的 chunk prefill 和 recurrent decode。逻辑 state 为 [1,32,128,128]，24 层。K-H 同时变换 state、归一化后的 q 和 k。当前配置在一段 prompt 末态执行一次写回，随后每次 decode 执行一次。V 列布局先收集 112 个剩余列，各沿 128 个 K 做 absmax；K 行布局先剔除所保护的行，每个 V 列只在 112 个剩余 K 中取 absmax。FP32 scale 的数值下界沿用原源码，INT8 使用就近舍入、半整数舍入到偶数、裁剪到 [-127,127]。
+- Ling-3.0-tiny 有 18 个 KDA 层，每层 16 个 head。HF 留出回放在原 FLA chunk 和 recurrent 操作处接入，逻辑 state 为 [1,16,128,128]。同一张 V 变换作用于各行，原 K 衰减门逐行保留。内核收到旋转后的 v，输出前按原坐标做逆变换。prefill 内核产出的末态已在旋转基底，只进行一次压缩写回。正式端点评测复用原 SGLang 256K、BF16、单请求、PyTorch 确定性采样运行器。其物理缓存先把 [H,V,K] 转成逻辑 [H,K,V] 再分区，读回时做反向转置。
+- 两个模型的正交变换均为原 H128 归一化 Sylvester 矩阵，首行与首列全为正，无随机符号。跨 token 保存的数值仅有 FP16 高精度区、剩余 INT8 区和 FP32 scales。掩码索引属于静态模型数据。卷积缓存、普通注意力 KV 及单步解包工作区都与 recurrent state 单独核算。
+- 真实模型零保护与全保护分别对比原量化计算与同基底 FP16 写回。真实模型资格文件同时记录浮点旋转前后的逐步状态、输出投影、logits 偏差。固定真实 state 和 query 的坐标恒等另以 FP64 验证。Ling 同进程从同一 FP 状态、普通注意力和卷积缓存分支，对第二次 FP 回放逐元素验证；另保留与冷启动参考的漂移。
+
+## 名单、读出与比较
+
+- 拟合使用 4 篇 WikiText 训练文档，SR 网格验证使用另 2 篇，最终留出使用 3 篇。每篇取相同的 96、160 token 边界，先对文档内等权平均，再对文档等权平均。校准、验证、端点按样本隔离。
+- GDN 每个 head 对全部 128 个方向做未来 16 步单次扰动筛选，对前 24 个候选做 16 步反复量化写回；分数含负值。校准基准是实际层 out_proj 的相对平方误差。最终联合名单在冻结驱动以及整个真实模型上分别跑未来 64 步。64 步是联合留出复核窗口。两个不同布局各有三组随机名单，在真实留出上同时评估。端点的随机对照预先选用了第一个 mask 种子。
+- KDA 在当前坐标计算每行平方误差，乘以未来 256 步门值平方连乘的累计权重。代码先把原 log-decay 还原成乘性因子。DAMP 采用 V 侧 scaling/reordering、连续 32 个 V 值、FP32 scale、误差与衰减 Top-16。SR 的缩放指数网格为 0、0.25、0.5、0.75、1，按层/head 在两篇验证文档上最小化式（16）；校准文本、位置和 SR 搜索网格属于本项目实现。V-H/G32 和 V-SR/G32 保留相同量化器、写回、选行算法和字节预算，分别重新选择名单。
+- 读出误差为每个 token 每层的输出投影差的平方和除以同位置 FP 基准输出的平方和。全模型回放允许上游扰动影响下游。冻结驱动回放固定 q/k/v 和门值，使用相同 FP32 递推和投影公式；另列模拟器相对真实 FP 路径的误差。原始残差平方总量和 Top-16 占比各自保存。
+- 两个基底各自拟合。2×2 交互按（有 H 时全 INT8 到混合的误差降幅）减（无 H 时相同降幅）计算。对随机对照报告三组名单的均值与取值范围。以实际存储张量的字节数检验预算，保留 15、16、17 个方向的邻近点。
+
+DAMP 的定义见[论文 v2 第 5.1 节、式（14）至（16）及附录 A](https://arxiv.org/html/2608.27513v2)。
+
+## 文件
+
+每个模型的 run 目录包含以下证据。
+
+| 路径 | 数据 |
+|---|---|
+| checkpoint_manifest.json、reference/model.json | 权重和模型源身份、实际运行版本 |
+| reference/*.pt、reference/*.json | 真实 FP 状态、驱动、投影、文档 ID 与摘要 |
+| fit/masks_frozen.json、fit/layer_*.pt | 完整名单、得分、SR、校准划分与冻结记录 |
+| analysis/selected_masks.json.gz、analysis/direction_scores.csv.gz | 逐层逐 head 的名单、各方向得分及随机名单 |
+| qualification/real_model.json、qualification/*/fp_repeats_*.json | 同更新链的原生与物理写回比较、全精度跨进程漂移 |
+| replay/文档/位置/配置.json | 真实模型逐 token、逐层的相对平方误差 |
+| fixed/文档/位置/layer_*.json | 固定驱动联合名单读出、原始残差总量、头内行列分布 |
+| codec_cuda.json、analysis/persistent_bytes.csv | FP16、INT8、scale、padding、静态索引与单步工作区 |
+| endpoint_protocol.json | 无答案的题目、token、长度、采样器标识、历史种子 |
+| endpoints/范围/题号/种子/配置/ | 输入标识、完整输出 token、文本、长度、终止、验证与正式评分 |
+| question_replay/、analysis/question_readout_and_rescue.csv | 同一道题的 FP 固定续写读出与真实救回/退化的配对 |
+| analysis/formal_summary.json | 实际分母、配对和按题聚类汇总 |
+
+## Ling SGLang 的单 kernel 解码
+
+KDA 的量化配置使用 `kda_fast_state.py`。每层每个 head 的 Triton 程序在一次启动中读取紧凑状态，执行 V 变换、逐 K 衰减和递推，恢复读出基底，并更新 FP16 行、INT8 行及 FP32 scale。Hadamard 的正反变换复现 SGLang 确定性模式的 FP32 逐输入通道乘加顺序。prefill 与 FP-state 对照使用原 SGLang 路径。
+
+从本目录在 Ling 的 RTX 4090 上执行。前三项复现第 0 层真实 token 检查与启动数，第四项验证零保护、全保护和舍入边界。
+
+```bash
+bash kda_fused.sh layer-capture
+bash kda_fused.sh layer-compare
+bash kda_fused.sh layer-profile
+bash kda_fused.sh fixture
+```
+
+`python3 -u kda_handover.py` 协调正式切换。它保留正在写入的样本，待样本结束且 CPU 完成评分后，在同一张卡上依次执行 `qualify`、`smoke` 和 `formal`。整模型计时使用同一套 256K 配置、同一组强制输入 token、交错执行顺序、预热和 CUDA 同步。核对未通过时，它用原实现续跑。已启动的切换通过 `run/kda_fused/handover/` 查看。意外退出后的续跑命令为 `python3 -u kda_handover.py --resume`。
+
+逐 token 核对、分轮计时和短自由生成记录保存在 `run/kda_fused/qualification/`。正式结果沿用 `run/kda/endpoints/formal/`，新增结果的 `runtime.backend_id` 标识融合实现，`handover/continued.json` 保存切换前已验证样本的哈希与后端。
+

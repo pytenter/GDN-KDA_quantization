@@ -1,0 +1,128 @@
+--- a/gdn_sglang.py
++++ b/gdn_sglang.py
+@@ -12,6 +12,7 @@
+ import torch
+ from endpoint_protocol import ints_sha, content_sha
+ from generate import define_jobs, definition, generate_verified
++import gdn_graph as graph
+ from gdn_fast_state import LayerState
+ from gdn_real_audit import model_check, question_readouts
+ from gdn_speed_fixture import DEST, LABELS, STEPS, WARM, fixture, measure, official, sampler_test
+@@ -140,7 +141,7 @@
+     assert digest(protocol_file)==digest(SOURCE/"endpoint_protocol.json")
+     cli=argparse.ArgumentParser()
+     ServerArgs.add_cli_args(cli)
+-    argv=arguments(protocol)
++    argv=graph.flags(arguments(protocol))
+     args=ServerArgs.from_cli_args(cli.parse_args(argv))
+     torch.backends.cuda.matmul.allow_tf32=False
+     torch.backends.cudnn.allow_tf32=False
+@@ -150,22 +151,18 @@
+         assert gpu_id==tp_rank==0
+         publish(args,role="scheduler")
+         bench.initialize_moe_config();bench.initialize_fp8_gemm_config();bench.initialize_fp4_gemm_config()
+-        wrapper,tok=bench.load_model(args,ports,gpu_id,tp_rank)
++        with graph.defer_capture():
++            wrapper,tok=bench.load_model(args,ports,gpu_id,tp_rank)
+         runner=wrapper.torch_runner
+         assert runner.max_total_num_tokens>=max(len(c["ids"])+c["cap"] for c in protocol["cases"].values())
+         fit=assets("gdn")
+         model=SimpleNamespace(layers=sorted(fit),heads=32,shape=(32,128,128),H=sylvester(128,"cuda"))
+         assert len(model.layers)==24
++        model.graph_wrapper=wrapper
+         # one_batch always calls sample before returning logits. Bypass only that
+         # method so we see the original, unwarped next-token logits exactly once.
+         runner.sample=lambda *args,**kwargs: None
+         pool=runner.req_to_token_pool.mamba_pool
+-        if action=="qualify":
+-            doc,ids=fixture(tok)
+-            batch=Batch(wrapper,tok,ids[:96],256)
+-            with torch.inference_mode():
+-                native_metrics,native_logits=measure(batch.extend,batch.decode,ids)
+-            del batch
+         audit=detach_temporal(pool,heads=32)
+         sources=[Path(__file__),ROOT/"gdn_fast_state.py",ROOT/"gdn_sglang.sh",ROOT/"gdn_real_audit.py",
+                  ROOT/"mixed.py", ROOT/"plans.py", ROOT/"generate.py", ROOT/"gdn_speed_fixture.py",
+@@ -176,6 +173,7 @@
+                      actual_max_tokens=runner.max_total_num_tokens,source_sha256={p.name:digest(p) for p in sources},
+                      protocol_sha256=digest(protocol_file),sampler_sha256=protocol["sampler"]["source_sha256"],
+                      masks_sha256=protocol["frozen_masks"])
++        runtime.update(graph.identity())
+         runtime["backend_id"]=content_sha({k:v for k,v in runtime.items() if k not in ("pool","actual_max_tokens")})
+         plans=methods("gdn")
+         def produce(row,label,seed,cap,unit):
+@@ -184,7 +182,7 @@
+             warpers=sampler.build_warpers()
+             stops=sampler.stop_ids(tok)
+             ids=row["ids"];start=time.perf_counter();tokens=[]
+-            with torch.inference_mode(),RequestBank(model,plans[label],fit) as bank:
++            with torch.inference_mode(),graph.GraphBank(model,plans[label],fit) as bank:
+                 batch=Batch(wrapper,tok,ids,cap)
+                 logits=batch.extend(ids)
+                 seen=torch.zeros_like(logits,dtype=torch.bool)
+@@ -208,48 +206,14 @@
+ 
+         try:
+             if action=="qualify":
+-                old=read(DEST/"hf_speed.json")
+-                assert old["ids_sha"]==ints_sha(ids) and old["document"]==doc
+-                sampler_match=(old["sampler_fixture"]==sampler_test())
+-                info=dict(runtime=runtime,document=doc,ids_sha=ints_sha(ids),native_fp=native_metrics,
+-                          sampler_fixture_match=sampler_match,methods={})
+-                assert sampler_match, "Seeded original sampler differs across runtimes"
+-                for label in LABELS:
+-                    batch=Batch(wrapper,tok,ids[:96],256)
+-                    with torch.inference_mode(),RequestBank(model,plans[label],fit) as bank:
+-                        metrics,logits=measure(batch.extend,batch.decode,ids)
+-                        metrics["persistent_one_layer"]=bank.check(1+WARM+STEPS)
+-                    if label=="FP":
+-                        assert torch.equal(logits,native_logits), (logits-native_logits).abs().max()
+-                        info["fp_native_logits_byte_identical"]=True
+-                    original=torch.load(DEST/("hf_"+label+".pt"),map_location="cpu",weights_only=True)
+-                    assert torch.isfinite(logits).all()
+-                    metrics.update(hf_tokens_per_second=old["methods"][label]["tokens_per_second"],
+-                                   hf_speedup=metrics["tokens_per_second"]/old["methods"][label]["tokens_per_second"],
+-                                   hf_relative_l2_by_position=((logits-original).norm(dim=-1)/original.norm(dim=-1)).tolist(),
+-                                   hf_argmax_agreement=(logits.argmax(1)==original.argmax(1)).tolist())
+-                    info["methods"][label]=metrics
+-                    save_json(DEST/"sglang_speed.json",info)
+-                    print("SGLang verification",label,metrics,flush=True)
+-                assert all(info["methods"][s]["hf_speedup"]>1 for s in ("H8","H_col_16","H_row_c_16"))
+-                assert len(read(DEST/"kernel_cuda.json")["rows"])==12
+-                audits=model_check(wrapper,tok,ids,model,plans,fit,RequestBank,Batch)
+-                save_json(DEST/"actual_layer_checks.json",dict(backend_id=runtime["backend_id"],methods=audits))
+-                save_json(DEST/"qualified.json",dict(backend_id=runtime["backend_id"],
+-                          benchmark_sha256=digest(DEST/"sglang_speed.json"),codec_sha256=digest(DEST/"kernel_cuda.json"),
+-                          actual_layers_sha256=digest(DEST/"actual_layer_checks.json")))
+-            else:
+-                assert read(DEST/"qualified.json")["backend_id"]==runtime["backend_id"]
+-                if action=="readouts":
+-                    question_readouts(BASE,wrapper,tok,model,plans,fit,RequestBank,Batch)
+-                    return
+-                if action=="formal":
+-                    for row,label,seed in define_jobs("gdn",protocol,"smoke",None,None,None):
+-                        d=BASE/"endpoints/smoke"/row["id"]/str(seed)/label
+-                        assert read(d/"validated.json")["sha256"]==digest(d/"result.json")
+-                        assert read(d/"result.json")["runtime"]["backend_id"]==runtime["backend_id"]
+-                tasks=list(define_jobs("gdn",protocol,action,selected,questions,seeds))
+-                generate_verified("gdn",action,tasks,runtime,produce,output_base=BASE)
++                graph.qualify(wrapper,tok,model,fit,runtime)
++                return
++            graph.admitted(runtime, action)
++            tasks=list(define_jobs("gdn",protocol,action,selected,questions,seeds))
++            target=graph.output_base(action, protocol)
++            generate_verified("gdn",action,tasks,runtime,produce,output_base=target)
++            if action=="smoke":
++                graph.verify_free_generation(tasks, target)
+         finally:
+             if torch.distributed.is_initialized():torch.distributed.destroy_process_group()
+     bench.correctness_test=run
+@@ -258,7 +222,7 @@
+ 
+ if __name__=="__main__":
+     p=argparse.ArgumentParser()
+-    p.add_argument("action",choices=("qualify","smoke","formal","readouts"))
++    p.add_argument("action",choices=("qualify","smoke","formal"))
+     p.add_argument("--methods",nargs="+");p.add_argument("--questions",nargs="+",type=int);p.add_argument("--seeds",nargs="+",type=int)
+     opt=p.parse_args()
+     main(opt.action,opt.methods,opt.questions,opt.seeds)

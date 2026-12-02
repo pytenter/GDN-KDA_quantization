@@ -1,0 +1,17 @@
+# 服务器上的调度版本
+
+主目录收录开发工作区的代码。这里的每份补丁都从同一发布底本与服务器实存脚本生成。文件名中的双连字符对应目录分隔符。可以在单独的副本上逐个应用，例如从根目录执行：
+
+```bash
+git apply --check deployment_variants/rental/fleet_swap_20261202--run_slot.py.patch
+git apply deployment_variants/rental/fleet_swap_20261202--run_slot.py.patch
+```
+
+| 目录 | 对应代码 |
+|---|---|
+| `ling/` | Ling 上的槽位执行、KDA worker、状态汇总，以及 KDA 首批结果回收器 |
+| `rental/` | 租用节点的槽位执行、状态汇总和任务交接脚本 |
+
+Ling 上的 `run/kda_rental_20261201/results_graph.py` 对应主目录的 `kda_rental/results.py`。同一部署目录的 `results.py` 由 Ling 版补丁重建。`kda_rental/` 和 `kda_cuda_graph/` 在服务器控制目录分别部署到 `run/kda_rental_20261201/` 和它的 `kda_cuda_graph/` 子目录。辅助节点的部署代码在 `fleet_swap_20261202/host55*.py`。
+
+GDN 的图模式完整入口保存在 `gdn_cuda_graph/gdn_sglang_graph.py`，也可以从 eager 入口和 `entry.patch` 生成。性能 A/B 的四份候选源码由 `python decode_ab/build.py /tmp/gdn-kda-candidates` 在指定目录生成。已发布的每份补丁都以其对应底本为准。

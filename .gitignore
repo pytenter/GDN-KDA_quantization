@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.log
+.env
+config/site.local.json
+transport_keys/
+/cohorts/
+/run/

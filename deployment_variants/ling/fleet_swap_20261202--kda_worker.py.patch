@@ -1,0 +1,24 @@
+--- a/fleet_swap_20261202/kda_worker.py
++++ b/fleet_swap_20261202/kda_worker.py
+@@ -31,11 +31,7 @@
+     assert Path(graph_run.__file__).resolve()==graph/"graph_run.py" and ling_bench.generate_verified is generate.generate_verified
+     qualification=root/"run/kda_cuda_graph/qualification"
+     rt=read(qualification/"runtime.json")
+-    if slot in DEVICES:
+-        from host55_graph_start import backend, verify_loaded
+-        meta=backend(graph_run.backend)
+-    else:
+-        meta=graph_run.backend()
++    meta=graph_run.backend()
+     cert=read(qualification/"qualified.json")
+     assert cert["backend_id"]==rt["backend_id"]==meta["backend_id"]
+     assert rt["gpu"]==plan["devices"][slot]
+@@ -57,8 +53,6 @@
+         assert runtime==rt
+         assert all(tok.encode(r["prompt"],add_special_tokens=False)==r["ids"] for r,_,_ in rows)
+         model.graph_wrapper=wrapper
+-        if slot in DEVICES:
+-            verify_loaded(wrapper, tok, model, fit, runtime, f"formal-q{q:02}-s{seed}")
+     with patch.object(generate,"ROOT",output),graph_run.delayed_graph_startup():
+         graph_run.ling("formal", rows,bank_type=graph_run.GraphBank,prepare=attach,metadata=meta,output_base=output/"run/kda")
+ 

@@ -1,0 +1,146 @@
+--- a/kda_rental/results.py
++++ b/kda_rental/results.py
+@@ -9,7 +9,6 @@
+ import tempfile
+ import time
+ 
+-from graph_admission import certify
+ from shards import (CONTROL, COHORT, EXPERIMENT, PROTOCOL, PUBLIC_FILES, RENTAL, TRANSPORT, UUIDS,
+                     atomic_new, formal, get_assignment, locked, protocol, read, sha, slot_name,
+                     transfer, utc, write)
+@@ -40,8 +39,8 @@
+     assert score["tokens"] == len(ids) and score["finish"] == result["end"]
+ 
+ 
+-def host_state(root, p=None):
+-    p = p or root/"formal_process.json"
++def host_state(root):
++    p = root/"formal_process.json"
+     if not p.exists():
+         return None
+     process = read(p)
+@@ -53,8 +52,7 @@
+         cmd = (base/"cmdline").read_bytes().rstrip(b"\0").decode().split("\0")
+         values = (base/"environ").read_bytes().split(b"\0")
+         cvd = next((v.split(b"=",1)[1].decode() for v in values if v.startswith(b"CUDA_VISIBLE_DEVICES=")),None)
+-        if not any((Path(a).name=="kda_fused_run.py" and b=="formal") or
+-                   (Path(a).name=="graph_run.py" and b in ("formal","qualify","smoke")) for a,b in zip(cmd,cmd[1:])):
++        if not any(Path(a).name=="kda_fused_run.py" and b=="formal" for a,b in zip(cmd,cmd[1:])):
+             return None  # The wrapper can briefly still be in bash immediately after Popen.
+         assert cvd == process["gpu"] and (base/"cwd").resolve() == root
+         return dict(pid=process["pid"],ticks=fields[19],ppid=fields[1],argv=cmd,gpu=cvd)
+@@ -65,17 +63,6 @@
+ def question_keys(plan, name):
+     return [(f"aime26_{number:02}",seed,method) for number in plan["questions"][name]
+             for seed in plan["seeds"] for method in plan["methods"]]
+-
+-
+-def get_backends(directory, eager_directory, methods, name, plan_sha):
+-    eager = read(eager_directory/"cross_machine.json")
+-    eager_id = eager["backend_id"]
+-    admitted = {eager_id: dict(backend_id=eager_id, uuid=eager["uuid"],
+-                admission=sha(eager_directory/"cross_machine.json"), runtime=read(eager_directory/"token_replay.json")["runtime"])}
+-    if (directory/"qualified.json").is_file() and (directory/"smoke.json").is_file():
+-        graph = certify(directory,eager,methods,eager_directory)
+-        admitted[graph["backend_id"]] = graph
+-    return admitted
+ 
+ 
+ def export_once(plan, assignment_sha):
+@@ -84,7 +71,7 @@
+         root = RENTAL/name
+         admission = TRANSPORT/"out/qualification"/name/"cross_machine.json"
+         assert sha(admission) == plan["admission"][name]
+-        backends = get_backends(TRANSPORT/"out/graph_qualification"/name, admission.parent, plan["methods"], name, assignment_sha)
++        identity = read(admission)
+         questions = protocol(root)["cases"]
+         expected = question_keys(plan,name)
+         completed,active = [],[]
+@@ -100,15 +87,12 @@
+             if locked(unit/"worker.lock"):
+                 if (unit/"start.json").exists():
+                     stamp = read(unit/"start.json")
+-                    identity = backends[stamp["runtime"]["backend_id"]]
+-                    assert stamp["runtime"] == identity["runtime"] and identity["uuid"] == UUIDS[slot]
++                    assert (stamp["runtime"]["gpu"],stamp["runtime"]["backend_id"]) == (UUIDS[slot],identity["backend_id"])
+                     progress = read(unit/"progress.json") if (unit/"progress.json").is_file() else {"tokens":0}
+                     active.append(dict(unit=str(rel),start=stamp["start_utc"],**progress))
+                 continue
+             if not (unit/"score.json").is_file():
+                 continue
+-            identity = backends[read(unit/"start.json")["runtime"]["backend_id"]]
+-            assert read(unit/"result.json")["runtime"] == identity["runtime"]
+             validate(unit,key,method,seed,questions[key],identity)
+             dest.parent.mkdir(parents=True,exist_ok=True)
+             with tempfile.TemporaryDirectory(dir=RENTAL/"ops") as tmp:
+@@ -122,19 +106,14 @@
+                     os.link(src,stage/file)
+                     hashes[file] = sha(stage/file)
+                 atomic_new(stage/"origin.json",dict(utc=utc(),slot=slot,uuid=UUIDS[slot],backend=identity["backend_id"],
+-                           assignment=assignment_sha,admission=identity["admission"],unit=str(rel),files=hashes))
++                           assignment=assignment_sha,admission=sha(admission),unit=str(rel),files=hashes))
+                 stage.rename(dest)
+             completed.append(str(rel))
+         assert len(active) <= 1
+-        state = root/"run/kda_cuda_graph/handover"
+-        transitioned = (state/"acquired.json").is_file()
+-        end = state/"formal_exit.json" if transitioned else root/"formal_exit.json"
+-        result = read(end) if end.is_file() else None
+-        worker = host_state(root,state/"worker.json") if transitioned else host_state(root)
+-        phase = read(state/"worker.json")["action"] if transitioned and (state/"worker.json").is_file() else "formal"
++        result = read(root/"formal_exit.json") if (root/"formal_exit.json").is_file() else None
+         write(TRANSPORT/"live"/(name+".json"),dict(utc=utc(),unix=time.time(),slot=slot,protocol_sha256=PROTOCOL,
+               assignment=assignment_sha,device=UUIDS[slot],completed=completed,expected=len(expected),active=active,
+-              worker=worker,exit=result,phase=phase))
++              worker=host_state(root),exit=result))
+ 
+ 
+ def import_once(plan, assignment_sha):
+@@ -143,24 +122,13 @@
+     (target/"live").mkdir(exist_ok=True)
+     transfer("kda-rental.example.invalid:live/",str(target/"live")+"/")
+     transfer("kda-rental.example.invalid:out/units/",str(target/"units")+"/")
+-    graph_target = target/"graph_qualification"
+-    graph_target.mkdir(exist_ok=True)
+-    transfer("kda-rental.example.invalid:out/graph_qualification/",str(graph_target)+"/")
+     count = 0
+     for slot in (0,1):
+         name = slot_name(slot)
+         admission = CONTROL/"verified_rental"/name/"cross_machine.json"
+         assert sha(admission) == plan["admission"][name]
+-        backends = get_backends(graph_target/name, admission.parent, plan["methods"], name, assignment_sha)
+-        for candidate in backends.values():
+-            if "smoke" in candidate:
+-                ack = CONTROL/("graph_"+name+".json")
+-                expected = dict(admission=candidate["admission"],smoke=candidate["smoke"],assignment=assignment_sha)
+-                atomic_new(ack,expected)
+-                sent = CONTROL/("graph_"+name+"_ack_sent.json")
+-                if not sent.exists():
+-                    transfer(ack,"kda-rental.example.invalid:control/")
+-                    atomic_new(sent, dict(sha256=sha(ack)))
++        identity = read(admission)
++        evidence = read(CONTROL/"verified_rental"/name/"token_replay.json")["runtime"]
+         cases = protocol(COHORT)["cases"]
+         for key,seed,method in question_keys(plan,name):
+             rel = Path(key)/str(seed)/method
+@@ -169,10 +137,9 @@
+             if not (source/"origin.json").is_file():
+                 continue
+             info = read(source/"origin.json")
+-            identity = backends[info["backend"]]
+             assert info["assignment"] == assignment_sha and info["unit"] == str(rel)
+             assert (info["slot"],info["uuid"],info["backend"],info["admission"]) == (
+-                        slot,UUIDS[slot],identity["backend_id"],identity["admission"])
++                        slot,UUIDS[slot],identity["backend_id"],sha(admission))
+             if dest.exists():
+                 # The original handover may briefly hold the empty next worker.lock.
+                 if not (dest/"rental_provenance.json").is_file():
+@@ -189,7 +156,7 @@
+             assert set(info["files"]) in (set(PUBLIC_FILES),set(PUBLIC_FILES)-{"progress.json"})
+             assert all(sha(source/file)==h for file,h in info["files"].items())
+             validate(source,key,method,seed,cases[key],identity)
+-            assert read(source/"result.json")["runtime"] == identity["runtime"]
++            assert read(source/"result.json")["runtime"] == evidence
+             dest.parent.mkdir(parents=True,exist_ok=True)
+             with tempfile.TemporaryDirectory(dir=CONTROL) as tmp:
+                 stage = Path(tmp)/"unit"

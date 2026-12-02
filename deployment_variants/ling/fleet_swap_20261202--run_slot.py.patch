@@ -1,0 +1,14 @@
+--- a/fleet_swap_20261202/run_slot.py
++++ b/fleet_swap_20261202/run_slot.py
+@@ -128,9 +128,8 @@
+             if slot=="ling0" or added:
+                 for action,files in (("fixture",["fixture"]),("qualify",["qualified","token_replay","speed"]),("smoke",["free_smoke"])):
+                     stage("eager-"+action,["bash",str(wrapper),action],[eager/(x+".json") for x in files])
+-                entry=HERE/"host55_graph_start.py" if added else graph_root/"graph_run.py"
+-                stage("graph-qualify",graph(entry,"qualify"),[qual/(x+".json") for x in ("qualified","runtime","speed","replay")])
+-                stage("graph-smoke",graph(entry,"smoke"),[qual/"smoke.json"])
++                stage("graph-qualify",graph(graph_root/"graph_run.py","qualify"),[qual/(x+".json") for x in ("qualified","runtime","speed","replay")])
++                stage("graph-smoke",graph(graph_root/"graph_run.py","smoke"),[qual/"smoke.json"])
+         else:
+             eq=root/"run/gdn_sglang/qualification"
+             qual=root/"run/gdn_cuda_graph/qualification"

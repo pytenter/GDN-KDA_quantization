@@ -1,0 +1,13 @@
+--- a/fleet_swap_20261202/drain.py
++++ b/fleet_swap_20261202/drain.py
+@@ -131,10 +131,6 @@
+                 rows = [read(p) for p in (root / "continuation_20261129/failures").glob("*.json")]
+                 failed = {r["unit"]: r for r in rows}
+             evidence = terminal(formal, name, methods, failed)
+-            if is_gdn and not evidence and not identity(2547755, "886644381", "switch.py"):
+-                from gdn_boundary import finish_question
+-                finish_question()
+-                continue
+             if evidence:
+                 if is_gdn:
+                     # The old owner validates all completed config receipts and supervises its own child.

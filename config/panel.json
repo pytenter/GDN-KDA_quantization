@@ -1,0 +1,87 @@
+{
+  "dataset": "AIME 2026",
+  "question_id_format": "aime26_{ordinal:02d}",
+  "question_ordinals": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "generation_seeds": [
+    1,
+    2
+  ],
+  "protect_directions": 16,
+  "directions_per_axis": 128,
+  "mask_seeds": [
+    11939,
+    23143,
+    38713
+  ],
+  "formal_random_mask_seed": 11939,
+  "models": {
+    "gdn": {
+      "checkpoint": "Qwen3.5-9B",
+      "methods": [
+        "H8",
+        "H_col_16",
+        "H_row_c_16",
+        "FP",
+        "I8",
+        "H_col_random11939",
+        "H_row_c_random11939",
+        "DAMP16"
+      ],
+      "max_new_tokens": 81920,
+      "reference_axis": "K",
+      "reference_layout": "C128",
+      "planned_outputs": 480
+    },
+    "kda": {
+      "checkpoint": "Ling-3.0-tiny",
+      "methods": [
+        "H8",
+        "H_row_r_16",
+        "DAMP16",
+        "H_G32_16",
+        "FP",
+        "I8",
+        "H_row_r_random11939",
+        "H_G32_8",
+        "SR_G32_8"
+      ],
+      "context_length": 180224,
+      "reserve_tokens": 512,
+      "max_new_tokens_expression": "context_length - prompt_tokens - reserve_tokens",
+      "reference_axis": "V",
+      "reference_layout": "R128",
+      "planned_outputs": 540
+    }
+  }
+}

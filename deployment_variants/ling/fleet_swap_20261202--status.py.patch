@@ -1,0 +1,11 @@
+--- a/fleet_swap_20261202/status.py
++++ b/fleet_swap_20261202/status.py
+@@ -47,7 +47,7 @@
+             cwd=(proc/"cwd").resolve()
+             if not any(cwd==d or d in cwd.parents for d in job_roots):continue
+             av=[s.decode(errors="replace") for s in p.read_bytes().split(b"\x00") if s]
+-            if not any(Path(a).name in ("worker.py","gdn_sglang_graph.py","graph_run.py","host55_graph_start.py","kda_worker.py","kda_fused_run.py",
++            if not any(Path(a).name in ("worker.py","gdn_sglang_graph.py","graph_run.py","kda_worker.py","kda_fused_run.py",
+                          "generate.py","gdn_sglang.py","gdn_kernel_check.py","kda_kernel_check.py") for a in av):continue
+             env=(proc/"environ").read_bytes().split(b"\x00")
+             cv=next((v.partition(b"=")[2].decode() for v in env if v.startswith(b"CUDA_VISIBLE_DEVICES=")),None)

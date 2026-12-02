@@ -1,0 +1,13 @@
+{
+  "assets_root": "/srv/recurrent-assets",
+  "rental_root": "/srv/recurrent-rental",
+  "aux_root": "/srv/recurrent-aux",
+  "rental_ssh": "kda-rental.example.invalid",
+  "aux_ssh": "kda-aux.example.invalid",
+  "ling_gpu0": "ea000001-0000-4000-8000-000000000001",
+  "ling_gpu1": "ea000002-0000-4000-8000-000000000002",
+  "rental_gpu0": "ea000003-0000-4000-8000-000000000003",
+  "rental_gpu1": "ea000004-0000-4000-8000-000000000004",
+  "aux_gpu2": "ea000005-0000-4000-8000-000000000005",
+  "aux_gpu3": "ea000006-0000-4000-8000-000000000006"
+}

@@ -1,0 +1,67 @@
+--- a/fleet_swap_20261202/status.py
++++ b/fleet_swap_20261202/status.py
+@@ -1,7 +1,6 @@
+ """Read current device assignments and request progress without decoding any answer."""
+ import fcntl
+ import json
+-import os
+ from pathlib import Path
+ import subprocess
+ import sys
+@@ -26,32 +25,20 @@
+            if local else [(p/"run/kda","KDA") for p in [Z/"slot0",Z/"slot1",Z/"canonical60/slot0",Z/"canonical60/slot1"]]+
+                          [(R/"slot0/run/gdn_sglang","GDN"),(R/"slot1/run/gdn_sglang","GDN")])
+     cards=[("ling0","GPU-"+LG0),("ling1","GPU-"+LG1)] if local else [(f"slot{i}","GPU-"+u) for i,u in enumerate(RG)]
+-    root=L if local else R
+-    job_roots=(B,) if local else (R,Z)
+-    storage=(L/"storage/ack/verified.json") if local else (R/"storage-complete.json")
+-    if host=="host55":
+-        from host55 import DEVICES, ROOT55
+-        roots=[(ROOT55/"canonical60/run/kda","KDA")]
+-        cards=list(DEVICES.items())
+-        root=ROOT55/"ops"
+-        job_roots=(ROOT55,)
+-        storage=root/"checkpoint-verified.json"
+-    stats=subprocess.check_output(["nvidia-smi","--id="+",".join(uuid for _,uuid in cards),"--query-gpu=uuid,memory.total,memory.used,memory.free,utilization.gpu","--format=csv,noheader,nounits"],text=True)
++    stats=subprocess.check_output(["nvidia-smi","--query-gpu=uuid,memory.total,memory.used,memory.free,utilization.gpu","--format=csv,noheader,nounits"],text=True)
+     hw={parts[0]:dict(zip(("total_mib","used_mib","free_mib","util_percent"),map(int,parts[1:]))) for parts in
+         (line.split(", ") for line in stats.strip().splitlines())}
+     jobs={u:[] for _,u in cards}
+     for p in Path("/proc").glob("[0-9]*/cmdline"):
+         try:
++            av=[s.decode(errors="replace") for s in p.read_bytes().split(b"\x00") if s]
++            if not any(Path(a).name in ("worker.py","gdn_sglang_graph.py","graph_run.py","kda_worker.py","kda_fused_run.py",
++                         "gdn_sglang.py","gdn_kernel_check.py","kda_kernel_check.py") for a in av):continue
+             proc=p.parent
+-            if proc.stat().st_uid!=os.getuid():continue
+-            cwd=(proc/"cwd").resolve()
+-            if not any(cwd==d or d in cwd.parents for d in job_roots):continue
+-            av=[s.decode(errors="replace") for s in p.read_bytes().split(b"\x00") if s]
+-            if not any(Path(a).name in ("worker.py","gdn_sglang_graph.py","graph_run.py","host55_graph_start.py","kda_worker.py","kda_fused_run.py",
+-                         "generate.py","gdn_sglang.py","gdn_kernel_check.py","kda_kernel_check.py") for a in av):continue
+             env=(proc/"environ").read_bytes().split(b"\x00")
+             cv=next((v.partition(b"=")[2].decode() for v in env if v.startswith(b"CUDA_VISIBLE_DEVICES=")),None)
+-            if cv not in jobs:continue
++            cwd=(proc/"cwd").resolve()
++            if cv not in jobs or not (str(cwd).startswith(str(B) if local else str(R)) or (not local and str(cwd).startswith(str(Z)))):continue
+             stat=(proc/"stat").read_text().rsplit(")",1)[1].split()
+             jobs[cv].append(dict(pid=int(proc.name),ppid=int(stat[1]),ticks=stat[19],entry=next(Path(v).name for v in av if v.endswith(".py")),args=av[av.index(next(v for v in av if v.endswith(".py")))+1:]))
+         except (FileNotFoundError,ProcessLookupError,PermissionError,StopIteration):pass
+@@ -70,14 +57,16 @@
+                                      elapsed=row.get("elapsed"),start=s["start_utc"]))
+     rows={}
+     for role,uuid in cards:
++        root=L if local else R
+         status=root/"devices"/role/"current.json"
+         current=read(status) if status.exists() else {}
+         rows[role]=dict(uuid=uuid,hardware=hw[uuid],workers=jobs[uuid],active=active[uuid],
+                         placement_phase=current.get("phase"),new_admission=(root/"devices"/role/"admission.json").is_file())
++    storage=(R/"storage-complete.json") if not local else (L/"storage/ack/verified.json")
+     return dict(host=host,utc=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),devices=rows,storage_receipt=storage.is_file())
+ 
+ 
+ if __name__=="__main__":
+-    assert sys.argv[1] in ("ling","rental","host55")
++    assert sys.argv[1] in ("ling","rental")
+     print(json.dumps(snapshot(sys.argv[1]),sort_keys=True))
+ 

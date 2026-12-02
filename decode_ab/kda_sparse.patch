@@ -1,0 +1,44 @@
+--- kda_candidate.py
++++ kda_sparse_candidate.py
+@@ -32,15 +32,36 @@
+ 
+ 
+ @triton.jit
++def _correct_columns(x, v, y, uncertain, C: tl.constexpr):
++    columns = tl.sort(tl.where(uncertain, v, 128), descending=False)
++    selected = tl.gather(columns, tl.arange(0, C), 0)
++    parity = tl.inline_asm_elementwise("popc.b32 $0, $1;", constraints="=r,r",
++        args=[v[:, None] & selected[None, :]], dtype=tl.int32, is_pure=True, pack=1)
++    weights = tl.where((parity & 1) == 0, 0.08838834764831845, -0.08838834764831845)
++    result = tl.dot(tl.broadcast_to(x[None, :], (16, 128)), weights, input_precision="ieee")
++    corrected = tl.sum(tl.where(tl.arange(0, 16)[:, None] == 0, result, 0.), 0)
++    slot = tl.minimum(C - 1, tl.maximum(0, tl.cumsum(uncertain.to(tl.int32), 0) - 1))
++    return tl.where(uncertain, tl.gather(corrected, slot, 0), y)
++
++
++@triton.jit
+ def _guarded_hadamard(x, v):
+     y = _fast_hadamard(x, v)
+-    # IEEE FP32 absolute forward-error envelope for two 128-term reductions.
+-    # Accept the FWHT only if the entire envelope rounds to the same BF16 bits.
+-    bound = tl.sum(tl.abs(x), 0) * (0.08838834764831845 * 0.000030517578125) + 1.e-35
++    # Both paths target the same sum times the same FP32 coefficient. The
++    # sequential dot has at most 128 FP32 roundings and the FWHT has eight.
++    # 160 * 2^-24 exceeds gamma(128) + gamma(8) and endpoint rounding.
++    bound = tl.sum(tl.abs(x), 0) * (0.08838834764831845 * 0.0000095367431640625) + 1.e-35
+     lo = (y - bound).to(tl.bfloat16).to(tl.uint16, bitcast=True)
+     hi = (y + bound).to(tl.bfloat16).to(tl.uint16, bitcast=True)
+-    if tl.sum((lo != hi).to(tl.int32), 0) != 0:
+-        y = _hadamard(x, v)
++    uncertain = lo != hi
++    n = tl.sum(uncertain.to(tl.int32), 0)
++    if n > 0:
++        if n <= 16:
++            y = _correct_columns(x, v, y, uncertain, 16)
++        elif n <= 32:
++            y = _correct_columns(x, v, y, uncertain, 32)
++        else:
++            y = _hadamard(x, v)
+     return y
+ 
+ 

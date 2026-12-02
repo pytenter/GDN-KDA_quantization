@@ -1,0 +1,131 @@
+--- kda_fast_state.py
++++ kda_candidate.py
+@@ -20,6 +20,28 @@
+     # one register vector. No padded matrix is stored in device memory.
+     transformed = tl.dot(tl.broadcast_to(x[None, :], (16, 128)), coefficients, input_precision="ieee")
+     return tl.sum(tl.where(tl.arange(0, 16)[:, None] == 0, transformed, 0.), 0)
++
++
++@triton.jit
++def _fast_hadamard(x, v):
++    for level in tl.static_range(7):
++        bit = 1 << level
++        peer = tl.gather(x, v ^ bit, 0)
++        x = tl.where((v & bit) == 0, x + peer, peer - x)
++    return x * 0.08838834764831845
++
++
++@triton.jit
++def _guarded_hadamard(x, v):
++    y = _fast_hadamard(x, v)
++    # IEEE FP32 absolute forward-error envelope for two 128-term reductions.
++    # Accept the FWHT only if the entire envelope rounds to the same BF16 bits.
++    bound = tl.sum(tl.abs(x), 0) * (0.08838834764831845 * 0.000030517578125) + 1.e-35
++    lo = (y - bound).to(tl.bfloat16).to(tl.uint16, bitcast=True)
++    hi = (y + bound).to(tl.bfloat16).to(tl.uint16, bitcast=True)
++    if tl.sum((lo != hi).to(tl.int32), 0) != 0:
++        y = _hadamard(x, v)
++    return y
+ 
+ 
+ @triton.jit
+@@ -43,9 +65,10 @@
+ 
+ 
+ @triton.jit
+-def _decode(QKV, A, B, LOG_A, BIAS, HI, LOW, SCALES, MAP, SR, PERM, OUT, TRACE,
++def _decode(QKV, A, B, LOG_A, BIAS, HI, LOW, SCALES, MAP, SR, PERM, OUT, TRACE, ORDER, UNDO,
+             H: tl.constexpr, HQ: tl.constexpr, N: tl.constexpr, BASIS: tl.constexpr,
+-            GROUP: tl.constexpr, LOWER: tl.constexpr, Q_SCALE: tl.constexpr, DEBUG: tl.constexpr):
++            GROUP: tl.constexpr, LOWER: tl.constexpr, Q_SCALE: tl.constexpr, DEBUG: tl.constexpr,
++            FAST_H: tl.constexpr, DIRECT: tl.constexpr, FOLD: tl.constexpr):
+     head = tl.program_id(0)
+     k = tl.arange(0, 128)
+     v = tl.arange(0, 128)
+@@ -58,18 +81,24 @@
+ 
+     if BASIS == "SR":
+         orig = tl.load(PERM + head * 128 + v).to(tl.int32)
+-        factor = tl.load(SR + head * 128 + orig).to(tl.float32)
++        factor = tl.load(SR + head * 128 + (v if FOLD else orig)).to(tl.float32)
+     else:
+         orig = v
+         factor = 1.
+-    val = tl.load(QKV + (2 * HQ + head) * 128 + orig).to(tl.float32)
++    val = tl.load(QKV + (2 * HQ + head) * 128 + (v if FOLD else orig)).to(tl.float32)
+     if BASIS == "H":
+-        val = _hadamard(val, v)
++        if FAST_H == 2:
++            val = _guarded_hadamard(val, v)
++        else:
++            val = _fast_hadamard(val, v) if FAST_H else _hadamard(val, v)
+     elif BASIS == "SR":
+         val = tl.div_rn(val, factor)
+     val = val.to(QKV.dtype.element_ty).to(tl.float32)
+ 
+-    slot = tl.load(MAP + head * 128 + k)
++    if DIRECT:
++        slot = tl.where(k < N, k, N - 1 - k)
++    else:
++        slot = tl.load(MAP + head * 128 + k)
+     keep = slot >= 0
+     highrow = head * N + tl.maximum(slot, 0)
+     lowrow = head * (128 - N) + tl.maximum(-slot - 1, 0)
+@@ -88,6 +117,9 @@
+     if N:
+         hi = tl.load(HI + highidx, mask=keep[None, :], other=0).to(tl.float32)
+         state = tl.where(keep[None, :], hi, state)
++    if DIRECT and N:
++        undo = tl.load(UNDO + head * 128 + k)
++        state = tl.gather(state, tl.broadcast_to(undo[None, :], (128, 128)), 1)
+     gate = tl.load(A + head * 128 + k).to(tl.float32) + tl.load(BIAS + head * 128 + k).to(tl.float32)
+     loga = tl.load(LOG_A + head).to(tl.float32)
+     if LOWER is not None:
+@@ -100,12 +132,18 @@
+     state = tl.fma(residual[:, None], key[None, :], state)
+     core = _native_dot(state, tl.broadcast_to(q[None, :], (128, 128)), 128).to(QKV.dtype.element_ty).to(tl.float32)
+     if BASIS == "H":
+-        core = _hadamard(core, v)
++        if FAST_H == 2:
++            core = _guarded_hadamard(core, v)
++        else:
++            core = _fast_hadamard(core, v) if FAST_H else _hadamard(core, v)
+     elif BASIS == "SR":
+         core *= factor
+-    tl.store(OUT + head * 128 + orig, core)
++    tl.store(OUT + head * 128 + (v if FOLD == 2 else orig), core)
+     if DEBUG:
+         tl.store(TRACE + head * 16384 + v[:, None] * 128 + k[None, :], state)
++    if DIRECT and N:
++        order = tl.load(ORDER + head * 128 + k)
++        state = tl.gather(state, tl.broadcast_to(order[None, :], (128, 128)), 1)
+     if N:
+         fp16_bits = tl.inline_asm_elementwise("cvt.rn.f16.f32 $0, $1;", constraints="=h,f", args=[state],
+                                              dtype=tl.uint16, is_pure=True, pack=1)
+@@ -142,6 +180,14 @@
+         self.scale = basis.scale.contiguous() if basis.name == "SR" else self.mapping
+         self.order = basis.order.contiguous() if basis.name == "SR" else self.mapping
+ 
++        self.fast_h = False
++        self.direct = False
++        self.fold = 0
++        self.physical = torch.cat((part.high, part.low), dim=1).to(torch.int32).contiguous()
++        self.logical = self.physical.argsort(1).to(torch.int32).contiguous()
++        self.sorted_factors = (self.scale.gather(1, self.order).contiguous()
++                               if self.basis == "SR" else self.mapping)
++
+     def step(self, p, kw, trace=False):
+         qkv, a, b = kw["mixed_qkv"], kw["a"], kw["b"]
+         loga, bias = kw["A_log"], kw["dt_bias"]
+@@ -154,8 +200,9 @@
+         out = qkv.new_empty((1, 1, self.h, 128))
+         state = qkv.new_empty((self.h, 128, 128), dtype=torch.float32) if trace else out
+         _decode[(self.h,)](qkv, a, b, loga, bias, p.high, p.codes, p.scale, self.mapping,
+-                          self.scale, self.order, out, state, self.h, hq, self.n, self.basis,
+-                          self.group, kw.get("lower_bound"), kw["scale"], trace, num_warps=8)
++                          self.sorted_factors if self.fold else self.scale, self.order, out, state,
++                          self.physical, self.logical, self.h, hq, self.n, self.basis,
++                          self.group, kw.get("lower_bound"), kw["scale"], trace, self.fast_h, self.direct, self.fold, num_warps=8)
+         return (out, state) if trace else out
+ 
+ 

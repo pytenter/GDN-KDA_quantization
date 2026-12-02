@@ -1,0 +1,123 @@
+--- a/fleet_swap_20261202/run_slot.py
++++ b/fleet_swap_20261202/run_slot.py
+@@ -9,7 +9,6 @@
+ import time
+ import traceback
+ from prepare import B, K0, LEG, R, GPROTO, KPROTO, read, sha, verify_deployed, write
+-from host55 import DEVICES, ROOT55, owners
+ 
+ HERE=Path(__file__).resolve().parent
+ L=B/"run/fleet_swap_20261202"
+@@ -36,20 +35,13 @@
+ 
+ 
+ def run(slot):
+-    added=slot in DEVICES
+-    kda=added or slot in ("ling0","ling1")
+-    ops=(ROOT55/"ops" if added else L if kda else R)/"devices"/slot
++    kda=slot in ("ling0","ling1")
++    ops=(L if kda else R)/"devices"/slot
+     ops.mkdir(parents=True,exist_ok=True)
+-    if added:
+-        config=read(ROOT55/"ops/placement.json")
+-        owners(config)
+-    else:
+-        config=read(L/"assignment.json" if kda else R/"fleet-assignment.json")["models"]["kda" if kda else "gdn"]
++    config=read(L/"assignment.json" if kda else R/"fleet-assignment.json")["models"]["kda" if kda else "gdn"]
+     gpu=config["devices"][slot]
+-    root=ROOT55/slot if added else (K0 if slot=="ling0" else LEG) if kda else R/slot
+-    output=ROOT55/"canonical60" if added else NEW
+-    graph_root=ROOT55/"graph" if added else KGRAPH
+-    gpu_path=ops/"gpu.lock" if added else (B/"run"/("gdn.gpu.lock" if slot=="ling0" else "kda.gpu.lock")) if kda else Z/slot/"slot.lock"
++    root=(K0 if slot=="ling0" else LEG) if kda else R/slot
++    gpu_path=(B/"run"/("gdn.gpu.lock" if slot=="ling0" else "kda.gpu.lock")) if kda else Z/slot/"slot.lock"
+     with (ops/"manager.lock").open("a+") as manager, gpu_path.open("a+") as lease:
+         fcntl.flock(manager,fcntl.LOCK_EX|fcntl.LOCK_NB)
+         if (ops/"finished.json").is_file():
+@@ -58,14 +50,14 @@
+             wait_file(EXT/"ops/finished.json")
+         elif slot=="ling0":
+             wait_file(L/"drain/gdn/complete.json")
+-        elif not added:
++        else:
+             wait_file(R/"drain"/slot/"complete.json")
+             wait_file(R/"weights-verified.json")
+         if slot!="ling1":
+             assert verify_deployed(root)["uuid"]==gpu
+         env=dict(os.environ)
+-        if added or not kda:
+-            cache=(ROOT55 if added else Z)/"cache"/slot
++        if not kda:
++            cache=Z/"cache"/slot
+             env.update(TRITON_CACHE_DIR=str(cache/"triton"), CUDA_CACHE_PATH=str(cache/"cuda"),
+                        XDG_CACHE_HOME=str(cache),HF_HOME=str(cache/"hf"))
+         wrapper=root/("kda_fused.sh" if kda else "gdn_sglang.sh")
+@@ -122,15 +114,11 @@
+         if kda:
+             eager=root/"run/kda_fused/qualification"
+             qual=root/"run/kda_cuda_graph/qualification"
+-            if added:
+-                stage("native-smoke", ["bash", str(root/"run.sh"), "kda", "generate", "--mode", "smoke"],
+-                      [root/"run/kda/endpoints/smoke/aime26_11/1"/m/"validated.json" for m in config["methods"]])
+-            if slot=="ling0" or added:
++            if slot=="ling0":
+                 for action,files in (("fixture",["fixture"]),("qualify",["qualified","token_replay","speed"]),("smoke",["free_smoke"])):
+                     stage("eager-"+action,["bash",str(wrapper),action],[eager/(x+".json") for x in files])
+-                entry=HERE/"host55_graph_start.py" if added else graph_root/"graph_run.py"
+-                stage("graph-qualify",graph(entry,"qualify"),[qual/(x+".json") for x in ("qualified","runtime","speed","replay")])
+-                stage("graph-smoke",graph(entry,"smoke"),[qual/"smoke.json"])
++                stage("graph-qualify",graph(KGRAPH/"graph_run.py","qualify"),[qual/(x+".json") for x in ("qualified","runtime","speed","replay")])
++                stage("graph-smoke",graph(KGRAPH/"graph_run.py","smoke"),[qual/"smoke.json"])
+         else:
+             eq=root/"run/gdn_sglang/qualification"
+             qual=root/"run/gdn_cuda_graph/qualification"
+@@ -160,24 +148,17 @@
+             spec.loader.exec_module(cont)
+             cont.BACKEND=rt["backend_id"]
+             (cont.OUT/"failures").mkdir(parents=True,exist_ok=True)
+-        dispatched=[]
+         for q,seed in config["pairs"][slot]:
+             fcntl.flock(lease,fcntl.LOCK_EX)
+-            if kda and not added and (L/"host55/placement.json").exists():
+-                reassigned=read(L/"host55/placement.json")
+-                assert reassigned["parent_assignment_sha256"]==sha(L/"assignment.json")
+-                if (q,seed) in owners(reassigned):
+-                    fcntl.flock(lease,fcntl.LOCK_UN)
+-                    continue
+             name=f"aime26_{q:02}"
+-            base=(output/"run/kda" if kda else root/"run/gdn_sglang")/"endpoints/formal"/name/str(seed)
++            base=(NEW/"run/kda" if kda else root/"run/gdn_sglang")/"endpoints/formal"/name/str(seed)
+             while True:
+                 missing=[]
+                 for m in config["methods"]:
+                     unit=base/m
+                     if (unit/"validated.json").exists():
+                         if not (unit/"score.json").exists():
+-                            score_cmd=["bash",str((output if kda else root)/"run.sh"),"kda" if kda else "gdn","score","--record",str(unit/"validated.json")]
++                            score_cmd=["bash",str((NEW if kda else root)/"run.sh"),"kda" if kda else "gdn","score","--record",str(unit/"validated.json")]
+                             rc,log=launch("score-"+name,score_cmd)
+                             if rc:raise RuntimeError(f"CPU score exit {rc}: {log}")
+                         assert read(unit/"score.json")["result_sha256"]==read(unit/"validated.json")["sha256"]==sha(unit/"result.json")
+@@ -203,19 +184,18 @@
+                         os.link(log,local)
+                     cont.record_failure(base/label,local,rc,set())
+             write(ops/(name+"-s"+str(seed)+".json"),dict(question=q,seed=seed,methods=config["methods"],uuid=gpu))
+-            dispatched.append([q,seed])
+             fcntl.flock(lease,fcntl.LOCK_UN)
+-        write(ops/"finished.json",dict(utc=stamp(),gpu=gpu,question_seeds=dispatched,methods=config["methods"]))
++        write(ops/"finished.json",dict(utc=stamp(),gpu=gpu,question_seeds=config["pairs"][slot],methods=config["methods"]))
+         replace(ops/"current.json",dict(utc=stamp(),phase="complete",uuid=gpu))
+ 
+ 
+ if __name__=="__main__":
+     slot=sys.argv[1]
+-    assert slot in ("slot0","slot1","ling0","ling1",*DEVICES)
++    assert slot in ("slot0","slot1","ling0","ling1")
+     try:
+         run(slot)
+     except Exception:
+-        ops=(ROOT55/"ops" if slot in DEVICES else L if slot.startswith("ling") else R)/"devices"/slot
++        ops=(L if slot.startswith("ling") else R)/"devices"/slot
+         if ops.is_dir():
+             (ops/("incident-"+str(time.time_ns())+".txt")).write_text(traceback.format_exc())
+         raise

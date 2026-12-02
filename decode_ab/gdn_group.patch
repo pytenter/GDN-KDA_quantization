@@ -1,0 +1,72 @@
+--- gdn_fast_state.py
++++ gdn_group_candidate.py
+@@ -16,27 +16,10 @@
+ 
+ 
+ @triton.jit
+-def _step(QKV, A, B, LOG_A, BIAS, HI, LO, SCALES, MAP, SR, PERM, OUT, TRACE,
+-          NK: tl.constexpr, NV: tl.constexpr, N: tl.constexpr,
+-          LAYOUT: tl.constexpr, BASIS: tl.constexpr, BV: tl.constexpr, DEBUG: tl.constexpr):
+-    h = tl.program_id(0)
+-    k = tl.arange(0, 128)
+-    v = tl.program_id(1) * BV + tl.arange(0, BV)
+-    qhead = h // (NV // NK)
+-    q = tl.load(QKV + qhead * 128 + k).to(tl.float32)
+-    key = tl.load(QKV + (NK + qhead) * 128 + k).to(tl.float32)
+-    q = q / tl.sqrt(tl.sum(q * q, 0) + 1e-6)
+-    key = key / tl.sqrt(tl.sum(key * key, 0) + 1e-6)
+-    if BASIS == "H":
+-        q = _hadamard(q, k)
+-        key = _hadamard(key, k)
+-    q *= 0.08838834764831845
+-    if BASIS == "SR":
+-        original_v = tl.load(PERM + h * 128 + v).to(tl.int32)
+-        factor = tl.load(SR + h * 128 + original_v).to(tl.float32)
+-    else:
+-        original_v = v
+-        factor = 1.
++def _two_block_body(h, k, v, q, key, QKV, A, B, LOG_A, BIAS, HI, LO, SCALES, MAP, OUT, TRACE,
++                    NK: tl.constexpr, N: tl.constexpr, LAYOUT: tl.constexpr, BV: tl.constexpr, DEBUG: tl.constexpr):
++    original_v = v
++    factor = 1.
+     val = tl.load(QKV + (2 * NK + h) * 128 + original_v).to(tl.float32) / factor
+ 
+     if LAYOUT == "col":
+@@ -106,6 +89,27 @@
+         tl.store(LO + low_offset, tl.minimum(127, tl.maximum(-127, rounded)), mask=~keep2)
+ 
+ 
++@triton.jit
++def _step(QKV, A, B, LOG_A, BIAS, HI, LO, SCALES, MAP, SR, PERM, OUT, TRACE,
++          NK: tl.constexpr, NV: tl.constexpr, N: tl.constexpr,
++          LAYOUT: tl.constexpr, BASIS: tl.constexpr, BV: tl.constexpr, DEBUG: tl.constexpr):
++    h = tl.program_id(0)
++    k = tl.arange(0, 128)
++    qhead = h // (NV // NK)
++    q = tl.load(QKV + qhead * 128 + k).to(tl.float32)
++    key = tl.load(QKV + (NK + qhead) * 128 + k).to(tl.float32)
++    q = q / tl.sqrt(tl.sum(q * q, 0) + 1e-6)
++    key = key / tl.sqrt(tl.sum(key * key, 0) + 1e-6)
++    if BASIS == "H":
++        q = _hadamard(q, k)
++        key = _hadamard(key, k)
++    q *= 0.08838834764831845
++    for tile in tl.static_range(2):
++        v = (tl.program_id(1) * 2 + tile) * BV + tl.arange(0, BV)
++        _two_block_body(h, k, v, q, key, QKV, A, B, LOG_A, BIAS, HI, LO, SCALES, MAP, OUT, TRACE,
++                        NK, N, LAYOUT, BV, DEBUG)
++
++
+ class LayerState:
+     """Weights and index maps are shared. Only 'packed' is the live numerical request state."""
+     def __init__(self, part, basis, hadamard, sr=None):
+@@ -144,7 +148,8 @@
+         out = qkv.new_empty((1, 1, self.heads, 128))
+         traced = qkv.new_empty((self.heads, 128, 128), dtype=torch.float32) if trace else None
+         bv = 32 if self.part.layout == "row_g" else 8
+-        _step[(self.heads, 128 // bv)](
++        assert self.basis == "H"
++        _step[(self.heads, 128 // (2 * bv))](
+             qkv, a, b, log_a, bias, high, codes, scale, self.mapping,
+             self.sr.scale if self.sr else self.mapping, self.sr.order if self.sr else self.mapping,
+             out, traced if trace else out, nk, self.heads, self.count, self.part.layout,

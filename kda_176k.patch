@@ -1,0 +1,115 @@
+--- a/endpoint_protocol.py
++++ b/endpoint_protocol.py
+@@ -11,6 +11,8 @@
+ LING_REPO=HOME/"worktrees/ling-sglang-dense-aime26-last20-256k-singleseed-v1"
+ LING_HISTORY=LING_REPO/"experiments"/LING_TAG
+ LING_RUN=EXP/"ling-four-codec-aime26-formal-01/LING_KDA_GROUP32_FOUR_CODEC_AIME26_256K_SEED1_V1"
++KDA_CONTEXT = 176 * 1024
++KDA_RESERVE = 512
+ FIRST_SEEDS={"gdn":[1,2],"kda":[1]}
+ FORMAL={"gdn":["H8","H_col_16","H_row_c_16","FP","I8","H_col_random11939","H_row_c_random11939","DAMP16"],
+         "kda":["H8","H_row_r_16","DAMP16","H_G32_16","FP","I8","H_row_r_random11939","H_G32_8","SR_G32_8"]}
+@@ -56,11 +58,15 @@
+             assert r["prompt_tokens"]==len(ids) and r["max_new_tokens"]==262144-len(ids)-512==config["per_sample_max_new_tokens"][key]
+             assert hashlib.sha256(r["prompt_text"].encode()).hexdigest()==r["prompt_text_UTF8_SHA256"]
+             assert hashlib.sha256(json.dumps(ids,separators=(",",":")).encode()).hexdigest()==r["input_ids_SHA256"]
+-            cases[key]=dict(id=key,ordinal=int(key[-2:]),ids=ids,prompt_sha=ints_sha(ids),prompt=r["prompt_text"],cap=r["max_new_tokens"])
++            cases[key]=dict(id=key,ordinal=int(key[-2:]),ids=ids,prompt_sha=ints_sha(ids),prompt=r["prompt_text"],cap=KDA_CONTEXT-len(ids)-KDA_RESERVE)
+             sources[str(path)]=digest(path)
+         sampler=dict(temperature=1.,top_p=.95,top_k=20,repetition_penalty=1.,backend="SGLang PyTorch deterministic",EOS=156895)
+     else:raise ValueError(kind)
+-    return dict(model=kind,source_sha256=sources,cases=cases,sampler=sampler,historical_seeds=FIRST_SEEDS[kind],formal_methods=FORMAL[kind])
++    meta=dict(model=kind,source_sha256=sources,cases=cases,sampler=sampler,historical_seeds=FIRST_SEEDS[kind],formal_methods=FORMAL[kind])
++    if kind=="kda":
++        meta.update(cohort="kda_176k",context_length=KDA_CONTEXT,reserve_tokens=KDA_RESERVE,
++                    parent_protocol_sha256=digest(ROOT/"parent_256k_protocol.json"))
++    return meta
+ 
+ 
+ def freeze(kind):
+--- a/ling_bench.py
++++ b/ling_bench.py
+@@ -122,6 +122,15 @@
+     from sglang.srt.managers.schedule_batch import Req
+     from sglang.srt.arg_groups.overrides import resolving_view
+     config=read(LING_RUN/"control/REAL_MODEL_EXECUTION_CONTRACT.json")
++    protocol=read(ROOT/"run/kda/endpoint_protocol.json")
++    context=protocol["context_length"]
++    assert context==176*1024 and protocol["reserve_tokens"]==512
++    server_args=list(config["common_server_args"])
++    for flag in ("--context-length","--max-total-tokens"):
++        assert server_args.count(flag)==1
++        position=server_args.index(flag)+1
++        assert server_args[position]=="262144"
++        server_args[position]=str(context)
+     torch.backends.cuda.matmul.allow_tf32=False
+     torch.backends.cudnn.allow_tf32=False
+     if not tasks and prepare is None:return
+@@ -130,10 +139,10 @@
+         publish(args,role="scheduler")
+         bench.initialize_moe_config();bench.initialize_fp8_gemm_config();bench.initialize_fp4_gemm_config()
+         cfg=resolving_view(args)
+-        assert cfg.context_length==262144 and cfg.max_running_requests==1 and cfg.sampling_backend=="pytorch"
++        assert cfg.context_length==context and cfg.max_total_tokens==context and cfg.max_running_requests==1 and cfg.sampling_backend=="pytorch"
+         wrapper,tok=bench.load_model(args,ports,gpu_id,tp_rank)
+         runner=wrapper.torch_runner
+-        assert runner.model_config.context_len==262144 and runner.max_total_num_tokens>=262144
++        assert runner.model_config.context_len==context and runner.max_total_num_tokens>=context
+         pool=runner.req_to_token_pool.mamba_pool
+         audit=detach_temporal(pool)
+         fit=assets("kda");model=SimpleNamespace(layers=sorted(fit),heads=16,shape=(16,128,128),H=sylvester(128,"cuda"))
+@@ -141,7 +150,9 @@
+         runtime=dict(checkpoint=str(KMODEL),model_config_sha256=digest(KMODEL/"config.json"),
+             git_config=digest(LING_HISTORY/"configs/frozen_eval_config.json"),model_index_sha256=digest(KMODEL/"model.safetensors.index.json"),
+             sglang=sglang.__version__,torch=torch.__version__,gpu=os.environ["CUDA_VISIBLE_DEVICES"],pool=audit,
+-            common_server_args=config["common_server_args"],actual_max_tokens=runner.max_total_num_tokens)
++            common_server_args=server_args,actual_max_tokens=runner.max_total_num_tokens,
++            context_length=cfg.context_length,model_context_length=runner.model_config.context_len,
++            max_total_tokens=cfg.max_total_tokens,reserve_tokens=protocol["reserve_tokens"])
+         if metadata is None:
+             save_json(ROOT/"run/kda/qualification/sglang_pool.json",runtime)
+         else:
+@@ -193,7 +204,7 @@
+         finally:
+             if torch.distributed.is_initialized():torch.distributed.destroy_process_group()
+     cli=argparse.ArgumentParser();ServerArgs.add_cli_args(cli)
+-    argv=config["common_server_args"]+["--model-path",str(KMODEL),"--host","127.0.0.1","--port","32478"]
++    argv=server_args+["--model-path",str(KMODEL),"--host","127.0.0.1","--port","32478"]
+     args=ServerArgs.from_cli_args(cli.parse_args(argv))
+     bench.correctness_test=run
+     bench.main(args,bench.BenchArgs(correctness_test=True,batch_size=(1,),input_len=(32,),output_len=(12,),cut_len=32))
+--- a/kda_fused_audit.py
++++ b/kda_fused_audit.py
+@@ -171,9 +171,11 @@
+                 raise ValueError(("fixed token trajectory diverged",key,j,fields))
+             print("fixed tokens identical",key,steps,flush=True)
+     short=anchors[0]
+-    closed=ROOT/"run/kda/endpoints/formal/aime26_11/1/H8"
++    # Frozen long token stream for timing, kept outside this cohort's endpoints.
++    closed=ROOT/"timing_reference_256k"
+     cert=read(closed/"validated.json")
+     assert cert["sha256"]==digest(closed/"result.json")
++    assert cert["protocol_sha256"]==digest(ROOT/"parent_256k_protocol.json")
+     data=read(closed/"result.json")
+     long=read(ROOT/"run/kda/endpoint_protocol.json")["cases"]["aime26_11"]["ids"]+data["output_ids"]
+     runs={}
+--- a/kda_fused_run.py
++++ b/kda_fused_run.py
+@@ -1,4 +1,4 @@
+-"""Verified continuation of the frozen Ling 256K, last-20, seed-1 SGLang panel."""
++"""Verified Ling 176K, last-20, seed-1 SGLang panel."""
+ import argparse
+ import importlib.util
+ import os
+--- a/report_zh.py
++++ b/report_zh.py
+@@ -15,7 +15,8 @@
+     clock=datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M %z")
+     t=["# GDN 与 KDA 的 Hadamard 混合精度写回","",f"汇总时间为 {clock}。误差越低越好。下表的误差为每个位置、每个真实层的 out_proj 相对平方误差，先在文档内平均，再对各篇留出文档等权平均。",
+        "","校准拟合 4 篇 WikiText，SR 参数选择 2 篇，最终留出 3 篇。每篇按 96 和 160 个 token 取两个固定起点，各看后续 64 步。原题自由生成与固定文本回放的分母分别计算。"]
+-    for kind,name in (("gdn","Qwen3.5-9B / GDN"),("kda","Ling-3.0-tiny / KDA")):
++    t.append("本批 Ling 正式自由生成上下文为 180224 token。每条输出预算为 180224 减去 prompt token 数和 512，9 个配置各做相同的 20 题，生成种子为 1。")
++    for kind,name in (("kda","Ling-3.0-tiny / KDA（176K）"),):
+         base=ROOT/"run"/kind;out=base/"analysis";t+=["","## "+name,""]
+         if not (out/"mechanism_summary.json").exists():
+             t.append("等待本分支汇总。");continue

@@ -1,0 +1,181 @@
+--- gdn_fast_state.py
++++ gdn_candidate.py
+@@ -16,31 +16,75 @@
+ 
+ 
+ @triton.jit
+-def _step(QKV, A, B, LOG_A, BIAS, HI, LO, SCALES, MAP, SR, PERM, OUT, TRACE,
++def _row_dot(state, vector, k, BV: tl.constexpr):
++    # Match the first FMA and both reduction trees of the pinned Ada kernel.
++    first: tl.constexpr = 16 if BV == 8 else 64
++    stride: tl.constexpr = 32 if BV == 8 else 16
++    product = state * vector[None, :]
++    idx = tl.broadcast_to((k ^ first)[None, :], (BV, 128))
++    total = tl.fma(state, vector[None, :], tl.gather(product, idx, 1))
++    for i in tl.static_range(4):
++        idx = tl.broadcast_to((k ^ (8 >> i))[None, :], (BV, 128))
++        total = total + tl.gather(total, idx, 1)
++    for i in tl.static_range(2):
++        idx = tl.broadcast_to((k ^ (stride * (2 >> i)))[None, :], (BV, 128))
++        total = total + tl.gather(total, idx, 1)
++    return tl.sum(tl.where(k[None, :] == 0, total, 0.), 1)
++
++
++@triton.jit
++def _shared_qk(QKV, QK, NK: tl.constexpr):
++    head = tl.program_id(0)
++    k = tl.arange(0, 128)
++    q = tl.load(QKV + head * 128 + k).to(tl.float32)
++    key = tl.load(QKV + (NK + head) * 128 + k).to(tl.float32)
++    q = q / tl.sqrt(tl.sum(q * q, 0) + 1e-6)
++    key = key / tl.sqrt(tl.sum(key * key, 0) + 1e-6)
++    tl.store(QK + head * 128 + k, _hadamard(q, k) * 0.08838834764831845)
++    tl.store(QK + (NK + head) * 128 + k, _hadamard(key, k))
++
++
++@triton.jit
++def _step(QKV, A, B, LOG_A, BIAS, HI, LO, SCALES, MAP, SR, PERM, OUT, TRACE, QK, ORDER, UNDO,
+           NK: tl.constexpr, NV: tl.constexpr, N: tl.constexpr,
+-          LAYOUT: tl.constexpr, BASIS: tl.constexpr, BV: tl.constexpr, DEBUG: tl.constexpr):
++          LAYOUT: tl.constexpr, BASIS: tl.constexpr, BV: tl.constexpr, DEBUG: tl.constexpr,
++          SHARED: tl.constexpr, DIRECT: tl.constexpr, FOLD: tl.constexpr):
+     h = tl.program_id(0)
+     k = tl.arange(0, 128)
+     v = tl.program_id(1) * BV + tl.arange(0, BV)
+     qhead = h // (NV // NK)
+-    q = tl.load(QKV + qhead * 128 + k).to(tl.float32)
+-    key = tl.load(QKV + (NK + qhead) * 128 + k).to(tl.float32)
+-    q = q / tl.sqrt(tl.sum(q * q, 0) + 1e-6)
+-    key = key / tl.sqrt(tl.sum(key * key, 0) + 1e-6)
+-    if BASIS == "H":
+-        q = _hadamard(q, k)
+-        key = _hadamard(key, k)
+-    q *= 0.08838834764831845
++    physical_v = v
++    if DIRECT and LAYOUT == "col":
++        v = tl.load(ORDER + h * 128 + physical_v)
++    if SHARED:
++        q = tl.load(QK + qhead * 128 + k)
++        key = tl.load(QK + (NK + qhead) * 128 + k)
++    else:
++        q = tl.load(QKV + qhead * 128 + k).to(tl.float32)
++        key = tl.load(QKV + (NK + qhead) * 128 + k).to(tl.float32)
++        q = q / tl.sqrt(tl.sum(q * q, 0) + 1e-6)
++        key = key / tl.sqrt(tl.sum(key * key, 0) + 1e-6)
++        if BASIS == "H":
++            q = _hadamard(q, k)
++            key = _hadamard(key, k)
++        q *= 0.08838834764831845
+     if BASIS == "SR":
+         original_v = tl.load(PERM + h * 128 + v).to(tl.int32)
+-        factor = tl.load(SR + h * 128 + original_v).to(tl.float32)
++        if FOLD:
++            factor = tl.load(SR + h * 128 + v).to(tl.float32)
++        else:
++            factor = tl.load(SR + h * 128 + original_v).to(tl.float32)
+     else:
+         original_v = v
+         factor = 1.
+-    val = tl.load(QKV + (2 * NK + h) * 128 + original_v).to(tl.float32) / factor
++    input_v = v if FOLD else original_v
++    val = tl.load(QKV + (2 * NK + h) * 128 + input_v).to(tl.float32) / factor
+ 
+     if LAYOUT == "col":
+-        slot = tl.load(MAP + h * 128 + v)
++        if DIRECT:
++            slot = tl.where(physical_v < N, physical_v, N - 1 - physical_v)
++        else:
++            slot = tl.load(MAP + h * 128 + v)
+         keep = slot >= 0
+         high_offset = (h * N + tl.maximum(slot, 0))[:, None] * 128 + k[None, :]
+         low_index = h * (128 - N) + tl.maximum(-slot - 1, 0)
+@@ -48,7 +92,10 @@
+         keep2 = keep[:, None]
+         scale_index = low_index
+     else:
+-        slot = tl.load(MAP + h * 128 + k)
++        if DIRECT:
++            slot = tl.where(k < N, k, N - 1 - k)
++        else:
++            slot = tl.load(MAP + h * 128 + k)
+         keep = slot >= 0
+         high_offset = (h * N + tl.maximum(slot, 0))[None, :] * 128 + v[:, None]
+         low_index = h * (128 - N) + tl.maximum(-slot - 1, 0)
+@@ -73,18 +120,32 @@
+         high = tl.load(HI + high_offset, mask=keep2, other=0).to(tl.float32)
+         state = tl.where(keep2, high, state)
+ 
++    if DIRECT and LAYOUT != "col":
++        # Restore the reference K reduction order in registers.
++        undo = tl.load(UNDO + h * 128 + k)
++        state = tl.gather(state, tl.broadcast_to(undo[None, :], (BV, 128)), 1)
+     x = tl.load(A + h).to(tl.float32) + tl.load(BIAS + h).to(tl.float32)
+     softplus = tl.where(x <= 20., tl.log(1. + tl.exp(x)), x)
+     decay = tl.exp(-tl.exp(tl.load(LOG_A + h).to(tl.float32)) * softplus)
+     beta = tl.sigmoid(tl.load(B + h).to(tl.float32)).to(B.dtype.element_ty).to(tl.float32)
+     state *= decay
+-    error = (val - tl.sum(state * key[None, :], 1)) * beta
++    if DIRECT and LAYOUT != "col":
++        read_key = _row_dot(state, key, k, BV)
++    else:
++        read_key = tl.sum(state * key[None, :], 1)
++    error = (val - read_key) * beta
+     state += error[:, None] * key[None, :]
+-    out = tl.sum(state * q[None, :], 1) * factor
+-    tl.store(OUT + h * 128 + original_v, out)
++    if DIRECT and LAYOUT != "col":
++        out = _row_dot(state, q, k, BV) * factor
++    else:
++        out = tl.sum(state * q[None, :], 1) * factor
++    tl.store(OUT + h * 128 + (v if FOLD == 2 else original_v), out)
+     if DEBUG:
+         tl.store(TRACE + (h * 128 + v[:, None]) * 128 + k[None, :], state)
+ 
++    if DIRECT and LAYOUT != "col":
++        order = tl.load(ORDER + h * 128 + k)
++        state = tl.gather(state, tl.broadcast_to(order[None, :], (BV, 128)), 1)
+     if N:
+         tl.store(HI + high_offset, state, mask=keep2)
+     if N < 128:
+@@ -121,6 +182,13 @@
+         self.sr = ValueBasis("SR", scale=sr[0].to(part.high.device).contiguous(),
+                              order=sr[1].to(part.high.device).contiguous()) if sr is not None else None
+         self.packed = None
++        self.shared = False
++        self.direct = False
++        self.fold = 0
++        self.order = torch.cat((part.high, part.low), dim=1).to(torch.int32).contiguous()
++        self.undo = self.order.argsort(1).to(torch.int32).contiguous()
++        self.sorted_factors = (self.sr.scale.gather(1, self.sr.order).contiguous()
++                               if self.sr is not None else None)
+ 
+     def prefill(self, native_vk):
+         # One native unquantized chunk, with zero initial state. At its only write,
+@@ -130,6 +198,8 @@
+         logical = native_vk[0].transpose(-1, -2)
+         if self.basis == "H":
+             logical = self.hadamard.T @ logical
++        elif self.fold:
++            logical = logical / self.sorted_factors[:, None, :]
+         elif self.basis == "SR":
+             logical = self.sr.state(logical)
+         self.packed = pack(logical, self.part)
+@@ -144,9 +214,15 @@
+         out = qkv.new_empty((1, 1, self.heads, 128))
+         traced = qkv.new_empty((self.heads, 128, 128), dtype=torch.float32) if trace else None
+         bv = 32 if self.part.layout == "row_g" else 8
++        qk = qkv
++        if self.shared:
++            assert self.basis == "H"
++            qk = torch.empty((2, nk, 128), dtype=torch.float32, device=qkv.device)
++            _shared_qk[(nk,)](qkv, qk, nk, num_warps=4)
++        sr_scale = self.sorted_factors if self.fold else (self.sr.scale if self.sr else self.mapping)
+         _step[(self.heads, 128 // bv)](
+             qkv, a, b, log_a, bias, high, codes, scale, self.mapping,
+-            self.sr.scale if self.sr else self.mapping, self.sr.order if self.sr else self.mapping,
+-            out, traced if trace else out, nk, self.heads, self.count, self.part.layout,
+-            self.basis, bv, trace, num_warps=4)
++            sr_scale, self.sr.order if self.sr else self.mapping,
++            out, traced if trace else out, qk, self.order, self.undo, nk, self.heads, self.count,
++            self.part.layout, self.basis, bv, trace, self.shared, self.direct, self.fold, num_warps=4)
+         return (out, traced) if trace else out
