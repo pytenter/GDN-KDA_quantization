@@ -6,6 +6,7 @@
 - [正式逐题分数](aime26_cases.csv) · [可复算的总分、按 seed、共同题次、救回与退化](summary.json)
 - [双 4090 强制定长计时](long_decode/README.md) · [原始窗口端点](long_decode/windows.jsonl)
 - [历史结果](archive/README.md) · [RULER 128K C/D](ruler_128k/README.md)
+- [KDA 固定轨迹 FP32 / LeapQuant W16 配对](kda_fp32_leapquant_profile/README.md) · [KDA SPEED-Bench C/D/E/F](kda_rift_speedbench/README.md)
 - [源码、原始与发布版 SHA 和复现入口](../deployment_variants/20261205/README.md)
 
 ## Ling-3.0-tiny / KDA 256K

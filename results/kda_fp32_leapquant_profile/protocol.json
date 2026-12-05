@@ -1,0 +1,65 @@
+{
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "batch_size": 1,
+  "tp": 1,
+  "comparison": {
+    "A": "native SGLang Triton FP32 packed KDA ordinary decode",
+    "B": "physical INT8 LeapQuant rank-4 W16 ordinary decode"
+  },
+  "input_sha256": "7152b197f95a5ef2d0b059594ae4d75bba14aaeb709eec3be28975dd83878a26",
+  "intervals": [
+    {
+      "history_generated": 4096,
+      "prefix_tokens": 4282,
+      "warm": 32,
+      "steps": 256,
+      "prefill_chunk_tokens": 4096,
+      "first_eos": 61259,
+      "includes_after_eos": false
+    },
+    {
+      "history_generated": 40960,
+      "prefix_tokens": 41146,
+      "warm": 32,
+      "steps": 256,
+      "prefill_chunk_tokens": 4096,
+      "first_eos": 61259,
+      "includes_after_eos": false
+    }
+  ],
+  "full_engine_clock": "wall time after synchronize before first timed decode, through the normal sampler after last timed decode, then synchronized",
+  "single_layer_clock": "CUDA events around one graph replay with 256 KDA steps from a reset state",
+  "layer_diagnostic_clock": "separate 16-position graphs instrumented with external CUDA event nodes",
+  "published_parent_commit": "4912bda93304f1e484e53753c2d6722a31446f05",
+  "runtime": {
+    "sglang": "0.5.19",
+    "cuda": "12.8",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "capability": [
+      8,
+      9
+    ],
+    "config_sha256": "9750d847957913f665a13c0b5a6537199e33c6f3ec970d9fcb55a0e5076d4012",
+    "checkpoint_index_sha256": "84ef9fe8ef967eeb0545deb1d23c0ce54e86e6b18fa943a7903d7354a79f9cf9"
+  },
+  "input": {
+    "question": "aime26_30",
+    "seed": 1,
+    "first_eos": 61259,
+    "archive_sha256": "10263b1189ada25b597d8feaea7f19f15548ee8ff33e20475bf7e57961988f5a",
+    "prompt_sha256": "e498abf348ba16c88f0d5545d3773277283ad9df872b3bb402454f5840095517",
+    "protocol_sha256": "71100b47ef5035ab7db48e3c29dd2e01d45472340e060182803291314b54d38f",
+    "trajectory_sha256": "1af143ff626f7dfe90ee3ccc56439e494e3c43400a0dee2adc3d379d1e4cddc0"
+  },
+  "target_weights_and_attention_kv_dtype": "BF16",
+  "decode_cuda_graph": true,
+  "sampling": "native sampler runs; both arms consume the same fixed archival tokens",
+  "disabled": [
+    "NEXTN",
+    "RIFT",
+    "Hadamard",
+    "ReplaySSM"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "parallelism": {
+    "tp": 1,
+    "batch": 1,
+    "independent_engines": true
+  },
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "target_KDA": {
+    "quantizer": "physical INT8 LeapQuant rank-4 W16",
+    "basis": "native",
+    "full_MLA_KV": true
+  },
+  "draft": {
+    "base": "inclusionAI/Ling-3.0-tiny-base model.layers.24",
+    "backend": "NEXTN",
+    "dtype": "bfloat16",
+    "sha256": "43bda2b471817329b0d701e5e0c67996779b04cee377ac55205922b0cf960de6",
+    "steps": 3,
+    "top_k": 1,
+    "verify_slots": 4,
+    "threshold_single": 1,
+    "threshold_acc": 1
+  },
+  "history": {
+    "active_budget": 4096,
+    "old_block": 128,
+    "refresh_every_committed": 128,
+    "selection": {
+      "C": "recent 4096",
+      "D": "recent 2048 + 2048 old positions ranked by 64 committed draft MLA queries",
+      "E": "D scoring with shared 512→64 BF16 projection plus unchanged 64D RoPE for Q/K; score normalizer unchanged",
+      "F": "D prefill; then latest actually accepted target layer-23 verify query, target KV scoring and logical remap"
+    }
+  },
+  "prefill": {
+    "chunk_size": 8192,
+    "context_capacity": 262144,
+    "prefix_cache": false,
+    "chat_template": "Ling, no thinking"
+  },
+  "software": {
+    "sglang": "0.5.19",
+    "torch": "2.9.1+cu128",
+    "prefill_graph": false,
+    "decode_and_verify_graph": true,
+    "deterministic_inference": true,
+    "target_verifier": "four causal split-KV decode rows"
+  },
+  "release": {
+    "repository_commit": "4912bda93304f1e484e53753c2d6722a31446f05",
+    "runtime_archive_manifest_sha256": "76fbcc0696fbf7fc7aeb5f1ae66f1f91d6c6e447a96c1aff143b23a64bfb7aa8"
+  },
+  "hardware": {
+    "card_1": "NVIDIA GeForce RTX 4090 D",
+    "card_2": "NVIDIA GeForce RTX 4090"
+  },
+  "timing_order": {
+    "card_1": [
+      "D",
+      "E",
+      "F",
+      "D",
+      "C"
+    ],
+    "card_2": [
+      "D",
+      "F",
+      "E",
+      "D",
+      "C"
+    ]
+  },
+  "dataset": {
+    "dataset": "nvidia/SPEED-Bench",
+    "version": "v1.1",
+    "revision": "fa4e669bee2a4393c56aa8ed05a7c667897f9590",
+    "split": "throughput_32k/test",
+    "category": "low_entropy",
+    "selection": "first 16 by salted SHA256 ID among official unmasked one-turn rows",
+    "salt": "kda-rift-20261205:",
+    "eligible": 352,
+    "parquet_sha256": "735201536f229e81646c119569856aa276d8c66411c4b16e097c6e7dfe89bc8a",
+    "initial": [
+      "bfd1bd097583543a8800dd61a70727ef",
+      "71e4d1714e555b2d9bb1850f97c45997",
+      "24241fdceafa5e68b29f001f96a12e51",
+      "48623336e7cf5bb8a87e56149cadebf6",
+      "dd85290140c4518f952c45262ca9dcda",
+      "5901553cff12584e8f523b3d2008a80c",
+      "2d31cbbf46105e75bac0fd07b0676e60",
+      "f1d8760a195c531b881c21d8d2e71d96",
+      "87f2bbafc46d5537b66cdf77da4224dd",
+      "83d43ebb6e845e82a609233adf35180d",
+      "36ccb3c4f3ca51328965618a176bc35a",
+      "02e30483a61155cfa5a7ad72200d866b",
+      "84eeb2e88470571ca76c410fd8736878",
+      "9ec67cb98610571f81ceb2280db96f15",
+      "f932ececba5c5eef9b85430612ceece6",
+      "34fbb6037537500588a02a9b5b052d99"
+    ],
+    "qualification": [
+      "bfd1bd097583543a8800dd61a70727ef",
+      "71e4d1714e555b2d9bb1850f97c45997",
+      "24241fdceafa5e68b29f001f96a12e51",
+      "48623336e7cf5bb8a87e56149cadebf6"
+    ],
+    "warm_prompt": "2591f68d63705e4f874e5420565a199b"
+  },
+  "sampling": {
+    "temperature": 0,
+    "top_k": 1,
+    "top_p": 1,
+    "seed": 1,
+    "max_new_tokens": 1024,
+    "stop_at_eos": true
+  },
+  "decode_clock": "From arrival of first streamed output to request completion, excluding first chunk tokens from numerator",
+  "projection_fit": {
+    "embedding": "512+64 to 64+64, BF16",
+    "fit": {
+      "key_rows": 2048,
+      "q_rows": 1024,
+      "scores_relative_l2": 0.17902038991451263
+    },
+    "heldout": {
+      "key_rows": 2048,
+      "q_rows": 1024,
+      "scores_relative_l2": 0.19290605187416077
+    },
+    "method": "shared 64D orthonormal dot-product least squares",
+    "optimizer": "Adam lr 0.005, 64 steps, covariance initial basis"
+  },
+  "projection_sha256": "af88f2c9d2cb8fc3aa52a7aa808c5b2021517e07b70f32393ce45f59b3241a8b"
+}
