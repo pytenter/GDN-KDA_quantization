@@ -9,6 +9,7 @@
 - [KDA 固定轨迹 FP32 / LeapQuant W16 配对](kda_fp32_leapquant_profile/README.md) · [KDA SPEED-Bench C/D/E/F](kda_rift_speedbench/README.md)
 - [KDA LeapQuant W16 直接读出三路配对](kda_w16_readout/README.md)
 - [KDA SPEED-Bench 32K KV-only DIRECT_F 与普通解码](kda_kvonly_prefill/README.md)
+- [KDA SPEED-Bench 32K 草稿 KV 预算消融](kda_draft_budget_ablation/README.md)
 - [源码、原始与发布版 SHA 和复现入口](../deployment_variants/20261205/README.md)
 
 ## Ling-3.0-tiny / KDA 256K

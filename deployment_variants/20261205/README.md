@@ -12,6 +12,7 @@
 | GDN 混合精度 K 行保护 LS 补跑 | [gdn_row_ls](gdn_row_ls/) | 原混合精度 runner 与对应的校准名单 |
 | KDA W16 直接读出三路配对 | [kda_w16_readout](kda_w16_readout/) | [固定轨迹与源码哈希](../../results/kda_w16_readout/protocol.json) |
 | KDA SPEED-Bench 32K 直接读出与 KV-only | [kda_direct_speedbench](kda_direct_speedbench/) · [kda_kvonly_prefill](kda_kvonly_prefill/) | [同卡配对协议与结果](../../results/kda_kvonly_prefill/) |
+| KDA SPEED-Bench 32K 草稿 KV 预算消融 | [kda_draft_budget_ablation](kda_draft_budget_ablation/) | [九组同卡配对、刷新诊断与结果](../../results/kda_draft_budget_ablation/) |
 | 双 4090 定长计时 | [dual_4090_long_decode](dual_4090_long_decode/) | 普通和投机同一 SGLang 入口、冻结协议、两个 checkpoint |
 | GDN LeapQuant A/B/D | [gdn_leapquant_abd](gdn_leapquant_abd/) | 双卡计时代码的共享后端 |
 | RULER 128K | [ling_ruler_128k](ling_ruler_128k/) | KDA B/C/D 运行资产、NVIDIA 固定生成器与评分器 |

@@ -1,0 +1,4029 @@
+{
+  "groups": [
+    {
+      "config": "仅保留最近历史 · 2,048 位置",
+      "policy": "仅保留最近历史",
+      "budget": 2048,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 117.92981491533739,
+        "min": 96.31869292744834,
+        "max": 152.5285320746113
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.385453395894729,
+        "min": 4.181858744006604,
+        "max": 4.5533594221342355
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.748630158486776,
+        "min": 6.1007445899304,
+        "max": 15.053417638177052
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.5282835933949404,
+        "min": 2.039840637450199,
+        "max": 3.2421875
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "no_refresh": 16,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 2,048 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 2048,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 129.8329706015676,
+        "min": 110.03664935151511,
+        "max": 139.676713226226
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.378525068517774,
+        "min": 4.179562503006309,
+        "max": 4.552177631063387
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.647249520523474,
+        "min": 6.054674527142197,
+        "max": 13.083631498971954
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.813694212891496,
+        "min": 2.3873873873873874,
+        "max": 3.051470588235294
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "no_refresh": 0,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 55.354545911949685,
+        "min": 51.775758490566034,
+        "max": 58.93333333333334
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 56.17031835966104,
+        "min": 52.57300382374593,
+        "max": 59.76763289557615
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 2048,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 133.34563842402028,
+        "min": 111.62589686219476,
+        "max": 143.49112818101568
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.384742066031322,
+        "min": 4.172760908957571,
+        "max": 4.5511865701992065
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.467618524911813,
+        "min": 5.997627580072731,
+        "max": 12.851932048099115
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.8487661918996543,
+        "min": 2.3873873873873874,
+        "max": 3.075075075075075
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "no_refresh": 0,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 51.35523018867924,
+        "min": 48.854460377358485,
+        "max": 53.855999999999995
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 52.072394487511005,
+        "min": 49.582705393714726,
+        "max": 54.562083581307284
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 1.9707220125786167,
+        "min": 1.858666666666667,
+        "max": 2.082777358490566
+      }
+    },
+    {
+      "config": "仅保留最近历史 · 4,096 位置",
+      "policy": "仅保留最近历史",
+      "budget": 4096,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 122.05217636048619,
+        "min": 94.79349230530289,
+        "max": 147.57578446046645
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.384395536035299,
+        "min": 4.18401236506179,
+        "max": 4.552482890896499
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.87851171544753,
+        "min": 5.975648390129209,
+        "max": 15.210664303041995
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.620888330190656,
+        "min": 2.0439121756487024,
+        "max": 3.1923076923076925
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "no_refresh": 16,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 4,096 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 4096,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 133.13190508151575,
+        "min": 105.00569051162134,
+        "max": 140.7946201154002
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.383848795550875,
+        "min": 4.174018171150237,
+        "max": 4.554570181062445
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.592509289039299,
+        "min": 6.021824941970408,
+        "max": 13.066671289969236
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.92816091954023,
+        "min": 2.3043478260869565,
+        "max": 3.1203007518796992
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "no_refresh": 0,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 54.13472704402516,
+        "min": 50.40012075471699,
+        "max": 57.86933333333334
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 54.87754212750221,
+        "min": 51.157531451504184,
+        "max": 58.59755280350024
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 4096,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 132.78337207062543,
+        "min": 108.12206329542788,
+        "max": 142.3794738170939
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.381720339064486,
+        "min": 4.18137495405972,
+        "max": 4.550695209996775
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.58803711202927,
+        "min": 6.015114708105102,
+        "max": 12.873985789017752
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.8826283190089788,
+        "min": 2.3451327433628317,
+        "max": 3.1203007518796992
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "no_refresh": 0,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 50.2840407124682,
+        "min": 48.522748091603056,
+        "max": 52.04533333333333
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 51.04512395590864,
+        "min": 49.258763581969355,
+        "max": 52.83148432984793
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 1.8479999999999999,
+        "min": 1.648,
+        "max": 2.048
+      }
+    },
+    {
+      "config": "仅保留最近历史 · 8,192 位置",
+      "policy": "仅保留最近历史",
+      "budget": 8192,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 710.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 128.2313857698375,
+        "min": 98.7470969306899,
+        "max": 143.13684752744632
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.389478998025879,
+        "min": 4.184362555155531,
+        "max": 4.562329615931958
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.919846505508758,
+        "min": 5.893747420981526,
+        "max": 14.798487606924027
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.8484593837535015,
+        "min": 2.2021505376344086,
+        "max": 3.1923076923076925
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "no_refresh": 16,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 8,192 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 8192,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 129.46222108045606,
+        "min": 110.61121833578287,
+        "max": 139.2771617559346
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.381686924491078,
+        "min": 4.178302092012018,
+        "max": 4.564181796973571
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.746633357834071,
+        "min": 5.914535060059279,
+        "max": 13.197728464147076
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.9588477366255144,
+        "min": 2.5125,
+        "max": 3.1219512195121952
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "no_refresh": 0,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 49.53665911949686,
+        "min": 48.669333333333334,
+        "max": 50.40398490566038
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 50.31097174216495,
+        "min": 49.42924230514715,
+        "max": 51.192701179182755
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 8192,
+      "requests": 16,
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "generated": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "decode": {
+        "n": 16,
+        "median": 131.46735056572805,
+        "min": 111.71422752679054,
+        "max": 140.1895097385728
+      },
+      "ttft": {
+        "n": 16,
+        "median": 4.382912119617686,
+        "min": 4.182203753851354,
+        "max": 4.551747611025348
+      },
+      "end_to_end": {
+        "n": 16,
+        "median": 9.645034879562445,
+        "min": 5.914077740162611,
+        "max": 13.058556257048622
+      },
+      "commits": {
+        "n": 16,
+        "median": 2.9653059762098124,
+        "min": 2.5186915887850465,
+        "max": 3.1219512195121952
+      },
+      "refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "no_refresh": 0,
+      "diagnostic_gpu_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 52.15096855345912,
+        "min": 51.296603773584906,
+        "max": 53.00533333333333
+      },
+      "diagnostic_host_refresh_ms_per_1000": {
+        "n": 2,
+        "median": 52.99417555664224,
+        "min": 52.17074715303925,
+        "max": 53.81760396024523
+      },
+      "diagnostic_target_capture_ms_per_1000": {
+        "n": 2,
+        "median": 2.052664150943396,
+        "min": 1.64,
+        "max": 2.4653283018867924
+      }
+    }
+  ],
+  "paired": [
+    {
+      "relationship": "same_budget",
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0309319938629598,
+          "min": 0.891848191433808,
+          "max": 1.2803435457887804
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0010813228852598,
+          "min": 0.9995410964853693,
+          "max": 1.003139424892731
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0167604711963039,
+          "min": 0.954748116868867,
+          "max": 1.1837202226640045
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.17394731358073878,
+          "min": -0.19071691176470607,
+          "max": 0.6548962046550639
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0720532697276883,
+          "min": 0.9411764705882353,
+          "max": 1.3210526315789475
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9608165540882985,
+          "min": 0.9472615348566675,
+          "max": 0.9771838125528675
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0309319938629598,
+          "min": 0.891848191433808,
+          "max": 1.2803435457887804
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0010813228852598,
+          "min": 0.9995410964853693,
+          "max": 1.003139424892731
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0167604711963039,
+          "min": 0.954748116868867,
+          "max": 1.1837202226640045
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.17394731358073878,
+          "min": -0.19071691176470607,
+          "max": 0.6548962046550639
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0720532697276883,
+          "min": 0.9411764705882353,
+          "max": 1.3210526315789475
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9608165540882985,
+          "min": 0.9472615348566675,
+          "max": 0.9771838125528675
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0309319938629598,
+          "min": 0.891848191433808,
+          "max": 1.2803435457887804
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0010813228852598,
+          "min": 0.9995410964853693,
+          "max": 1.003139424892731
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0167604711963039,
+          "min": 0.954748116868867,
+          "max": 1.1837202226640045
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.17394731358073878,
+          "min": -0.19071691176470607,
+          "max": 0.6548962046550639
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0720532697276883,
+          "min": 0.9411764705882353,
+          "max": 1.3210526315789475
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9608165540882985,
+          "min": 0.9472615348566675,
+          "max": 0.9771838125528675
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0614281020287657,
+          "min": 0.9109833458020765,
+          "max": 1.264736812585811
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008642503110075,
+          "min": 0.9988056751994913,
+          "max": 1.0033632215056407
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0293624277837057,
+          "min": 0.9641895592491517,
+          "max": 1.1742715816482445
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.19126403368572142,
+          "min": -0.23494112318840576,
+          "max": 0.5790851937518471
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.079037454691905,
+          "min": 0.927536231884058,
+          "max": 1.2838874680306904
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9874893896146629,
+          "min": 0.9803124921166023,
+          "max": 0.9915463887081071
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0614281020287657,
+          "min": 0.9109833458020765,
+          "max": 1.264736812585811
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008642503110075,
+          "min": 0.9988056751994913,
+          "max": 1.0033632215056407
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0293624277837057,
+          "min": 0.9641895592491517,
+          "max": 1.1742715816482445
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.19126403368572142,
+          "min": -0.23494112318840576,
+          "max": 0.5790851937518471
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.079037454691905,
+          "min": 0.927536231884058,
+          "max": 1.2838874680306904
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9874893896146629,
+          "min": 0.9803124921166023,
+          "max": 0.9915463887081071
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0614281020287657,
+          "min": 0.9109833458020765,
+          "max": 1.264736812585811
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008642503110075,
+          "min": 0.9988056751994913,
+          "max": 1.0033632215056407
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0293624277837057,
+          "min": 0.9641895592491517,
+          "max": 1.1742715816482445
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.19126403368572142,
+          "min": -0.23494112318840576,
+          "max": 0.5790851937518471
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.079037454691905,
+          "min": 0.927536231884058,
+          "max": 1.2838874680306904
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9874893896146629,
+          "min": 0.9803124921166023,
+          "max": 0.9915463887081071
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0298296186257672,
+          "min": 0.9878105112848016,
+          "max": 1.05634375840138
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0002806961527844,
+          "min": 0.9983565277745166,
+          "max": 1.0016299985062977
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165937413954582,
+          "min": 0.992017842700621,
+          "max": 1.0345900547896563
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.018404968539426525,
+          "min": -0.07581101090321685,
+          "max": 0.058362369337979114
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0063473693581413,
+          "min": 0.9718670076726342,
+          "max": 1.024390243902439
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0238995978917975,
+          "min": 1.0115453103571055,
+          "max": 1.042866716782827
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0298296186257672,
+          "min": 0.9878105112848016,
+          "max": 1.05634375840138
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0002806961527844,
+          "min": 0.9983565277745166,
+          "max": 1.0016299985062977
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165937413954582,
+          "min": 0.992017842700621,
+          "max": 1.0345900547896563
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.018404968539426525,
+          "min": -0.07581101090321685,
+          "max": 0.058362369337979114
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0063473693581413,
+          "min": 0.9718670076726342,
+          "max": 1.024390243902439
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0238995978917975,
+          "min": 1.0115453103571055,
+          "max": 1.042866716782827
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0298296186257672,
+          "min": 0.9878105112848016,
+          "max": 1.05634375840138
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0002806961527844,
+          "min": 0.9983565277745166,
+          "max": 1.0016299985062977
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165937413954582,
+          "min": 0.992017842700621,
+          "max": 1.0345900547896563
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.018404968539426525,
+          "min": -0.07581101090321685,
+          "max": 0.058362369337979114
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0063473693581413,
+          "min": 0.9718670076726342,
+          "max": 1.024390243902439
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0238995978917975,
+          "min": 1.0115453103571055,
+          "max": 1.042866716782827
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 4,096 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0408809832788686,
+          "min": 0.8427826604702888,
+          "max": 1.2799282733337303
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008826345969966,
+          "min": 0.9974623682048204,
+          "max": 1.0023943819843981
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0140332242783312,
+          "min": 0.9423225135513013,
+          "max": 1.1831340859062227
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14693638006451493,
+          "min": -0.37241985068072037,
+          "max": 0.6367160966026066
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602759622367464,
+          "min": 0.8608695652173913,
+          "max": 1.3115183246073299
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9777052192360096,
+          "min": 0.9748029294565665,
+          "max": 0.9833585133825518
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0408809832788686,
+          "min": 0.8427826604702888,
+          "max": 1.2799282733337303
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008826345969966,
+          "min": 0.9974623682048204,
+          "max": 1.0023943819843981
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0140332242783312,
+          "min": 0.9423225135513013,
+          "max": 1.1831340859062227
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14693638006451493,
+          "min": -0.37241985068072037,
+          "max": 0.6367160966026066
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602759622367464,
+          "min": 0.8608695652173913,
+          "max": 1.3115183246073299
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9777052192360096,
+          "min": 0.9748029294565665,
+          "max": 0.9833585133825518
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0408809832788686,
+          "min": 0.8427826604702888,
+          "max": 1.2799282733337303
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008826345969966,
+          "min": 0.9974623682048204,
+          "max": 1.0023943819843981
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0140332242783312,
+          "min": 0.9423225135513013,
+          "max": 1.1831340859062227
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14693638006451493,
+          "min": -0.37241985068072037,
+          "max": 0.6367160966026066
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602759622367464,
+          "min": 0.8608695652173913,
+          "max": 1.3115183246073299
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9777052192360096,
+          "min": 0.9748029294565665,
+          "max": 0.9833585133825518
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.04729265000902,
+          "min": 0.8677948758364932,
+          "max": 1.2769849781334528
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998610860411794,
+          "min": 0.9985502198313424,
+          "max": 1.0033898968959722
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165455507905845,
+          "min": 0.9521443019912171,
+          "max": 1.1815038910496207
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.13819348896868244,
+          "min": -0.3316349334048452,
+          "max": 0.6020826563926414
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.05683822350489,
+          "min": 0.8761061946902655,
+          "max": 1.2945736434108526
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9870154411094237,
+          "min": 0.9813568861413957,
+          "max": 0.993663402327744
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.04729265000902,
+          "min": 0.8677948758364932,
+          "max": 1.2769849781334528
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998610860411794,
+          "min": 0.9985502198313424,
+          "max": 1.0033898968959722
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165455507905845,
+          "min": 0.9521443019912171,
+          "max": 1.1815038910496207
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.13819348896868244,
+          "min": -0.3316349334048452,
+          "max": 0.6020826563926414
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.05683822350489,
+          "min": 0.8761061946902655,
+          "max": 1.2945736434108526
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9870154411094237,
+          "min": 0.9813568861413957,
+          "max": 0.993663402327744
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.04729265000902,
+          "min": 0.8677948758364932,
+          "max": 1.2769849781334528
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998610860411794,
+          "min": 0.9985502198313424,
+          "max": 1.0033898968959722
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165455507905845,
+          "min": 0.9521443019912171,
+          "max": 1.1815038910496207
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.13819348896868244,
+          "min": -0.3316349334048452,
+          "max": 0.6020826563926414
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.05683822350489,
+          "min": 0.8761061946902655,
+          "max": 1.2945736434108526
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9870154411094237,
+          "min": 0.9813568861413957,
+          "max": 0.993663402327744
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0102674148247743,
+          "min": 0.9919907049475004,
+          "max": 1.0340994737448574
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9999252256350191,
+          "min": 0.9966790749156186,
+          "max": 1.001883257926822
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0048367932533615,
+          "min": 0.9955401841905006,
+          "max": 1.0221722718454815
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0,
+          "min": -0.05868771389739447,
+          "max": 0.06923597025016903
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0,
+          "min": 0.9801699716713881,
+          "max": 1.0235294117647058
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0091906205075145,
+          "min": 1.0053396686724796,
+          "max": 1.0131256275701277
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0102674148247743,
+          "min": 0.9919907049475004,
+          "max": 1.0340994737448574
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9999252256350191,
+          "min": 0.9966790749156186,
+          "max": 1.001883257926822
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0048367932533615,
+          "min": 0.9955401841905006,
+          "max": 1.0221722718454815
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0,
+          "min": -0.05868771389739447,
+          "max": 0.06923597025016903
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0,
+          "min": 0.9801699716713881,
+          "max": 1.0235294117647058
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0091906205075145,
+          "min": 1.0053396686724796,
+          "max": 1.0131256275701277
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0102674148247743,
+          "min": 0.9919907049475004,
+          "max": 1.0340994737448574
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9999252256350191,
+          "min": 0.9966790749156186,
+          "max": 1.001883257926822
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0048367932533615,
+          "min": 0.9955401841905006,
+          "max": 1.0221722718454815
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0,
+          "min": -0.05868771389739447,
+          "max": 0.06923597025016903
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0,
+          "min": 0.9801699716713881,
+          "max": 1.0235294117647058
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0091906205075145,
+          "min": 1.0053396686724796,
+          "max": 1.0131256275701277
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9724680690586927,
+          "min": 0.9419371978231422,
+          "max": 1.2130798969808783
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0014206031000228,
+          "min": 0.9989140511107947,
+          "max": 1.0037418988933275
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9890559514317627,
+          "min": 0.8558508475063468,
+          "max": 1.1416629405647385
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": -44,
+          "max": 170
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.004773625717908514,
+          "min": -0.1116865079365077,
+          "max": 0.5431577733575486
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.9984756097560976,
+          "min": 0.9642666666666666,
+          "max": 1.2466487935656834
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9751242428755365,
+          "min": 0.970144805168558,
+          "max": 0.9790107877941285
+        }
+      },
+      "same_output": {
+        "pairs": 11,
+        "decode_speedup": {
+          "n": 11,
+          "median": 0.9733460798719942,
+          "min": 0.9479008631798792,
+          "max": 1.2130798969808783
+        },
+        "ttft_speedup": {
+          "n": 11,
+          "median": 1.0020432676387883,
+          "min": 0.9989140511107947,
+          "max": 1.0037418988933275
+        },
+        "end_to_end_speedup": {
+          "n": 11,
+          "median": 0.9927315856976024,
+          "min": 0.9722266247131427,
+          "max": 1.1416629405647385
+        },
+        "delta_output_tokens": {
+          "n": 11,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 11,
+          "median": 0.0,
+          "min": -0.09529276693455824,
+          "max": 0.5431577733575486
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 11,
+          "median": 1.0,
+          "min": 0.9701492537313433,
+          "max": 1.2466487935656834
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 11,
+          "median": 0.9746799778036531,
+          "min": 0.970144805168558,
+          "max": 0.977067043585414
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9724680690586927,
+          "min": 0.9419371978231422,
+          "max": 1.2130798969808783
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0014206031000228,
+          "min": 0.9989140511107947,
+          "max": 1.0037418988933275
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9890559514317627,
+          "min": 0.8558508475063468,
+          "max": 1.1416629405647385
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": -44,
+          "max": 170
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.004773625717908514,
+          "min": -0.1116865079365077,
+          "max": 0.5431577733575486
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.9984756097560976,
+          "min": 0.9642666666666666,
+          "max": 1.2466487935656834
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9751242428755365,
+          "min": 0.970144805168558,
+          "max": 0.9790107877941285
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9899667541897588,
+          "min": 0.9576934213974895,
+          "max": 1.199601549494368
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0016667521155629,
+          "min": 0.99978814770764,
+          "max": 1.0036553424160728
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9957699334102961,
+          "min": 0.8571028273007708,
+          "max": 1.1332407132630946
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": -44,
+          "max": 170
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.007682291666666563,
+          "min": -0.08965233455029376,
+          "max": 0.4714787051854348
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0025371828521434,
+          "min": 0.9708454810495626,
+          "max": 1.2140992167101827
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9863501245588063,
+          "min": 0.9787039539052561,
+          "max": 0.9905911521388493
+        }
+      },
+      "same_output": {
+        "pairs": 11,
+        "decode_speedup": {
+          "n": 11,
+          "median": 0.9882765201663607,
+          "min": 0.9613259217117553,
+          "max": 1.199601549494368
+        },
+        "ttft_speedup": {
+          "n": 11,
+          "median": 1.001751990986631,
+          "min": 0.9999533361116061,
+          "max": 1.0036553424160728
+        },
+        "end_to_end_speedup": {
+          "n": 11,
+          "median": 0.9965623855359524,
+          "min": 0.9832006283383795,
+          "max": 1.1332407132630946
+        },
+        "delta_output_tokens": {
+          "n": 11,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 11,
+          "median": 0.0,
+          "min": -0.07200694042799327,
+          "max": 0.4714787051854348
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 11,
+          "median": 1.0,
+          "min": 0.9774436090225566,
+          "max": 1.2140992167101827
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 11,
+          "median": 0.9857142576994313,
+          "min": 0.9787039539052561,
+          "max": 0.9905911521388493
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9899667541897588,
+          "min": 0.9576934213974895,
+          "max": 1.199601549494368
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0016667521155629,
+          "min": 0.99978814770764,
+          "max": 1.0036553424160728
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9957699334102961,
+          "min": 0.8571028273007708,
+          "max": 1.1332407132630946
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": -44,
+          "max": 170
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.007682291666666563,
+          "min": -0.08965233455029376,
+          "max": 0.4714787051854348
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0025371828521434,
+          "min": 0.9708454810495626,
+          "max": 1.2140992167101827
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9863501245588063,
+          "min": 0.9787039539052561,
+          "max": 0.9905911521388493
+        }
+      }
+    },
+    {
+      "relationship": "same_budget",
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0143932805824507,
+          "min": 0.9888891510608202,
+          "max": 1.0355244002648392
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.000056424228327,
+          "min": 0.9975845310880984,
+          "max": 1.002731738885984
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0068215677741479,
+          "min": 0.9926228425199842,
+          "max": 1.0239437815879746
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0061133217698874365,
+          "min": -0.07167906817211378,
+          "max": 0.052505896658316065
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0020661157024793,
+          "min": 0.9738903394255874,
+          "max": 1.0191256830601094
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0110188986235396,
+          "min": 1.0017570738345472,
+          "max": 1.016245660151199
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0143932805824507,
+          "min": 0.9888891510608202,
+          "max": 1.0355244002648392
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.000056424228327,
+          "min": 0.9975845310880984,
+          "max": 1.002731738885984
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0068215677741479,
+          "min": 0.9926228425199842,
+          "max": 1.0239437815879746
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0061133217698874365,
+          "min": -0.07167906817211378,
+          "max": 0.052505896658316065
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0020661157024793,
+          "min": 0.9738903394255874,
+          "max": 1.0191256830601094
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0110188986235396,
+          "min": 1.0017570738345472,
+          "max": 1.016245660151199
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0143932805824507,
+          "min": 0.9888891510608202,
+          "max": 1.0355244002648392
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.000056424228327,
+          "min": 0.9975845310880984,
+          "max": 1.002731738885984
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0068215677741479,
+          "min": 0.9926228425199842,
+          "max": 1.0239437815879746
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0061133217698874365,
+          "min": -0.07167906817211378,
+          "max": 0.052505896658316065
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0020661157024793,
+          "min": 0.9738903394255874,
+          "max": 1.0191256830601094
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0110188986235396,
+          "min": 1.0017570738345472,
+          "max": 1.016245660151199
+        }
+      }
+    },
+    {
+      "relationship": "same_policy",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.018711305798751,
+          "min": 0.8598595967355132,
+          "max": 1.033560706671843
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998132803332642,
+          "min": 0.9969222055604631,
+          "max": 1.0016346232194115
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.010398923111789,
+          "min": 0.9059376599325323,
+          "max": 1.0201839617514568
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0044715447154473065,
+          "min": -0.45424122432204994,
+          "max": 0.04987980769230749
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0019455252918288,
+          "min": 0.8407494145199064,
+          "max": 1.015625
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0177269048055366,
+          "min": 1.0151557138641845,
+          "max": 1.0233262755971744
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.018711305798751,
+          "min": 0.8598595967355132,
+          "max": 1.033560706671843
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998132803332642,
+          "min": 0.9969222055604631,
+          "max": 1.0016346232194115
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.010398923111789,
+          "min": 0.9059376599325323,
+          "max": 1.0201839617514568
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0044715447154473065,
+          "min": -0.45424122432204994,
+          "max": 0.04987980769230749
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0019455252918288,
+          "min": 0.8407494145199064,
+          "max": 1.015625
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0177269048055366,
+          "min": 1.0151557138641845,
+          "max": 1.0233262755971744
+        }
+      },
+      "refresh_observed": {
+        "pairs": 0,
+        "decode_speedup": {
+          "n": 0
+        },
+        "ttft_speedup": {
+          "n": 0
+        },
+        "end_to_end_speedup": {
+          "n": 0
+        },
+        "delta_output_tokens": {
+          "n": 0
+        },
+        "delta_commit_per_round": {
+          "n": 0
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 0
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "relationship": "same_policy",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0276991339013462,
+          "min": 0.9095821057276898,
+          "max": 1.191661242324305
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9994764572632993,
+          "min": 0.9955155366292509,
+          "max": 1.001623626889481
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0105885320461294,
+          "min": 0.9424032285466,
+          "max": 1.2290869590637181
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": -170,
+          "max": 44
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14302540145040643,
+          "min": -0.17032852061100678,
+          "max": 0.577514099465319
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602745050252578,
+          "min": 0.9330694049239143,
+          "max": 1.2312312312312312
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9701887420873513,
+          "min": 0.9668543158643815,
+          "max": 0.9782247567921597
+        }
+      },
+      "same_output": {
+        "pairs": 11,
+        "decode_speedup": {
+          "n": 11,
+          "median": 1.017661424976068,
+          "min": 0.9326250006375686,
+          "max": 1.1161539107510992
+        },
+        "ttft_speedup": {
+          "n": 11,
+          "median": 0.9984447943949804,
+          "min": 0.9955155366292509,
+          "max": 1.0008728734140768
+        },
+        "end_to_end_speedup": {
+          "n": 11,
+          "median": 1.0089413978910577,
+          "min": 0.9751644095964228,
+          "max": 1.071471276983273
+        },
+        "delta_output_tokens": {
+          "n": 11,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 11,
+          "median": 0.12781244091510668,
+          "min": -0.10395214278709419,
+          "max": 0.41531809959522725
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 11,
+          "median": 1.048780487804878,
+          "min": 0.9611650485436894,
+          "max": 1.1529051987767585
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 11,
+          "median": 0.9703283354422976,
+          "min": 0.9668543158643815,
+          "max": 0.9782247567921597
+        }
+      },
+      "refresh_observed": {
+        "pairs": 0,
+        "decode_speedup": {
+          "n": 0
+        },
+        "ttft_speedup": {
+          "n": 0
+        },
+        "end_to_end_speedup": {
+          "n": 0
+        },
+        "delta_output_tokens": {
+          "n": 0
+        },
+        "delta_commit_per_round": {
+          "n": 0
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 0
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "relationship": "same_policy",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9922393193237478,
+          "min": 0.952057493263456,
+          "max": 1.0479112971438151
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0003837642370068,
+          "min": 0.9984691216740198,
+          "max": 1.001883757272012
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9956719231666775,
+          "min": 0.9689633107636746,
+          "max": 1.016743715628675
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.037318121460220066,
+          "min": -0.18446982157682834,
+          "max": 0.08303956130043089
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.9858378056052474,
+          "min": 0.937669376693767,
+          "max": 1.0360360360360361
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0025726752978175,
+          "min": 0.9846599005395191,
+          "max": 1.017057384816523
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9922393193237478,
+          "min": 0.952057493263456,
+          "max": 1.0479112971438151
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0003837642370068,
+          "min": 0.9984691216740198,
+          "max": 1.001883757272012
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9956719231666775,
+          "min": 0.9689633107636746,
+          "max": 1.016743715628675
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.037318121460220066,
+          "min": -0.18446982157682834,
+          "max": 0.08303956130043089
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.9858378056052474,
+          "min": 0.937669376693767,
+          "max": 1.0360360360360361
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0025726752978175,
+          "min": 0.9846599005395191,
+          "max": 1.017057384816523
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9922393193237478,
+          "min": 0.952057493263456,
+          "max": 1.0479112971438151
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0003837642370068,
+          "min": 0.9984691216740198,
+          "max": 1.001883757272012
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9956719231666775,
+          "min": 0.9689633107636746,
+          "max": 1.016743715628675
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.037318121460220066,
+          "min": -0.18446982157682834,
+          "max": 0.08303956130043089
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.9858378056052474,
+          "min": 0.937669376693767,
+          "max": 1.0360360360360361
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0025726752978175,
+          "min": 0.9846599005395191,
+          "max": 1.017057384816523
+        }
+      }
+    },
+    {
+      "relationship": "same_policy",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9772788007993334,
+          "min": 0.9579360531172267,
+          "max": 1.0634195141467957
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9996496964295907,
+          "min": 0.9974575211124916,
+          "max": 1.0025253472729843
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9898083354048006,
+          "min": 0.9767480016826474,
+          "max": 1.0195895333578027
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.032816496523904615,
+          "min": -0.03698559670781876,
+          "max": 0.2571428571428571
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0120979532163743,
+          "min": 0.9876543209876544,
+          "max": 1.1
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.967373522015611,
+          "min": 0.9640400023920481,
+          "max": 0.9709155658029991
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9772788007993334,
+          "min": 0.9579360531172267,
+          "max": 1.0634195141467957
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9996496964295907,
+          "min": 0.9974575211124916,
+          "max": 1.0025253472729843
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9898083354048006,
+          "min": 0.9767480016826474,
+          "max": 1.0195895333578027
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.032816496523904615,
+          "min": -0.03698559670781876,
+          "max": 0.2571428571428571
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0120979532163743,
+          "min": 0.9876543209876544,
+          "max": 1.1
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.967373522015611,
+          "min": 0.9640400023920481,
+          "max": 0.9709155658029991
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9772788007993334,
+          "min": 0.9579360531172267,
+          "max": 1.0634195141467957
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9996496964295907,
+          "min": 0.9974575211124916,
+          "max": 1.0025253472729843
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9898083354048006,
+          "min": 0.9767480016826474,
+          "max": 1.0195895333578027
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.032816496523904615,
+          "min": -0.03698559670781876,
+          "max": 0.2571428571428571
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0120979532163743,
+          "min": 0.9876543209876544,
+          "max": 1.1
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.967373522015611,
+          "min": 0.9640400023920481,
+          "max": 0.9709155658029991
+        }
+      }
+    },
+    {
+      "relationship": "same_policy",
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0078795861097858,
+          "min": 0.9815846133776072,
+          "max": 1.0324062773126441
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0002783719188804,
+          "min": 0.9980611051539814,
+          "max": 1.0038319468613617
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0044242725708936,
+          "min": 0.9911001060850675,
+          "max": 1.0140996407498504
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.027512114397262755,
+          "min": -0.113054375068105,
+          "max": 0.0422546440245557
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.990380405981429,
+          "min": 0.9637681159420289,
+          "max": 1.018018018018018
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0174291809734328,
+          "min": 1.0141335998380838,
+          "max": 1.0210691080672103
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0078795861097858,
+          "min": 0.9815846133776072,
+          "max": 1.0324062773126441
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0002783719188804,
+          "min": 0.9980611051539814,
+          "max": 1.0038319468613617
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0044242725708936,
+          "min": 0.9911001060850675,
+          "max": 1.0140996407498504
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.027512114397262755,
+          "min": -0.113054375068105,
+          "max": 0.0422546440245557
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.990380405981429,
+          "min": 0.9637681159420289,
+          "max": 1.018018018018018
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0174291809734328,
+          "min": 1.0141335998380838,
+          "max": 1.0210691080672103
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0078795861097858,
+          "min": 0.9815846133776072,
+          "max": 1.0324062773126441
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0002783719188804,
+          "min": 0.9980611051539814,
+          "max": 1.0038319468613617
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0044242725708936,
+          "min": 0.9911001060850675,
+          "max": 1.0140996407498504
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": -0.027512114397262755,
+          "min": -0.113054375068105,
+          "max": 0.0422546440245557
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 0.990380405981429,
+          "min": 0.9637681159420289,
+          "max": 1.018018018018018
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0174291809734328,
+          "min": 1.0141335998380838,
+          "max": 1.0210691080672103
+        }
+      }
+    },
+    {
+      "relationship": "same_policy",
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9850387446419602,
+          "min": 0.9631236291281712,
+          "max": 1.0596299479129576
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.000276929003169,
+          "min": 0.9974449333106822,
+          "max": 1.0019758845896494
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9915162244341158,
+          "min": 0.9770250642308483,
+          "max": 1.0170841460632734
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.04089769153538603,
+          "min": -0.026341965357571606,
+          "max": 0.2571428571428571
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0141777315629499,
+          "min": 0.9906542056074766,
+          "max": 1.1
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.969682078065216,
+          "min": 0.9632999526481434,
+          "max": 0.9726605031078333
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9850387446419602,
+          "min": 0.9631236291281712,
+          "max": 1.0596299479129576
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.000276929003169,
+          "min": 0.9974449333106822,
+          "max": 1.0019758845896494
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9915162244341158,
+          "min": 0.9770250642308483,
+          "max": 1.0170841460632734
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.04089769153538603,
+          "min": -0.026341965357571606,
+          "max": 0.2571428571428571
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0141777315629499,
+          "min": 0.9906542056074766,
+          "max": 1.1
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.969682078065216,
+          "min": 0.9632999526481434,
+          "max": 0.9726605031078333
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 0.9850387446419602,
+          "min": 0.9631236291281712,
+          "max": 1.0596299479129576
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.000276929003169,
+          "min": 0.9974449333106822,
+          "max": 1.0019758845896494
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 0.9915162244341158,
+          "min": 0.9770250642308483,
+          "max": 1.0170841460632734
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.04089769153538603,
+          "min": -0.026341965357571606,
+          "max": 0.2571428571428571
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0141777315629499,
+          "min": 0.9906542056074766,
+          "max": 1.1
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.969682078065216,
+          "min": 0.9632999526481434,
+          "max": 0.9726605031078333
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.018711305798751,
+          "min": 0.8598595967355132,
+          "max": 1.033560706671843
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998132803332642,
+          "min": 0.9969222055604631,
+          "max": 1.0016346232194115
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.010398923111789,
+          "min": 0.9059376599325323,
+          "max": 1.0201839617514568
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0044715447154473065,
+          "min": -0.45424122432204994,
+          "max": 0.04987980769230749
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0019455252918288,
+          "min": 0.8407494145199064,
+          "max": 1.015625
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0177269048055366,
+          "min": 1.0151557138641845,
+          "max": 1.0233262755971744
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.018711305798751,
+          "min": 0.8598595967355132,
+          "max": 1.033560706671843
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998132803332642,
+          "min": 0.9969222055604631,
+          "max": 1.0016346232194115
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.010398923111789,
+          "min": 0.9059376599325323,
+          "max": 1.0201839617514568
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.0044715447154473065,
+          "min": -0.45424122432204994,
+          "max": 0.04987980769230749
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0019455252918288,
+          "min": 0.8407494145199064,
+          "max": 1.015625
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0177269048055366,
+          "min": 1.0151557138641845,
+          "max": 1.0233262755971744
+        }
+      },
+      "refresh_observed": {
+        "pairs": 0,
+        "decode_speedup": {
+          "n": 0
+        },
+        "ttft_speedup": {
+          "n": 0
+        },
+        "end_to_end_speedup": {
+          "n": 0
+        },
+        "delta_output_tokens": {
+          "n": 0
+        },
+        "delta_commit_per_round": {
+          "n": 0
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 0
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0103070030900203,
+          "min": 0.8831614709437358,
+          "max": 1.300943913230752
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0005603659389148,
+          "min": 0.999256569613227,
+          "max": 1.0026327875237093
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.003441400906968,
+          "min": 0.9581004937487024,
+          "max": 1.1960852590710886
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.07673180250699607,
+          "min": -0.2893802893802895,
+          "max": 0.6508246664565607
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.031135531135531,
+          "min": 0.891891891891892,
+          "max": 1.318421052631579
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.979694030734924,
+          "min": 0.9642584377932376,
+          "max": 0.9947942642325883
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0103070030900203,
+          "min": 0.8831614709437358,
+          "max": 1.300943913230752
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0005603659389148,
+          "min": 0.999256569613227,
+          "max": 1.0026327875237093
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.003441400906968,
+          "min": 0.9581004937487024,
+          "max": 1.1960852590710886
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.07673180250699607,
+          "min": -0.2893802893802895,
+          "max": 0.6508246664565607
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.031135531135531,
+          "min": 0.891891891891892,
+          "max": 1.318421052631579
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.979694030734924,
+          "min": 0.9642584377932376,
+          "max": 0.9947942642325883
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0103070030900203,
+          "min": 0.8831614709437358,
+          "max": 1.300943913230752
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0005603659389148,
+          "min": 0.999256569613227,
+          "max": 1.0026327875237093
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.003441400906968,
+          "min": 0.9581004937487024,
+          "max": 1.1960852590710886
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.07673180250699607,
+          "min": -0.2893802893802895,
+          "max": 0.6508246664565607
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.031135531135531,
+          "min": 0.891891891891892,
+          "max": 1.318421052631579
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.979694030734924,
+          "min": 0.9642584377932376,
+          "max": 0.9947942642325883
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0590044218119967,
+          "min": 0.8959168772333421,
+          "max": 1.2850860720813198
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.001027434022702,
+          "min": 0.9976143191949357,
+          "max": 1.00357658715355
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0204742324735507,
+          "min": 0.963197288901571,
+          "max": 1.1865379183897147
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.1230625043255027,
+          "min": -0.2893802893802895,
+          "max": 0.5750136555533438
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0503642698764648,
+          "min": 0.891891891891892,
+          "max": 1.2813299232736572
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0046054389424754,
+          "min": 0.999498534693688,
+          "max": 1.0101357590840823
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0590044218119967,
+          "min": 0.8959168772333421,
+          "max": 1.2850860720813198
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.001027434022702,
+          "min": 0.9976143191949357,
+          "max": 1.00357658715355
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0204742324735507,
+          "min": 0.963197288901571,
+          "max": 1.1865379183897147
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.1230625043255027,
+          "min": -0.2893802893802895,
+          "max": 0.5750136555533438
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0503642698764648,
+          "min": 0.891891891891892,
+          "max": 1.2813299232736572
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0046054389424754,
+          "min": 0.999498534693688,
+          "max": 1.0101357590840823
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0590044218119967,
+          "min": 0.8959168772333421,
+          "max": 1.2850860720813198
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.001027434022702,
+          "min": 0.9976143191949357,
+          "max": 1.00357658715355
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0204742324735507,
+          "min": 0.963197288901571,
+          "max": 1.1865379183897147
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.1230625043255027,
+          "min": -0.2893802893802895,
+          "max": 0.5750136555533438
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0503642698764648,
+          "min": 0.891891891891892,
+          "max": 1.2813299232736572
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 1.0046054389424754,
+          "min": 0.999498534693688,
+          "max": 1.0101357590840823
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 4,096 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0408809832788686,
+          "min": 0.8427826604702888,
+          "max": 1.2799282733337303
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008826345969966,
+          "min": 0.9974623682048204,
+          "max": 1.0023943819843981
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0140332242783312,
+          "min": 0.9423225135513013,
+          "max": 1.1831340859062227
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14693638006451493,
+          "min": -0.37241985068072037,
+          "max": 0.6367160966026066
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602759622367464,
+          "min": 0.8608695652173913,
+          "max": 1.3115183246073299
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9777052192360096,
+          "min": 0.9748029294565665,
+          "max": 0.9833585133825518
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0408809832788686,
+          "min": 0.8427826604702888,
+          "max": 1.2799282733337303
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008826345969966,
+          "min": 0.9974623682048204,
+          "max": 1.0023943819843981
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0140332242783312,
+          "min": 0.9423225135513013,
+          "max": 1.1831340859062227
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14693638006451493,
+          "min": -0.37241985068072037,
+          "max": 0.6367160966026066
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602759622367464,
+          "min": 0.8608695652173913,
+          "max": 1.3115183246073299
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9777052192360096,
+          "min": 0.9748029294565665,
+          "max": 0.9833585133825518
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0408809832788686,
+          "min": 0.8427826604702888,
+          "max": 1.2799282733337303
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0008826345969966,
+          "min": 0.9974623682048204,
+          "max": 1.0023943819843981
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0140332242783312,
+          "min": 0.9423225135513013,
+          "max": 1.1831340859062227
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14693638006451493,
+          "min": -0.37241985068072037,
+          "max": 0.6367160966026066
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602759622367464,
+          "min": 0.8608695652173913,
+          "max": 1.3115183246073299
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9777052192360096,
+          "min": 0.9748029294565665,
+          "max": 0.9833585133825518
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.04729265000902,
+          "min": 0.8677948758364932,
+          "max": 1.2769849781334528
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998610860411794,
+          "min": 0.9985502198313424,
+          "max": 1.0033898968959722
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165455507905845,
+          "min": 0.9521443019912171,
+          "max": 1.1815038910496207
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.13819348896868244,
+          "min": -0.3316349334048452,
+          "max": 0.6020826563926414
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.05683822350489,
+          "min": 0.8761061946902655,
+          "max": 1.2945736434108526
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9870154411094237,
+          "min": 0.9813568861413957,
+          "max": 0.993663402327744
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.04729265000902,
+          "min": 0.8677948758364932,
+          "max": 1.2769849781334528
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998610860411794,
+          "min": 0.9985502198313424,
+          "max": 1.0033898968959722
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165455507905845,
+          "min": 0.9521443019912171,
+          "max": 1.1815038910496207
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.13819348896868244,
+          "min": -0.3316349334048452,
+          "max": 0.6020826563926414
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.05683822350489,
+          "min": 0.8761061946902655,
+          "max": 1.2945736434108526
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9870154411094237,
+          "min": 0.9813568861413957,
+          "max": 0.993663402327744
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.04729265000902,
+          "min": 0.8677948758364932,
+          "max": 1.2769849781334528
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9998610860411794,
+          "min": 0.9985502198313424,
+          "max": 1.0033898968959722
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0165455507905845,
+          "min": 0.9521443019912171,
+          "max": 1.1815038910496207
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.13819348896868244,
+          "min": -0.3316349334048452,
+          "max": 0.6020826563926414
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.05683822350489,
+          "min": 0.8761061946902655,
+          "max": 1.2945736434108526
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9870154411094237,
+          "min": 0.9813568861413957,
+          "max": 0.993663402327744
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0276991339013462,
+          "min": 0.9095821057276898,
+          "max": 1.191661242324305
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 0.9994764572632993,
+          "min": 0.9955155366292509,
+          "max": 1.001623626889481
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0105885320461294,
+          "min": 0.9424032285466,
+          "max": 1.2290869590637181
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": -170,
+          "max": 44
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.14302540145040643,
+          "min": -0.17032852061100678,
+          "max": 0.577514099465319
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0602745050252578,
+          "min": 0.9330694049239143,
+          "max": 1.2312312312312312
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9701887420873513,
+          "min": 0.9668543158643815,
+          "max": 0.9782247567921597
+        }
+      },
+      "same_output": {
+        "pairs": 11,
+        "decode_speedup": {
+          "n": 11,
+          "median": 1.017661424976068,
+          "min": 0.9326250006375686,
+          "max": 1.1161539107510992
+        },
+        "ttft_speedup": {
+          "n": 11,
+          "median": 0.9984447943949804,
+          "min": 0.9955155366292509,
+          "max": 1.0008728734140768
+        },
+        "end_to_end_speedup": {
+          "n": 11,
+          "median": 1.0089413978910577,
+          "min": 0.9751644095964228,
+          "max": 1.071471276983273
+        },
+        "delta_output_tokens": {
+          "n": 11,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 11,
+          "median": 0.12781244091510668,
+          "min": -0.10395214278709419,
+          "max": 0.41531809959522725
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 11,
+          "median": 1.048780487804878,
+          "min": 0.9611650485436894,
+          "max": 1.1529051987767585
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 11,
+          "median": 0.9703283354422976,
+          "min": 0.9668543158643815,
+          "max": 0.9782247567921597
+        }
+      },
+      "refresh_observed": {
+        "pairs": 0,
+        "decode_speedup": {
+          "n": 0
+        },
+        "ttft_speedup": {
+          "n": 0
+        },
+        "end_to_end_speedup": {
+          "n": 0
+        },
+        "delta_output_tokens": {
+          "n": 0
+        },
+        "delta_commit_per_round": {
+          "n": 0
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 0
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.024768354908679,
+          "min": 0.8914110189064455,
+          "max": 1.2636744913462903
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0006967650826728,
+          "min": 0.9973605343795743,
+          "max": 1.003433445307291
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0084532553716565,
+          "min": 0.9519947554307224,
+          "max": 1.1734612480284097
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.19929948417555532,
+          "min": -0.15295815295815318,
+          "max": 0.7013961353432547
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0803571428571428,
+          "min": 0.9428571428571428,
+          "max": 1.3431635388739946
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9464692398385488,
+          "min": 0.9408195314813699,
+          "max": 0.9507930304017727
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.024768354908679,
+          "min": 0.8914110189064455,
+          "max": 1.2636744913462903
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0006967650826728,
+          "min": 0.9973605343795743,
+          "max": 1.003433445307291
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0084532553716565,
+          "min": 0.9519947554307224,
+          "max": 1.1734612480284097
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.19929948417555532,
+          "min": -0.15295815295815318,
+          "max": 0.7013961353432547
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0803571428571428,
+          "min": 0.9428571428571428,
+          "max": 1.3431635388739946
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9464692398385488,
+          "min": 0.9408195314813699,
+          "max": 0.9507930304017727
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.024768354908679,
+          "min": 0.8914110189064455,
+          "max": 1.2636744913462903
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0006967650826728,
+          "min": 0.9973605343795743,
+          "max": 1.003433445307291
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.0084532553716565,
+          "min": 0.9519947554307224,
+          "max": 1.1734612480284097
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.19929948417555532,
+          "min": -0.15295815295815318,
+          "max": 0.7013961353432547
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0803571428571428,
+          "min": 0.9428571428571428,
+          "max": 1.3431635388739946
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.9464692398385488,
+          "min": 0.9408195314813699,
+          "max": 0.9507930304017727
+        }
+      }
+    },
+    {
+      "relationship": "common_4096_recent_control",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "all": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0401130196593302,
+          "min": 0.9010236030374253,
+          "max": 1.2496339949646469
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0004247161024797,
+          "min": 0.9987181680106587,
+          "max": 1.0028985604534402
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.012098260480806,
+          "min": 0.9627403919230224,
+          "max": 1.1648044396050083
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.21520138290973234,
+          "min": -0.15295815295815318,
+          "max": 0.629717067171141
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0871609403254974,
+          "min": 0.9428571428571428,
+          "max": 1.3080939947780679
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.956549384342376,
+          "min": 0.949683012399407,
+          "max": 0.9637463772402248
+        }
+      },
+      "same_output": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0401130196593302,
+          "min": 0.9010236030374253,
+          "max": 1.2496339949646469
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0004247161024797,
+          "min": 0.9987181680106587,
+          "max": 1.0028985604534402
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.012098260480806,
+          "min": 0.9627403919230224,
+          "max": 1.1648044396050083
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.21520138290973234,
+          "min": -0.15295815295815318,
+          "max": 0.629717067171141
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0871609403254974,
+          "min": 0.9428571428571428,
+          "max": 1.3080939947780679
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.956549384342376,
+          "min": 0.949683012399407,
+          "max": 0.9637463772402248
+        }
+      },
+      "refresh_observed": {
+        "pairs": 16,
+        "decode_speedup": {
+          "n": 16,
+          "median": 1.0401130196593302,
+          "min": 0.9010236030374253,
+          "max": 1.2496339949646469
+        },
+        "ttft_speedup": {
+          "n": 16,
+          "median": 1.0004247161024797,
+          "min": 0.9987181680106587,
+          "max": 1.0028985604534402
+        },
+        "end_to_end_speedup": {
+          "n": 16,
+          "median": 1.012098260480806,
+          "min": 0.9627403919230224,
+          "max": 1.1648044396050083
+        },
+        "delta_output_tokens": {
+          "n": 16,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "delta_commit_per_round": {
+          "n": 16,
+          "median": 0.21520138290973234,
+          "min": -0.15295815295815318,
+          "max": 0.629717067171141
+        },
+        "decode_tokens_per_verify_round_ratio": {
+          "n": 16,
+          "median": 1.0871609403254974,
+          "min": 0.9428571428571428,
+          "max": 1.3080939947780679
+        },
+        "effective_verify_round_rate_ratio": {
+          "n": 16,
+          "median": 0.956549384342376,
+          "min": 0.949683012399407,
+          "max": 0.9637463772402248
+        }
+      }
+    }
+  ],
+  "decomposition": [
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -212.90532877725127,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 51.775758490566034,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.12243012243012252
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": 288.07033160779247,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 58.93333333333334,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.049520464211305626
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -342.29190505081533,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 48.854460377358485,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 2.082777358490566,
+      "formal_commit_per_round_delta": 0.12243012243012252
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": 192.69499312930566,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 53.855999999999995,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 1.858666666666667,
+      "formal_commit_per_round_delta": -0.049520464211305626
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -129.38657627356406,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": -2.9212981132075484,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 2.082777358490566,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -95.37533847848681,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": -5.077333333333343,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 1.858666666666667,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 4,096 位置",
+      "formal_decode_ms_delta_per_1000": 1497.2268527895776,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 50.40012075471699,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.37241985068072037
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 4,096 位置",
+      "formal_decode_ms_delta_per_1000": 177.56592056877435,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 57.86933333333334,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.012226643539774873
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "formal_decode_ms_delta_per_1000": 1222.7395605860347,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 48.522748091603056,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 2.048,
+      "formal_commit_per_round_delta": -0.3316349334048452
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "formal_decode_ms_delta_per_1000": 42.46823676449367,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 52.04533333333333,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 1.648,
+      "formal_commit_per_round_delta": 0.012328109461266834
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "formal_decode_ms_delta_per_1000": -274.4872922035429,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": -1.8773726631139311,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 2.048,
+      "formal_commit_per_round_delta": 0.04078491727587519
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "formal_decode_ms_delta_per_1000": -135.09768380428068,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": -5.824000000000005,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 1.648,
+      "formal_commit_per_round_delta": 0.024554753001041707
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 397.8893174930963,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 50.40398490566038,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.04900601017105899
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 226.33789395161148,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 48.669333333333334,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.012226643539774873
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 301.832378185778,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 51.296603773584906,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 2.4653283018867924,
+      "formal_commit_per_round_delta": -0.04900601017105899
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 89.15267524135561,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 53.00533333333333,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 1.64,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_budget",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": -96.05693930731832,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.8926188679245257,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 2.4653283018867924,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_budget",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": -137.18521871025587,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 4.3359999999999985,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 1.64,
+      "formal_commit_per_round_delta": 0.012226643539774873
+    },
+    {
+      "relationship": "same_policy",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": 1274.7200036590748,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.0,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.411810411810412
+    },
+    {
+      "relationship": "same_policy",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -211.48781606040302,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.0,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.03729382067153075
+    },
+    {
+      "relationship": "same_policy",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 579.8217166694958,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.0,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": -0.10395214278709419
+    },
+    {
+      "relationship": "same_policy",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 216.23107825190618,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.0,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_policy",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -435.4121779077541,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 1.3756377358490468,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.08303956130043089
+    },
+    {
+      "relationship": "same_policy",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -100.9834050213849,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 1.064,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_policy",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": -519.5158186269855,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.0038641509433929855,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.21946169772256718
+    },
+    {
+      "relationship": "same_policy",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 265.0030516347433,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": -9.200000000000003,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.0,
+      "formal_commit_per_round_delta": 0.0
+    },
+    {
+      "relationship": "same_policy",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -290.31146197777525,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.33171228575542955,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.03477735849056618,
+      "formal_commit_per_round_delta": 0.0422546440245557
+    },
+    {
+      "relationship": "same_policy",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "formal_decode_ms_delta_per_1000": -61.26105969559103,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 1.8106666666666626,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.210666666666667,
+      "formal_commit_per_round_delta": -0.024554753001041707
+    },
+    {
+      "relationship": "same_policy",
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": -341.0854657307609,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 2.77385568198185,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": 0.4173283018867924,
+      "formal_commit_per_round_delta": 0.178676780446692
+    },
+    {
+      "relationship": "same_policy",
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "formal_decode_ms_delta_per_1000": 262.9155167287681,
+      "diagnostic_refresh_gpu_ms_delta_per_1000": 0.9600000000000009,
+      "diagnostic_target_query_capture_gpu_ms_delta_per_1000": -0.008000000000000007,
+      "formal_commit_per_round_delta": -0.012328109461266834
+    }
+  ]
+}

@@ -1,0 +1,2088 @@
+{
+  "configs": {
+    "仅保留最近历史 · 2,048 位置": {
+      "name": "仅保留最近历史 · 2,048 位置",
+      "budget": 2048,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "ede29699de41ca1b8a520159f105a6bca33b26706a88be9855997a80b0687dcd",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "ede29699de41ca1b8a520159f105a6bca33b26706a88be9855997a80b0687dcd",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "b6101773b7d46437146cc6861b79499e77caf9188363dcf1c7904d856779d284",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "ede29699de41ca1b8a520159f105a6bca33b26706a88be9855997a80b0687dcd",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            }
+          },
+          "accepted_rounds": 118,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 0,
+          "decode_refreshes": 0,
+          "ranking_sources": [],
+          "target_refresh": []
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "b11c56a16fa7f96ae8c92783029279d03096e4987f047ff1e9e1482cbbf8b8ed",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "b11c56a16fa7f96ae8c92783029279d03096e4987f047ff1e9e1482cbbf8b8ed",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "6d9436d07ac90663fc849f6da364a82b6d91e98560a7e0345e7f5522381415c6",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "b11c56a16fa7f96ae8c92783029279d03096e4987f047ff1e9e1482cbbf8b8ed",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            }
+          },
+          "accepted_rounds": 124,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 0,
+          "decode_refreshes": 0,
+          "ranking_sources": [],
+          "target_refresh": []
+        }
+      ]
+    },
+    "原始 RIFT 动态刷新 · 2,048 位置": {
+      "name": "原始 RIFT 动态刷新 · 2,048 位置",
+      "budget": 2048,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "3fb2a14a37bb8e938eba5838aa8758b851010414c08b0f52226900a29f0dec8e",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "3fb2a14a37bb8e938eba5838aa8758b851010414c08b0f52226900a29f0dec8e",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "15bd020ea6dcecf9b3de229fc9e5425cbd43927b834496f530f1546bc7bc2c64",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "15bd020ea6dcecf9b3de229fc9e5425cbd43927b834496f530f1546bc7bc2c64",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "ba1280624a97736cd82cbb934fed7102272281394ad61b084265ee3d0f9e450e",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "3fb2a14a37bb8e938eba5838aa8758b851010414c08b0f52226900a29f0dec8e",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "15bd020ea6dcecf9b3de229fc9e5425cbd43927b834496f530f1546bc7bc2c64",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            }
+          },
+          "accepted_rounds": 112,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 1,
+          "decode_refreshes": 2,
+          "ranking_sources": [
+            {
+              "first_query": 35884,
+              "history": 35947,
+              "last_query": 35947,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "first_query": 36012,
+              "history": 36076,
+              "last_query": 36075,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 36139,
+              "history": 36203,
+              "last_query": 36202,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            }
+          ],
+          "target_refresh": []
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "3ea6e71867f26812fa7a532ff218a70310aef00caa3c7b941ef17e02b0266c5e",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "3ea6e71867f26812fa7a532ff218a70310aef00caa3c7b941ef17e02b0266c5e",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "828ea5753c6ee10d7a91d9652c4646782dafb65be0ed7c67fb983fc016b8006a",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "828ea5753c6ee10d7a91d9652c4646782dafb65be0ed7c67fb983fc016b8006a",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "2e0de259823b23047ade17817ef346b7689d9aad8c91b51d9bf2eb9559945b93",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "3ea6e71867f26812fa7a532ff218a70310aef00caa3c7b941ef17e02b0266c5e",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "828ea5753c6ee10d7a91d9652c4646782dafb65be0ed7c67fb983fc016b8006a",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            }
+          },
+          "accepted_rounds": 126,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 1,
+          "decode_refreshes": 3,
+          "ranking_sources": [
+            {
+              "first_query": 37077,
+              "history": 37140,
+              "last_query": 37140,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "first_query": 37207,
+              "history": 37271,
+              "last_query": 37270,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 37332,
+              "history": 37396,
+              "last_query": 37395,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 37461,
+              "history": 37525,
+              "last_query": 37524,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            }
+          ],
+          "target_refresh": []
+        }
+      ]
+    },
+    "目标引导的草稿 KV 刷新 · 2,048 位置": {
+      "name": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "budget": 2048,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "e00086d68c05eb4fcb334cff4ffc0d3f938d07414da3ce2ad4d2b894b244eb01",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "e00086d68c05eb4fcb334cff4ffc0d3f938d07414da3ce2ad4d2b894b244eb01",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "15bd020ea6dcecf9b3de229fc9e5425cbd43927b834496f530f1546bc7bc2c64",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "15bd020ea6dcecf9b3de229fc9e5425cbd43927b834496f530f1546bc7bc2c64",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "ba1280624a97736cd82cbb934fed7102272281394ad61b084265ee3d0f9e450e",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "e00086d68c05eb4fcb334cff4ffc0d3f938d07414da3ce2ad4d2b894b244eb01",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "15bd020ea6dcecf9b3de229fc9e5425cbd43927b834496f530f1546bc7bc2c64",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            }
+          },
+          "accepted_rounds": 111,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 1,
+          "decode_refreshes": 2,
+          "ranking_sources": [
+            {
+              "first_query": 35884,
+              "history": 35947,
+              "last_query": 35947,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "history": 36076,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 36203,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            }
+          ],
+          "target_refresh": [
+            {
+              "history": 36076,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 36075,
+              "verify_row": 2
+            },
+            {
+              "history": 36203,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 36202,
+              "verify_row": 3
+            }
+          ]
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "1fff03fafea45c37784a659471fc547a9ba8b55cc562dbab8308b249bcddcfe9",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "1fff03fafea45c37784a659471fc547a9ba8b55cc562dbab8308b249bcddcfe9",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "828ea5753c6ee10d7a91d9652c4646782dafb65be0ed7c67fb983fc016b8006a",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "828ea5753c6ee10d7a91d9652c4646782dafb65be0ed7c67fb983fc016b8006a",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "2e0de259823b23047ade17817ef346b7689d9aad8c91b51d9bf2eb9559945b93",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "1fff03fafea45c37784a659471fc547a9ba8b55cc562dbab8308b249bcddcfe9",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "828ea5753c6ee10d7a91d9652c4646782dafb65be0ed7c67fb983fc016b8006a",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            }
+          },
+          "accepted_rounds": 127,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 1,
+          "decode_refreshes": 3,
+          "ranking_sources": [
+            {
+              "first_query": 37077,
+              "history": 37140,
+              "last_query": 37140,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "history": 37271,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 37396,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 37526,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            }
+          ],
+          "target_refresh": [
+            {
+              "history": 37271,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37270,
+              "verify_row": 3
+            },
+            {
+              "history": 37396,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37395,
+              "verify_row": 3
+            },
+            {
+              "history": 37526,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37525,
+              "verify_row": 2
+            }
+          ]
+        }
+      ]
+    },
+    "仅保留最近历史 · 4,096 位置": {
+      "name": "仅保留最近历史 · 4,096 位置",
+      "budget": 4096,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "09cc1dd1dc22bf742531282fd9010154cad169eda91437d13d02ee0972f7c18e",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "09cc1dd1dc22bf742531282fd9010154cad169eda91437d13d02ee0972f7c18e",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "f627d9d92274245d91bc878f9e6aa4f1373d7707653ca0ff189d15912d9a1672",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "09cc1dd1dc22bf742531282fd9010154cad169eda91437d13d02ee0972f7c18e",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            }
+          },
+          "accepted_rounds": 100,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 0,
+          "decode_refreshes": 0,
+          "ranking_sources": [],
+          "target_refresh": []
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "757052558f1ba34015a3d3d3b73951f377b23178781f571d23e8a2259d892ed6",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "757052558f1ba34015a3d3d3b73951f377b23178781f571d23e8a2259d892ed6",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "867960201f2250e234dcc18cfcbce746a58f7886dc3b2cc9b51f65b634ea7b6e",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "757052558f1ba34015a3d3d3b73951f377b23178781f571d23e8a2259d892ed6",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            }
+          },
+          "accepted_rounds": 126,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 0,
+          "decode_refreshes": 0,
+          "ranking_sources": [],
+          "target_refresh": []
+        }
+      ]
+    },
+    "原始 RIFT 动态刷新 · 4,096 位置": {
+      "name": "原始 RIFT 动态刷新 · 4,096 位置",
+      "budget": 4096,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "c54a44325f87fac25403191ff2bb7586280fd7527d40e498743dfd4a991c525b",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "c54a44325f87fac25403191ff2bb7586280fd7527d40e498743dfd4a991c525b",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "2396891fe3f978a894a396c82ee1a483da7bc3037e523bf75927d5d132008225",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "2396891fe3f978a894a396c82ee1a483da7bc3037e523bf75927d5d132008225",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "7ab7156631f14739db492459229278371fed6aa82e70e023d0311d478bc5f4ae",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "c54a44325f87fac25403191ff2bb7586280fd7527d40e498743dfd4a991c525b",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "2396891fe3f978a894a396c82ee1a483da7bc3037e523bf75927d5d132008225",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            }
+          },
+          "accepted_rounds": 116,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 1,
+          "decode_refreshes": 2,
+          "ranking_sources": [
+            {
+              "first_query": 35884,
+              "history": 35947,
+              "last_query": 35947,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "first_query": 36012,
+              "history": 36076,
+              "last_query": 36075,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 36139,
+              "history": 36203,
+              "last_query": 36202,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            }
+          ],
+          "target_refresh": []
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "20601eb2a9bf41ae2f3ad32e51fd5604213dab83c79fb299054a99b8277343ab",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "20601eb2a9bf41ae2f3ad32e51fd5604213dab83c79fb299054a99b8277343ab",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "12d631a7bc6bba912c4acbfd40001720940412d300254a50172c1598305b1cd8",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "12d631a7bc6bba912c4acbfd40001720940412d300254a50172c1598305b1cd8",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "12cbc9cdf972efc75b779ad8a365ec27e72eaa28aebb733e5240688f5f70d841",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "20601eb2a9bf41ae2f3ad32e51fd5604213dab83c79fb299054a99b8277343ab",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "12d631a7bc6bba912c4acbfd40001720940412d300254a50172c1598305b1cd8",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            }
+          },
+          "accepted_rounds": 127,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 1,
+          "decode_refreshes": 3,
+          "ranking_sources": [
+            {
+              "first_query": 37077,
+              "history": 37140,
+              "last_query": 37140,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "first_query": 37207,
+              "history": 37271,
+              "last_query": 37270,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 37332,
+              "history": 37396,
+              "last_query": 37395,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 37460,
+              "history": 37524,
+              "last_query": 37523,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            }
+          ],
+          "target_refresh": []
+        }
+      ]
+    },
+    "目标引导的草稿 KV 刷新 · 4,096 位置": {
+      "name": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "budget": 4096,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "41b829e6f162a09629dd6ef363f660eb29901040a7a86cd7f4c6011f747bc6ee",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "41b829e6f162a09629dd6ef363f660eb29901040a7a86cd7f4c6011f747bc6ee",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "a5e59b2742feeefad9994543a3dcd53ad9724666ebc9f0e485ff31ceb7b11dd1",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "a5e59b2742feeefad9994543a3dcd53ad9724666ebc9f0e485ff31ceb7b11dd1",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "f813adf044774fb30e89ea5d7f5f86dc08598ee8ea98ef3b7a9450a3ed571871",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "41b829e6f162a09629dd6ef363f660eb29901040a7a86cd7f4c6011f747bc6ee",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "a5e59b2742feeefad9994543a3dcd53ad9724666ebc9f0e485ff31ceb7b11dd1",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            }
+          },
+          "accepted_rounds": 108,
+          "output_tokens": 262,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 1,
+          "decode_refreshes": 2,
+          "ranking_sources": [
+            {
+              "first_query": 35884,
+              "history": 35947,
+              "last_query": 35947,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "history": 36076,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 36203,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            }
+          ],
+          "target_refresh": [
+            {
+              "history": 36076,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 36075,
+              "verify_row": 2
+            },
+            {
+              "history": 36203,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 36202,
+              "verify_row": 0
+            }
+          ]
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "6dd0d7c574e3a716642935bfadda0dc50ab605097831e92c2fb7b45b29e5b1d2",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "6dd0d7c574e3a716642935bfadda0dc50ab605097831e92c2fb7b45b29e5b1d2",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "2199451d31b5d0ba635ca43f3d949a7da7f5f2a866c44d474a19e9e336f34bab",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "2199451d31b5d0ba635ca43f3d949a7da7f5f2a866c44d474a19e9e336f34bab",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "a330eaa0f9ad687db9dd3783a5979f7dafd6549d47e8baffd73e163a59a89ed3",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "6dd0d7c574e3a716642935bfadda0dc50ab605097831e92c2fb7b45b29e5b1d2",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "2199451d31b5d0ba635ca43f3d949a7da7f5f2a866c44d474a19e9e336f34bab",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            }
+          },
+          "accepted_rounds": 127,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 1,
+          "decode_refreshes": 3,
+          "ranking_sources": [
+            {
+              "first_query": 37077,
+              "history": 37140,
+              "last_query": 37140,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "history": 37271,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 37396,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 37524,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            }
+          ],
+          "target_refresh": [
+            {
+              "history": 37271,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37270,
+              "verify_row": 3
+            },
+            {
+              "history": 37396,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37395,
+              "verify_row": 3
+            },
+            {
+              "history": 37524,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37523,
+              "verify_row": 1
+            }
+          ]
+        }
+      ]
+    },
+    "仅保留最近历史 · 8,192 位置": {
+      "name": "仅保留最近历史 · 8,192 位置",
+      "budget": 8192,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "843f288fce99903afc3349ab9a98ebc662443a59639b23e59637988bab20a48d",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "843f288fce99903afc3349ab9a98ebc662443a59639b23e59637988bab20a48d",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "57c8b4287aa8fc2a4f022a58dc35711f24741b64a1d2912f5ac765cfb2faf9d4",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "843f288fce99903afc3349ab9a98ebc662443a59639b23e59637988bab20a48d",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            }
+          },
+          "accepted_rounds": 104,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 0,
+          "decode_refreshes": 0,
+          "ranking_sources": [],
+          "target_refresh": []
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "17bd9a94b39e7f74d8a69e63587a913db6fc301fbc1accd372e0d92994b2e8f0",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "17bd9a94b39e7f74d8a69e63587a913db6fc301fbc1accd372e0d92994b2e8f0",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "291f25f449172819ca3a082c63666eca911d401bc507c6f88900f9813029c198",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 0,
+              "refresh_history": -1
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "17bd9a94b39e7f74d8a69e63587a913db6fc301fbc1accd372e0d92994b2e8f0",
+              "next_refresh": 0,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 0,
+              "refresh_history": -1
+            }
+          },
+          "accepted_rounds": 126,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 0,
+          "decode_refreshes": 0,
+          "ranking_sources": [],
+          "target_refresh": []
+        }
+      ]
+    },
+    "原始 RIFT 动态刷新 · 8,192 位置": {
+      "name": "原始 RIFT 动态刷新 · 8,192 位置",
+      "budget": 8192,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "51e7d7fb4961dfef0dd6b22cd530348b8d7330fb0dd7db1fb09566709692cda4",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "51e7d7fb4961dfef0dd6b22cd530348b8d7330fb0dd7db1fb09566709692cda4",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "4b1504b0414d5015e75fd88d536e5ecd49a85b36c9f49b92de17f906dc57604b",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "4b1504b0414d5015e75fd88d536e5ecd49a85b36c9f49b92de17f906dc57604b",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "66b51d7213a2a8803b3ed617a60ca1f31397cacdc879f6730420ce20d11007c0",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "51e7d7fb4961dfef0dd6b22cd530348b8d7330fb0dd7db1fb09566709692cda4",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "4b1504b0414d5015e75fd88d536e5ecd49a85b36c9f49b92de17f906dc57604b",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            }
+          },
+          "accepted_rounds": 106,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 1,
+          "decode_refreshes": 2,
+          "ranking_sources": [
+            {
+              "first_query": 35884,
+              "history": 35947,
+              "last_query": 35947,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "first_query": 36012,
+              "history": 36076,
+              "last_query": 36075,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 36139,
+              "history": 36203,
+              "last_query": 36202,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            }
+          ],
+          "target_refresh": []
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "2a06e0a77483c8f8a1efaf07aae7b1f52d744606706a7cd30c7e2b1985a0a9ef",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "2a06e0a77483c8f8a1efaf07aae7b1f52d744606706a7cd30c7e2b1985a0a9ef",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "f2cf15acf4c98cfd00b9b4adabf19d4bdd7d07f70b0f4753a3b5459a9f10f319",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "f2cf15acf4c98cfd00b9b4adabf19d4bdd7d07f70b0f4753a3b5459a9f10f319",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "c4a4a11f7719239848dbc39c67dd08135f9a5ad1d8a35826ba8c03eec16c6c18",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "2a06e0a77483c8f8a1efaf07aae7b1f52d744606706a7cd30c7e2b1985a0a9ef",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "f2cf15acf4c98cfd00b9b4adabf19d4bdd7d07f70b0f4753a3b5459a9f10f319",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            }
+          },
+          "accepted_rounds": 126,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 1,
+          "decode_refreshes": 3,
+          "ranking_sources": [
+            {
+              "first_query": 37077,
+              "history": 37140,
+              "last_query": 37140,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "first_query": 37207,
+              "history": 37271,
+              "last_query": 37270,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 37332,
+              "history": 37396,
+              "last_query": 37395,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            },
+            {
+              "first_query": 37460,
+              "history": 37524,
+              "last_query": 37523,
+              "queries": 64,
+              "source": "committed_draft_queries"
+            }
+          ],
+          "target_refresh": []
+        }
+      ]
+    },
+    "目标引导的草稿 KV 刷新 · 8,192 位置": {
+      "name": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "budget": 8192,
+      "units": [
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "3da757086af1abe1441bd699be876639e6b4c34631270ead292f1c523d71a975",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "3da757086af1abe1441bd699be876639e6b4c34631270ead292f1c523d71a975",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode2": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "4b1504b0414d5015e75fd88d536e5ecd49a85b36c9f49b92de17f906dc57604b",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "4b1504b0414d5015e75fd88d536e5ecd49a85b36c9f49b92de17f906dc57604b",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "ruler-prefill-last": {
+              "history": 35947,
+              "kv_heads": 1,
+              "native_index_sha256": "66b51d7213a2a8803b3ed617a60ca1f31397cacdc879f6730420ce20d11007c0",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 35948,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            },
+            "extend-after-refresh": {
+              "history": 36076,
+              "kv_heads": 1,
+              "native_index_sha256": "3da757086af1abe1441bd699be876639e6b4c34631270ead292f1c523d71a975",
+              "next_refresh": 36203,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 36076
+            },
+            "decode1": {
+              "history": 35948,
+              "kv_heads": 1,
+              "native_index_sha256": "4b1504b0414d5015e75fd88d536e5ecd49a85b36c9f49b92de17f906dc57604b",
+              "next_refresh": 36075,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 35947
+            }
+          },
+          "accepted_rounds": 106,
+          "output_tokens": 265,
+          "finish": {
+            "type": "stop",
+            "matched": 156895
+          },
+          "initial": 1,
+          "decode_refreshes": 2,
+          "ranking_sources": [
+            {
+              "first_query": 35884,
+              "history": 35947,
+              "last_query": 35947,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "history": 36076,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 36203,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            }
+          ],
+          "target_refresh": [
+            {
+              "history": 36076,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 36075,
+              "verify_row": 2
+            },
+            {
+              "history": 36203,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 36202,
+              "verify_row": 3
+            }
+          ]
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "reads": {
+            "decode2-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "791232d5cec7cd3e3fe541a637d4cb56e33fa3ccc198e4d8081c446f655ec2d4",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "791232d5cec7cd3e3fe541a637d4cb56e33fa3ccc198e4d8081c446f655ec2d4",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode2": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "f2cf15acf4c98cfd00b9b4adabf19d4bdd7d07f70b0f4753a3b5459a9f10f319",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 2,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "f2cf15acf4c98cfd00b9b4adabf19d4bdd7d07f70b0f4753a3b5459a9f10f319",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "ruler-prefill-last": {
+              "history": 37140,
+              "kv_heads": 1,
+              "native_index_sha256": "c4a4a11f7719239848dbc39c67dd08135f9a5ad1d8a35826ba8c03eec16c6c18",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 37141,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            },
+            "extend-after-refresh": {
+              "history": 37271,
+              "kv_heads": 1,
+              "native_index_sha256": "791232d5cec7cd3e3fe541a637d4cb56e33fa3ccc198e4d8081c446f655ec2d4",
+              "next_refresh": 37396,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 0,
+              "query_count": 1,
+              "refresh_count": 2,
+              "refresh_history": 37271
+            },
+            "decode1": {
+              "history": 37141,
+              "kv_heads": 1,
+              "native_index_sha256": "f2cf15acf4c98cfd00b9b4adabf19d4bdd7d07f70b0f4753a3b5459a9f10f319",
+              "next_refresh": 37268,
+              "physical_addresses_verified": true,
+              "positions_are_absolute": true,
+              "proposal_suffix": 1,
+              "query_count": 1,
+              "refresh_count": 1,
+              "refresh_history": 37140
+            }
+          },
+          "accepted_rounds": 127,
+          "output_tokens": 384,
+          "finish": {
+            "type": "length",
+            "length": 384
+          },
+          "initial": 1,
+          "decode_refreshes": 3,
+          "ranking_sources": [
+            {
+              "first_query": 37077,
+              "history": 37140,
+              "last_query": 37140,
+              "queries": 64,
+              "source": "draft_prefill_queries"
+            },
+            {
+              "history": 37271,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 37396,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            },
+            {
+              "history": 37524,
+              "queries": 1,
+              "source": "last_accepted_target_query"
+            }
+          ],
+          "target_refresh": [
+            {
+              "history": 37271,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37270,
+              "verify_row": 3
+            },
+            {
+              "history": 37396,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37395,
+              "verify_row": 3
+            },
+            {
+              "history": 37524,
+              "returned_indices_are_logical": true,
+              "target_layer": 23,
+              "target_map_is_distinct_cache": true,
+              "target_query_position": 37523,
+              "verify_row": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "initial_comparisons": [
+    {
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "budget": 2048,
+      "same_initial_algorithm": true,
+      "initial_read_overlap": 2048,
+      "identical_indices": true,
+      "remote_overlap": 1024,
+      "original_initial_position_sha256": "3fbb15a0e813f499e7987238c2c6004fe8df58428a9247d21c0d34b5bd2737ca",
+      "target_guided_initial_position_sha256": "3fbb15a0e813f499e7987238c2c6004fe8df58428a9247d21c0d34b5bd2737ca"
+    },
+    {
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "budget": 2048,
+      "same_initial_algorithm": true,
+      "initial_read_overlap": 2048,
+      "identical_indices": true,
+      "remote_overlap": 1024,
+      "original_initial_position_sha256": "7e896a46695af3a208ceb38777d076f3fd9a003fd1651698f95c3c8a1e25ba05",
+      "target_guided_initial_position_sha256": "7e896a46695af3a208ceb38777d076f3fd9a003fd1651698f95c3c8a1e25ba05"
+    },
+    {
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "budget": 4096,
+      "same_initial_algorithm": true,
+      "initial_read_overlap": 3968,
+      "identical_indices": false,
+      "remote_overlap": 1920,
+      "original_initial_position_sha256": "f2cbc9dec360bc18d9ae4c818bffae05f641376640c5db7a76cb3211886d2b03",
+      "target_guided_initial_position_sha256": "7d482b2c937af16b9e106bf7610528810e017ad3aaeb06ee72408b7b716e6744"
+    },
+    {
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "budget": 4096,
+      "same_initial_algorithm": true,
+      "initial_read_overlap": 4096,
+      "identical_indices": true,
+      "remote_overlap": 2048,
+      "original_initial_position_sha256": "43dc5243a937b41a4a8629536b9a584d4bb468067395dc98929324d90277530c",
+      "target_guided_initial_position_sha256": "43dc5243a937b41a4a8629536b9a584d4bb468067395dc98929324d90277530c"
+    },
+    {
+      "id": "71e4d1714e555b2d9bb1850f97c45997",
+      "budget": 8192,
+      "same_initial_algorithm": true,
+      "initial_read_overlap": 8192,
+      "identical_indices": true,
+      "remote_overlap": 4096,
+      "original_initial_position_sha256": "b497b7c495295e2cc3c73600650ccba62c4c35e5965a366ba165d640a8b4390c",
+      "target_guided_initial_position_sha256": "b497b7c495295e2cc3c73600650ccba62c4c35e5965a366ba165d640a8b4390c"
+    },
+    {
+      "id": "48623336e7cf5bb8a87e56149cadebf6",
+      "budget": 8192,
+      "same_initial_algorithm": true,
+      "initial_read_overlap": 8192,
+      "identical_indices": true,
+      "remote_overlap": 4096,
+      "original_initial_position_sha256": "e624867f35058bc41502218cf7c6bfe5181be96b02a87cf7dc1279d009ecd19a",
+      "target_guided_initial_position_sha256": "e624867f35058bc41502218cf7c6bfe5181be96b02a87cf7dc1279d009ecd19a"
+    }
+  ]
+}
