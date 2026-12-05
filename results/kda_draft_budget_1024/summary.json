@@ -1,0 +1,4750 @@
+{
+  "run_id": "kda_draft_budget_1024_20261205",
+  "new_requests": 48,
+  "previous_requests": 144,
+  "run_failures": 0,
+  "groups": [
+    {
+      "config": "仅保留最近历史 · 1,024 位置",
+      "policy": "仅保留最近历史",
+      "budget": 1024,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_1024_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 16,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 117.91912313161494,
+        "min": 96.81663516496924,
+        "max": 144.4734907728012
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.383178164949641,
+        "min": 4.179993233177811,
+        "max": 4.564284255960956
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.687705189571716,
+        "min": 6.085831111995503,
+        "max": 15.007268955931067
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.5143233848735465,
+        "min": 2.0357852882703775,
+        "max": 3.0595744680851062
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 0
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 1,024 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 1024,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_1024_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 128.23409972739074,
+        "min": 111.82810552342289,
+        "max": 139.8830367530171
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.379489152925089,
+        "min": 4.176173430867493,
+        "max": 4.559000344015658
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.56225675495807,
+        "min": 6.029767935164273,
+        "max": 13.006252172170207
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.7758016528925618,
+        "min": 2.409090909090909,
+        "max": 3.0206489675516224
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 6.7578879999999995,
+        "min": 5.962752,
+        "max": 7.553024
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 6.875904,
+        "min": 6.681088,
+        "max": 7.070720000000001
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 52.83165283018868,
+        "min": 50.42330566037736,
+        "max": 55.24
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 1024,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_1024_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 130.48008249726195,
+        "min": 112.70391471161378,
+        "max": 146.72868643314658
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.378944373107515,
+        "min": 4.175780470948666,
+        "max": 4.546769307926297
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.501584701007232,
+        "min": 6.010396576020867,
+        "max": 13.038083577062935
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.7907087269054833,
+        "min": 2.392857142857143,
+        "max": 3.1411042944785277
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 7.134207999999999,
+        "min": 6.829056,
+        "max": 7.43936
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 7.3376426666666665,
+        "min": 7.174144,
+        "max": 7.501141333333333
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 56.3735748427673,
+        "min": 54.14448301886792,
+        "max": 58.602666666666664
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 1.9132779874213837,
+        "min": 1.8133333333333335,
+        "max": 2.013222641509434
+      }
+    },
+    {
+      "config": "仅保留最近历史 · 2,048 位置",
+      "policy": "仅保留最近历史",
+      "budget": 2048,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 16,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 117.92981491533739,
+        "min": 96.31869292744834,
+        "max": 152.5285320746113
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.385453395894729,
+        "min": 4.181858744006604,
+        "max": 4.5533594221342355
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.748630158486776,
+        "min": 6.1007445899304,
+        "max": 15.053417638177052
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.5282835933949404,
+        "min": 2.039840637450199,
+        "max": 3.2421875
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 0
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 2,048 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 2048,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 129.8329706015676,
+        "min": 110.03664935151511,
+        "max": 139.676713226226
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.378525068517774,
+        "min": 4.179562503006309,
+        "max": 4.552177631063387
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.647249520523474,
+        "min": 6.054674527142197,
+        "max": 13.083631498971954
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.813694212891496,
+        "min": 2.3873873873873874,
+        "max": 3.051470588235294
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 6.564864,
+        "min": 5.842944,
+        "max": 7.286784
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 7.201877333333334,
+        "min": 6.860288,
+        "max": 7.543466666666667
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 55.354545911949685,
+        "min": 51.775758490566034,
+        "max": 58.93333333333334
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 2048,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 133.34563842402028,
+        "min": 111.62589686219476,
+        "max": 143.49112818101568
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.384742066031322,
+        "min": 4.172760908957571,
+        "max": 4.5511865701992065
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.467618524911813,
+        "min": 5.997627580072731,
+        "max": 12.851932048099115
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.8487661918996543,
+        "min": 2.3873873873873874,
+        "max": 3.075075075075075
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 6.519808,
+        "min": 6.16448,
+        "max": 6.875136
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 6.6833919999999996,
+        "min": 6.473216,
+        "max": 6.893567999999999
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 51.35523018867924,
+        "min": 48.854460377358485,
+        "max": 53.855999999999995
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 1.9707220125786167,
+        "min": 1.858666666666667,
+        "max": 2.082777358490566
+      }
+    },
+    {
+      "config": "仅保留最近历史 · 4,096 位置",
+      "policy": "仅保留最近历史",
+      "budget": 4096,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 16,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 122.05217636048619,
+        "min": 94.79349230530289,
+        "max": 147.57578446046645
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.384395536035299,
+        "min": 4.18401236506179,
+        "max": 4.552482890896499
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.87851171544753,
+        "min": 5.975648390129209,
+        "max": 15.210664303041995
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.620888330190656,
+        "min": 2.0439121756487024,
+        "max": 3.1923076923076925
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 0
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 4,096 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 4096,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 133.13190508151575,
+        "min": 105.00569051162134,
+        "max": 140.7946201154002
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.383848795550875,
+        "min": 4.174018171150237,
+        "max": 4.554570181062445
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.592509289039299,
+        "min": 6.021824941970408,
+        "max": 13.066671289969236
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.92816091954023,
+        "min": 2.3043478260869565,
+        "max": 3.1203007518796992
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 7.300096,
+        "min": 7.2192,
+        "max": 7.380992
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 7.042645333333334,
+        "min": 6.678016,
+        "max": 7.407274666666667
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 54.13472704402516,
+        "min": 50.40012075471699,
+        "max": 57.86933333333334
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 4096,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 132.78337207062543,
+        "min": 108.12206329542788,
+        "max": 142.3794738170939
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.381720339064486,
+        "min": 4.18137495405972,
+        "max": 4.550695209996775
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.58803711202927,
+        "min": 6.015114708105102,
+        "max": 12.873985789017752
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.8826283190089788,
+        "min": 2.3451327433628317,
+        "max": 3.1203007518796992
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 6.350848,
+        "min": 6.218752,
+        "max": 6.482944
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 6.509141333333334,
+        "min": 6.35648,
+        "max": 6.6618026666666665
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 50.2840407124682,
+        "min": 48.522748091603056,
+        "max": 52.04533333333333
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 1.8479999999999999,
+        "min": 1.648,
+        "max": 2.048
+      }
+    },
+    {
+      "config": "仅保留最近历史 · 8,192 位置",
+      "policy": "仅保留最近历史",
+      "budget": 8192,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 16,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 128.2313857698375,
+        "min": 98.7470969306899,
+        "max": 143.13684752744632
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.389478998025879,
+        "min": 4.184362555155531,
+        "max": 4.562329615931958
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.919846505508758,
+        "min": 5.893747420981526,
+        "max": 14.798487606924027
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.8484593837535015,
+        "min": 2.2021505376344086,
+        "max": 3.1923076923076925
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 710.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 0
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "原始 RIFT 动态刷新 · 8,192 位置",
+      "policy": "原始 RIFT 动态刷新",
+      "budget": 8192,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 129.46222108045606,
+        "min": 110.61121833578287,
+        "max": 139.2771617559346
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.381686924491078,
+        "min": 4.178302092012018,
+        "max": 4.564181796973571
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.746633357834071,
+        "min": 5.914535060059279,
+        "max": 13.197728464147076
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.9588477366255144,
+        "min": 2.5125,
+        "max": 3.1219512195121952
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 6.7072,
+        "min": 6.628352,
+        "max": 6.786048
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 6.454101333333334,
+        "min": 6.229674666666667,
+        "max": 6.678528
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 49.53665911949686,
+        "min": 48.669333333333334,
+        "max": 50.40398490566038
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "config": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "policy": "目标引导的草稿 KV 刷新",
+      "budget": 8192,
+      "requests": 16,
+      "source_run_id": "kda_draft_budget_ablation_20261205",
+      "finishes": {
+        "stop": 10,
+        "length": 6
+      },
+      "no_decode_refresh": 0,
+      "decode_tok_s": {
+        "n": 16,
+        "median": 131.46735056572805,
+        "min": 111.71422752679054,
+        "max": 140.1895097385728
+      },
+      "ttft_seconds": {
+        "n": 16,
+        "median": 4.382912119617686,
+        "min": 4.182203753851354,
+        "max": 4.551747611025348
+      },
+      "end_to_end_seconds": {
+        "n": 16,
+        "median": 9.645034879562445,
+        "min": 5.914077740162611,
+        "max": 13.058556257048622
+      },
+      "commit_per_round": {
+        "n": 16,
+        "median": 2.9653059762098124,
+        "min": 2.5186915887850465,
+        "max": 3.1219512195121952
+      },
+      "initial_refreshes": {
+        "n": 16,
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "decode_refreshes": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens": {
+        "n": 16,
+        "median": 699.0,
+        "min": 198,
+        "max": 1024
+      },
+      "initial_gpu_ms": {
+        "n": 2,
+        "median": 6.472704,
+        "min": 5.846016,
+        "max": 7.099392
+      },
+      "decode_refresh_gpu_ms_per_call": {
+        "n": 2,
+        "median": 6.790741333333333,
+        "min": 6.784682666666666,
+        "max": 6.7968
+      },
+      "decode_refresh_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 52.15096855345912,
+        "min": 51.296603773584906,
+        "max": 53.00533333333333
+      },
+      "target_query_commit_gpu_ms_per_1000": {
+        "n": 2,
+        "median": 2.052664150943396,
+        "min": 1.64,
+        "max": 2.4653283018867924
+      }
+    }
+  ],
+  "paired": [
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0060103076934368,
+        "min": 0.8070666290536034,
+        "max": 1.018455557512229
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9998453310882228,
+        "min": 0.9976064519179644,
+        "max": 1.0024158077319536
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0027628065434424,
+        "min": 0.9142276577140541,
+        "max": 1.0097091340786681
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -0.6484375,
+        "max": 0.03824196865470553
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0060103076934368,
+        "min": 0.8070666290536034,
+        "max": 1.018455557512229
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9998453310882228,
+        "min": 0.9976064519179644,
+        "max": 1.0024158077319536
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0027628065434424,
+        "min": 0.9142276577140541,
+        "max": 1.0097091340786681
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -0.6484375,
+        "max": 0.03824196865470553
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 0,
+      "identical": 0,
+      "decode_speedup": {
+        "n": 0
+      },
+      "ttft_speedup": {
+        "n": 0
+      },
+      "end_to_end_speedup": {
+        "n": 0
+      },
+      "commit_per_round_delta": {
+        "n": 0
+      },
+      "decode_refreshes_delta": {
+        "n": 0
+      },
+      "completion_tokens_delta": {
+        "n": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9593874026364356,
+        "min": 0.7850781452737594,
+        "max": 1.0828206371240425
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9991832875574009,
+        "min": 0.995657234987429,
+        "max": 1.0011420810678637
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9759097707443887,
+        "min": 0.8473920352395631,
+        "max": 1.044235095236944
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.24126714762334123,
+        "min": -0.6589515538348856,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9593874026364356,
+        "min": 0.7850781452737594,
+        "max": 1.0828206371240425
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9991832875574009,
+        "min": 0.995657234987429,
+        "max": 1.0011420810678637
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9759097707443887,
+        "min": 0.8473920352395631,
+        "max": 1.044235095236944
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.24126714762334123,
+        "min": -0.6589515538348856,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9593874026364356,
+        "min": 0.7850781452737594,
+        "max": 1.0828206371240425
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9991832875574009,
+        "min": 0.995657234987429,
+        "max": 1.0011420810678637
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9759097707443887,
+        "min": 0.8473920352395631,
+        "max": 1.044235095236944
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.24126714762334123,
+        "min": -0.6589515538348856,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9228466841800756,
+        "min": 0.7947659356779296,
+        "max": 1.0461443408592523
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9987731845878551,
+        "min": 0.9956485565742814,
+        "max": 1.00160645987829
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9553406526516703,
+        "min": 0.8542104776388542,
+        "max": 1.0239950101548154
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.2798254887960525,
+        "min": -0.5831405429316687,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9228466841800756,
+        "min": 0.7947659356779296,
+        "max": 1.0461443408592523
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9987731845878551,
+        "min": 0.9956485565742814,
+        "max": 1.00160645987829
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9553406526516703,
+        "min": 0.8542104776388542,
+        "max": 1.0239950101548154
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.2798254887960525,
+        "min": -0.5831405429316687,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9228466841800756,
+        "min": 0.7947659356779296,
+        "max": 1.0461443408592523
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9987731845878551,
+        "min": 0.9956485565742814,
+        "max": 1.00160645987829
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9553406526516703,
+        "min": 0.8542104776388542,
+        "max": 1.0239950101548154
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.2798254887960525,
+        "min": -0.5831405429316687,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0213055825668482,
+        "min": 0.8341523554559045,
+        "max": 1.0488447244767394
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.999578528500479,
+        "min": 0.9950193147359755,
+        "max": 1.0022930879180676
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0117673555503774,
+        "min": 0.9132022277153694,
+        "max": 1.0250664920091186
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -0.5985576923076925,
+        "max": 0.07553578932623628
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0213055825668482,
+        "min": 0.8341523554559045,
+        "max": 1.0488447244767394
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.999578528500479,
+        "min": 0.9950193147359755,
+        "max": 1.0022930879180676
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0117673555503774,
+        "min": 0.9132022277153694,
+        "max": 1.0250664920091186
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -0.5985576923076925,
+        "max": 0.07553578932623628
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 0,
+      "identical": 0,
+      "decode_speedup": {
+        "n": 0
+      },
+      "ttft_speedup": {
+        "n": 0
+      },
+      "end_to_end_speedup": {
+        "n": 0
+      },
+      "commit_per_round_delta": {
+        "n": 0
+      },
+      "decode_refreshes_delta": {
+        "n": 0
+      },
+      "completion_tokens_delta": {
+        "n": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9430195377539188,
+        "min": 0.7979686485432291,
+        "max": 1.074359576858733
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9994665974824444,
+        "min": 0.9963330572362767,
+        "max": 1.0013776773514542
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9668907253443778,
+        "min": 0.856668009212124,
+        "max": 1.0392579081631048
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.2984241681797648,
+        "min": -0.6448429839809315,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9430195377539188,
+        "min": 0.7979686485432291,
+        "max": 1.074359576858733
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9994665974824444,
+        "min": 0.9963330572362767,
+        "max": 1.0013776773514542
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9668907253443778,
+        "min": 0.856668009212124,
+        "max": 1.0392579081631048
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.2984241681797648,
+        "min": -0.6448429839809315,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9430195377539188,
+        "min": 0.7979686485432291,
+        "max": 1.074359576858733
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9994665974824444,
+        "min": 0.9963330572362767,
+        "max": 1.0013776773514542
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9668907253443778,
+        "min": 0.856668009212124,
+        "max": 1.0392579081631048
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.2984241681797648,
+        "min": -0.6448429839809315,
+        "max": 0.08776243286601115
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9282026302000501,
+        "min": 0.7998078693120294,
+        "max": 1.0595539508803717
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000069703793855,
+        "min": 0.9959513080878347,
+        "max": 1.002550368917599
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9558063044724918,
+        "min": 0.8578500076744333,
+        "max": 1.0319448051821607
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.3047796549541715,
+        "min": -0.6102095437709663,
+        "max": 0.06374113475177312
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9282026302000501,
+        "min": 0.7998078693120294,
+        "max": 1.0595539508803717
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000069703793855,
+        "min": 0.9959513080878347,
+        "max": 1.002550368917599
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9558063044724918,
+        "min": 0.8578500076744333,
+        "max": 1.0319448051821607
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.3047796549541715,
+        "min": -0.6102095437709663,
+        "max": 0.06374113475177312
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9282026302000501,
+        "min": 0.7998078693120294,
+        "max": 1.0595539508803717
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000069703793855,
+        "min": 0.9959513080878347,
+        "max": 1.002550368917599
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9558063044724918,
+        "min": 0.8578500076744333,
+        "max": 1.0319448051821607
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.3047796549541715,
+        "min": -0.6102095437709663,
+        "max": 0.06374113475177312
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9529483180032187,
+        "min": 0.8535500499317493,
+        "max": 1.1247552641188654
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0004157845992232,
+        "min": 0.9974458751249818,
+        "max": 1.0028510176352547
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9719227818955718,
+        "min": 0.8234344871010131,
+        "max": 1.0792354383157485
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.24157448334886822,
+        "min": -0.5985576923076925,
+        "max": 0.17032852061100678
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -44,
+        "max": 170
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 0.930836919387522,
+        "min": 0.8600209543691854,
+        "max": 1.0799154616110076
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0004723394913668,
+        "min": 0.9989554436938749,
+        "max": 1.0024252445299193
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 0.9754080057122427,
+        "min": 0.9271883754306995,
+        "max": 1.0429781342376083
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.3078582690233178,
+        "min": -0.5985576923076925,
+        "max": 0.07553578932623628
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 0,
+      "identical": 0,
+      "decode_speedup": {
+        "n": 0
+      },
+      "ttft_speedup": {
+        "n": 0
+      },
+      "end_to_end_speedup": {
+        "n": 0
+      },
+      "commit_per_round_delta": {
+        "n": 0
+      },
+      "decode_refreshes_delta": {
+        "n": 0
+      },
+      "completion_tokens_delta": {
+        "n": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9478394151599185,
+        "min": 0.808232374316799,
+        "max": 1.113426964183589
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9991323923438858,
+        "min": 0.9957754517327991,
+        "max": 1.0014691231848916
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.970248230183577,
+        "min": 0.8637295212834771,
+        "max": 1.0604573909656674
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.361879777991605,
+        "min": -0.7095230227215796,
+        "max": 0.10072673145959188
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9478394151599185,
+        "min": 0.808232374316799,
+        "max": 1.113426964183589
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9991323923438858,
+        "min": 0.9957754517327991,
+        "max": 1.0014691231848916
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.970248230183577,
+        "min": 0.8637295212834771,
+        "max": 1.0604573909656674
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.361879777991605,
+        "min": -0.7095230227215796,
+        "max": 0.10072673145959188
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9478394151599185,
+        "min": 0.808232374316799,
+        "max": 1.113426964183589
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9991323923438858,
+        "min": 0.9957754517327991,
+        "max": 1.0014691231848916
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.970248230183577,
+        "min": 0.8637295212834771,
+        "max": 1.0604573909656674
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.361879777991605,
+        "min": -0.7095230227215796,
+        "max": 0.10072673145959188
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9339789765642954,
+        "min": 0.8173134202653314,
+        "max": 1.092726012987965
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9990701640219859,
+        "min": 0.9958613286385418,
+        "max": 1.0018753278544426
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9630009408585352,
+        "min": 0.8701487456108868,
+        "max": 1.048242954092784
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.36945396328746893,
+        "min": -0.6378439545494659,
+        "max": 0.07553578932623628
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9339789765642954,
+        "min": 0.8173134202653314,
+        "max": 1.092726012987965
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9990701640219859,
+        "min": 0.9958613286385418,
+        "max": 1.0018753278544426
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9630009408585352,
+        "min": 0.8701487456108868,
+        "max": 1.048242954092784
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.36945396328746893,
+        "min": -0.6378439545494659,
+        "max": 0.07553578932623628
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "仅保留最近历史 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9339789765642954,
+        "min": 0.8173134202653314,
+        "max": 1.092726012987965
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9990701640219859,
+        "min": 0.9958613286385418,
+        "max": 1.0018753278544426
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9630009408585352,
+        "min": 0.8701487456108868,
+        "max": 1.048242954092784
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.36945396328746893,
+        "min": -0.6378439545494659,
+        "max": 0.07553578932623628
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": -5.0,
+        "min": -8,
+        "max": -1
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0397159106195661,
+        "min": 0.8906545967042396,
+        "max": 1.238860556381265
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007261563472465,
+        "min": 0.9987105353520888,
+        "max": 1.0026648956512294
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.014947589848358,
+        "min": 0.9546569885765114,
+        "max": 1.1573985679277552
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.14665995045741886,
+        "min": -0.29892508865248235,
+        "max": 0.5460179484083869
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0397159106195661,
+        "min": 0.8906545967042396,
+        "max": 1.238860556381265
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007261563472465,
+        "min": 0.9987105353520888,
+        "max": 1.0026648956512294
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.014947589848358,
+        "min": 0.9546569885765114,
+        "max": 1.1573985679277552
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.14665995045741886,
+        "min": -0.29892508865248235,
+        "max": 0.5460179484083869
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0397159106195661,
+        "min": 0.8906545967042396,
+        "max": 1.238860556381265
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007261563472465,
+        "min": 0.9987105353520888,
+        "max": 1.0026648956512294
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.014947589848358,
+        "min": 0.9546569885765114,
+        "max": 1.1573985679277552
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.14665995045741886,
+        "min": -0.29892508865248235,
+        "max": 0.5460179484083869
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0116997828637393,
+        "min": 0.9676001104984998,
+        "max": 1.0586069118259618
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9995376619901357,
+        "min": 0.9974190584531502,
+        "max": 1.0014833745867182
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.004622869358928,
+        "min": 0.9777636182669824,
+        "max": 1.0263053093044994
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.02890199366347712,
+        "min": -0.1558075469280542,
+        "max": 0.051784816490699104
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0116997828637393,
+        "min": 0.9676001104984998,
+        "max": 1.0586069118259618
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9995376619901357,
+        "min": 0.9974190584531502,
+        "max": 1.0014833745867182
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.004622869358928,
+        "min": 0.9777636182669824,
+        "max": 1.0263053093044994
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.02890199366347712,
+        "min": -0.1558075469280542,
+        "max": 0.051784816490699104
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0116997828637393,
+        "min": 0.9676001104984998,
+        "max": 1.0586069118259618
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.9995376619901357,
+        "min": 0.9974190584531502,
+        "max": 1.0014833745867182
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.004622869358928,
+        "min": 0.9777636182669824,
+        "max": 1.0263053093044994
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.02890199366347712,
+        "min": -0.1558075469280542,
+        "max": 0.051784816490699104
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9786125169083082,
+        "min": 0.9250189245116021,
+        "max": 1.0142275381615442
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.999520177743275,
+        "min": 0.9967425041130319,
+        "max": 1.001238083616839
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9884241088829989,
+        "min": 0.9522511225799871,
+        "max": 1.0075362938126322
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.04243136663114799,
+        "min": -0.2086491596981106,
+        "max": 0.04843093649617014
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9786125169083082,
+        "min": 0.9250189245116021,
+        "max": 1.0142275381615442
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.999520177743275,
+        "min": 0.9967425041130319,
+        "max": 1.001238083616839
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9884241088829989,
+        "min": 0.9522511225799871,
+        "max": 1.0075362938126322
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.04243136663114799,
+        "min": -0.2086491596981106,
+        "max": 0.04843093649617014
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9786125169083082,
+        "min": 0.9250189245116021,
+        "max": 1.0142275381615442
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 0.999520177743275,
+        "min": 0.9967425041130319,
+        "max": 1.001238083616839
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9884241088829989,
+        "min": 0.9522511225799871,
+        "max": 1.0075362938126322
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.04243136663114799,
+        "min": -0.2086491596981106,
+        "max": 0.04843093649617014
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.037806144797023,
+        "min": 0.8975398174059142,
+        "max": 1.2587934741944264
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0004957495780842,
+        "min": 0.9967800093966935,
+        "max": 1.002616176855585
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0168392194141418,
+        "min": 0.9630013055086434,
+        "max": 1.1694886506651487
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.09461685621402127,
+        "min": -0.26767676767676774,
+        "max": 0.5419464102098837
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.037806144797023,
+        "min": 0.8975398174059142,
+        "max": 1.2587934741944264
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0004957495780842,
+        "min": 0.9967800093966935,
+        "max": 1.002616176855585
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0168392194141418,
+        "min": 0.9630013055086434,
+        "max": 1.1694886506651487
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.09461685621402127,
+        "min": -0.26767676767676774,
+        "max": 0.5419464102098837
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.037806144797023,
+        "min": 0.8975398174059142,
+        "max": 1.2587934741944264
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0004957495780842,
+        "min": 0.9967800093966935,
+        "max": 1.002616176855585
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0168392194141418,
+        "min": 0.9630013055086434,
+        "max": 1.1694886506651487
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.09461685621402127,
+        "min": -0.26767676767676774,
+        "max": 0.5419464102098837
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9953716444984091,
+        "min": 0.9447999030996692,
+        "max": 1.0649718598921694
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000062935542761,
+        "min": 0.9980960765748896,
+        "max": 1.0018816185328607
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9992838055703965,
+        "min": 0.9644543498501078,
+        "max": 1.0219444952868744
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.062447095999025315,
+        "min": -0.22887090558766854,
+        "max": 0.10474308300395263
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9953716444984091,
+        "min": 0.9447999030996692,
+        "max": 1.0649718598921694
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000062935542761,
+        "min": 0.9980960765748896,
+        "max": 1.0018816185328607
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9992838055703965,
+        "min": 0.9644543498501078,
+        "max": 1.0219444952868744
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.062447095999025315,
+        "min": -0.22887090558766854,
+        "max": 0.10474308300395263
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9953716444984091,
+        "min": 0.9447999030996692,
+        "max": 1.0649718598921694
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000062935542761,
+        "min": 0.9980960765748896,
+        "max": 1.0018816185328607
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9992838055703965,
+        "min": 0.9644543498501078,
+        "max": 1.0219444952868744
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.062447095999025315,
+        "min": -0.22887090558766854,
+        "max": 0.10474308300395263
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9858922316813332,
+        "min": 0.9322411827246403,
+        "max": 1.0342764660147927
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0003164105585358,
+        "min": 0.9977136519182666,
+        "max": 1.002669240231083
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9927523114019655,
+        "min": 0.9582211052207296,
+        "max": 1.016158390585314
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.06261785184363933,
+        "min": -0.2449316243545967,
+        "max": 0.06395816572807744
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9858922316813332,
+        "min": 0.9322411827246403,
+        "max": 1.0342764660147927
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0003164105585358,
+        "min": 0.9977136519182666,
+        "max": 1.002669240231083
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9927523114019655,
+        "min": 0.9582211052207296,
+        "max": 1.016158390585314
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.06261785184363933,
+        "min": -0.2449316243545967,
+        "max": 0.06395816572807744
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9858922316813332,
+        "min": 0.9322411827246403,
+        "max": 1.0342764660147927
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0003164105585358,
+        "min": 0.9977136519182666,
+        "max": 1.002669240231083
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9927523114019655,
+        "min": 0.9582211052207296,
+        "max": 1.016158390585314
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.06261785184363933,
+        "min": -0.2449316243545967,
+        "max": 0.06395816572807744
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9860651266978386,
+        "min": 0.9134067804884631,
+        "max": 1.2083943044297167
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0014226259164236,
+        "min": 0.9981442428459371,
+        "max": 1.0031928937377261
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.993093463343836,
+        "min": 0.8872508221675207,
+        "max": 1.137797992152475
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.12210660988243704,
+        "min": -0.32224231464737807,
+        "max": 0.3837080482241775
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -44,
+        "max": 170
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 0.9829036226273845,
+        "min": 0.9134067804884631,
+        "max": 1.2083943044297167
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0012701687928691,
+        "min": 1.0001132397463983,
+        "max": 1.0023568896123873
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 0.9894834850333669,
+        "min": 0.9547012950524548,
+        "max": 1.137797992152475
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.13768067226890768,
+        "min": -0.32224231464737807,
+        "max": 0.3837080482241775
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 5,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9860651266978386,
+        "min": 0.9134067804884631,
+        "max": 1.2083943044297167
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0014226259164236,
+        "min": 0.9981442428459371,
+        "max": 1.0031928937377261
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.993093463343836,
+        "min": 0.8872508221675207,
+        "max": 1.137797992152475
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.12210660988243704,
+        "min": -0.32224231464737807,
+        "max": 0.3837080482241775
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -44,
+        "max": 170
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0186782688363252,
+        "min": 0.9349218422911729,
+        "max": 1.0704618021277088
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000111162462816,
+        "min": 0.9975374843839998,
+        "max": 1.0018105281937704
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0080174882793251,
+        "min": 0.9703302063305926,
+        "max": 1.0366886061428373
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.10393634628855652,
+        "min": -0.32224231464737807,
+        "max": 0.036494538232373586
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0186782688363252,
+        "min": 0.9349218422911729,
+        "max": 1.0704618021277088
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000111162462816,
+        "min": 0.9975374843839998,
+        "max": 1.0018105281937704
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0080174882793251,
+        "min": 0.9703302063305926,
+        "max": 1.0366886061428373
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.10393634628855652,
+        "min": -0.32224231464737807,
+        "max": 0.036494538232373586
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0186782688363252,
+        "min": 0.9349218422911729,
+        "max": 1.0704618021277088
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000111162462816,
+        "min": 0.9975374843839998,
+        "max": 1.0018105281937704
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0080174882793251,
+        "min": 0.9703302063305926,
+        "max": 1.0366886061428373
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.10393634628855652,
+        "min": -0.32224231464737807,
+        "max": 0.036494538232373586
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9991074189652231,
+        "min": 0.9332819969141413,
+        "max": 1.0687383569726399
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000206813360717,
+        "min": 0.9976235132496162,
+        "max": 1.0017885304335383
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9996310342911543,
+        "min": 0.9666826152343988,
+        "max": 1.0351743033699858
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.11414270166976803,
+        "min": -0.32224231464737807,
+        "max": 0.060255779636006146
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9991074189652231,
+        "min": 0.9332819969141413,
+        "max": 1.0687383569726399
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000206813360717,
+        "min": 0.9976235132496162,
+        "max": 1.0017885304335383
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9996310342911543,
+        "min": 0.9666826152343988,
+        "max": 1.0351743033699858
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.11414270166976803,
+        "min": -0.32224231464737807,
+        "max": 0.060255779636006146
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9991074189652231,
+        "min": 0.9332819969141413,
+        "max": 1.0687383569726399
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000206813360717,
+        "min": 0.9976235132496162,
+        "max": 1.0017885304335383
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9996310342911543,
+        "min": 0.9666826152343988,
+        "max": 1.0351743033699858
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.11414270166976803,
+        "min": -0.32224231464737807,
+        "max": 0.060255779636006146
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0752635414895517,
+        "min": 0.8755343470061072,
+        "max": 1.2361521998597176
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0011629764872558,
+        "min": 0.9990545505286973,
+        "max": 1.0025324251020327
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0364563255948882,
+        "min": 0.9180226486389116,
+        "max": 1.3084988723542408
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.2470442223927185,
+        "min": -0.32836820083681983,
+        "max": 0.6520795847494649
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.0609052524305236,
+        "min": 0.9076185312524325,
+        "max": 1.233313084719573
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0006766963728533,
+        "min": 0.9990545505286973,
+        "max": 1.001761371975633
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0379859189755265,
+        "min": 0.9622971362975521,
+        "max": 1.1545728748555935
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": 0.22634836427939886,
+        "min": -0.2779017857142856,
+        "max": 0.4948128278963355
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 5,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0752635414895517,
+        "min": 0.8755343470061072,
+        "max": 1.2361521998597176
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0011629764872558,
+        "min": 0.9990545505286973,
+        "max": 1.0025324251020327
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0364563255948882,
+        "min": 0.9180226486389116,
+        "max": 1.3084988723542408
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.2470442223927185,
+        "min": -0.32836820083681983,
+        "max": 0.6520795847494649
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0202995503886716,
+        "min": 0.9111190283377629,
+        "max": 1.190579793066634
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0003487538139795,
+        "min": 0.9972284506477174,
+        "max": 1.001189487033719
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0079197091471954,
+        "min": 0.9371685693302918,
+        "max": 1.244543731220406
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.03317393747590769,
+        "min": -0.2788477366255142,
+        "max": 0.4855036389066685
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.01768276257114,
+        "min": 0.9632673111651191,
+        "max": 1.0504878232314854
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 0.9996297171355284,
+        "min": 0.9972284506477174,
+        "max": 1.001136121257522
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0079068178248338,
+        "min": 0.9753764890973866,
+        "max": 1.030464313629069
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.03421545041432772,
+        "min": -0.1600833767587284,
+        "max": 0.10252862682274122
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0202995503886716,
+        "min": 0.9111190283377629,
+        "max": 1.190579793066634
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0003487538139795,
+        "min": 0.9972284506477174,
+        "max": 1.001189487033719
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0079197091471954,
+        "min": 0.9371685693302918,
+        "max": 1.244543731220406
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.03317393747590769,
+        "min": -0.2788477366255142,
+        "max": 0.4855036389066685
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9833713431812623,
+        "min": 0.8993375268977724,
+        "max": 1.1583840206358114
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000028715480014,
+        "min": 0.9970060223737197,
+        "max": 1.0017229830918148
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9932827765317251,
+        "min": 0.9310112978953322,
+        "max": 1.221783583377644
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.06000462934969453,
+        "min": -0.2788477366255142,
+        "max": 0.4508701986967032
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 0.9833472044437549,
+        "min": 0.9622163925899541,
+        "max": 1.024513272057909
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 0.9995474463211423,
+        "min": 0.9970060223737197,
+        "max": 1.000924077286459
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 0.9906927849872361,
+        "min": 0.9753857860938944,
+        "max": 1.0150766572008896
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.06164688936140994,
+        "min": -0.11379945386422818,
+        "max": 0.06602921940345263
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 2,048 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.9833713431812623,
+        "min": 0.8993375268977724,
+        "max": 1.1583840206358114
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000028715480014,
+        "min": 0.9970060223737197,
+        "max": 1.0017229830918148
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9932827765317251,
+        "min": 0.9310112978953322,
+        "max": 1.221783583377644
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.06000462934969453,
+        "min": -0.2788477366255142,
+        "max": 0.4508701986967032
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0194946134639618,
+        "min": 0.9016589621236526,
+        "max": 1.2740504554200132
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0011910511204989,
+        "min": 0.9982957919491037,
+        "max": 1.0025842989654672
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.004319267610036,
+        "min": 0.9319854840016641,
+        "max": 1.3223992893325376
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.008313955703802334,
+        "min": -0.2910743801652891,
+        "max": 0.6817377053977731
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.0418196704667937,
+        "min": 0.9380788505497244,
+        "max": 1.2531567452744146
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0011254774634348,
+        "min": 0.9982957919491037,
+        "max": 1.0025842989654672
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0110094237647524,
+        "min": 0.9753088314595484,
+        "max": 1.1666334406538965
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": 0.05564784053156124,
+        "min": -0.2280219780219781,
+        "max": 0.49074128969783226
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 5,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0194946134639618,
+        "min": 0.9016589621236526,
+        "max": 1.2740504554200132
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0011910511204989,
+        "min": 0.9982957919491037,
+        "max": 1.0025842989654672
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.004319267610036,
+        "min": 0.9319854840016641,
+        "max": 1.3223992893325376
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.008313955703802334,
+        "min": -0.2910743801652891,
+        "max": 0.6817377053977731
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0027757977196612,
+        "min": 0.9235932816474164,
+        "max": 1.188157168268311
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000416018314854,
+        "min": 0.9975028266546664,
+        "max": 1.0024344519736998
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0010247418725011,
+        "min": 0.9448882507548907,
+        "max": 1.238866589779703
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.08138043162006525,
+        "min": -0.2788477366255142,
+        "max": 0.44383442895326164
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 0.9978545424067651,
+        "min": 0.9624489551767527,
+        "max": 1.0430436351135608
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 0.9998728059313018,
+        "min": 0.9975028266546664,
+        "max": 1.0012504988711974
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0001480508187397,
+        "min": 0.9760908185032217,
+        "max": 1.0263772640991426
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.08705706318438411,
+        "min": -0.20684940021132414,
+        "max": 0.028642288399500337
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0027757977196612,
+        "min": 0.9235932816474164,
+        "max": 1.188157168268311
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.000416018314854,
+        "min": 0.9975028266546664,
+        "max": 1.0024344519736998
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0010247418725011,
+        "min": 0.9448882507548907,
+        "max": 1.238866589779703
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.08138043162006525,
+        "min": -0.2788477366255142,
+        "max": 0.44383442895326164
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.989962581847245,
+        "min": 0.9069049680679209,
+        "max": 1.1489776355513979
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007571551878134,
+        "min": 0.9983097949564931,
+        "max": 1.0019111026883745
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9963524145104247,
+        "min": 0.9352826385105957,
+        "max": 1.2322391236453725
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.09522603190472712,
+        "min": -0.3034024896265559,
+        "max": 0.3861901599560551
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 0.9875061888104981,
+        "min": 0.9651418171325568,
+        "max": 1.0340278416732906
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0005748331155957,
+        "min": 0.9983097949564931,
+        "max": 1.0019111026883745
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 0.9958705937954785,
+        "min": 0.9783917336529901,
+        "max": 1.0193005719838666
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.10182772518511563,
+        "min": -0.18303542411439722,
+        "max": 0.03807399144822465
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 4,096 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 0.989962581847245,
+        "min": 0.9069049680679209,
+        "max": 1.1489776355513979
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007571551878134,
+        "min": 0.9983097949564931,
+        "max": 1.0019111026883745
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 0.9963524145104247,
+        "min": 0.9352826385105957,
+        "max": 1.2322391236453725
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.09522603190472712,
+        "min": -0.3034024896265559,
+        "max": 0.3861901599560551
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 10,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.004738182292182,
+        "min": 0.925793842539468,
+        "max": 1.2249752812806667
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0018825689148394,
+        "min": 0.9992197414955594,
+        "max": 1.0041422585354227
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0048489575853545,
+        "min": 0.9482706622625054,
+        "max": 1.1387291652430702
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.07470330270857661,
+        "min": -0.32224231464737807,
+        "max": 0.4991077254467271
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -44,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 10,
+      "identical": 10,
+      "decode_speedup": {
+        "n": 10,
+        "median": 1.0157594103795105,
+        "min": 0.925793842539468,
+        "max": 1.2029832570560277
+      },
+      "ttft_speedup": {
+        "n": 10,
+        "median": 1.0018825689148394,
+        "min": 0.9992197414955594,
+        "max": 1.0027927794369405
+      },
+      "end_to_end_speedup": {
+        "n": 10,
+        "median": 1.0101263722185834,
+        "min": 0.9778954847925407,
+        "max": 1.1350201522682413
+      },
+      "commit_per_round_delta": {
+        "n": 10,
+        "median": -0.07241675509246681,
+        "min": -0.32224231464737807,
+        "max": 0.3629168227800674
+      },
+      "decode_refreshes_delta": {
+        "n": 10,
+        "median": 4.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 10,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 10,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.004738182292182,
+        "min": 0.925793842539468,
+        "max": 1.2249752812806667
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0018825689148394,
+        "min": 0.9992197414955594,
+        "max": 1.0041422585354227
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0048489575853545,
+        "min": 0.9482706622625054,
+        "max": 1.1387291652430702
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.07470330270857661,
+        "min": -0.32224231464737807,
+        "max": 0.4991077254467271
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -44,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.02067730860586,
+        "min": 0.9476006784030611,
+        "max": 1.2048270275596502
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0005528646282098,
+        "min": 0.9976704055532678,
+        "max": 1.0038296398757067
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0098490930591133,
+        "min": 0.9623397643966041,
+        "max": 1.2571349814774189
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.13057264336876906,
+        "min": -0.32224231464737807,
+        "max": 0.3861901599560551
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.020328642805081,
+        "min": 0.9476006784030611,
+        "max": 1.0799255948371294
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0000168363361837,
+        "min": 0.9976704055532678,
+        "max": 1.0017683526918473
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0088350704354359,
+        "min": 0.9840507169952749,
+        "max": 1.0479355120017968
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.13272921108741986,
+        "min": -0.32224231464737807,
+        "max": 0.03807399144822465
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.02067730860586,
+        "min": 0.9476006784030611,
+        "max": 1.2048270275596502
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0005528646282098,
+        "min": 0.9976704055532678,
+        "max": 1.0038296398757067
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0098490930591133,
+        "min": 0.9623397643966041,
+        "max": 1.2571349814774189
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.13057264336876906,
+        "min": -0.32224231464737807,
+        "max": 0.3861901599560551
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0035234063572744,
+        "min": 0.939382331591349,
+        "max": 1.163494580380251
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000734751793614,
+        "min": 0.9985650084011259,
+        "max": 1.0019918823470795
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0019310834043333,
+        "min": 0.9530574109457937,
+        "max": 1.255298670190674
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.1534640009054531,
+        "min": -0.32224231464737807,
+        "max": 0.33368426329773904
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.0028190256698861,
+        "min": 0.9459385944496653,
+        "max": 1.0598555995914831
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 0.9998177903551395,
+        "min": 0.9985650084011259,
+        "max": 1.0017566788581982
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0015702215639808,
+        "min": 0.9839746288551857,
+        "max": 1.0362389693265166
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": -0.15548134719969475,
+        "min": -0.32224231464737807,
+        "max": 0.01915307496633245
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "目标引导的草稿 KV 刷新 · 8,192 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0035234063572744,
+        "min": 0.939382331591349,
+        "max": 1.163494580380251
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000734751793614,
+        "min": 0.9985650084011259,
+        "max": 1.0019918823470795
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0019310834043333,
+        "min": 0.9530574109457937,
+        "max": 1.255298670190674
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": -0.1534640009054531,
+        "min": -0.32224231464737807,
+        "max": 0.33368426329773904
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 1,024 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0507658522132168,
+        "min": 0.9195884920161832,
+        "max": 1.2324889137769774
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007212536570673,
+        "min": 0.9986041057814047,
+        "max": 1.0020561456404968
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0297771066311114,
+        "min": 0.9556321546308073,
+        "max": 1.153850375747941
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.20417997582243208,
+        "min": -0.1820683368222027,
+        "max": 0.5500732975882086
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 1,024 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0507658522132168,
+        "min": 0.9195884920161832,
+        "max": 1.2324889137769774
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007212536570673,
+        "min": 0.9986041057814047,
+        "max": 1.0020561456404968
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0297771066311114,
+        "min": 0.9556321546308073,
+        "max": 1.153850375747941
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.20417997582243208,
+        "min": -0.1820683368222027,
+        "max": 0.5500732975882086
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 1,024 位置",
+      "candidate": "原始 RIFT 动态刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 16,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0507658522132168,
+        "min": 0.9195884920161832,
+        "max": 1.2324889137769774
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0007212536570673,
+        "min": 0.9986041057814047,
+        "max": 1.0020561456404968
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0297771066311114,
+        "min": 0.9556321546308073,
+        "max": 1.153850375747941
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.20417997582243208,
+        "min": -0.1820683368222027,
+        "max": 0.5500732975882086
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 1,024 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0838261258626822,
+        "min": 0.8596686822002975,
+        "max": 1.226969973580432
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0011867329487674,
+        "min": 0.9982805128808175,
+        "max": 1.00385217433489
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0445298746341733,
+        "min": 0.9091951510140414,
+        "max": 1.3066249424592515
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.27483470726331216,
+        "min": -0.36661016949152536,
+        "max": 0.646061577744129
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 1,024 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.0845281472319912,
+        "min": 0.9510262646685729,
+        "max": 1.226969973580432
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 1.0010088562505748,
+        "min": 0.9982805128808175,
+        "max": 1.0032928780020693
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.0446166778100734,
+        "min": 0.9735609814632289,
+        "max": 1.1510333452941193
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": 0.2709373590955395,
+        "min": -0.11285315660969619,
+        "max": 0.49886817707615716
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 5,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "仅保留最近历史 · 1,024 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0838261258626822,
+        "min": 0.8596686822002975,
+        "max": 1.226969973580432
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0011867329487674,
+        "min": 0.9982805128808175,
+        "max": 1.00385217433489
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.0445298746341733,
+        "min": 0.9091951510140414,
+        "max": 1.3066249424592515
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.27483470726331216,
+        "min": -0.36661016949152536,
+        "max": 0.646061577744129
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 5.0,
+        "min": 1,
+        "max": 8
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 1,024 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "all",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0175297022449747,
+        "min": 0.9168688581685202,
+        "max": 1.1750480129880978
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000205336065489,
+        "min": 0.998162161872299,
+        "max": 1.0031130996778346
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.009221764856504,
+        "min": 0.951407031050869,
+        "max": 1.2126447363541373
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.014407972793847534,
+        "min": -0.22222222222222232,
+        "max": 0.4717582112077525
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 1,024 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "identical_output",
+      "matched": 11,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 11,
+        "median": 1.0163792035085764,
+        "min": 0.9955221177774065,
+        "max": 1.0489383833739356
+      },
+      "ttft_speedup": {
+        "n": 11,
+        "median": 0.9998989589267414,
+        "min": 0.998162161872299,
+        "max": 1.0017335087713441
+      },
+      "end_to_end_speedup": {
+        "n": 11,
+        "median": 1.008003029163839,
+        "min": 0.9975585825397894,
+        "max": 1.0297046598781636
+      },
+      "commit_per_round_delta": {
+        "n": 11,
+        "median": 0.007792642649498305,
+        "min": -0.051205120512051394,
+        "max": 0.12159209651372649
+      },
+      "decode_refreshes_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 11,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "baseline": "原始 RIFT 动态刷新 · 1,024 位置",
+      "candidate": "目标引导的草稿 KV 刷新 · 1,024 位置",
+      "subset": "generated_refresh",
+      "matched": 16,
+      "identical": 11,
+      "decode_speedup": {
+        "n": 16,
+        "median": 1.0175297022449747,
+        "min": 0.9168688581685202,
+        "max": 1.1750480129880978
+      },
+      "ttft_speedup": {
+        "n": 16,
+        "median": 1.0000205336065489,
+        "min": 0.998162161872299,
+        "max": 1.0031130996778346
+      },
+      "end_to_end_speedup": {
+        "n": 16,
+        "median": 1.009221764856504,
+        "min": 0.951407031050869,
+        "max": 1.2126447363541373
+      },
+      "commit_per_round_delta": {
+        "n": 16,
+        "median": 0.014407972793847534,
+        "min": -0.22222222222222232,
+        "max": 0.4717582112077525
+      },
+      "decode_refreshes_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -2,
+        "max": 0
+      },
+      "completion_tokens_delta": {
+        "n": 16,
+        "median": 0.0,
+        "min": -170,
+        "max": 18
+      }
+    }
+  ]
+}
