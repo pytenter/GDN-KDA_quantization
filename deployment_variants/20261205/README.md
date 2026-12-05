@@ -10,6 +10,7 @@
 | KDA LeapQuant NEXTN/RIFT B/C/D | [kda_nextn_rift](kda_nextn_rift/) | Stage 0 基础、真实 MTP 权重、256K 协议 |
 | GDN 原生 W16、B/C/D | [stage0_w16](stage0_w16/) · [gdn_nextn_rift](gdn_nextn_rift/) | 仓库的状态、图模式和站点部署基础 |
 | GDN 混合精度 K 行保护 LS 补跑 | [gdn_row_ls](gdn_row_ls/) | 原混合精度 runner 与对应的校准名单 |
+| KDA W16 直接读出三路配对 | [kda_w16_readout](kda_w16_readout/) | [固定轨迹与源码哈希](../../results/kda_w16_readout/protocol.json) |
 | 双 4090 定长计时 | [dual_4090_long_decode](dual_4090_long_decode/) | 普通和投机同一 SGLang 入口、冻结协议、两个 checkpoint |
 | GDN LeapQuant A/B/D | [gdn_leapquant_abd](gdn_leapquant_abd/) | 双卡计时代码的共享后端 |
 | RULER 128K | [ling_ruler_128k](ling_ruler_128k/) | KDA B/C/D 运行资产、NVIDIA 固定生成器与评分器 |

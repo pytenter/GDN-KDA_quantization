@@ -1,0 +1,111 @@
+--- engine_profile.py
++++ engine_profile.py
+@@ -16,6 +16,7 @@
+ WARM = 32
+ CHUNK = 4096
+ MODE = os.environ["KDA_PROFILE_MODE"]
++DECODE_ARM = os.environ["KDA_DECODE_ARM"]
+ 
+ 
+ def token_hash(ids):
+@@ -31,7 +32,7 @@
+ 
+ 
+ def cases():
+-    for generated in ((4096,) if MODE == "capture" else (4096, 40960)):
++    for generated in ((4096,) if MODE in ("capture", "audit") else (4096, 40960)):
+         prefix = TRACE["prompt"] + TRACE["generated"][:generated]
+         warm = 0 if MODE == "capture" else WARM
+         fixed = TRACE["generated"][generated:generated + warm + STEPS + 1]
+@@ -51,6 +52,7 @@
+     index = -1
+     active = None
+     inputs = {"rows": []}
++    audit_logits = None
+     native_packed = KDAKernelDispatcher.packed_decode
+     native_extend = KDAKernelDispatcher.extend
+ 
+@@ -94,6 +96,10 @@
+         import spec_adapter
+         import target
+ 
++        if DECODE_ARM == "lq_readout_w16":
++            from leap_readout import ReadoutCheckpoint
++            target.Checkpoint = ReadoutCheckpoint
++
+         class ChunkedLeap(target.LeapLayer):
+             # The archived ordinary-decode codec is unchanged. Only carry its
+             # native FP32 prefill accumulator across long prompt chunks.
+@@ -137,7 +143,7 @@
+     fixed_gpu = None
+ 
+     def forward_pair(runner, batch, *args, **kw):
+-        nonlocal active, fixed_gpu, index, span
++        nonlocal active, fixed_gpu, index, span, audit_logits
+         is_decode = batch.forward_mode.is_decode()
+         is_extend = batch.forward_mode.is_extend()
+         if is_extend:
+@@ -164,11 +170,21 @@
+                 active["kv_cache_dtype"] = str(runner.kv_cache_dtype)
+                 assert active["kv_cache_dtype"] == "torch.bfloat16"
+                 if benchmark.ARM == "leap":
+-                    assert all(int(l.codec.window.clock.item()) == step and l.profile_prefill is None
+-                               for l in spec_adapter.MANAGER.layers.values())
++                    expected_codec = ("ReadoutCheckpoint" if DECODE_ARM == "lq_readout_w16" else "Checkpoint")
++                    layers = spec_adapter.MANAGER.layers
++                    assert len(layers) == 18 and all(
++                        int(layer.codec.window.clock.item()) == step and layer.profile_prefill is None
++                        and type(layer.codec).__name__ == expected_codec for layer in layers.values())
++                    active["bound_codec_class"] = expected_codec
+                 torch.cuda.synchronize()
+                 active["start"] = time.perf_counter()
+         result = forward(runner, batch, *args, **kw)
++        if is_decode and MODE == "audit" and active["warm"] <= step < active["warm"] + STEPS:
++            logits = result.logits_output.next_token_logits
++            assert logits.ndim == 2 and logits.shape[0] == 1
++            if audit_logits is None:
++                audit_logits = torch.empty((STEPS, logits.shape[1]), dtype=logits.dtype, device="cpu")
++            audit_logits[step - active["warm"]].copy_(logits[0], non_blocking=False)
+         if is_decode:
+             active["decoded"] += 1
+             if MODE != "capture" and active["warm"] <= step < active["warm"] + STEPS:
+@@ -189,6 +205,11 @@
+                 active["first_measured_position"] = active["prefix_tokens"] + active["warm"]
+                 active["last_measured_position"] = active["prefix_tokens"] + step - 1
+                 active["forced_sha256"] = token_hash(all_cases[index][2][active["warm"]:step])
++                if MODE == "audit":
++                    assert audit_logits is not None and active["graph_replays"] == STEPS
++                    torch.save(dict(logits=audit_logits, forced_sha256=active["forced_sha256"],
++                                    prefill_sha256=active["prefill_sha256"],
++                                    offset=active["first_measured_position"]), OUT / "logits.pt")
+                 if MODE == "capture":
+                     assert len(inputs["rows"]) == STEPS and inputs["native_kernel"] == "TritonKDAKernel"
+                     assert tensor_hash(inputs["state"]) == active["prefill_sha256"]
+@@ -204,6 +225,8 @@
+                         active["writebacks_per_layer"] = step // 16 - active["warm"] // 16
+                         active["physical"] = json.loads((OUT / "physical.json").read_bytes())
+                         assert active["physical"]["graph"] and active["physical"]["speculative_stage_slots"] == 0
++                    if MODE == "audit":
++                        active["clock_includes_diagnostic_cpu_copies"] = True
+                     benchmark.write(OUT / f"timing-{active['context']}.json",
+                                     {k:v for k,v in active.items() if k != "start"})
+             # Overlap scheduling can execute one unused decode just before the
+@@ -225,7 +248,8 @@
+ 
+     assert torch.cuda.device_count() == 1
+     assert "GPU-" + str(torch.cuda.get_device_properties(0).uuid).removeprefix("GPU-") == benchmark.GPU
+-    assert benchmark.ARM in {"fp","leap"}
++    expected = {"native_fp32": "fp", "lq_dense_w16": "leap", "lq_readout_w16": "leap"}
++    assert benchmark.ARM == expected[DECODE_ARM]
+     assert TRACE["first_eos"] > len(TRACE["generated"])
+     assert token_hash(TRACE["prompt"]) == TRACE["prompt_sha256"]
+     assert token_hash(TRACE["generated"]) == TRACE["trajectory_sha256"]
+@@ -249,7 +273,7 @@
+     try:
+         info = engine.get_server_info()
+         props = torch.cuda.get_device_properties(0)
+-        benchmark.write(OUT / "runtime.json", dict(argv=argv, arm=benchmark.ARM, mode=MODE, sglang=sglang.__version__,
++        benchmark.write(OUT / "runtime.json", dict(argv=argv, arm=benchmark.ARM, decode_arm=DECODE_ARM, mode=MODE, sglang=sglang.__version__,
+             sglang_path=str(Path(sglang.__file__).resolve()), cuda=torch.version.cuda, torch=torch.__version__,
+             triton=triton.__version__, gpu=props.name, gpu_uuid=benchmark.GPU,
+             capability=list(torch.cuda.get_device_capability()), torch_states="native FP32" if benchmark.ARM=="fp" else "LeapQuant rank-4 W16",
