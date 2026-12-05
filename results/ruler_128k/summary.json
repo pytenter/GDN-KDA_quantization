@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "C": {
+      "all_four": 72,
+      "decode_tok_s": 85.45968289804368,
+      "mean_tokens_per_round": 2.3608871933450106,
+      "official_recall": 92.25,
+      "pooled_draft_acceptance": 0.46621621621621623,
+      "pooled_tokens_per_round": 2.363175675675676,
+      "sglang_reported_accept_length": 2.418536175039271,
+      "total_median": 53.10707428085152,
+      "total_seconds": 53.13076683945954,
+      "ttft_median": 52.59038762480486,
+      "ttft_seconds": 52.63965806656517
+    },
+    "D": {
+      "all_four": 72,
+      "decode_tok_s": 86.37781190687487,
+      "mean_tokens_per_round": 2.475491682552054,
+      "official_recall": 92.25,
+      "pooled_draft_acceptance": 0.5015723270440252,
+      "pooled_tokens_per_round": 2.474646226415094,
+      "sglang_reported_accept_length": 2.536078736966508,
+      "total_median": 53.07209095580038,
+      "total_seconds": 53.147831363326404,
+      "ttft_median": 52.66361252614297,
+      "ttft_seconds": 52.6619426950044
+    }
+  },
+  "count": 100,
+  "far_evidence": {
+    "fully_visible_in_D": 335,
+    "partly_or_fully_visible_in_D": 391,
+    "total": 394
+  },
+  "only_one_prefill_selection": 100,
+  "phase": "formal",
+  "wins": {
+    "C": 0,
+    "D": 0,
+    "ties": 100
+  }
+}

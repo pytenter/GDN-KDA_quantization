@@ -1,0 +1,176 @@
+{
+  "cohort": "Post-hoc supplemental analysis of the original sixteen failed units only.",
+  "derived_kernel": "9938be9557679768128d2c2555da555bff15a8cfd983466241ef28bbb1ffd288",
+  "failure_table_sha256": "2cfac2825b7bbc82a755f0e7afd5f0f37c81ffbead70792e6295bdb3a016b6a1",
+  "methods": {
+    "H_row_c_16": "H_row_c_16_LS",
+    "H_row_c_random11939": "H_row_c_random11939_LS"
+  },
+  "name": "gdn_row_ls_20261203",
+  "parent_kernel": "da17f6a88228c555d1d77e74e974724f3bcc03fd0fa54ea523a19ee5af2c5a56",
+  "parent_protocol": "5c3ba4abedf8f060f65b4c2b5627db6aa1f4268761645833c609b5059f16c152",
+  "pilot_rule": "Release only after both independently validated and scored finite Q10 seed 1 generations and successful owning process exits. Both protocol EOS and cap are valid endpoints. Correctness is not a release criterion.",
+  "rows": [
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 50732,
+      "original_failure_sha256": "124707f57c222f25ae21e0cf742724611e0d8993c4777c82e1167d5d6229fbf9",
+      "question": "aime26_10",
+      "seed": 1,
+      "slot": "a",
+      "stage": "pilot"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 48719,
+      "original_failure_sha256": "925ce18f5c10ad2c8235b50582b6c751834dd91e7ef006070d1d71839f7427a9",
+      "question": "aime26_10",
+      "seed": 1,
+      "slot": "c",
+      "stage": "pilot"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 51827,
+      "original_failure_sha256": "132614febacbe167f83cc9cd3b4ad2a841ca4571724f5411cb1120598cdc717c",
+      "question": "aime26_10",
+      "seed": 2,
+      "slot": "b",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 40377,
+      "original_failure_sha256": "e552b943d9a53a09babc73cdacf7bf1205f626c0f9e2c2e56ca2e988087c8c70",
+      "question": "aime26_15",
+      "seed": 1,
+      "slot": "a",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 39219,
+      "original_failure_sha256": "e6ff8870e041708e015ae39ba8053560009cf7cffad94009384232b80e6abe8d",
+      "question": "aime26_15",
+      "seed": 2,
+      "slot": "b",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 42181,
+      "original_failure_sha256": "da3c90cf869e09c4029e3285689965cf8e4b7cf2194f87c4b429dbe0ebb5e3f1",
+      "question": "aime26_17",
+      "seed": 1,
+      "slot": "c",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 55510,
+      "original_failure_sha256": "96e919a20a566de7007900ba21afff7c6464e35e19af0d05b0eb5da93cb8f7d1",
+      "question": "aime26_17",
+      "seed": 2,
+      "slot": "a",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 31893,
+      "original_failure_sha256": "2b440bc338a3cd3826b9983eb92c6430e302eee6f75ccdbeb9aa249c097b884e",
+      "question": "aime26_18",
+      "seed": 2,
+      "slot": "c",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 32657,
+      "original_failure_sha256": "5ce9d5cdb5657c1d3f618ad27ed68a16145f8067366408f76dc16053b9c37d4a",
+      "question": "aime26_18",
+      "seed": 2,
+      "slot": "a",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 35175,
+      "original_failure_sha256": "4d8133da68532c1e88b23cf80ba89da11a05642f7b8511fa7f505288cafe3d74",
+      "question": "aime26_22",
+      "seed": 2,
+      "slot": "a",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 41503,
+      "original_failure_sha256": "3be69cad3a9222d69d2e712d94a9e5dab73de94b89315a4157c25b8211900e2a",
+      "question": "aime26_28",
+      "seed": 2,
+      "slot": "b",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 48712,
+      "original_failure_sha256": "8baaff5958c0ae028d976ae2f99dbf8e70beccc6c0a1b8031feae137400500d7",
+      "question": "aime26_29",
+      "seed": 1,
+      "slot": "c",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 39832,
+      "original_failure_sha256": "41cae55e62944cac2020f54dfe4f1aa7924b54f83e4af9b8722f1254130ddead",
+      "question": "aime26_29",
+      "seed": 2,
+      "slot": "c",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 43001,
+      "original_failure_sha256": "90fdf1b90facec2e0da1835dfbf95d2b20f7c0d56620bfeebaf26a67bd8ba3bc",
+      "question": "aime26_29",
+      "seed": 2,
+      "slot": "a",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_16",
+      "method": "H_row_c_16_LS",
+      "original_failure_after_tokens": 44212,
+      "original_failure_sha256": "dae45758d1a3656d3bcc32a92d9d0c30510ca2e85c908028c7f725e63f827f1a",
+      "question": "aime26_30",
+      "seed": 1,
+      "slot": "b",
+      "stage": "followup"
+    },
+    {
+      "mask": "H_row_c_random11939",
+      "method": "H_row_c_random11939_LS",
+      "original_failure_after_tokens": 45892,
+      "original_failure_sha256": "c9ca91b7476d156853a1955ed4a2d7168d2cb208d6ef8b984c78a76fc3aa2c10",
+      "question": "aime26_30",
+      "seed": 1,
+      "slot": "c",
+      "stage": "followup"
+    }
+  ],
+  "scientific_change": "absmax round-to-nearest even INT8 codes, then least-squares positive FP32 scale over 112 low rows per V column for prefill and every decode write; 16 FP16 rows"
+}

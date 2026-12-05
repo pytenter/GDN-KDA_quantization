@@ -1,0 +1,49 @@
+--- gdn_fast_state.py
++++ ls_codec.py
+@@ -3,7 +3,21 @@
+ import triton
+ import triton.language as tl
+
+-from mixed import Packed, ValueBasis, pack
++from mixed import ValueBasis, gather_rows, pack as absmax_pack
++
++
++def pack(x, part):
++    """Same half values and absmax INT8 codes. Fit a single FP32 scale per V column."""
++    if part.layout != "row_c" or part.high.shape[1] != 16 or part.scale_dtype != torch.float32:
++        raise ValueError("The supplemental method requires 16 FP16 K rows and C128 scales")
++    packed = absmax_pack(x, part)
++    low = gather_rows(x, part.low)
++    codes = packed.codes.float()
++    code_norm = codes.square().sum(dim=1, keepdim=True)
++    numerator = (low * codes).sum(dim=1, keepdim=True)
++    packed.scale = torch.where(code_norm > 0, numerator / code_norm.clamp_min(1.0),
++                               packed.scale).contiguous()
++    return packed
+
+
+ @triton.jit
+@@ -97,13 +111,20 @@
+             scale = tl.maximum(tl.max(low_abs, 1), 1e-12) * (1. / 127.)
+             if LAYOUT == "col":
+                 tl.store(SCALES + scale_index, scale, mask=~keep)
+-            else:
+-                tl.store(SCALES + scale_index, scale)
+             divisor = scale[:, None]
+         rounded = tl.inline_asm_elementwise("cvt.rni.s32.f32 $0, $1;", constraints="=r,f",
+                                             args=[tl.div_rn(state, divisor)], dtype=tl.int32,
+                                             is_pure=True, pack=1)
+-        tl.store(LO + low_offset, tl.minimum(127, tl.maximum(-127, rounded)), mask=~keep2)
++        clipped = tl.minimum(127, tl.maximum(-127, rounded))
++        if LAYOUT == "row_c":
++            # Only the 112 low K rows participate. Codes are still the absmax/RNE codes.
++            values = tl.where(keep2, 0., state)
++            c = tl.where(keep2, 0, clipped).to(tl.float32)
++            numerator = tl.sum(values * c, 1)
++            denominator = tl.sum(c * c, 1)
++            fitted = tl.div_rn(numerator, tl.maximum(denominator, 1.))
++            tl.store(SCALES + scale_index, tl.where(denominator > 0., fitted, scale))
++        tl.store(LO + low_offset, clipped, mask=~keep2)
+
+
+ class LayerState:

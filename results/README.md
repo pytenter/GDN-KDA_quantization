@@ -1,0 +1,52 @@
+# GDN / KDA 实验结果
+
+这份索引以 AIME26 Canonical30 的逐题冻结评分和双 4090 的闭合计时为主。主表与历史档案共享运行索引，每个配置以独立的 run_id 表示。
+
+- [运行配置与来源](runs.jsonl) · [题号、长度与 prompt 哈希](protocols/aime26_inputs.json) · [证据哈希与核验口径](protocols/evidence.json)
+- [正式逐题分数](aime26_cases.csv) · [可复算的总分、按 seed、共同题次、救回与退化](summary.json)
+- [双 4090 强制定长计时](long_decode/README.md) · [原始窗口端点](long_decode/windows.jsonl)
+- [历史结果](archive/README.md) · [RULER 128K C/D](ruler_128k/README.md)
+- [源码、原始与发布版 SHA 和复现入口](../deployment_variants/20261205/README.md)
+
+## Ling-3.0-tiny / KDA 256K
+
+总上下文 262,144，输出预算扣除 prompt 和 512 个预留 token。种子 1 和 2，每个配置至多 60 个题次。FP 是同协议重新运行的 FP32 recurrent state。A、B、C、D 表示同一原坐标的 LeapQuant rank-4 W16 目标，草稿策略不同。独立的原生 R128 W16 使用按行最大绝对值量化。
+
+| 配置 | 正确 / 已评分 | Seed 1 | Seed 2 |
+|---|---:|---:|---:|
+| FP 同协议复跑 | 47/60 | 25/30 | 22/30 |
+| LeapQuant 普通解码（A） | 46/60 | 21/30 | 25/30 |
+| LeapQuant 完整历史 NEXTN（B） | 43/60 | 21/30 | 22/30 |
+| LeapQuant 最近 4,096（C） | 45/60 | 23/30 | 22/30 |
+| LeapQuant 动态 RIFT（D） | 45/60 | 23/30 | 22/30 |
+| 原生 R128 W16，3090 实测子集 | 15/30 | 10/22 | 5/8 |
+
+FP 与 LeapQuant A 的 60 个配对中，A 独对 4 个，FP 独对 5 个。C 和 D 各有 3 个对方未答对的题次。3090 原生组包含优先重测的题次，和其他配置比较时使用它的 30 个实际题次。同题同 seed 的 FP 为 22/30，LeapQuant A 为 20/30，B 为 18/30，C、D 各为 20/30。该子集还涉及不同设备及运行路径。
+
+## Qwen3.5-9B / GDN W16
+
+正式配置使用最多 81,920 个新 token，总容量 82,432。表中的 B/C/D 使用 C128 W16 的目标状态。
+
+| 配置 | 正确 / 已评分 | Seed 1 | Seed 2 |
+|---|---:|---:|---:|
+| FP 参考，原混合精度面板 | 52/60 | 25/30 | 27/30 |
+| 0A 原生 C128 W16 普通解码 | 52/60 | 26/30 | 26/30 |
+| 0B K-Hadamard C128 W16 | 45/60 | 23/30 | 22/30 |
+| B 完整历史 NEXTN | 49/60 | 26/30 | 23/30 |
+| C 最近 4,096 | 50/60 | 25/30 | 25/30 |
+| D 动态 RIFT | 49/60 | 23/30 | 26/30 |
+
+0F 在正式作答前的 KV 容量检查未通过。FP 的输入、评分和容量与 W16 表一致，运行入口可能不同。0B 的逐题数据保存在历史目录，参与同协议配对。
+
+## 用公开文件复算
+
+```bash
+python3 tools/summarize_results.py --output /tmp/gdn-kda-summary.json
+cmp /tmp/gdn-kda-summary.json results/summary.json
+```
+
+`scored` 需要可用的独立评分，`pending_score` 表示已见到生成结果且评分未落盘，`failed` 表示存在失败凭据，`unverified` 表示评分链无法核对。长度截断单独记录，已实际评分的截断仍计入评分分母。空白字段表示缺少可核实记录。未观察到的题次不在 CSV 中，也不进入分母。每个 run_id 的题号和 seed 唯一。
+
+同一比较组先核对目标 checkpoint、上下文、采样与评分协议。复算时逐条检查题号、seed、prompt 哈希与长度、输出上限、评分器和 gold 哈希。可配对意味着这些条件得到核对。推理入口、GPU 型号与状态量化仍可能不同。历史 FP 256K HTTP 仅有 seed 1，单独归档。
+
+主要结果由原始 result、validated 与 score 的结果哈希交叉校验得到，适用时复查输出 token 哈希。历史控制组的来源层级标为逐题归档凭据。题面、答案、模型权重和生成轨迹由原实验资产提供。

@@ -1,0 +1,328 @@
+{
+  "model": "Qwen3.5-9B",
+  "scope": "AIME26 Canonical60 formal EOS-terminated",
+  "codes": "LeapQuant rank4 FP16 compensators and two-axis INT8 residual, native basis, W16",
+  "output_cap": 81920,
+  "stops": [
+    248044,
+    248046
+  ],
+  "generation_seeds": [
+    1,
+    2
+  ],
+  "cuda_graph": "full batch 1",
+  "deterministic_inference": false,
+  "A": "ordinary",
+  "B": "full NEXTN",
+  "D": "NEXTN with 4096 selected history, 2048 recent, 128-token blocks, 64 queries, refreshed per 128 committed tokens",
+  "protocol_sha256": "5c3ba4abedf8f060f65b4c2b5627db6aa1f4268761645833c609b5059f16c152",
+  "same_gpu_per_unit": true,
+  "slots": {
+    "0": {
+      "gpu": "<LING_0>",
+      "blocks": [
+        {
+          "order": [
+            "A",
+            "B",
+            "D"
+          ],
+          "units": [
+            [
+              "aime26_01",
+              1
+            ],
+            [
+              "aime26_03",
+              1
+            ],
+            [
+              "aime26_05",
+              1
+            ],
+            [
+              "aime26_07",
+              1
+            ],
+            [
+              "aime26_09",
+              1
+            ],
+            [
+              "aime26_01",
+              2
+            ],
+            [
+              "aime26_03",
+              2
+            ],
+            [
+              "aime26_05",
+              2
+            ],
+            [
+              "aime26_07",
+              2
+            ],
+            [
+              "aime26_09",
+              2
+            ]
+          ]
+        },
+        {
+          "order": [
+            "B",
+            "D",
+            "A"
+          ],
+          "units": [
+            [
+              "aime26_11",
+              1
+            ],
+            [
+              "aime26_13",
+              1
+            ],
+            [
+              "aime26_15",
+              1
+            ],
+            [
+              "aime26_17",
+              1
+            ],
+            [
+              "aime26_19",
+              1
+            ],
+            [
+              "aime26_11",
+              2
+            ],
+            [
+              "aime26_13",
+              2
+            ],
+            [
+              "aime26_15",
+              2
+            ],
+            [
+              "aime26_17",
+              2
+            ],
+            [
+              "aime26_19",
+              2
+            ]
+          ]
+        },
+        {
+          "order": [
+            "D",
+            "A",
+            "B"
+          ],
+          "units": [
+            [
+              "aime26_21",
+              1
+            ],
+            [
+              "aime26_23",
+              1
+            ],
+            [
+              "aime26_25",
+              1
+            ],
+            [
+              "aime26_27",
+              1
+            ],
+            [
+              "aime26_29",
+              1
+            ],
+            [
+              "aime26_21",
+              2
+            ],
+            [
+              "aime26_23",
+              2
+            ],
+            [
+              "aime26_25",
+              2
+            ],
+            [
+              "aime26_27",
+              2
+            ],
+            [
+              "aime26_29",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "1": {
+      "gpu": "<LING_1>",
+      "blocks": [
+        {
+          "order": [
+            "D",
+            "B",
+            "A"
+          ],
+          "units": [
+            [
+              "aime26_02",
+              1
+            ],
+            [
+              "aime26_04",
+              1
+            ],
+            [
+              "aime26_06",
+              1
+            ],
+            [
+              "aime26_08",
+              1
+            ],
+            [
+              "aime26_10",
+              1
+            ],
+            [
+              "aime26_02",
+              2
+            ],
+            [
+              "aime26_04",
+              2
+            ],
+            [
+              "aime26_06",
+              2
+            ],
+            [
+              "aime26_08",
+              2
+            ],
+            [
+              "aime26_10",
+              2
+            ]
+          ]
+        },
+        {
+          "order": [
+            "A",
+            "D",
+            "B"
+          ],
+          "units": [
+            [
+              "aime26_12",
+              1
+            ],
+            [
+              "aime26_14",
+              1
+            ],
+            [
+              "aime26_16",
+              1
+            ],
+            [
+              "aime26_18",
+              1
+            ],
+            [
+              "aime26_20",
+              1
+            ],
+            [
+              "aime26_12",
+              2
+            ],
+            [
+              "aime26_14",
+              2
+            ],
+            [
+              "aime26_16",
+              2
+            ],
+            [
+              "aime26_18",
+              2
+            ],
+            [
+              "aime26_20",
+              2
+            ]
+          ]
+        },
+        {
+          "order": [
+            "B",
+            "A",
+            "D"
+          ],
+          "units": [
+            [
+              "aime26_22",
+              1
+            ],
+            [
+              "aime26_24",
+              1
+            ],
+            [
+              "aime26_26",
+              1
+            ],
+            [
+              "aime26_28",
+              1
+            ],
+            [
+              "aime26_30",
+              1
+            ],
+            [
+              "aime26_22",
+              2
+            ],
+            [
+              "aime26_24",
+              2
+            ],
+            [
+              "aime26_26",
+              2
+            ],
+            [
+              "aime26_28",
+              2
+            ],
+            [
+              "aime26_30",
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "units_total": 180
+}

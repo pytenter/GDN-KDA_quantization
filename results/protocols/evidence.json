@@ -1,0 +1,15 @@
+{
+  "frozen_gold_sha256": "0a744825990f027c6c4455b78776512964bfdbde1e39e8826ad188c6a0d74b9d",
+  "frozen_scorer_sha256": "fa5dd904c7d1887df4b8c23613f37b8d438ea494cb72607b89be8e07d55a343b",
+  "observations_captured_utc": "2026-12-05T05:07:25.991247+00:00",
+  "raw_chain_verification": {
+    "archived_per_case_receipt": 90,
+    "result_validated_score_sha256": 1790,
+    "sealed_failure_receipt": 16
+  },
+  "reference_manifest_sha256": "90d5d031717a5f7e569b3de834757f479b20d1c47a0e76129be2607d78577d44",
+  "runtime_registry": {
+    "dual_4090_worktree_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+    "sglang_upstream_version": "0.5.19"
+  }
+}
