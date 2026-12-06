@@ -1,0 +1,243 @@
+{
+  "scored": 180,
+  "arms": {
+    "A": {
+      "n": 60,
+      "correct": 46,
+      "finish": {
+        "eos": 57,
+        "length": 3
+      },
+      "abstained": 3,
+      "by_seed": {
+        "1": {
+          "n": 30,
+          "correct": 22
+        },
+        "2": {
+          "n": 30,
+          "correct": 24
+        }
+      },
+      "output_tokens": 1878790,
+      "end_to_end_tok_s": 42.93443033299515,
+      "decode_tok_s": 42.936829320276814
+    },
+    "B": {
+      "n": 60,
+      "correct": 51,
+      "finish": {
+        "eos": 58,
+        "length": 2
+      },
+      "abstained": 4,
+      "by_seed": {
+        "1": {
+          "n": 30,
+          "correct": 27
+        },
+        "2": {
+          "n": 30,
+          "correct": 24
+        }
+      },
+      "output_tokens": 1932358,
+      "end_to_end_tok_s": 72.27954542844422,
+      "decode_tok_s": 72.29267185058724
+    },
+    "D": {
+      "n": 60,
+      "correct": 51,
+      "finish": {
+        "eos": 58,
+        "length": 2
+      },
+      "abstained": 2,
+      "by_seed": {
+        "1": {
+          "n": 30,
+          "correct": 25
+        },
+        "2": {
+          "n": 30,
+          "correct": 26
+        }
+      },
+      "output_tokens": 1935844,
+      "end_to_end_tok_s": 76.19158609030521,
+      "decode_tok_s": 76.20613793953238
+    }
+  },
+  "paired": {
+    "A_vs_B": {
+      "n": 60,
+      "gained": [
+        [
+          "aime26_02",
+          1
+        ],
+        [
+          "aime26_09",
+          1
+        ],
+        [
+          "aime26_09",
+          2
+        ],
+        [
+          "aime26_11",
+          1
+        ],
+        [
+          "aime26_26",
+          2
+        ],
+        [
+          "aime26_28",
+          1
+        ],
+        [
+          "aime26_28",
+          2
+        ],
+        [
+          "aime26_29",
+          1
+        ]
+      ],
+      "lost": [
+        [
+          "aime26_17",
+          2
+        ],
+        [
+          "aime26_20",
+          2
+        ],
+        [
+          "aime26_29",
+          2
+        ]
+      ],
+      "same_outputs": 0,
+      "common_prefix_tokens": {
+        "min": 1,
+        "median": 3.0,
+        "max": 36
+      },
+      "prefix_shorter_than_16": 50
+    },
+    "A_vs_D": {
+      "n": 60,
+      "gained": [
+        [
+          "aime26_02",
+          1
+        ],
+        [
+          "aime26_09",
+          1
+        ],
+        [
+          "aime26_09",
+          2
+        ],
+        [
+          "aime26_10",
+          1
+        ],
+        [
+          "aime26_11",
+          1
+        ],
+        [
+          "aime26_26",
+          2
+        ],
+        [
+          "aime26_28",
+          1
+        ],
+        [
+          "aime26_28",
+          2
+        ],
+        [
+          "aime26_29",
+          1
+        ]
+      ],
+      "lost": [
+        [
+          "aime26_11",
+          2
+        ],
+        [
+          "aime26_18",
+          1
+        ],
+        [
+          "aime26_20",
+          1
+        ],
+        [
+          "aime26_26",
+          1
+        ]
+      ],
+      "same_outputs": 0,
+      "common_prefix_tokens": {
+        "min": 1,
+        "median": 3.0,
+        "max": 36
+      },
+      "prefix_shorter_than_16": 50
+    },
+    "B_vs_D": {
+      "n": 60,
+      "gained": [
+        [
+          "aime26_10",
+          1
+        ],
+        [
+          "aime26_17",
+          2
+        ],
+        [
+          "aime26_20",
+          2
+        ],
+        [
+          "aime26_29",
+          2
+        ]
+      ],
+      "lost": [
+        [
+          "aime26_11",
+          2
+        ],
+        [
+          "aime26_18",
+          1
+        ],
+        [
+          "aime26_20",
+          1
+        ],
+        [
+          "aime26_26",
+          1
+        ]
+      ],
+      "same_outputs": 0,
+      "common_prefix_tokens": {
+        "min": 3928,
+        "median": 4267.5,
+        "max": 5066
+      },
+      "prefix_shorter_than_16": 0
+    }
+  }
+}

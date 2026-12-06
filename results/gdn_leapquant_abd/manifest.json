@@ -1,0 +1,2323 @@
+{
+  "model": "Qwen3.5-9B",
+  "benchmark": "AIME26 Canonical30 × seeds 1 and 2",
+  "devices": [
+    {
+      "gpu_slot": 0,
+      "model": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "gpu_slot": 1,
+      "model": "NVIDIA GeForce RTX 4090"
+    }
+  ],
+  "planned": 180,
+  "scored": 180,
+  "finished_utc": "2026-12-05T16:46:09Z",
+  "owner_receipts": [
+    {
+      "gpu_slot": 0,
+      "scored_requests": 90,
+      "exit_code": 0,
+      "finished_utc": "2026-12-05T16:45:33Z"
+    },
+    {
+      "gpu_slot": 1,
+      "scored_requests": 90,
+      "exit_code": 0,
+      "finished_utc": "2026-12-05T15:56:01Z"
+    }
+  ],
+  "protocol_sha256": "5c3ba4abedf8f060f65b4c2b5627db6aa1f4268761645833c609b5059f16c152",
+  "plan_sha256": "3e899ffb55b47cd38f5e4a4ee52810f99fa708897f632039801e4d1750401247",
+  "final_summary_sha256": "fe0cc9257f9361563b8f754b5c9b54c2976226c43f286f6f6a7f3ca9e3c29d16",
+  "scorer_sha256": "fa5dd904c7d1887df4b8c23613f37b8d438ea494cb72607b89be8e07d55a343b",
+  "gold_sha256": "0a744825990f027c6c4455b78776512964bfdbde1e39e8826ad188c6a0d74b9d",
+  "max_new_tokens": 81920,
+  "context_tokens": 82432,
+  "stop_ids": [
+    248044,
+    248046
+  ],
+  "sampler": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "presence_penalty": 1.5
+  },
+  "methods": {
+    "A": "ordinary",
+    "B": "full NEXTN",
+    "D": "NEXTN with 4096 selected history, 2048 recent, 128-token blocks, 64 queries, refreshed per 128 committed tokens"
+  },
+  "gates": [
+    {
+      "gpu_slot": 0,
+      "method": "A",
+      "qualification_sha256": "7de9ac066a28600018ed5d15fa3d35435abaca7995742eeb0397bbb417255f8b",
+      "cuda_graph": true,
+      "seeds": [
+        1,
+        2
+      ]
+    },
+    {
+      "gpu_slot": 0,
+      "method": "B",
+      "qualification_sha256": "7c0ec1e768a33b35a4b616331fb926fc9800dd1fcbaa2f319434a43dff702ffa",
+      "cuda_graph": true,
+      "seeds": [
+        1,
+        2
+      ],
+      "accepted_prefix_lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "exact_w16_commit_and_next_output": true,
+      "verify_attention": "four causal split-KV decode rows",
+      "verify_attention_max_relative_l2": 0.0014923769049346447
+    },
+    {
+      "gpu_slot": 0,
+      "method": "D",
+      "qualification_sha256": "aa25dfcdf0323eb726f83114f2259d3bac041e209750774ec38900186c6a313d",
+      "cuda_graph": true,
+      "seeds": [
+        1,
+        2
+      ],
+      "accepted_prefix_lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "exact_w16_commit_and_next_output": true,
+      "verify_attention": "four causal split-KV decode rows",
+      "verify_attention_max_relative_l2": 0.0014923769049346447,
+      "refresh_events_checked": 4
+    },
+    {
+      "gpu_slot": 1,
+      "method": "A",
+      "qualification_sha256": "5a6b56b1338d0f8e7fcad35724e7f69cde3629690e1ff85acadc48386739fa56",
+      "cuda_graph": true,
+      "seeds": [
+        1,
+        2
+      ]
+    },
+    {
+      "gpu_slot": 1,
+      "method": "B",
+      "qualification_sha256": "b498538c332617208237bf8297adbac9e39cd751497f87fe119e5b68b2b4c101",
+      "cuda_graph": true,
+      "seeds": [
+        1,
+        2
+      ],
+      "accepted_prefix_lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "exact_w16_commit_and_next_output": true,
+      "verify_attention": "four causal split-KV decode rows",
+      "verify_attention_max_relative_l2": 0.0014923769049346447
+    },
+    {
+      "gpu_slot": 1,
+      "method": "D",
+      "qualification_sha256": "0a5705cc1ab3468c9c07551d68367266c2208aaa1bebce232da9549ee42f42b5",
+      "cuda_graph": true,
+      "seeds": [
+        1,
+        2
+      ],
+      "accepted_prefix_lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "exact_w16_commit_and_next_output": true,
+      "verify_attention": "four causal split-KV decode rows",
+      "verify_attention_max_relative_l2": 0.0014923769049346447,
+      "refresh_events_checked": 4
+    }
+  ],
+  "workers": [
+    {
+      "gpu_slot": 0,
+      "block": "0",
+      "method": "A",
+      "started": "2026-12-05T02:45:57Z",
+      "jobs": [
+        [
+          "aime26_01",
+          1
+        ],
+        [
+          "aime26_03",
+          1
+        ],
+        [
+          "aime26_05",
+          1
+        ],
+        [
+          "aime26_07",
+          1
+        ],
+        [
+          "aime26_09",
+          1
+        ],
+        [
+          "aime26_01",
+          2
+        ],
+        [
+          "aime26_03",
+          2
+        ],
+        [
+          "aime26_05",
+          2
+        ],
+        [
+          "aime26_07",
+          2
+        ],
+        [
+          "aime26_09",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1"
+      ],
+      "formal_manifest_sha256": "a22dc25281ac47f4b35ea0caa8cb2ded312ed7f0aee6ea679115cd825815892b",
+      "physical_receipt_sha256": "fe127bd62845e46ccea771d7cb9ac87b38883edac84de659e3a9dffcb018cc56",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 0
+    },
+    {
+      "gpu_slot": 0,
+      "block": "0",
+      "method": "B",
+      "started": "2026-12-05T04:05:19Z",
+      "jobs": [
+        [
+          "aime26_01",
+          1
+        ],
+        [
+          "aime26_03",
+          1
+        ],
+        [
+          "aime26_05",
+          1
+        ],
+        [
+          "aime26_07",
+          1
+        ],
+        [
+          "aime26_09",
+          1
+        ],
+        [
+          "aime26_01",
+          2
+        ],
+        [
+          "aime26_03",
+          2
+        ],
+        [
+          "aime26_05",
+          2
+        ],
+        [
+          "aime26_07",
+          2
+        ],
+        [
+          "aime26_09",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "f04378cb0e3a86b047300225cffdffa9f637ebf1b14ddfa2df540f19ba7e5764",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 0,
+      "block": "0",
+      "method": "D",
+      "started": "2026-12-05T04:47:40Z",
+      "jobs": [
+        [
+          "aime26_01",
+          1
+        ],
+        [
+          "aime26_03",
+          1
+        ],
+        [
+          "aime26_05",
+          1
+        ],
+        [
+          "aime26_07",
+          1
+        ],
+        [
+          "aime26_09",
+          1
+        ],
+        [
+          "aime26_01",
+          2
+        ],
+        [
+          "aime26_03",
+          2
+        ],
+        [
+          "aime26_05",
+          2
+        ],
+        [
+          "aime26_07",
+          2
+        ],
+        [
+          "aime26_09",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "8dfb4f0c61ce5094df10f19a36434f8aab55bdb100f823f65e608ec6ec42ed41",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 0,
+      "block": "1",
+      "method": "A",
+      "started": "2026-12-05T09:09:52Z",
+      "jobs": [
+        [
+          "aime26_11",
+          1
+        ],
+        [
+          "aime26_13",
+          1
+        ],
+        [
+          "aime26_15",
+          1
+        ],
+        [
+          "aime26_17",
+          1
+        ],
+        [
+          "aime26_19",
+          1
+        ],
+        [
+          "aime26_11",
+          2
+        ],
+        [
+          "aime26_13",
+          2
+        ],
+        [
+          "aime26_15",
+          2
+        ],
+        [
+          "aime26_17",
+          2
+        ],
+        [
+          "aime26_19",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1"
+      ],
+      "formal_manifest_sha256": "d07c361dcf398126de8273b21c9e2790e654524e17fc8f1a14ce225186ec3b9a",
+      "physical_receipt_sha256": "fe127bd62845e46ccea771d7cb9ac87b38883edac84de659e3a9dffcb018cc56",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 0
+    },
+    {
+      "gpu_slot": 0,
+      "block": "1",
+      "method": "B",
+      "started": "2026-12-05T05:27:31Z",
+      "jobs": [
+        [
+          "aime26_11",
+          1
+        ],
+        [
+          "aime26_13",
+          1
+        ],
+        [
+          "aime26_15",
+          1
+        ],
+        [
+          "aime26_17",
+          1
+        ],
+        [
+          "aime26_19",
+          1
+        ],
+        [
+          "aime26_11",
+          2
+        ],
+        [
+          "aime26_13",
+          2
+        ],
+        [
+          "aime26_15",
+          2
+        ],
+        [
+          "aime26_17",
+          2
+        ],
+        [
+          "aime26_19",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "429a5f67efa76dfae9f06f38b2dca754f6625aed1eb35c461341190527a18a61",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 0,
+      "block": "1",
+      "method": "D",
+      "started": "2026-12-05T07:17:32Z",
+      "jobs": [
+        [
+          "aime26_11",
+          1
+        ],
+        [
+          "aime26_13",
+          1
+        ],
+        [
+          "aime26_15",
+          1
+        ],
+        [
+          "aime26_17",
+          1
+        ],
+        [
+          "aime26_19",
+          1
+        ],
+        [
+          "aime26_11",
+          2
+        ],
+        [
+          "aime26_13",
+          2
+        ],
+        [
+          "aime26_15",
+          2
+        ],
+        [
+          "aime26_17",
+          2
+        ],
+        [
+          "aime26_19",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "a9fa4ae41cc116ba259a3a53badd6766069b9a0fef5814d77b6dfce660d91c7e",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 0,
+      "block": "2",
+      "method": "A",
+      "started": "2026-12-05T13:01:29Z",
+      "jobs": [
+        [
+          "aime26_21",
+          1
+        ],
+        [
+          "aime26_23",
+          1
+        ],
+        [
+          "aime26_25",
+          1
+        ],
+        [
+          "aime26_27",
+          1
+        ],
+        [
+          "aime26_29",
+          1
+        ],
+        [
+          "aime26_21",
+          2
+        ],
+        [
+          "aime26_23",
+          2
+        ],
+        [
+          "aime26_25",
+          2
+        ],
+        [
+          "aime26_27",
+          2
+        ],
+        [
+          "aime26_29",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1"
+      ],
+      "formal_manifest_sha256": "df31370d64baba78eddafa0962fd2d43445f4f776bf99acbf8000c0e9a720cfc",
+      "physical_receipt_sha256": "fe127bd62845e46ccea771d7cb9ac87b38883edac84de659e3a9dffcb018cc56",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 0
+    },
+    {
+      "gpu_slot": 0,
+      "block": "2",
+      "method": "B",
+      "started": "2026-12-05T15:25:54Z",
+      "jobs": [
+        [
+          "aime26_21",
+          1
+        ],
+        [
+          "aime26_23",
+          1
+        ],
+        [
+          "aime26_25",
+          1
+        ],
+        [
+          "aime26_27",
+          1
+        ],
+        [
+          "aime26_29",
+          1
+        ],
+        [
+          "aime26_21",
+          2
+        ],
+        [
+          "aime26_23",
+          2
+        ],
+        [
+          "aime26_25",
+          2
+        ],
+        [
+          "aime26_27",
+          2
+        ],
+        [
+          "aime26_29",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "acd31cb9122fb438ea2f71fedb60d2263ec3ae263aaca9daa7fa02d3e4a3d9d3",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 0,
+      "block": "2",
+      "method": "D",
+      "started": "2026-12-05T11:51:48Z",
+      "jobs": [
+        [
+          "aime26_21",
+          1
+        ],
+        [
+          "aime26_23",
+          1
+        ],
+        [
+          "aime26_25",
+          1
+        ],
+        [
+          "aime26_27",
+          1
+        ],
+        [
+          "aime26_29",
+          1
+        ],
+        [
+          "aime26_21",
+          2
+        ],
+        [
+          "aime26_23",
+          2
+        ],
+        [
+          "aime26_25",
+          2
+        ],
+        [
+          "aime26_27",
+          2
+        ],
+        [
+          "aime26_29",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "187fe22de1a26d4cb70e9cd561e8cc2970a55eb1cb687a64351614725186b842",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 1,
+      "block": "0",
+      "method": "A",
+      "started": "2026-12-05T04:47:03Z",
+      "jobs": [
+        [
+          "aime26_02",
+          1
+        ],
+        [
+          "aime26_04",
+          1
+        ],
+        [
+          "aime26_06",
+          1
+        ],
+        [
+          "aime26_08",
+          1
+        ],
+        [
+          "aime26_10",
+          1
+        ],
+        [
+          "aime26_02",
+          2
+        ],
+        [
+          "aime26_04",
+          2
+        ],
+        [
+          "aime26_06",
+          2
+        ],
+        [
+          "aime26_08",
+          2
+        ],
+        [
+          "aime26_10",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1"
+      ],
+      "formal_manifest_sha256": "277e6e0067a79e050cd708c9663246afe8043730627da91aee96c23c86b049e9",
+      "physical_receipt_sha256": "fe127bd62845e46ccea771d7cb9ac87b38883edac84de659e3a9dffcb018cc56",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 0
+    },
+    {
+      "gpu_slot": 1,
+      "block": "0",
+      "method": "B",
+      "started": "2026-12-05T03:39:00Z",
+      "jobs": [
+        [
+          "aime26_02",
+          1
+        ],
+        [
+          "aime26_04",
+          1
+        ],
+        [
+          "aime26_06",
+          1
+        ],
+        [
+          "aime26_08",
+          1
+        ],
+        [
+          "aime26_10",
+          1
+        ],
+        [
+          "aime26_02",
+          2
+        ],
+        [
+          "aime26_04",
+          2
+        ],
+        [
+          "aime26_06",
+          2
+        ],
+        [
+          "aime26_08",
+          2
+        ],
+        [
+          "aime26_10",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "99e2c079f7d9749f594f9fc2ad769004118412c61584efa5a1383c268a67027b",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 1,
+      "block": "0",
+      "method": "D",
+      "started": "2026-12-05T02:45:57Z",
+      "jobs": [
+        [
+          "aime26_02",
+          1
+        ],
+        [
+          "aime26_04",
+          1
+        ],
+        [
+          "aime26_06",
+          1
+        ],
+        [
+          "aime26_08",
+          1
+        ],
+        [
+          "aime26_10",
+          1
+        ],
+        [
+          "aime26_02",
+          2
+        ],
+        [
+          "aime26_04",
+          2
+        ],
+        [
+          "aime26_06",
+          2
+        ],
+        [
+          "aime26_08",
+          2
+        ],
+        [
+          "aime26_10",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "d7dcd5575478f78276e73d4cedbde8ef3c9f57877edc1c0772e4825bf0282759",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 1,
+      "block": "1",
+      "method": "A",
+      "started": "2026-12-05T06:21:02Z",
+      "jobs": [
+        [
+          "aime26_12",
+          1
+        ],
+        [
+          "aime26_14",
+          1
+        ],
+        [
+          "aime26_16",
+          1
+        ],
+        [
+          "aime26_18",
+          1
+        ],
+        [
+          "aime26_20",
+          1
+        ],
+        [
+          "aime26_12",
+          2
+        ],
+        [
+          "aime26_14",
+          2
+        ],
+        [
+          "aime26_16",
+          2
+        ],
+        [
+          "aime26_18",
+          2
+        ],
+        [
+          "aime26_20",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1"
+      ],
+      "formal_manifest_sha256": "8774a05dd5faf2db5e87cccc5d526c47d4641cca85fddbb08846dfacc2078b6e",
+      "physical_receipt_sha256": "fe127bd62845e46ccea771d7cb9ac87b38883edac84de659e3a9dffcb018cc56",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 0
+    },
+    {
+      "gpu_slot": 1,
+      "block": "1",
+      "method": "B",
+      "started": "2026-12-05T08:44:38Z",
+      "jobs": [
+        [
+          "aime26_12",
+          1
+        ],
+        [
+          "aime26_14",
+          1
+        ],
+        [
+          "aime26_16",
+          1
+        ],
+        [
+          "aime26_18",
+          1
+        ],
+        [
+          "aime26_20",
+          1
+        ],
+        [
+          "aime26_12",
+          2
+        ],
+        [
+          "aime26_14",
+          2
+        ],
+        [
+          "aime26_16",
+          2
+        ],
+        [
+          "aime26_18",
+          2
+        ],
+        [
+          "aime26_20",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "9d1a29a051ca86ab5b5f0e237c5b4b72394794cc6e0ffe547024b3c47388d18b",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 1,
+      "block": "1",
+      "method": "D",
+      "started": "2026-12-05T07:47:32Z",
+      "jobs": [
+        [
+          "aime26_12",
+          1
+        ],
+        [
+          "aime26_14",
+          1
+        ],
+        [
+          "aime26_16",
+          1
+        ],
+        [
+          "aime26_18",
+          1
+        ],
+        [
+          "aime26_20",
+          1
+        ],
+        [
+          "aime26_12",
+          2
+        ],
+        [
+          "aime26_14",
+          2
+        ],
+        [
+          "aime26_16",
+          2
+        ],
+        [
+          "aime26_18",
+          2
+        ],
+        [
+          "aime26_20",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "ef25c99e7df2ed4af5d79ab92920de8ec5fe70c91a03f0b5a3020018eff0e426",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 1,
+      "block": "2",
+      "method": "A",
+      "started": "2026-12-05T11:20:30Z",
+      "jobs": [
+        [
+          "aime26_22",
+          1
+        ],
+        [
+          "aime26_24",
+          1
+        ],
+        [
+          "aime26_26",
+          1
+        ],
+        [
+          "aime26_28",
+          1
+        ],
+        [
+          "aime26_30",
+          1
+        ],
+        [
+          "aime26_22",
+          2
+        ],
+        [
+          "aime26_24",
+          2
+        ],
+        [
+          "aime26_26",
+          2
+        ],
+        [
+          "aime26_28",
+          2
+        ],
+        [
+          "aime26_30",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1"
+      ],
+      "formal_manifest_sha256": "cdae5cbffec09d1aca4fbfdad5935b89b4bf6ad64ec75b03587d3918660d067e",
+      "physical_receipt_sha256": "fe127bd62845e46ccea771d7cb9ac87b38883edac84de659e3a9dffcb018cc56",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 0
+    },
+    {
+      "gpu_slot": 1,
+      "block": "2",
+      "method": "B",
+      "started": "2026-12-05T09:40:14Z",
+      "jobs": [
+        [
+          "aime26_22",
+          1
+        ],
+        [
+          "aime26_24",
+          1
+        ],
+        [
+          "aime26_26",
+          1
+        ],
+        [
+          "aime26_28",
+          1
+        ],
+        [
+          "aime26_30",
+          1
+        ],
+        [
+          "aime26_22",
+          2
+        ],
+        [
+          "aime26_24",
+          2
+        ],
+        [
+          "aime26_26",
+          2
+        ],
+        [
+          "aime26_28",
+          2
+        ],
+        [
+          "aime26_30",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "20e4975ce665f34ff0c6d6a06b24abe1ca2fb5b4f1a7c05656eea8419cae421a",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    },
+    {
+      "gpu_slot": 1,
+      "block": "2",
+      "method": "D",
+      "started": "2026-12-05T14:14:10Z",
+      "jobs": [
+        [
+          "aime26_22",
+          1
+        ],
+        [
+          "aime26_24",
+          1
+        ],
+        [
+          "aime26_26",
+          1
+        ],
+        [
+          "aime26_28",
+          1
+        ],
+        [
+          "aime26_30",
+          1
+        ],
+        [
+          "aime26_22",
+          2
+        ],
+        [
+          "aime26_24",
+          2
+        ],
+        [
+          "aime26_26",
+          2
+        ],
+        [
+          "aime26_28",
+          2
+        ],
+        [
+          "aime26_30",
+          2
+        ]
+      ],
+      "torch": "2.9.1+cu128",
+      "sglang": "0.5.19",
+      "cuda": "12.8",
+      "argv": [
+        "--model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "82432",
+        "--max-total-tokens",
+        "82432",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\":{\"backend\":\"full\",\"bs\":[1],\"max_bs\":1},\"prefill\":{\"backend\":\"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "<LOOPBACK_HOST>",
+        "--port",
+        "<LOCAL_PORT>",
+        "--chunked-prefill-size",
+        "-1",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "64",
+        "--random-seed",
+        "1",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<QWEN_3_5_9B_CHECKPOINT>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "formal_manifest_sha256": "18303444861a0894f071013cebdd5999c1f13590ef617067d2f53b6f4b7ae615",
+      "physical_receipt_sha256": "46a06113d1d5695438fd5ef47832b28613c76e69aca25f0c472cb76b8635a3cd",
+      "cuda_graph": true,
+      "leapquant_rank": 4,
+      "window": 16,
+      "stored_dtypes": {
+        "codes": "torch.int8",
+        "sk": "torch.float32",
+        "sv": "torch.float32",
+        "u": "torch.float16",
+        "q": "torch.float16"
+      },
+      "recurrent_layers": 24,
+      "speculative_stage_slots": 4
+    }
+  ],
+  "source_sha256": {
+    "plan.json": "3e899ffb55b47cd38f5e4a4ee52810f99fa708897f632039801e4d1750401247",
+    "historical_C128.json": "2eb998108783437729415ee7a1c08f7819075b4ad748198e2d92c036b00d57e2",
+    "source/finalize.py": "7f5264a3c9f9a6ca06640eab1c0f16e5c6936d0323b8830ff013eb94572f16dd",
+    "source/finalize.sh": "f9f3f349d906dd1edc7294166838d560855579be0d1c6f4be35919708c03c479",
+    "source/formal.py": "04f6a217ea3308869904b055b450b66b6dd08cc97bdae8073ed8a4623878f561",
+    "source/run.sh": "bbdc70d039c2f97bf4fb2c465e181ac4a7bbf568bfdc042cb9b2ac8d145128a9"
+  },
+  "shared_backend_sha256": {
+    "benchmark.py": "3407eb220d1db8b38a2eec53c42777313e38640ea0783ef594ccebce29cf2d62",
+    "check_gdn.py": "ae302d17c840c328fcc76ef6343a0c31e48917a1e05c9f620fdea32569deff99",
+    "check_kda_replay.py": "69b985de3386f2b255a64325987d0343b58eb826408ca2a11de110548e801f8a",
+    "check_verify.py": "777b4c23d1042a859feffe1f0a1f24acfdff6f6c7ba4bc2e2667d6e8bb8008d5",
+    "direct_kv.py": "864abaf6f3a020f0e38d58cb65cb361df54332d015e573fbe6c2db58fead6455",
+    "draft.py": "6510d5501f0438bcfdcc114e920aab18f22594e3afd2dfbf29dbe44de2eb089a",
+    "fast_verify.py": "b2cefcdaec56d2eb54b76b1b1c728e532ef826f2e9a329e771434b53018e99da",
+    "finalize_offline.py": "1294b4e96ede79740d940113a14ce45a96331a997691b52e91fbb6e4a31c0fb6",
+    "forced_replay.py": "8973f3bad14132b7a8451758b29b65bca49dd06c8554a3f0a943bf2921d1ef44",
+    "gdn_leap.py": "8c677f82ec3bd6af7bb9fd91c5056a7b6d1a2b75f2cdb32edd07fa3e7e9f9c42",
+    "kda_flags.json": "6077c5522dd92c2276e1f9d5ef744a19f9edfaad93533385f919d06c8726e270",
+    "kda_protocol.json": "71100b47ef5035ab7db48e3c29dd2e01d45472340e060182803291314b54d38f",
+    "launch.sh": "22ce313ca01f17db5f83b31edfbae6da35300b764f98e242812964b09a2f9013",
+    "launch_forced.sh": "774d4f47113dbbd56245209dd65e79a374f165dd1689472034f35c3876cbded9",
+    "leap_codec.py": "e4929f8ece9eaafb39ba3e4953af3b235015aeaf028a1c382438847720af4fed",
+    "pipeline.sh": "8d2ec30b0277e8f215f7383d0180a5ebcf55b3d9198c57157343866093875e02",
+    "prepare_kernels.py": "b93860696e0a84d4a1f9de4fa8f01cb5334a6223a64cfff755ea4247ec645402",
+    "qwen_hooks.py": "9f2d36261c00a841a90265e0ea6fa216ec956453b01b7944154b8cd34655202e",
+    "ranking.py": "d9ab7f065abcfcd58891886daadd58e089aaa682bfb0c1adc7ff6159dd8fd770",
+    "sparse.py": "701d98e4653a5c0f762fa5af1a70d828be04d4834b0ce385e8ffddcc44df0869",
+    "spec_adapter.py": "c909a9448322e6191fef02cd00089e7e356b8f2fef751e592c613a0c5502aec3",
+    "summarize.py": "0905804df723ade5cb7d7e35c165d88840dd50b87378f1380f80ab1f5bd0ab75",
+    "target.py": "f2c668e23c64d672a2bde62c6a914c7979966bb37c962f06d2381e0446f5f72b",
+    "window_kernel.py": "8785d7f9b97e65bc8b876dba820da526d046167a51a1fd721acf3854d5e06295",
+    "working_kv.py": "feac5fc5f9eda2be5c1d160d003a11c382820fd653cd45b8faedd77068602d82"
+  },
+  "sglang_git_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+  "source_entrypoint": "deployment_variants/20261205/gdn_leapquant_abd",
+  "shared_backend_entrypoint": "deployment_variants/20261205/dual_4090_long_decode"
+}

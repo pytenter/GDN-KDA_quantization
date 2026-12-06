@@ -10,6 +10,7 @@
 - [KDA LeapQuant W16 直接读出三路配对](kda_w16_readout/README.md)
 - [KDA SPEED-Bench 32K KV-only DIRECT_F 与普通解码](kda_kvonly_prefill/README.md)
 - [KDA SPEED-Bench 32K 草稿 KV 四档预算与完整实验表](kda_draft_budget_1024/README.md) · [原九组实验](kda_draft_budget_ablation/README.md)
+- [GDN LeapQuant W16 · A/B/D 的 180 条正式评分](gdn_leapquant_abd/README.md)
 - [源码、原始与发布版 SHA 和复现入口](../deployment_variants/20261205/README.md)
 
 ## Ling-3.0-tiny / KDA 256K
