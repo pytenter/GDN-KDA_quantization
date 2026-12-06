@@ -1,0 +1,177 @@
+{
+  "code_sha256": {
+    "freeze.py": "ef7fda59b900c54986445e643e6e20f25776fe74ef509d344fb4d38a30352438",
+    "qual_vllm.py": "480b819ecd286391de5cdabc34f919e6593f3d6faa278b92e5ae999bcd2c2003",
+    "vllm_4k.py": "d8d1c2a1b14d51addceef0b6d4fe904d78aff2933409301eed82b9e79d05b183"
+  },
+  "common_engine_args": {
+    "async_scheduling": false,
+    "cudagraph_capture_size_rule": "equals active batch",
+    "cudagraph_mode": "FULL_DECODE_ONLY",
+    "disable_log_stats": true,
+    "dtype": "bfloat16",
+    "enable_chunked_prefill": true,
+    "enable_flashinfer_autotune": false,
+    "enable_prefix_caching": false,
+    "gpu_memory_utilization": 0.88,
+    "kv_cache_dtype": "auto",
+    "language_model_only": true,
+    "mamba_ssm_cache_dtype": "float32",
+    "max_model_len": 4352,
+    "max_num_batched_tokens": 8192,
+    "tensor_parallel_size": 1
+  },
+  "completion": {
+    "archived_csv_sha256": {
+      "4k-summary.csv": "ce9484fe00a2886807b83ca0fbd4e0fdf7b7e2172ac9af63649e42b3118dc20b",
+      "4k-timing.csv": "657360735b1d82685306b02bfdbdc214740f2ac9f3301b112998fdd36612db21"
+    },
+    "archived_seal_sha256": "6435649b3a0391ff3537b1c91cf80b25fc4040758f081e7e1eea923b89594b98",
+    "excluded_attempts": [
+      {
+        "available_memory_mib": 483.56,
+        "batch": 256,
+        "exit_code": 1,
+        "precision": "lq",
+        "reason": "CUDA out of memory in FlashInfer GDN prefill warmup",
+        "repeat": 2,
+        "requested_allocation_mib": 512.0,
+        "stage": "engine warmup"
+      }
+    ],
+    "expected_formal": 18,
+    "finished_utc": "2026-12-06T04:48:14.770952+00:00",
+    "verified_formal": 18
+  },
+  "dataset": {
+    "dataset_manifest_sha256": "7ad810bfd6376dcbd77a05f2f4ff39fe0bb11f93b266c688bbbeb5af00974165",
+    "file_name": "throughput_32k/test-00000-of-00001.parquet",
+    "original_input_manifest_sha256": "fb4b76efeb799c46bdfebd346826568ad2b8d90441892fa268d13f500c2950a6",
+    "parquet_sha256": "735201536f229e81646c119569856aa276d8c66411c4b16e097c6e7dfe89bc8a",
+    "repository": "nvidia/SPEED-Bench",
+    "revision": "fa4e669bee2a4393c56aa8ed05a7c667897f9590",
+    "split": "throughput_32k/test",
+    "subset": "low_entropy",
+    "version": "v1.1"
+  },
+  "hardware": {
+    "compute_capability": [
+      12,
+      0
+    ],
+    "count": 1,
+    "driver": "595.58.03",
+    "power_limit_watts": 600.0,
+    "sku": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "visible_memory_mib": 97887
+  },
+  "model": {
+    "checkpoint_files_sha256": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors-00001-of-00004.safetensors": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+      "model.safetensors-00002-of-00004.safetensors": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+      "model.safetensors-00003-of-00004.safetensors": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+      "model.safetensors-00004-of-00004.safetensors": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    },
+    "full_attention_layers": 8,
+    "gdn_layers": 24,
+    "repository": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "weight_dtype": "bfloat16"
+  },
+  "original_launch_scripts_sha256": {
+    "retry_4k_lq256.sh": "534f28141503ecc8922f53bc7143cbb92e70a205f94c23e06c19b55efe44c7a7",
+    "run_4k.sh": "4c29b989bd6df0aee9d7e5ba3535fc17a0545ad0f1de03f1213478ce2a00336a"
+  },
+  "precision": {
+    "fp": {
+      "recurrent_state": "FP32",
+      "sm120_launch_tuning": null,
+      "upstream_plugin_commit": null
+    },
+    "lq": {
+      "rank": 4,
+      "recurrent_state": "INT8 rank-4 LeapQuant W16",
+      "sm120_launch_tuning": {
+        "flush": {
+          "NCG": 1
+        },
+        "step": {
+          "NCG": 1,
+          "NNW": 2,
+          "NSTAGE": 2
+        }
+      },
+      "upstream_plugin_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+      "window": 16
+    }
+  },
+  "project_base_commit": "6d8a474a6dcac83875ee2aa384b4f6543eefc168",
+  "publication_scope": "Qwen3.5-9B GDN 4K ordinary decode",
+  "published_data_sha256": {
+    "4k-summary.csv": "97e77bb54d46724326f568544d4f610658bb7fc93439ffbf5d10567fbdaaadb0",
+    "4k-timing.csv": "43d62d67f1f90444a37fdce919bf4d4d6cb5fdf92302e5e7670ce206fc638751",
+    "inputs.json": "af09de3885aa6ff8043178986c4ef363bbdfba0ce5a54f86f0d1d99b7c9c7092",
+    "receipts.jsonl": "642c8b44f95ac5c67890becbab66dc2f56abb9c011a2337396a3b7b13869a69f"
+  },
+  "recovery": {
+    "method": "isolated vLLM compile caches with identical EngineArgs",
+    "recovery_warmup_kv_pool_gib": 63.54,
+    "repeats": [
+      "lq/b256/r2",
+      "lq/b256/r3"
+    ],
+    "warmup_kv_pool_gib_before_failed_attempt": 64.84
+  },
+  "software": {
+    "cuda": "13.0",
+    "cuda_toolkit_nvcc": "12.8.93",
+    "flashinfer_arch": "12.0a",
+    "installed": {
+      "flashinfer-python": "0.6.18.post1",
+      "leapquant": "0.1.0",
+      "tilelang": "0.1.12",
+      "torch": "2.13.0",
+      "transformers": "5.26.0",
+      "triton": "3.7.1",
+      "vllm": "0.30.0"
+    },
+    "python": "3.12.3",
+    "sampler": "native PyTorch greedy",
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "vllm": "0.30.0"
+  },
+  "timing": {
+    "batch_sizes": [
+      32,
+      128,
+      256
+    ],
+    "decode_steps": 64,
+    "excluded": [
+      "prefill",
+      "initial decode warmup",
+      "CUDA Graph capture",
+      "compilation"
+    ],
+    "included": "fixed-step decode and recurrent writebacks with GPU synchronization at both timer boundaries",
+    "maximum_generated_tokens": 240,
+    "minimum_pre_timing_decode_tokens_per_request": 8,
+    "prompt_tokens": 4096,
+    "repeats_per_precision": 3,
+    "sampling": {
+      "ignore_eos": true,
+      "seed": 1,
+      "temperature": 0,
+      "top_k": 1,
+      "top_p": 1
+    },
+    "speedup": "median within-batch, within-repeat ratio of LeapQuant to FP32 throughput",
+    "throughput": "all committed tokens divided by synchronized elapsed seconds"
+  }
+}
