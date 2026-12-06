@@ -2,6 +2,8 @@
 
 [已运行实验与可复算结果](results/README.md)涵盖 KDA 256K、GDN W16、双 RTX 4090 长解码吞吐和 128K RULER。
 
+[PRO 6000 上的 KDA TileLang 批量直接读出](results/kda_pro6000_4k_tilelang/README.md)收录 4K 三路配对计时、数值核验和复跑入口。
+
 本目录包含两套现有 checkpoint 的写回实现、校准、留出验证和端点评测。数据输出在服务器同目录的 run 下。各命令均从本目录执行，使用实验服务器已有运行环境。每个阶段可以单独执行。
 
 ## 当前实验面板

@@ -1,0 +1,271 @@
+{
+  "completed": 27,
+  "direct_implementation": "tilelang",
+  "expected": 27,
+  "observations": [
+    {
+      "batch": 32,
+      "direct_over_fp": 1.0028395378785409,
+      "direct_over_old": 1.0000135698915251,
+      "direct_tok_s": 1993.6201923351168,
+      "fp_tok_s": 1987.9752612791126,
+      "old_direct_same_output": 29,
+      "old_over_fp": 1.002825929639457,
+      "old_tok_s": 1993.5931394924687,
+      "receipt_ids": [
+        "b32-r1-native_fp32",
+        "b32-r1-dense",
+        "b32-r1-direct"
+      ],
+      "repeat": 1,
+      "total_requests": 32
+    },
+    {
+      "batch": 32,
+      "direct_over_fp": 0.9999879600394251,
+      "direct_over_old": 1.0159706225251308,
+      "direct_tok_s": 1988.2962826771818,
+      "fp_tok_s": 1988.3202219742645,
+      "old_direct_same_output": 29,
+      "old_over_fp": 0.9842685781150032,
+      "old_tok_s": 1957.0411177199169,
+      "receipt_ids": [
+        "b32-r2-native_fp32",
+        "b32-r2-dense",
+        "b32-r2-direct"
+      ],
+      "repeat": 2,
+      "total_requests": 32
+    },
+    {
+      "batch": 32,
+      "direct_over_fp": 0.9941563954465725,
+      "direct_over_old": 1.0158746973645054,
+      "direct_tok_s": 1974.9665120998839,
+      "fp_tok_s": 1986.5752724074505,
+      "old_direct_same_output": 29,
+      "old_over_fp": 0.9786210819363088,
+      "old_tok_s": 1944.1044424312965,
+      "receipt_ids": [
+        "b32-r3-native_fp32",
+        "b32-r3-dense",
+        "b32-r3-direct"
+      ],
+      "repeat": 3,
+      "total_requests": 32
+    },
+    {
+      "batch": 128,
+      "direct_over_fp": 1.041789732514241,
+      "direct_over_old": 1.027865453900962,
+      "direct_tok_s": 5725.143290703414,
+      "fp_tok_s": 5495.4883044263,
+      "old_direct_same_output": 105,
+      "old_over_fp": 1.0135467911295524,
+      "old_tok_s": 5569.934536641261,
+      "receipt_ids": [
+        "b128-r1-native_fp32",
+        "b128-r1-dense",
+        "b128-r1-direct"
+      ],
+      "repeat": 1,
+      "total_requests": 128
+    },
+    {
+      "batch": 128,
+      "direct_over_fp": 1.0438571318171674,
+      "direct_over_old": 1.0507333178703917,
+      "direct_tok_s": 5752.492710151574,
+      "fp_tok_s": 5510.804625281929,
+      "old_direct_same_output": 105,
+      "old_over_fp": 0.9934558218186506,
+      "old_tok_s": 5474.740937891479,
+      "receipt_ids": [
+        "b128-r2-native_fp32",
+        "b128-r2-dense",
+        "b128-r2-direct"
+      ],
+      "repeat": 2,
+      "total_requests": 128
+    },
+    {
+      "batch": 128,
+      "direct_over_fp": 1.0411540326053474,
+      "direct_over_old": 1.0279793014298402,
+      "direct_tok_s": 5721.925688162011,
+      "fp_tok_s": 5495.753278545792,
+      "old_direct_same_output": 105,
+      "old_over_fp": 1.0128161444079489,
+      "old_tok_s": 5566.187646194094,
+      "receipt_ids": [
+        "b128-r3-native_fp32",
+        "b128-r3-dense",
+        "b128-r3-direct"
+      ],
+      "repeat": 3,
+      "total_requests": 128
+    },
+    {
+      "batch": 256,
+      "direct_over_fp": 1.0685443755358301,
+      "direct_over_old": 1.0341426720989548,
+      "direct_tok_s": 8385.583794659657,
+      "fp_tok_s": 7847.670145149225,
+      "old_direct_same_output": 202,
+      "old_over_fp": 1.0332659161690443,
+      "old_tok_s": 8108.730082320071,
+      "receipt_ids": [
+        "b256-r1-native_fp32",
+        "b256-r1-dense",
+        "b256-r1-direct"
+      ],
+      "repeat": 1,
+      "total_requests": 256
+    },
+    {
+      "batch": 256,
+      "direct_over_fp": 1.0692566326005972,
+      "direct_over_old": 1.0272594407286983,
+      "direct_tok_s": 8361.788500538705,
+      "fp_tok_s": 7820.18857362759,
+      "old_direct_same_output": 202,
+      "old_over_fp": 1.0408827509456693,
+      "old_tok_s": 8139.8993954313755,
+      "receipt_ids": [
+        "b256-r2-native_fp32",
+        "b256-r2-dense",
+        "b256-r2-direct"
+      ],
+      "repeat": 2,
+      "total_requests": 256
+    },
+    {
+      "batch": 256,
+      "direct_over_fp": 1.0719549064468812,
+      "direct_over_old": 1.0403448431042666,
+      "direct_tok_s": 8390.814404184377,
+      "fp_tok_s": 7827.5815089990165,
+      "old_direct_same_output": 202,
+      "old_over_fp": 1.0303842168797548,
+      "old_tok_s": 8065.416443212401,
+      "receipt_ids": [
+        "b256-r3-native_fp32",
+        "b256-r3-dense",
+        "b256-r3-direct"
+      ],
+      "repeat": 3,
+      "total_requests": 256
+    }
+  ],
+  "paired": 9,
+  "table": [
+    {
+      "batch": 32,
+      "direct_over_fp": {
+        "high": 1.0028395378785409,
+        "low": 0.9941563954465725,
+        "median": 0.9999879600394251
+      },
+      "direct_over_old": {
+        "high": 1.0159706225251308,
+        "low": 1.0000135698915251,
+        "median": 1.0158746973645054
+      },
+      "direct_tok_s": {
+        "high": 1993.6201923351168,
+        "low": 1974.9665120998839,
+        "median": 1988.2962826771818
+      },
+      "fp_tok_s": {
+        "high": 1988.3202219742645,
+        "low": 1986.5752724074505,
+        "median": 1987.9752612791126
+      },
+      "old_over_fp": {
+        "high": 1.002825929639457,
+        "low": 0.9786210819363088,
+        "median": 0.9842685781150032
+      },
+      "old_tok_s": {
+        "high": 1993.5931394924687,
+        "low": 1944.1044424312965,
+        "median": 1957.0411177199169
+      },
+      "output_matches": 87,
+      "pairs": 3,
+      "requests": 96
+    },
+    {
+      "batch": 128,
+      "direct_over_fp": {
+        "high": 1.0438571318171674,
+        "low": 1.0411540326053474,
+        "median": 1.041789732514241
+      },
+      "direct_over_old": {
+        "high": 1.0507333178703917,
+        "low": 1.027865453900962,
+        "median": 1.0279793014298402
+      },
+      "direct_tok_s": {
+        "high": 5752.492710151574,
+        "low": 5721.925688162011,
+        "median": 5725.143290703414
+      },
+      "fp_tok_s": {
+        "high": 5510.804625281929,
+        "low": 5495.4883044263,
+        "median": 5495.753278545792
+      },
+      "old_over_fp": {
+        "high": 1.0135467911295524,
+        "low": 0.9934558218186506,
+        "median": 1.0128161444079489
+      },
+      "old_tok_s": {
+        "high": 5569.934536641261,
+        "low": 5474.740937891479,
+        "median": 5566.187646194094
+      },
+      "output_matches": 315,
+      "pairs": 3,
+      "requests": 384
+    },
+    {
+      "batch": 256,
+      "direct_over_fp": {
+        "high": 1.0719549064468812,
+        "low": 1.0685443755358301,
+        "median": 1.0692566326005972
+      },
+      "direct_over_old": {
+        "high": 1.0403448431042666,
+        "low": 1.0272594407286983,
+        "median": 1.0341426720989548
+      },
+      "direct_tok_s": {
+        "high": 8390.814404184377,
+        "low": 8361.788500538705,
+        "median": 8385.583794659657
+      },
+      "fp_tok_s": {
+        "high": 7847.670145149225,
+        "low": 7820.18857362759,
+        "median": 7827.5815089990165
+      },
+      "old_over_fp": {
+        "high": 1.0408827509456693,
+        "low": 1.0303842168797548,
+        "median": 1.0332659161690443
+      },
+      "old_tok_s": {
+        "high": 8139.8993954313755,
+        "low": 8065.416443212401,
+        "median": 8108.730082320071
+      },
+      "output_matches": 606,
+      "pairs": 3,
+      "requests": 768
+    }
+  ]
+}
