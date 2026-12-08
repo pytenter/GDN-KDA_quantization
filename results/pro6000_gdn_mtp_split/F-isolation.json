@@ -1,0 +1,86 @@
+{
+  "fp": {
+    "prefixes": 2496,
+    "native_hidden_bitwise_equal": true,
+    "native_token_position_equal": true,
+    "verification_equal": true,
+    "exact_restore": {
+      "counts": {
+        "swap": 2496,
+        "restored_transactions": 78,
+        "native": 2496
+      },
+      "last_transaction": {
+        "requests": 32,
+        "write_slots": 128,
+        "slot_map_stage_lengths": [
+          128,
+          32,
+          32
+        ],
+        "actual_write_maps_verified": true,
+        "restore_exact": true,
+        "writes_current_root_or_later": true
+      },
+      "skipped": [],
+      "injected_factors": [
+        "target_hidden_states at accepted MTP root only"
+      ],
+      "stable_factors": [
+        "target_token_id",
+        "next_token_id",
+        "logical_position",
+        "persistent historical KV bytes",
+        "proposal rule"
+      ]
+    },
+    "selection": {
+      "native_position_hashes_and_refresh_equal": true,
+      "prefixes": 2496
+    },
+    "native_tape_sha256": "bd3be8a44de07c3846b8e88d9403c8e67b9454c826196722dd07b6b8bb6d2fbe"
+  },
+  "lq": {
+    "prefixes": 2496,
+    "native_hidden_bitwise_equal": true,
+    "native_token_position_equal": true,
+    "verification_equal": true,
+    "exact_restore": {
+      "counts": {
+        "swap": 2496,
+        "restored_transactions": 234,
+        "common_native": 2496,
+        "common_swap": 2496,
+        "native": 2496
+      },
+      "last_transaction": {
+        "requests": 32,
+        "write_slots": 128,
+        "slot_map_stage_lengths": [
+          128,
+          32,
+          32
+        ],
+        "actual_write_maps_verified": true,
+        "restore_exact": true,
+        "writes_current_root_or_later": true
+      },
+      "skipped": [],
+      "injected_factors": [
+        "target_hidden_states at accepted MTP root only"
+      ],
+      "stable_factors": [
+        "target_token_id",
+        "next_token_id",
+        "logical_position",
+        "persistent historical KV bytes",
+        "proposal rule"
+      ]
+    },
+    "selection": {
+      "native_position_hashes_and_refresh_equal": true,
+      "prefixes": 2496
+    },
+    "native_tape_sha256": "bdf4c77779ee1b9288de9962644802bcaa58e2280db42d8a614ecd0a90c7d6eb"
+  }
+}

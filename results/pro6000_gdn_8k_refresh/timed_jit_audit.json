@@ -1,0 +1,65 @@
+{
+  "valid": [
+    {
+      "receipt": "formal/gdn-8192-full_b-b32-r1/1796616134989069352",
+      "timed_jit_events": [],
+      "log_sha256": "8176bf3f1c3de16a0acb6ac559e2c3e93b9f701187a7a71d1a96bece8473cb24"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_f-b32-r1/1796616193228172564",
+      "timed_jit_events": [],
+      "log_sha256": "42b5b915263816ad2e1af2b3b99e3d8f96821b1785c8c77209a28471d52212a0"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_refresh_f-b32-r1/1796616589682349178",
+      "timed_jit_events": [],
+      "log_sha256": "34207e10eb50e2d060dd56c53137b15cc045c6a83caa9d7f5a80dc6358dc59ca"
+    },
+    {
+      "receipt": "formal/gdn-8192-full_b-b32-r2/1796616427570278880",
+      "timed_jit_events": [],
+      "log_sha256": "c4e6918245ee1288d121eae15b96c3f1333ff962aae6175add2898dfc371dfc5"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_f-b32-r2/1796616310634661748",
+      "timed_jit_events": [],
+      "log_sha256": "e37fe9b74411df459cd7eeebc010879093f7c8afc30aaebf5e161aa6a02f4d36"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_refresh_f-b32-r2/1796616647815365662",
+      "timed_jit_events": [],
+      "log_sha256": "8a7bd708dd5e9e7f9b707dc89d54d21e23e1928479e20ccd1b41a3dffb91ba92"
+    },
+    {
+      "receipt": "formal/gdn-8192-full_b-b32-r3/1796616765607738624",
+      "timed_jit_events": [],
+      "log_sha256": "673582b8cec3c6cb1ccef78129b554c31d45d18fd7290996a24347ab1cb842d4"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_f-b32-r3/1796616823872907235",
+      "timed_jit_events": [],
+      "log_sha256": "25475ca888bd26f0917eac187f2ba46b503fd765c92854af438a357d8243e890"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_refresh_f-b32-r3/1796616706533650909",
+      "timed_jit_events": [],
+      "log_sha256": "b04582ccb9f86cf20bd171f3dcdb10cc5f290ba640f17eab3b015f248da8ec1d"
+    }
+  ],
+  "rejected": [
+    {
+      "receipt": "formal/gdn-8192-shared_refresh_f-b32-r1/1796616252024218402",
+      "timed_jit_events": [
+        "WARNING 12-07 12:05:08 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _stage_paged_keys. This causes a latency spike; consider extending warmup to cover this shape/config."
+      ],
+      "log_sha256": "80202e16807ed1901588edea717f077941af330f8a0bdb29d1e426b2d7e85b76"
+    },
+    {
+      "receipt": "formal/gdn-8192-shared_refresh_f-b32-r2/1796616369515221787",
+      "timed_jit_events": [
+        "WARNING 12-07 12:07:05 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _stage_paged_keys. This causes a latency spike; consider extending warmup to cover this shape/config."
+      ],
+      "log_sha256": "7b969310a21b0486cb659430aae409c214f03bb2d01f7092fabf9fbc12a70ecf"
+    }
+  ]
+}

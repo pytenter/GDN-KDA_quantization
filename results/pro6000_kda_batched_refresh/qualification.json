@@ -1,0 +1,809 @@
+{
+  "files": {
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/rank-1796645139050863849.json": "3b4e3107f9d7d2e91caa4c01da1a781ed222244185644fef443863d8ffeadf5a",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/manifest.json": "188d13030a269760a1e67b6c42bc4b545c1ddb9fce0b547de5a7185aab9ed8f3",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/replay.json": "2995f4e7032696838a803542f39a32e64663b7ae477e467d3306c368a9b30b12",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/timing.json": "b565a88f9e124ab923c288787b29ccc144896500837e4d6e9ce7f9385e494ece",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-serial/manifest.json": "b93969835016ba9e644240803bfd35074bf4b9ad23ebd4913c911bde966afd6e",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-serial/replay.json": "7320bed09d36a4063515cedee9c8bcd1f8ab973900ef0a499040459cf4b1920c",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-serial/timing.json": "45b3c2793408d7be37ee7173609341cddade2300a97ef2ce5e24862ccb2de62d",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-serial/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/rank_shadow.json": "0ea5402c20341451600ef26180a73b65765a1263a356ee2ca151266683c9de75",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/batched_refresh.json": "f3373e3d2d826c5099a66c5811f0c7560bd58f93f87730e379b5622953d202a1",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/state_path.json": "c26b8249107dc57e42307142adf1d393f7b809202869b5eb033dd5f86c338eab",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b2-batched/target_mla_graph.json": "caeb0e17d061d47893f73e4a85c80ca3f308fcece67ca0b042727af21cdab30b",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/manifest.json": "8d5ac0cb89b19fd989f191c6c5e864df2185a3dc6229c9c3e5731fee8f513bac",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/replay.json": "29fcc13d20558574a5c67e00391e0ef52bfb362f3c95a5d47e94bc5fc7fc1491",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/timing.json": "9834e385143b4eccae0ca85f1fe121222719326dc1bb0f15c4d5b689a3835321",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-serial/manifest.json": "f4dcb68a4b59eed10f3930bbbe12b9486fbe41f81bcdd6bbafd0f68e761269ca",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-serial/replay.json": "d2b2db2e0af053d46ff6d4be0a7a72b729e92f08fe1cde191071d9a2d4f60a48",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-serial/timing.json": "10e58d39df4e989406885c4a86dbbea530c66aea75f3ab54b60792c01191c2ca",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-serial/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/rank_shadow.json": "32fc098986f1cb3a4f2cf026a9c11955c58b55de203452e7fd7447745bee5836",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/batched_refresh.json": "1b01ea6cc3770a10f51c51919f59ea3756f052b77eda3ff4513d569b12b9cbdf",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/state_path.json": "5880d34ba07934e220794e98f9ab9238353b71033aea61a3d20537d140e84c92",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/4096-b64-batched/target_mla_graph.json": "edbf488af0a56ed67a3deac92c5cea1fe75bc7671f2430a90d48f03ffd791cab",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/4096/same_input.json": "d7af5a3f67f35c9e96530ce010e2eabc9286b77b4be425de4b13a918bab176c6",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/4096/manifest.json": "8d5ac0cb89b19fd989f191c6c5e864df2185a3dc6229c9c3e5731fee8f513bac",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/4096/batched_refresh.json": "465480bb40d220b8abdd6dc4a49d0f4801c5b027e0e2516d1e035b35a1b3a144",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/4096/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/manifest.json": "4d9796ba893d0a2fb7a79c736c9078036712deb6c0726a1a56544033ef824d01",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/replay.json": "1640a8bf8d394b5d3b0dd399b10eb995992e56b64acf6392b926614f764f2c34",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/timing.json": "a7790a73670d12edd763ad16b499172e3b0cec5326c41febb70f2af96f408ba4",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-serial/manifest.json": "5c8f34ef139cae69eac8145003b4ca3c0ee4088d9b33eed6e114dd78077f6b1d",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-serial/replay.json": "1640a8bf8d394b5d3b0dd399b10eb995992e56b64acf6392b926614f764f2c34",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-serial/timing.json": "6b05b3e2f6a078e4c562fcabb22bd987811cb5565b03620d354c27d4d0d91771",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-serial/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/rank_shadow.json": "42396c2504a2e1bef2e0c12ae67e338e2fbd28788f2c485fe9799cfefa6429b5",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/batched_refresh.json": "fc9df790b66b204edbcdf8cd22ee6582fd30fbd87b3bd01fede12e028e667cea",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/state_path.json": "c26b8249107dc57e42307142adf1d393f7b809202869b5eb033dd5f86c338eab",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b2-batched/target_mla_graph.json": "54dffeae6a5f8d589e88b534b4f953e8babe181b7abc6ae5aaea9791de802c1a",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/manifest.json": "a6b50a4d2e0a483544fdeb881e6574fa6dab4bc2fba82ca3ada7426d86a1fa4d",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/replay.json": "7fc9b363481dcdf6fe48579950aba22af93308f689a75fc4edbe475c8f80eb86",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/timing.json": "f7c07db218a34965c560098938fb926ec013fe6be26b2d7009d7314f345660b6",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-serial/manifest.json": "efa9fb8743c6cd02a370debb1646c773ba6b5751be27cce44a42a9dfe7a1d17e",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-serial/replay.json": "2ec239350864951d13d8b3345ad28b260be7431d39fdda95fa21b3d45995b5b8",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-serial/timing.json": "1f9841221949f37db563fe8c12ba6baa112c33c25e9628e033843f78fe73b605",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-serial/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/rank_shadow.json": "c047d9e544e7c6dfc5c59b9463ef41a9903bf8ed300fba2657dd0ae4c155df8b",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/batched_refresh.json": "2c125d66336ee57566e1d8a62092299506b904e4bce1499be13543218a750b0b",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/state_path.json": "5880d34ba07934e220794e98f9ab9238353b71033aea61a3d20537d140e84c92",
+    "./run/pro6000_kda_batched_refresh_20261207/qualification/1796645330444304142/8192-b64-batched/target_mla_graph.json": "e9ec5a6066654bff70836781af1be360be38d2b9bbbdb09bea5ffe7d5b70389f",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/8192/same_input.json": "650453a5f17b71f616fe6737ac33667b81790f5fbb04cb55994e7896ba051548",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/8192/manifest.json": "a6b50a4d2e0a483544fdeb881e6574fa6dab4bc2fba82ca3ada7426d86a1fa4d",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/8192/batched_refresh.json": "344e62e6edabca47bf06eb6987ebc161b16d6cb141a13b262f1888a6cf61e41d",
+    "./run/pro6000_kda_batched_refresh_20261207/shadow/1796645655704639742/8192/exit.json": "d6b22a705027a9799738f0041a33a44909d18dca700d01c8d86efc41cfefbf95",
+    "./run/pro6000_kda_f_optimized_20261207/qualification/rollback/1796641935669052877/gpu.json": "6d8f708c236cdce0b155c117aeb226ff7f1844de94ca268184b635f9f66159de"
+  },
+  "paired_checks": [
+    {
+      "context": 4096,
+      "batch": 2,
+      "exact_refreshes": 2,
+      "exact_warm_rounds": true,
+      "exact_commit_rounds": false,
+      "exact_acceptance_rounds": false,
+      "first_acceptance_delta": 11,
+      "identical_final_requests": 1,
+      "exact_token_prefix_requests": 2,
+      "first_free_running_difference": 19,
+      "max_generated_at_first_difference": [
+        50,
+        50
+      ],
+      "difference_before_first_possible_refresh": true,
+      "requests": {
+        "bfd1bd097583543a8800dd61a70727ef": {
+          "device_tokens": 215,
+          "serial_tokens": 215,
+          "first_differing_token": null
+        },
+        "71e4d1714e555b2d9bb1850f97c45997": {
+          "device_tokens": 191,
+          "serial_tokens": 194,
+          "first_differing_token": null
+        }
+      }
+    },
+    {
+      "context": 4096,
+      "batch": 64,
+      "exact_refreshes": 78,
+      "exact_warm_rounds": false,
+      "exact_commit_rounds": false,
+      "exact_acceptance_rounds": false,
+      "first_acceptance_delta": 0,
+      "identical_final_requests": 17,
+      "exact_token_prefix_requests": 34,
+      "first_free_running_difference": 5,
+      "max_generated_at_first_difference": [
+        6,
+        6
+      ],
+      "difference_before_first_possible_refresh": true,
+      "requests": {
+        "bfd1bd097583543a8800dd61a70727ef": {
+          "device_tokens": 177,
+          "serial_tokens": 153,
+          "first_differing_token": 107
+        },
+        "71e4d1714e555b2d9bb1850f97c45997": {
+          "device_tokens": 300,
+          "serial_tokens": 294,
+          "first_differing_token": 5
+        },
+        "24241fdceafa5e68b29f001f96a12e51": {
+          "device_tokens": 244,
+          "serial_tokens": 232,
+          "first_differing_token": 6
+        },
+        "48623336e7cf5bb8a87e56149cadebf6": {
+          "device_tokens": 258,
+          "serial_tokens": 213,
+          "first_differing_token": 3
+        },
+        "dd85290140c4518f952c45262ca9dcda": {
+          "device_tokens": 278,
+          "serial_tokens": 277,
+          "first_differing_token": 240
+        },
+        "5901553cff12584e8f523b3d2008a80c": {
+          "device_tokens": 171,
+          "serial_tokens": 171,
+          "first_differing_token": null
+        },
+        "2d31cbbf46105e75bac0fd07b0676e60": {
+          "device_tokens": 311,
+          "serial_tokens": 311,
+          "first_differing_token": null
+        },
+        "f1d8760a195c531b881c21d8d2e71d96": {
+          "device_tokens": 215,
+          "serial_tokens": 171,
+          "first_differing_token": null
+        },
+        "87f2bbafc46d5537b66cdf77da4224dd": {
+          "device_tokens": 294,
+          "serial_tokens": 195,
+          "first_differing_token": 13
+        },
+        "83d43ebb6e845e82a609233adf35180d": {
+          "device_tokens": 192,
+          "serial_tokens": 192,
+          "first_differing_token": null
+        },
+        "36ccb3c4f3ca51328965618a176bc35a": {
+          "device_tokens": 244,
+          "serial_tokens": 274,
+          "first_differing_token": 6
+        },
+        "02e30483a61155cfa5a7ad72200d866b": {
+          "device_tokens": 173,
+          "serial_tokens": 167,
+          "first_differing_token": null
+        },
+        "84eeb2e88470571ca76c410fd8736878": {
+          "device_tokens": 275,
+          "serial_tokens": 231,
+          "first_differing_token": 14
+        },
+        "9ec67cb98610571f81ceb2280db96f15": {
+          "device_tokens": 269,
+          "serial_tokens": 262,
+          "first_differing_token": 185
+        },
+        "f932ececba5c5eef9b85430612ceece6": {
+          "device_tokens": 257,
+          "serial_tokens": 287,
+          "first_differing_token": 13
+        },
+        "34fbb6037537500588a02a9b5b052d99": {
+          "device_tokens": 167,
+          "serial_tokens": 167,
+          "first_differing_token": null
+        },
+        "27c32792a9975cfa8c17ebdb73434474": {
+          "device_tokens": 195,
+          "serial_tokens": 167,
+          "first_differing_token": null
+        },
+        "0b704207f3c15256851413e742c88a34": {
+          "device_tokens": 249,
+          "serial_tokens": 242,
+          "first_differing_token": 7
+        },
+        "c39d7fa3a3235da7807fc4706aeaef79": {
+          "device_tokens": 261,
+          "serial_tokens": 262,
+          "first_differing_token": null
+        },
+        "80cd971d94b85414abf20058956f9fae": {
+          "device_tokens": 232,
+          "serial_tokens": 232,
+          "first_differing_token": null
+        },
+        "5390c8657d185ab7affca5447f8e6c35": {
+          "device_tokens": 280,
+          "serial_tokens": 235,
+          "first_differing_token": 3
+        },
+        "f64d759db5e45851b0ea71ba1a3f4801": {
+          "device_tokens": 205,
+          "serial_tokens": 199,
+          "first_differing_token": 2
+        },
+        "de2157d7f12f59ada2c8e1d8c7313180": {
+          "device_tokens": 216,
+          "serial_tokens": 216,
+          "first_differing_token": 9
+        },
+        "9d3364162a4c59859d6509f027433d1f": {
+          "device_tokens": 250,
+          "serial_tokens": 287,
+          "first_differing_token": 0
+        },
+        "1f68b74d41925714874eb29013056ca4": {
+          "device_tokens": 190,
+          "serial_tokens": 194,
+          "first_differing_token": null
+        },
+        "535e3c0ab5e45191b167b47302075e0d": {
+          "device_tokens": 165,
+          "serial_tokens": 165,
+          "first_differing_token": null
+        },
+        "3e3347ddbb6f51cbac4a4e7b952a9945": {
+          "device_tokens": 185,
+          "serial_tokens": 161,
+          "first_differing_token": null
+        },
+        "afeb412598ab5c1599c423b8b6507f28": {
+          "device_tokens": 161,
+          "serial_tokens": 161,
+          "first_differing_token": null
+        },
+        "61c01ae58b5f5fabbf7354384e66ccb8": {
+          "device_tokens": 222,
+          "serial_tokens": 221,
+          "first_differing_token": null
+        },
+        "998d32ba97355acbb50055ff8b28dc78": {
+          "device_tokens": 92,
+          "serial_tokens": 94,
+          "first_differing_token": null
+        },
+        "360a1e48964d5986912ec8404fb32106": {
+          "device_tokens": 186,
+          "serial_tokens": 186,
+          "first_differing_token": null
+        },
+        "ec991d95cf1252f485b0b1b3a506dea5": {
+          "device_tokens": 228,
+          "serial_tokens": 228,
+          "first_differing_token": null
+        },
+        "b04f39af3e6d5cabbc8012373eb3b026": {
+          "device_tokens": 194,
+          "serial_tokens": 246,
+          "first_differing_token": 6
+        },
+        "aeafe84383675d0798aa6ca86f9211d9": {
+          "device_tokens": 219,
+          "serial_tokens": 220,
+          "first_differing_token": 21
+        },
+        "f15b08fe0d4f54a796e453c0aeba3c18": {
+          "device_tokens": 225,
+          "serial_tokens": 225,
+          "first_differing_token": null
+        },
+        "c417cada663e557ba6b8dc696af08ba2": {
+          "device_tokens": 175,
+          "serial_tokens": 157,
+          "first_differing_token": null
+        },
+        "9893ac08608051bbbc9b99d2a1045914": {
+          "device_tokens": 234,
+          "serial_tokens": 96,
+          "first_differing_token": 0
+        },
+        "d925d4e16be75cf6a398f7c7187f252a": {
+          "device_tokens": 279,
+          "serial_tokens": 279,
+          "first_differing_token": null
+        },
+        "6c9e9111befe5836bfd73dc6c32c9dc3": {
+          "device_tokens": 260,
+          "serial_tokens": 258,
+          "first_differing_token": null
+        },
+        "747a9b5e1f155a3fa6856270c00d3b78": {
+          "device_tokens": 265,
+          "serial_tokens": 248,
+          "first_differing_token": 41
+        },
+        "505e0e9b6f2e5c62812c2ad9ad2c9719": {
+          "device_tokens": 176,
+          "serial_tokens": 178,
+          "first_differing_token": null
+        },
+        "f6ca1a3cf19a5b2095b9f13fa18755e8": {
+          "device_tokens": 169,
+          "serial_tokens": 155,
+          "first_differing_token": null
+        },
+        "4906051777be53699d36f2a6574d190e": {
+          "device_tokens": 245,
+          "serial_tokens": 245,
+          "first_differing_token": null
+        },
+        "dc6b8e37e43a5e94870f81607f779337": {
+          "device_tokens": 216,
+          "serial_tokens": 251,
+          "first_differing_token": 19
+        },
+        "81c0eb3d442e50618feb976738fa586c": {
+          "device_tokens": 248,
+          "serial_tokens": 242,
+          "first_differing_token": null
+        },
+        "ffc92826e1b65e8ca9b0956f6daff369": {
+          "device_tokens": 272,
+          "serial_tokens": 264,
+          "first_differing_token": null
+        },
+        "28f6f0aacfd558cebc9a9939cb79f63d": {
+          "device_tokens": 151,
+          "serial_tokens": 151,
+          "first_differing_token": null
+        },
+        "6c6fd59235095e8a994a73f7f8f584a2": {
+          "device_tokens": 219,
+          "serial_tokens": 219,
+          "first_differing_token": null
+        },
+        "f162965285a35eae878ef7abb8276232": {
+          "device_tokens": 220,
+          "serial_tokens": 235,
+          "first_differing_token": 6
+        },
+        "e5cbccdecc4b506c839291dfaf3034c7": {
+          "device_tokens": 235,
+          "serial_tokens": 203,
+          "first_differing_token": 2
+        },
+        "60da7ff2de7755acaf63ae8cdde7cef5": {
+          "device_tokens": 236,
+          "serial_tokens": 250,
+          "first_differing_token": 37
+        },
+        "6bd5185f526c5b6598fe0cfa91957335": {
+          "device_tokens": 212,
+          "serial_tokens": 212,
+          "first_differing_token": null
+        },
+        "367d057903a850ba995a84b86eb7aea1": {
+          "device_tokens": 234,
+          "serial_tokens": 234,
+          "first_differing_token": null
+        },
+        "50efc9f9deaf5a5fafeba4fe0941d3e0": {
+          "device_tokens": 267,
+          "serial_tokens": 276,
+          "first_differing_token": null
+        },
+        "451988bc91ed5e848b626142ba6793b1": {
+          "device_tokens": 206,
+          "serial_tokens": 176,
+          "first_differing_token": 14
+        },
+        "a4cb6bb5db9a5fda947ee6c455c8ad58": {
+          "device_tokens": 190,
+          "serial_tokens": 205,
+          "first_differing_token": 0
+        },
+        "b7608f39dedb5630a73b6533f6af2c84": {
+          "device_tokens": 233,
+          "serial_tokens": 233,
+          "first_differing_token": null
+        },
+        "2d177a05cd9b524098e0f430b5fa9637": {
+          "device_tokens": 198,
+          "serial_tokens": 244,
+          "first_differing_token": 6
+        },
+        "47f40d4b86d952c4ac5c5c1b6fe5cc42": {
+          "device_tokens": 145,
+          "serial_tokens": 147,
+          "first_differing_token": null
+        },
+        "d934412ab00e553ab3455e30387f0892": {
+          "device_tokens": 145,
+          "serial_tokens": 166,
+          "first_differing_token": 1
+        },
+        "6e8b0b241cbd56e99320abce2f51c700": {
+          "device_tokens": 196,
+          "serial_tokens": 189,
+          "first_differing_token": 92
+        },
+        "88e1591f130a58999fc862cb2ced6165": {
+          "device_tokens": 174,
+          "serial_tokens": 172,
+          "first_differing_token": 93
+        },
+        "60319c05d0965e82bb8480b99f0b424e": {
+          "device_tokens": 262,
+          "serial_tokens": 266,
+          "first_differing_token": null
+        },
+        "ebe5a69193635430b7609d957cd23a79": {
+          "device_tokens": 118,
+          "serial_tokens": 114,
+          "first_differing_token": 20
+        }
+      }
+    },
+    {
+      "context": 8192,
+      "batch": 2,
+      "exact_refreshes": 2,
+      "exact_warm_rounds": true,
+      "exact_commit_rounds": true,
+      "exact_acceptance_rounds": true,
+      "first_acceptance_delta": null,
+      "identical_final_requests": 2,
+      "exact_token_prefix_requests": 2,
+      "first_free_running_difference": null,
+      "max_generated_at_first_difference": null,
+      "difference_before_first_possible_refresh": false,
+      "requests": {
+        "bfd1bd097583543a8800dd61a70727ef": {
+          "device_tokens": 207,
+          "serial_tokens": 207,
+          "first_differing_token": null
+        },
+        "71e4d1714e555b2d9bb1850f97c45997": {
+          "device_tokens": 208,
+          "serial_tokens": 208,
+          "first_differing_token": null
+        }
+      }
+    },
+    {
+      "context": 8192,
+      "batch": 64,
+      "exact_refreshes": 86,
+      "exact_warm_rounds": false,
+      "exact_commit_rounds": false,
+      "exact_acceptance_rounds": false,
+      "first_acceptance_delta": 0,
+      "identical_final_requests": 5,
+      "exact_token_prefix_requests": 19,
+      "first_free_running_difference": 5,
+      "max_generated_at_first_difference": [
+        6,
+        6
+      ],
+      "difference_before_first_possible_refresh": true,
+      "requests": {
+        "bfd1bd097583543a8800dd61a70727ef": {
+          "device_tokens": 280,
+          "serial_tokens": 315,
+          "first_differing_token": 36
+        },
+        "71e4d1714e555b2d9bb1850f97c45997": {
+          "device_tokens": 300,
+          "serial_tokens": 290,
+          "first_differing_token": 5
+        },
+        "24241fdceafa5e68b29f001f96a12e51": {
+          "device_tokens": 200,
+          "serial_tokens": 269,
+          "first_differing_token": 8
+        },
+        "48623336e7cf5bb8a87e56149cadebf6": {
+          "device_tokens": 282,
+          "serial_tokens": 276,
+          "first_differing_token": 1
+        },
+        "dd85290140c4518f952c45262ca9dcda": {
+          "device_tokens": 269,
+          "serial_tokens": 300,
+          "first_differing_token": 17
+        },
+        "5901553cff12584e8f523b3d2008a80c": {
+          "device_tokens": 286,
+          "serial_tokens": 296,
+          "first_differing_token": 21
+        },
+        "2d31cbbf46105e75bac0fd07b0676e60": {
+          "device_tokens": 331,
+          "serial_tokens": 335,
+          "first_differing_token": null
+        },
+        "f1d8760a195c531b881c21d8d2e71d96": {
+          "device_tokens": 176,
+          "serial_tokens": 183,
+          "first_differing_token": 7
+        },
+        "87f2bbafc46d5537b66cdf77da4224dd": {
+          "device_tokens": 225,
+          "serial_tokens": 311,
+          "first_differing_token": 30
+        },
+        "83d43ebb6e845e82a609233adf35180d": {
+          "device_tokens": 262,
+          "serial_tokens": 325,
+          "first_differing_token": 61
+        },
+        "36ccb3c4f3ca51328965618a176bc35a": {
+          "device_tokens": 318,
+          "serial_tokens": 331,
+          "first_differing_token": 7
+        },
+        "02e30483a61155cfa5a7ad72200d866b": {
+          "device_tokens": 190,
+          "serial_tokens": 193,
+          "first_differing_token": 43
+        },
+        "84eeb2e88470571ca76c410fd8736878": {
+          "device_tokens": 322,
+          "serial_tokens": 324,
+          "first_differing_token": 15
+        },
+        "9ec67cb98610571f81ceb2280db96f15": {
+          "device_tokens": 301,
+          "serial_tokens": 301,
+          "first_differing_token": null
+        },
+        "f932ececba5c5eef9b85430612ceece6": {
+          "device_tokens": 255,
+          "serial_tokens": 260,
+          "first_differing_token": 18
+        },
+        "34fbb6037537500588a02a9b5b052d99": {
+          "device_tokens": 286,
+          "serial_tokens": 189,
+          "first_differing_token": 4
+        },
+        "27c32792a9975cfa8c17ebdb73434474": {
+          "device_tokens": 125,
+          "serial_tokens": 324,
+          "first_differing_token": 0
+        },
+        "0b704207f3c15256851413e742c88a34": {
+          "device_tokens": 239,
+          "serial_tokens": 262,
+          "first_differing_token": 0
+        },
+        "c39d7fa3a3235da7807fc4706aeaef79": {
+          "device_tokens": 272,
+          "serial_tokens": 239,
+          "first_differing_token": 16
+        },
+        "80cd971d94b85414abf20058956f9fae": {
+          "device_tokens": 236,
+          "serial_tokens": 294,
+          "first_differing_token": 6
+        },
+        "5390c8657d185ab7affca5447f8e6c35": {
+          "device_tokens": 249,
+          "serial_tokens": 282,
+          "first_differing_token": 21
+        },
+        "f64d759db5e45851b0ea71ba1a3f4801": {
+          "device_tokens": 280,
+          "serial_tokens": 240,
+          "first_differing_token": 8
+        },
+        "de2157d7f12f59ada2c8e1d8c7313180": {
+          "device_tokens": 279,
+          "serial_tokens": 279,
+          "first_differing_token": null
+        },
+        "9d3364162a4c59859d6509f027433d1f": {
+          "device_tokens": 291,
+          "serial_tokens": 307,
+          "first_differing_token": 11
+        },
+        "1f68b74d41925714874eb29013056ca4": {
+          "device_tokens": 134,
+          "serial_tokens": 110,
+          "first_differing_token": 89
+        },
+        "535e3c0ab5e45191b167b47302075e0d": {
+          "device_tokens": 246,
+          "serial_tokens": 249,
+          "first_differing_token": null
+        },
+        "3e3347ddbb6f51cbac4a4e7b952a9945": {
+          "device_tokens": 121,
+          "serial_tokens": 156,
+          "first_differing_token": 0
+        },
+        "afeb412598ab5c1599c423b8b6507f28": {
+          "device_tokens": 175,
+          "serial_tokens": 177,
+          "first_differing_token": null
+        },
+        "61c01ae58b5f5fabbf7354384e66ccb8": {
+          "device_tokens": 282,
+          "serial_tokens": 286,
+          "first_differing_token": null
+        },
+        "998d32ba97355acbb50055ff8b28dc78": {
+          "device_tokens": 304,
+          "serial_tokens": 296,
+          "first_differing_token": 21
+        },
+        "360a1e48964d5986912ec8404fb32106": {
+          "device_tokens": 266,
+          "serial_tokens": 266,
+          "first_differing_token": 23
+        },
+        "ec991d95cf1252f485b0b1b3a506dea5": {
+          "device_tokens": 102,
+          "serial_tokens": 269,
+          "first_differing_token": 0
+        },
+        "b04f39af3e6d5cabbc8012373eb3b026": {
+          "device_tokens": 304,
+          "serial_tokens": 242,
+          "first_differing_token": 0
+        },
+        "aeafe84383675d0798aa6ca86f9211d9": {
+          "device_tokens": 204,
+          "serial_tokens": 223,
+          "first_differing_token": 7
+        },
+        "f15b08fe0d4f54a796e453c0aeba3c18": {
+          "device_tokens": 217,
+          "serial_tokens": 203,
+          "first_differing_token": 41
+        },
+        "c417cada663e557ba6b8dc696af08ba2": {
+          "device_tokens": 229,
+          "serial_tokens": 178,
+          "first_differing_token": 2
+        },
+        "9893ac08608051bbbc9b99d2a1045914": {
+          "device_tokens": 287,
+          "serial_tokens": 291,
+          "first_differing_token": null
+        },
+        "d925d4e16be75cf6a398f7c7187f252a": {
+          "device_tokens": 247,
+          "serial_tokens": 239,
+          "first_differing_token": 39
+        },
+        "6c9e9111befe5836bfd73dc6c32c9dc3": {
+          "device_tokens": 289,
+          "serial_tokens": 273,
+          "first_differing_token": 3
+        },
+        "747a9b5e1f155a3fa6856270c00d3b78": {
+          "device_tokens": 232,
+          "serial_tokens": 219,
+          "first_differing_token": 13
+        },
+        "505e0e9b6f2e5c62812c2ad9ad2c9719": {
+          "device_tokens": 258,
+          "serial_tokens": 94,
+          "first_differing_token": 0
+        },
+        "f6ca1a3cf19a5b2095b9f13fa18755e8": {
+          "device_tokens": 220,
+          "serial_tokens": 223,
+          "first_differing_token": null
+        },
+        "4906051777be53699d36f2a6574d190e": {
+          "device_tokens": 192,
+          "serial_tokens": 199,
+          "first_differing_token": 4
+        },
+        "dc6b8e37e43a5e94870f81607f779337": {
+          "device_tokens": 214,
+          "serial_tokens": 175,
+          "first_differing_token": 3
+        },
+        "81c0eb3d442e50618feb976738fa586c": {
+          "device_tokens": 177,
+          "serial_tokens": 175,
+          "first_differing_token": 66
+        },
+        "ffc92826e1b65e8ca9b0956f6daff369": {
+          "device_tokens": 281,
+          "serial_tokens": 285,
+          "first_differing_token": null
+        },
+        "28f6f0aacfd558cebc9a9939cb79f63d": {
+          "device_tokens": 166,
+          "serial_tokens": 166,
+          "first_differing_token": null
+        },
+        "6c6fd59235095e8a994a73f7f8f584a2": {
+          "device_tokens": 257,
+          "serial_tokens": 253,
+          "first_differing_token": 0
+        },
+        "f162965285a35eae878ef7abb8276232": {
+          "device_tokens": 187,
+          "serial_tokens": 191,
+          "first_differing_token": null
+        },
+        "e5cbccdecc4b506c839291dfaf3034c7": {
+          "device_tokens": 195,
+          "serial_tokens": 197,
+          "first_differing_token": null
+        },
+        "60da7ff2de7755acaf63ae8cdde7cef5": {
+          "device_tokens": 83,
+          "serial_tokens": 84,
+          "first_differing_token": null
+        },
+        "6bd5185f526c5b6598fe0cfa91957335": {
+          "device_tokens": 247,
+          "serial_tokens": 252,
+          "first_differing_token": null
+        },
+        "367d057903a850ba995a84b86eb7aea1": {
+          "device_tokens": 258,
+          "serial_tokens": 212,
+          "first_differing_token": 13
+        },
+        "50efc9f9deaf5a5fafeba4fe0941d3e0": {
+          "device_tokens": 129,
+          "serial_tokens": 128,
+          "first_differing_token": 12
+        },
+        "451988bc91ed5e848b626142ba6793b1": {
+          "device_tokens": 260,
+          "serial_tokens": 260,
+          "first_differing_token": null
+        },
+        "a4cb6bb5db9a5fda947ee6c455c8ad58": {
+          "device_tokens": 184,
+          "serial_tokens": 214,
+          "first_differing_token": 53
+        },
+        "b7608f39dedb5630a73b6533f6af2c84": {
+          "device_tokens": 145,
+          "serial_tokens": 239,
+          "first_differing_token": 2
+        },
+        "2d177a05cd9b524098e0f430b5fa9637": {
+          "device_tokens": 144,
+          "serial_tokens": 146,
+          "first_differing_token": null
+        },
+        "47f40d4b86d952c4ac5c5c1b6fe5cc42": {
+          "device_tokens": 148,
+          "serial_tokens": 148,
+          "first_differing_token": null
+        },
+        "d934412ab00e553ab3455e30387f0892": {
+          "device_tokens": 141,
+          "serial_tokens": 143,
+          "first_differing_token": null
+        },
+        "6e8b0b241cbd56e99320abce2f51c700": {
+          "device_tokens": 240,
+          "serial_tokens": 253,
+          "first_differing_token": 66
+        },
+        "88e1591f130a58999fc862cb2ced6165": {
+          "device_tokens": 139,
+          "serial_tokens": 141,
+          "first_differing_token": null
+        },
+        "60319c05d0965e82bb8480b99f0b424e": {
+          "device_tokens": 192,
+          "serial_tokens": 193,
+          "first_differing_token": 7
+        },
+        "ebe5a69193635430b7609d957cd23a79": {
+          "device_tokens": 201,
+          "serial_tokens": 199,
+          "first_differing_token": 3
+        }
+      }
+    }
+  ],
+  "same_input_verification": [
+    {
+      "context": 4096,
+      "exact_draft_stages": 18,
+      "exact_target_verification_requests": 384
+    },
+    {
+      "context": 8192,
+      "exact_draft_stages": 18,
+      "exact_target_verification_requests": 384
+    }
+  ]
+}

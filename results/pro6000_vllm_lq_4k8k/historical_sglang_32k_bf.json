@@ -1,0 +1,2545 @@
+{
+  "history_budget": 2048,
+  "rows": [
+    {
+      "model": "gdn",
+      "precision": "fp",
+      "batch": 4,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b4-r1-1796567370636168234",
+            "manifest_sha256": "6fa2c23c71dab1b7d1405ab34e5cddd185433051be537ea2f9603fcf6e5ff920",
+            "receipt_sha256": "0b228dacd0065955812d427c2d9505d76492a274a05e54b81b536978384d21a2",
+            "tokens": 14598,
+            "seconds": 24.738312911242247,
+            "tok_s": 590.0968288490678,
+            "rounds": 1024,
+            "refreshes": 114
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b4-r1-1796565050067991046",
+            "manifest_sha256": "7767f1c78b5369b08fce4524f7233c365d51a61e848a5ac633c78b9bfae1a9ef",
+            "receipt_sha256": "e360c848b2d9f8508bd6d9d3232cd037a140fa4e32b227402bc8085c932f49c9",
+            "tokens": 15168,
+            "seconds": 29.513975273817778,
+            "tok_s": 513.9260251890136,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b4-r1-1796566938961150705",
+            "manifest_sha256": "1f7179b47b5a9f891580f8f64afa8d42911cf11faae3dc5bc3f7f3817da6709a",
+            "receipt_sha256": "8f6aacf2c1929e93b2bafb61f98d5192e965bc5c5cf1a6652bb8115199910810",
+            "tokens": 14656,
+            "seconds": 23.62364389002323,
+            "tok_s": 620.3953999742411,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b4-r1-1796567155129783885",
+            "manifest_sha256": "b67fb6b56ad39b0aa06f78194785ea17dbb86af3f47f765c2a0e65a465257e70",
+            "receipt_sha256": "6ef007fa673e56097aebdceaecaa84bd0d8a5fc993c8b56dd01479d89d6b3bb0",
+            "tokens": 14943,
+            "seconds": 24.79468097537756,
+            "tok_s": 602.6695812234566,
+            "rounds": 1024,
+            "refreshes": 117
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b4-r2-1796568629648790578",
+            "manifest_sha256": "f0542088abcaac9b231c23d884e3654bf800f418c41dc6abaf570b493007ada3",
+            "receipt_sha256": "9221cf291f5857f74b2091532e5ecafafbabbd82e3b18dac18dd5be5043a507c",
+            "tokens": 14598,
+            "seconds": 24.550671622157097,
+            "tok_s": 594.6069510711567,
+            "rounds": 1024,
+            "refreshes": 114
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b4-r2-1796570395060197446",
+            "manifest_sha256": "3e4a59e7185cc37229606d7524de7083f030833e322aa0c9036381c37211ea30",
+            "receipt_sha256": "8e8baf6cef5b3a3f563651e4fe6cbaa9ba64066479cba5b98c3c0c9afa0e9a11",
+            "tokens": 15168,
+            "seconds": 29.46999730169773,
+            "tok_s": 514.6929551678713,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b4-r2-1796568861805579120",
+            "manifest_sha256": "0b8ebfd50ccc37f19db32ec374d988132b7d1f32d1038e771cb2cc3747b01c97",
+            "receipt_sha256": "bb055a1b8be76fbae1f73ab6743f01d440c4f96e213a635e258bf1b9d83676b0",
+            "tokens": 14656,
+            "seconds": 23.835780184715986,
+            "tok_s": 614.8739368471665,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b4-r2-1796568746207753144",
+            "manifest_sha256": "76f84257507e87c3a2665fbaabf55b71aa68e10b5b11fbfb76201874967ad3ee",
+            "receipt_sha256": "7a4ebf0a76be9096ec81059226ec0b785e7a05b41c79cc6638764ef26ffd4e08",
+            "tokens": 14943,
+            "seconds": 24.821795288473368,
+            "tok_s": 602.0112496431377,
+            "rounds": 1024,
+            "refreshes": 117
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b4-r3-1796572279277561412",
+            "manifest_sha256": "08a394777858cf2a7a855f7408444fe6713e632bca18ffbede434d0df4231548",
+            "receipt_sha256": "b20250c0c766ad2883caa2f8f78f67c96fca4efaa83eff133da699323c1fcfa3",
+            "tokens": 14598,
+            "seconds": 24.66050771251321,
+            "tok_s": 591.9586153772779,
+            "rounds": 1024,
+            "refreshes": 114
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b4-r3-1796570516869074998",
+            "manifest_sha256": "b583c70b70a463074bf09353b72b6db2037a6ed9a5e2666a39fc8b94b6896114",
+            "receipt_sha256": "36776a42659c0977bec9925750ee75c92eaf2df463b30670fa84c7495cb04416",
+            "tokens": 15168,
+            "seconds": 29.38138060644269,
+            "tok_s": 516.2453120624969,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b4-r3-1796572050589186586",
+            "manifest_sha256": "9d726564f44bc173eb883c0033d94249ac5f7f87084373670f52b06ebe937d81",
+            "receipt_sha256": "c72fcc711dc96ef911f07f2e26af92e79b80acddf22a73e113af7ef9f89f09a0",
+            "tokens": 14656,
+            "seconds": 23.693226259201765,
+            "tok_s": 618.5734200849085,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b4-r3-1796572165172154534",
+            "manifest_sha256": "1c116afdbb0ba209c30dcb7bd1c2cdd7e619211c3e5ce3f058b87b4583ab2f2f",
+            "receipt_sha256": "dddac6c7908542374ee326026915a9d3c4e9a1683b221bc6687e8dd196eb6693",
+            "tokens": 14943,
+            "seconds": 24.670287415385246,
+            "tok_s": 605.7083871135213,
+            "rounds": 1024,
+            "refreshes": 117
+          }
+        }
+      ],
+      "median_F_over_B": 1.148213555894625
+    },
+    {
+      "model": "gdn",
+      "precision": "fp",
+      "batch": 8,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b8-r1-1796574312908772129",
+            "manifest_sha256": "7bc92f518aebf519d47e458edbe770166b4432b4335bac0488eceb8bd11f96d7",
+            "receipt_sha256": "c98838d57e0d399da1470a633fd309c0eb21147b695762a0d72c8189dfec50a0",
+            "tokens": 14690,
+            "seconds": 15.564643744379282,
+            "tok_s": 943.8057331254283,
+            "rounds": 512,
+            "refreshes": 113
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b8-r1-1796572808176868730",
+            "manifest_sha256": "4a152804ebc050963328f4fa2f3f51f67662729394d9e13e8e36839e2774ffc0",
+            "receipt_sha256": "c924c1ebbbaa507d1f6b950fa34fbd6466a835441779f9d9db22348e7fd9f4ce",
+            "tokens": 14785,
+            "seconds": 17.66598566621542,
+            "tok_s": 836.9190533350743,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b8-r1-1796574116481219764",
+            "manifest_sha256": "fb622a063f902d6d59e99e63a3c73bfdd67c16fa44b9ef31f2e5aeaed192ef07",
+            "receipt_sha256": "0b69b911299f54b9799a2a75110be672274ee38615dd3fdb58974bffbb62febb",
+            "tokens": 14637,
+            "seconds": 14.581750430166721,
+            "tok_s": 1003.7889531917224,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b8-r1-1796574214219498797",
+            "manifest_sha256": "1747554f3d851499076bc4a05d934adac9ecf29692beee7ffe0f56346e6002a0",
+            "receipt_sha256": "661e78b21efa7abfe123d0ea4354b4c254c97d91e55832391d89bd2a85157dca",
+            "tokens": 14872,
+            "seconds": 15.603331875056028,
+            "tok_s": 953.1297622256463,
+            "rounds": 512,
+            "refreshes": 115
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b8-r2-1796575117229709508",
+            "manifest_sha256": "e9ec377a8306d46cf77d69d4683ba0386711d059debce78b6ae6db9edd444dc3",
+            "receipt_sha256": "6685aca86a7e4734516a08ee27c88aa8d77e77eb3bdd0aa0786552342ef3b3cd",
+            "tokens": 14690,
+            "seconds": 15.542206976562738,
+            "tok_s": 945.1682133787148,
+            "rounds": 512,
+            "refreshes": 113
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b8-r2-1796576609759777670",
+            "manifest_sha256": "40c8557d8bcef99f73a99bebef2fd75dac8e6777cb86c6c244490f9cdd5cf269",
+            "receipt_sha256": "28a77a3e394752a72ca620ba5028ddbf7ab48385addc2a02a1395a24800552f5",
+            "tokens": 14785,
+            "seconds": 17.66461342573166,
+            "tok_s": 836.9840677330086,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b8-r2-1796575317413806357",
+            "manifest_sha256": "0593584473e7c19b6a85395a5d8febe97dde39f4d21920330f56d2378ae8bfc6",
+            "receipt_sha256": "ac196cf2b8a848c7a21b187f82eb1412a9bf9ab421174b560e5776918eec8bec",
+            "tokens": 14637,
+            "seconds": 14.590970922261477,
+            "tok_s": 1003.1546274736452,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b8-r2-1796575218438315389",
+            "manifest_sha256": "bb88f6c4f78ac546bf3f6db56e7729f8e8ae54e055c6107e0575d978ddd2bbda",
+            "receipt_sha256": "18d4e0cf6749b21f78f82071bcdfc058c6358f5335622c7c855c66dcc6bc4302",
+            "tokens": 14872,
+            "seconds": 15.643714301288128,
+            "tok_s": 950.6693687684782,
+            "rounds": 512,
+            "refreshes": 115
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b8-r3-1796578209594269859",
+            "manifest_sha256": "aeec05559eb4f8dc75fc027a8f0c631f4801c358c712764c20808794217b0881",
+            "receipt_sha256": "b98ae2ae6bc1487faa43ba06e4dce75e8ea9a35bbd75192120db2c8c1ef821e3",
+            "tokens": 14690,
+            "seconds": 15.557002428919077,
+            "tok_s": 944.2693132638846,
+            "rounds": 512,
+            "refreshes": 113
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b8-r3-1796576710640316132",
+            "manifest_sha256": "1f4f4416f48f918fb189ace5996a7120ebf324acedbe208810e37d4515e82eff",
+            "receipt_sha256": "1391962083697db7633d4d6e7a79ca6e70ff50557a247baef060a94b35441f99",
+            "tokens": 14785,
+            "seconds": 17.659353010356426,
+            "tok_s": 837.2333907889634,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b8-r3-1796578010735858386",
+            "manifest_sha256": "81792d90c8ca5acf82ca579e4a22b4fce4239961f642d09ae6736833a2f00e20",
+            "receipt_sha256": "6cf342e66000840ebb6c7931e472b6a7a8a13d8624a849827da27f75d6e432b7",
+            "tokens": 14637,
+            "seconds": 14.510758809745312,
+            "tok_s": 1008.6998338205377,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b8-r3-1796578108848972329",
+            "manifest_sha256": "f910a44798b7c7d9004141dd5a8eb09551a01809d837406f92e100504465bf44",
+            "receipt_sha256": "bbcddbe1c21b6b3343bde73ecb4b7ecd3b0c94a97de758906752efd73ba47bc2",
+            "tokens": 14872,
+            "seconds": 15.586982320994139,
+            "tok_s": 954.1295225547842,
+            "rounds": 512,
+            "refreshes": 115
+          }
+        }
+      ],
+      "median_F_over_B": 1.127844784563664
+    },
+    {
+      "model": "gdn",
+      "precision": "fp",
+      "batch": 16,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b16-r1-1796579252485432355",
+            "manifest_sha256": "8634eab4868bdba0c2ca95df81fdd1d7e24b0bf13fd651428e7942271317d399",
+            "receipt_sha256": "f0f0bf75afcc0f3066907c879e4e74cb0bbafb29e67af43e307ca03c2083a0fc",
+            "tokens": 14972,
+            "seconds": 10.55537586286664,
+            "tok_s": 1418.4241465688451,
+            "rounds": 256,
+            "refreshes": 115
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b16-r1-1796578660307341334",
+            "manifest_sha256": "df2a5ba816384fa78ce9d11b86b7927683ef07ccd540fc35d0bca9d2dd6083bc",
+            "receipt_sha256": "b2316cb5d26d8d2adb36d8cca9930dc18cb18e2fbafdd205186432d6def0e71a",
+            "tokens": 14912,
+            "seconds": 12.600692451000214,
+            "tok_s": 1183.4270265691882,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b16-r1-1796579075438573868",
+            "manifest_sha256": "d4a7b32365eae65950326997e2eecb36998464f0b0899ce1443a5dd997dece39",
+            "receipt_sha256": "412d2e50bcee66c3cfb146c130942da1e908a0f9922ee75cd7ff431fe753fa1a",
+            "tokens": 14424,
+            "seconds": 9.61137718707323,
+            "tok_s": 1500.721459501088,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b16-r1-1796579163145734379",
+            "manifest_sha256": "c45493c4c20c22b9f6ca4bfe6eb48974cc1c033dd507d75cd2bc1028c1373647",
+            "receipt_sha256": "158fdab0e705994c103268201e7c88978afcce66aa9445f25f81b493ce9ac74b",
+            "tokens": 14785,
+            "seconds": 10.597733326256275,
+            "tok_s": 1395.1096470194827,
+            "rounds": 256,
+            "refreshes": 114
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b16-r2-1796579974348634512",
+            "manifest_sha256": "d41ea78a20289370cf7c344b204ced02b92df60f29e1e53b27e4132f221b0c1d",
+            "receipt_sha256": "2a0d02014f43dd8816f2c23a0cda54455e64009cc9f7f4d2436ce2b7784ee91d",
+            "tokens": 14972,
+            "seconds": 10.53791630268097,
+            "tok_s": 1420.7742375208416,
+            "rounds": 256,
+            "refreshes": 115
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b16-r2-1796580556485028179",
+            "manifest_sha256": "4d83bb4bd93b3ef990ea698be25bfed81825746c729047e9a80456ec1eabed71",
+            "receipt_sha256": "08d5b373dda4e60fe1cbe69317299527582ee385ad5430c8c044633ca82bd817",
+            "tokens": 14912,
+            "seconds": 12.570131178945303,
+            "tok_s": 1186.3042467669134,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b16-r2-1796580148211073323",
+            "manifest_sha256": "01f5b7f7a01a3b28c73acb4a513e18bdff7556de92cee01ccc9138efe2c6a269",
+            "receipt_sha256": "8c9498aa819b73dad2bdaf3c3ec5ca2bac4378b84b65f7d169f78d82b7bb5c9e",
+            "tokens": 14424,
+            "seconds": 9.649356953799725,
+            "tok_s": 1494.8146357379924,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b16-r2-1796580061376419128",
+            "manifest_sha256": "f9e882c201d4d53013ea9780d19ca5c12eda2db732ff5028dd2ad830c1485f2c",
+            "receipt_sha256": "846fa18b2986f98ef3d539fb0d769c7dcd2b6d8f3f52cc19f059731eccf2f049",
+            "tokens": 14785,
+            "seconds": 10.508229158818722,
+            "tok_s": 1406.9925366627663,
+            "rounds": 256,
+            "refreshes": 114
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b16-r3-1796581229401719535",
+            "manifest_sha256": "2ff3c479a669550cad15b08a893c6a94759bea834304c43701ef34598f9eb2b8",
+            "receipt_sha256": "91176b44245afd8ad4db102fd0b93839ee678dfe4ed827fdab5f5469b64f176d",
+            "tokens": 14972,
+            "seconds": 10.56755156815052,
+            "tok_s": 1416.7898688210826,
+            "rounds": 256,
+            "refreshes": 115
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b16-r3-1796580646420794505",
+            "manifest_sha256": "975f7fcf2d89d50d41136d287e4cc70d2241a4ea9a36cd7cd53f63ea90594c7f",
+            "receipt_sha256": "48f96f1045094f5c525b6e9be143a4f231c1ae07265964b603246546a9624c68",
+            "tokens": 14912,
+            "seconds": 12.581196393817663,
+            "tok_s": 1185.2608872179821,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b16-r3-1796581057306240209",
+            "manifest_sha256": "661970fc73a71edf8eb357bca79b8c6a343f01bd024e63ae5d96fad6292e0cb9",
+            "receipt_sha256": "79dd6b793c266bf9461bafb2ccbc78bd6242cf2c90aa691685a5a99e09ec224c",
+            "tokens": 14424,
+            "seconds": 9.602171313017607,
+            "tok_s": 1502.160243740441,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b16-r3-1796581142969321491",
+            "manifest_sha256": "77551e332fba80c1b5aecf268797d51747e4cfae8ed08940737c2bb4437b324e",
+            "receipt_sha256": "abd2a5f237d6070b4f5e821aa1de7852a6376a54c940ae2a7f0f46cc879b6308",
+            "tokens": 14785,
+            "seconds": 10.532214060425758,
+            "tok_s": 1403.7884071834299,
+            "rounds": 256,
+            "refreshes": 114
+          }
+        }
+      ],
+      "median_F_over_B": 1.197647434368493
+    },
+    {
+      "model": "gdn",
+      "precision": "fp",
+      "batch": 32,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b32-r1-1796583650589648343",
+            "manifest_sha256": "77ea3a72785b4c5ea667797dca8bcc1682bcfad79676c4cf15dc741cba63953a",
+            "receipt_sha256": "a90ff6569b36440826e1de0b80e74da19815589f335da9c7d1f6693a2b86f2d0",
+            "tokens": 29762,
+            "seconds": 16.180901799350977,
+            "tok_s": 1839.3288809894245,
+            "rounds": 256,
+            "refreshes": 227
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b32-r1-1796581628858027086",
+            "manifest_sha256": "6680042edd2dfdfe50d2f4e2237eef3c95bf0397b6bb6cfd5131a633ad33a515",
+            "receipt_sha256": "18d9947056fff5f28ef696ea85b93951972b3d30eff9c652bbc26d800af762d7",
+            "tokens": 30077,
+            "seconds": 19.1960287168622,
+            "tok_s": 1566.8344970530138,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b32-r1-1796583388452029610",
+            "manifest_sha256": "4fa79d835dff25b06cd5a6cf71e3f8a0092554a5e32fb68f20cebf0be2818a47",
+            "receipt_sha256": "c8eebe2f2562796268fe61bbff97935bcb526f742fb95c235c6e9d2fdbef9e89",
+            "tokens": 29106,
+            "seconds": 14.3966970667243,
+            "tok_s": 2021.7137212169268,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b32-r1-1796583518410077887",
+            "manifest_sha256": "9f05787dfbd23b9e87d89a60ed26893b48fb92574401547906905f80831edbe2",
+            "receipt_sha256": "3c6805c592c9ee172218ecfd21482b3152e0dd5cd535f6d0bd13e072ecaba4e3",
+            "tokens": 29816,
+            "seconds": 16.2789784707129,
+            "tok_s": 1831.5645575452547,
+            "rounds": 256,
+            "refreshes": 231
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b32-r2-1796584720268711661",
+            "manifest_sha256": "6277857f3d6c1307bd8e9918a586ac4de64f5e0442c94db5574290af41f72d94",
+            "receipt_sha256": "c08292d6be6360dbd97aede6d5f7aa9c7e291ec5b26c238b3f2a857c4c9977a4",
+            "tokens": 29762,
+            "seconds": 16.189816389232874,
+            "tok_s": 1838.3160923179698,
+            "rounds": 256,
+            "refreshes": 227
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b32-r2-1796586715296944305",
+            "manifest_sha256": "4a8ae90a723eb687200287a4fd91c062977a23e3a60c9ffb6fb8fdde4bc6ebb1",
+            "receipt_sha256": "24b8d07ed3ad95ded10d69e26d0a0c5c5b79458af90aec8dd218f1ad81333bfe",
+            "tokens": 30077,
+            "seconds": 19.203014835715294,
+            "tok_s": 1566.264477599653,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b32-r2-1796584984924784210",
+            "manifest_sha256": "207ea321362b58685e86e3b9d77677fd6d293e45b8ff48c84d85c66a1d996b9b",
+            "receipt_sha256": "8e8c9475335e6b2e163943aee933984e18c7ac539363b87a03f21f94f59a2d2e",
+            "tokens": 29106,
+            "seconds": 14.368594858795404,
+            "tok_s": 2025.6678044049263,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b32-r2-1796584852497388232",
+            "manifest_sha256": "61f9bc06b8de85ed4c1a04f21ef9aeda43666d6a920efa073c33b40e02d26a31",
+            "receipt_sha256": "b558753d8fd54c58ec630b44c59cd1625b0b90e65b7a6842075749ba9a3dc349",
+            "tokens": 29816,
+            "seconds": 16.271656598895788,
+            "tok_s": 1832.3887195372195,
+            "rounds": 256,
+            "refreshes": 231
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-fp-F-2048-b32-r3-1796588852484948758",
+            "manifest_sha256": "4e27cc1a34388c580667ee67d4822796640b2ff2abf7bf4cd69638bd18aea5cf",
+            "receipt_sha256": "6e8270aa33c3c4962463f0bdc45bbae43447ae18463f965be9e48a2c5b50bad9",
+            "tokens": 29762,
+            "seconds": 16.19023547321558,
+            "tok_s": 1838.2685075357276,
+            "rounds": 256,
+            "refreshes": 227
+          },
+          "B": {
+            "receipt_id": "gdn-32K-fp-B-0-b32-r3-1796586852208927233",
+            "manifest_sha256": "4bce2dc0f319a1eb47b92a88b096d70dc251195ce7c08f4bb4eed3d934cbbb02",
+            "receipt_sha256": "ca4b191befd3e87e8fd72637ab5412dc9c6f1c8e00519ce7b64d7af7e2cb7a65",
+            "tokens": 30077,
+            "seconds": 19.129595424979925,
+            "tok_s": 1572.2758025883113,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-fp-C-2048-b32-r3-1796588590520318023",
+            "manifest_sha256": "94dfaf4db1f52a1dc584e215404394aa878594fac3dd7ce877b56a3c9df68702",
+            "receipt_sha256": "600b414079b2527ab01ecdeb162dd0907313c6ab161d6fd8f270b7496fcebc98",
+            "tokens": 29106,
+            "seconds": 14.379990231245756,
+            "tok_s": 2024.0625711105586,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-fp-D-2048-b32-r3-1796588720088946322",
+            "manifest_sha256": "c871473406d8189a9e86c3a16b27ca3404c754c576cb2e0f2a92947b7727afc3",
+            "receipt_sha256": "2c606976ebef6249d55460edd47b7f00334b94a8e5de60a7ead6754996aafe04",
+            "tokens": 29816,
+            "seconds": 16.22275822609663,
+            "tok_s": 1837.9118756782489,
+            "rounds": 256,
+            "refreshes": 231
+          }
+        }
+      ],
+      "median_F_over_B": 1.1736945570873472
+    },
+    {
+      "model": "gdn",
+      "precision": "lq",
+      "batch": 4,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b4-r1-1796566566956841294",
+            "manifest_sha256": "8ee16473254c5a81d7e6438553f7f1ff061ece62f0029ac559840d5b89c866ac",
+            "receipt_sha256": "0fc790d083aa596757fe3bd19ef5f7e440bc2ff157b4a06554fa43014f300532",
+            "tokens": 14853,
+            "seconds": 27.750867392867804,
+            "tok_s": 535.2265134536782,
+            "rounds": 1024,
+            "refreshes": 114
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b4-r1-1796565276136934215",
+            "manifest_sha256": "1cfdfae2f22580aa16465282f688ac73fbee4846020ceaaef7ea9ef2e86af4da",
+            "receipt_sha256": "3df3e90a8b6721bc5badcad6403dd59c01d1ea00653613b4e3f8be962fac8b7b",
+            "tokens": 15038,
+            "seconds": 32.369703225791454,
+            "tok_s": 464.57021539876393,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b4-r1-1796566027341465141",
+            "manifest_sha256": "8030048185e26f2ca23485c86f66652929b694669eb80fc79d40db7d5cf38530",
+            "receipt_sha256": "a6891f90fac8816d0153ded3e7c11375bae2e836626dc8fae821ec987fa0cab2",
+            "tokens": 14640,
+            "seconds": 26.56904912739992,
+            "tok_s": 551.0170849472432,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b4-r1-1796566299345858865",
+            "manifest_sha256": "cab6b737c19d8dbf59bbc112c3da399bed906a417dca001b0266bc1b7c05cc4e",
+            "receipt_sha256": "067409095dfb6a0b0420131b5c07da7d25ae18cc245773c110f6efdd2099a03d",
+            "tokens": 14737,
+            "seconds": 27.487363249063492,
+            "tok_s": 536.1372739344905,
+            "rounds": 1024,
+            "refreshes": 113
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b4-r2-1796569122285229629",
+            "manifest_sha256": "c4391ca2a17217a05049a0dfa31a13af952832b08d0cf558dc656e8100584330",
+            "receipt_sha256": "ccb181e36d420d6ffdb13a3e7876e76c80b9a5121b978fce4ebe9a609e802240",
+            "tokens": 14853,
+            "seconds": 27.717540837824345,
+            "tok_s": 535.8700501933082,
+            "rounds": 1024,
+            "refreshes": 114
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b4-r2-1796570268429006782",
+            "manifest_sha256": "83d280dd377375afb76bf2a908fe99bd24651569ed9404cb461c1915edbd915a",
+            "receipt_sha256": "aaaeade47c00115cb258eca3784972a4d426d9172882c0d41f0209f7d35e1235",
+            "tokens": 15038,
+            "seconds": 32.27344533056021,
+            "tok_s": 465.9558298153031,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b4-r2-1796569658162005684",
+            "manifest_sha256": "68f122e95434ae543056928c80d10c6f84cea1a02c13c9a42567b1920cf57b29",
+            "receipt_sha256": "afaf5cd299ad1a79eee7a288a165146c3197da3ae5978559d59cb4b4ead9eb50",
+            "tokens": 14640,
+            "seconds": 26.727990984916687,
+            "tok_s": 547.7403822929206,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b4-r2-1796569387478151951",
+            "manifest_sha256": "93e98eeb564e4ea34a40fa04392a237128eff0e0d4c9685f857a7fccf3e66dc6",
+            "receipt_sha256": "ec7bbbe24e8d24b11fe453e6a30adbcfc353c75563c9188916e0d82eef11be8e",
+            "tokens": 14737,
+            "seconds": 27.632935725152493,
+            "tok_s": 533.3128606594577,
+            "rounds": 1024,
+            "refreshes": 113
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b4-r3-1796571785654904823",
+            "manifest_sha256": "56f6104687397234ecd83009570849e6769fd6992a088af13a09b1ee81f31401",
+            "receipt_sha256": "41ab7d97b9fb48d5ca9308484b7e3e23704e26fbae7c4c6ce1ef4bf4e15f3f90",
+            "tokens": 14853,
+            "seconds": 27.61933023110032,
+            "tok_s": 537.7755316917501,
+            "rounds": 1024,
+            "refreshes": 114
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b4-r3-1796570638154243713",
+            "manifest_sha256": "429a46299064950743f4ced712a6db2dc16e973a7a3b9d2092e35c8a0e863d14",
+            "receipt_sha256": "a73e80ba153085146aacbad4c2cfc9909e84204d2c2b3365f682ab1692a1f9b3",
+            "tokens": 15038,
+            "seconds": 32.29616667330265,
+            "tok_s": 465.62801561310476,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b4-r3-1796571254009361827",
+            "manifest_sha256": "2c719ed0a9d1def23958b4cf295acbdf0036fbb04082565ee0fac208f6615513",
+            "receipt_sha256": "a071e03d867e8bf99fe493e00425909ed9542815fbf2934762c95868b2972d41",
+            "tokens": 14640,
+            "seconds": 26.65098688751459,
+            "tok_s": 549.3229973730737,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b4-r3-1796571521229198540",
+            "manifest_sha256": "ab981fc7fac688925dd143f6bae63cc1531e8658065be5d41eb177c1c6301c2c",
+            "receipt_sha256": "04f6701bf95147b4c6fe24c32ffad0b4fa3368cadbbac6533dce6830e8660401",
+            "tokens": 14737,
+            "seconds": 27.620195988565683,
+            "tok_s": 533.5588496946539,
+            "rounds": 1024,
+            "refreshes": 113
+          }
+        }
+      ],
+      "median_F_over_B": 1.152089599619008
+    },
+    {
+      "model": "gdn",
+      "precision": "lq",
+      "batch": 8,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b8-r1-1796573894291229403",
+            "manifest_sha256": "6e2d8ec91876292a428f777c9d9f901b0b66cbee884b10e9917445558bffb95a",
+            "receipt_sha256": "caae10e98bdda33dca0d9ac2eaebcc630e32add2d834830ca6a8f1c96de70de5",
+            "tokens": 14685,
+            "seconds": 17.279897801578045,
+            "tok_s": 849.8314150132837,
+            "rounds": 512,
+            "refreshes": 113
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b8-r1-1796572908542325317",
+            "manifest_sha256": "aea42797301a6fb0d1f1c860dde4408afda0c12e69c6a2f54f2d3679c8f36293",
+            "receipt_sha256": "671c77d5b8332f1238c501d3ea3f48d7d5eb9930f85fbf65b86abf404040f2de",
+            "tokens": 14982,
+            "seconds": 19.3987631238997,
+            "tok_s": 772.3172814838823,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b8-r1-1796573443985543961",
+            "manifest_sha256": "0a044342bc50d9c1f3dce174555bf2556feb000b08ad2f0b4288f183b46223b8",
+            "receipt_sha256": "fecb890f73bfdf5e26664ab06b1486965c0ff70bb53d201698d3b368a990c467",
+            "tokens": 14538,
+            "seconds": 16.327357668429613,
+            "tok_s": 890.4073944622716,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b8-r1-1796573670676768660",
+            "manifest_sha256": "8a2857dc170a52ce833dba3d390e22847d54975659d1b34ebb456d3e84d3f49b",
+            "receipt_sha256": "82978bb28b8570653b8b079641e2356005f6efae340b01e26b0d909255ed72fc",
+            "tokens": 14677,
+            "seconds": 17.31040844321251,
+            "tok_s": 847.8713860593463,
+            "rounds": 512,
+            "refreshes": 114
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b8-r2-1796575534479198288",
+            "manifest_sha256": "70b342b9cd1a7bc5f2351bf4cd309cf58afb564a8ebeb8b641cf5d6ab04360e4",
+            "receipt_sha256": "c22fbdd6696484d398dee39c89f31f95e8550d558b7a36438f2c56577c6640aa",
+            "tokens": 14685,
+            "seconds": 17.2591123431921,
+            "tok_s": 850.8548822206685,
+            "rounds": 512,
+            "refreshes": 113
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b8-r2-1796576504365440591",
+            "manifest_sha256": "b91bd478514452c5386d0a4b5a47ba8f7b75176496ea152288a7b4c8824c8804",
+            "receipt_sha256": "11cde2ffb19501cb203ea65ec6eeedac389637e0d26033e9443010f6a7498e98",
+            "tokens": 14982,
+            "seconds": 19.417927987873554,
+            "tok_s": 771.5550294221,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b8-r2-1796575983273291932",
+            "manifest_sha256": "69c266614e23460938451ce6dc3cac9375234547f64ba36459102834c36511b5",
+            "receipt_sha256": "a2c3c5b1f21a647072a6c9dbdc4f053b45fc05ed0d87d15157baadce8266b1b4",
+            "tokens": 14538,
+            "seconds": 16.351545471698046,
+            "tok_s": 889.0902713240771,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b8-r2-1796575756602388199",
+            "manifest_sha256": "be7cad6e0dfa38ea782ebee65ef83e0a1133bab28d38bf0d2285c6813c9648a5",
+            "receipt_sha256": "3e97b6052df07d7142d9648bca74e75bd3a4400ac91c87ebe32c0db682f0421f",
+            "tokens": 14677,
+            "seconds": 17.300119698047638,
+            "tok_s": 848.3756330111598,
+            "rounds": 512,
+            "refreshes": 114
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b8-r3-1796577789266218417",
+            "manifest_sha256": "e2e4d3f0df4be76c57a7132934bfc2c8357035f83bc5255fc0acad2883a1557b",
+            "receipt_sha256": "745c19df6030c1e8e23d92ba89edcf615db3e354b13ec0fede3508a162ef185d",
+            "tokens": 14685,
+            "seconds": 17.223815750330687,
+            "tok_s": 852.598530596686,
+            "rounds": 512,
+            "refreshes": 113
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b8-r3-1796576811185679667",
+            "manifest_sha256": "87abec1b73fc24294818361cf18c51cb71ca7fccdd13e456a99d39b18f5152d8",
+            "receipt_sha256": "987195a7ad3c949e16ba3508d9553002f7b980a9684bd0506f74a4148dfa1616",
+            "tokens": 14982,
+            "seconds": 19.40388434380293,
+            "tok_s": 772.1134456660911,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b8-r3-1796577339414204301",
+            "manifest_sha256": "807e5eba7d5f1e1c3990db83b331e39969bd8a9247fd64968d6377d5f5fc2454",
+            "receipt_sha256": "c50ca123c6f2de0fce87eee3ee0168cfb6b734b066096f25e6cbb0ec450dcf33",
+            "tokens": 14538,
+            "seconds": 16.27454326674342,
+            "tok_s": 893.296958428812,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b8-r3-1796577565420830330",
+            "manifest_sha256": "3a2980cdbbe07b839cd95506b9b2dde63b1336c4ea2a9b1ee646a785b807f011",
+            "receipt_sha256": "91ae374fdc35cf26971cfa73090ed99ce023169f56ec5f139b817010c18110df",
+            "tokens": 14677,
+            "seconds": 17.270283866673708,
+            "tok_s": 849.8412714756854,
+            "rounds": 512,
+            "refreshes": 114
+          }
+        }
+      ],
+      "median_F_over_B": 1.1027792571813895
+    },
+    {
+      "model": "gdn",
+      "precision": "lq",
+      "batch": 16,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b16-r1-1796557928773219555",
+            "manifest_sha256": "a08d054cf390e491c47e1626e239ddb79531a9af523e936e00626881bebcd43a",
+            "receipt_sha256": "0f8228c2f57bd2933206f16547b223f4a1bee69c4fb71556b4a5719a6f77c1d7",
+            "tokens": 14863,
+            "seconds": 11.282095767557621,
+            "tok_s": 1317.397078186439,
+            "rounds": 256,
+            "refreshes": 112
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b16-r1-1796578750774092979",
+            "manifest_sha256": "6af084c8f209fb3b7f580c07fdb02148e4f54720a1c0703878b7b639dcf4f777",
+            "receipt_sha256": "805afe9d50b3bb72b84eabc5f24d697a3afe1eec81d57175564c7d1f08fd32b8",
+            "tokens": 14519,
+            "seconds": 13.371653232723475,
+            "tok_s": 1085.8044063294064,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b16-r1-1796557018339782584",
+            "manifest_sha256": "99cb62ffbf1a3a52c48a913a03b77a092fef79c4533c054bc9e9f73c3c44de2c",
+            "receipt_sha256": "406f574c41fabdd6cdd286cbc17dfa6060c7807e573386e28f414f9583a39e2b",
+            "tokens": 14625,
+            "seconds": 10.347825344651937,
+            "tok_s": 1413.3404375208781,
+            "rounds": 256,
+            "refreshes": 0
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b16-r2-1796561893461753245",
+            "manifest_sha256": "5a269c926021c7d33c7edcce38fb55c620c66222840dd140d4109caf330b9a71",
+            "receipt_sha256": "316b2c5e71a33320f71564142649419979d4177495b0b43655158b65406ef0d0",
+            "tokens": 14863,
+            "seconds": 11.310442175716162,
+            "tok_s": 1314.0953968989188,
+            "rounds": 256,
+            "refreshes": 112
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b16-r2-1796580461548318143",
+            "manifest_sha256": "a59a49f2a3b01fc170f21e83b69879c2ad026d44ef557ba326409a48b2eb9e36",
+            "receipt_sha256": "663ba4e5d16bb1fbd54ef29fadc2f4aa23e21956dfdefd8e5db0f5f1416650a5",
+            "tokens": 14519,
+            "seconds": 13.387594502419233,
+            "tok_s": 1084.5114854185576,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b16-r2-1796562090793205717",
+            "manifest_sha256": "12dcad8c41e6e3684d03fd21b1a69f1d802c19b41096466207613c5677cd7dc3",
+            "receipt_sha256": "6a69bed7f7660dfdda0d3a219b58bc9938c63bdb217f0f97eb6177d3f548f6a6",
+            "tokens": 14625,
+            "seconds": 10.391725528985262,
+            "tok_s": 1407.3697346227073,
+            "rounds": 256,
+            "refreshes": 0
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b16-r3-1796563556711762257",
+            "manifest_sha256": "fc9a957c70b18c075ab94034e66b89cb29b887e14d0142ab2fb4c385fc3bbb5a",
+            "receipt_sha256": "123789ab30c314ccf56b659fd23ba96c62f065bcdd973afb6cfda70dddbb76c7",
+            "tokens": 14863,
+            "seconds": 11.311167560517788,
+            "tok_s": 1314.0111240045692,
+            "rounds": 256,
+            "refreshes": 112
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b16-r3-1796580737046079663",
+            "manifest_sha256": "bf208c32a23f831063f1445b976907a802a037ae6042b2982f4696c7aa81a3eb",
+            "receipt_sha256": "f071f378cac1ef5126a19eb406b93ba8e37eacb79e2e7c6169e2a5b1bf89ef34",
+            "tokens": 14519,
+            "seconds": 13.356091998517513,
+            "tok_s": 1087.0694812233673,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b16-r3-1796563359192461362",
+            "manifest_sha256": "36c0f0278ffc0e02756f78914aacf324a4c60556c1cbd4d28b2a4f2d1d6542fd",
+            "receipt_sha256": "585e06542c471d8bc7393ce93e9774b162bdacf1f909e0eb8057e4e27a175342",
+            "tokens": 14625,
+            "seconds": 10.359453741461039,
+            "tok_s": 1411.7539751606027,
+            "rounds": 256,
+            "refreshes": 0
+          }
+        }
+      ],
+      "median_F_over_B": 1.2116933887442929
+    },
+    {
+      "model": "gdn",
+      "precision": "lq",
+      "batch": 32,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history GQA",
+      "source_sha": {
+        "draft_batch.py": "7d4c5a45b77e13a823ae5b4ad903cb669010f81c15f6c38e8a0dd9caaf33bf26",
+        "gdn_target_split.py": "42576ba7c66cfd4b92d5bed18b82210999c9561ac7d405558e011ff1b1a7ec81",
+        "prepare_kernels.py": "931217724bc9f94864834097a20307de49bb2a4dbb0c6c4ed1ebe1e974655125"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b32-r1-1796583094032840898",
+            "manifest_sha256": "006f8be8e53ff6bd15446a09f6d37a87343f183ac118bac738b85c29bd0ceff9",
+            "receipt_sha256": "1ebe5ab7880d0338f352db90cc8ac479c645e1ced4b5b8a2e1ad6603051b3f7c",
+            "tokens": 29246,
+            "seconds": 16.76123398542404,
+            "tok_s": 1744.8595983704422,
+            "rounds": 256,
+            "refreshes": 224
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b32-r1-1796581767572966690",
+            "manifest_sha256": "8021f1c742399c67d489a0190ed758a5982659409bc3c28cc7189ecbeac4e600",
+            "receipt_sha256": "eaf0d3a5ae41e7234721c0a65e635b0d6a430144d1781b4c33083d2441e436bb",
+            "tokens": 29507,
+            "seconds": 19.719556722790003,
+            "tok_s": 1496.3318098270736,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b32-r1-1796582498697255769",
+            "manifest_sha256": "de6704fb2f37279aad711375f6ccb1471791def3de12b7191c52834f5f5aac2d",
+            "receipt_sha256": "f0cdae45f513b4da7b70be8ebac34d0ebec8a70ecbd8f804aeacade5abe7c532",
+            "tokens": 28567,
+            "seconds": 14.974964395165443,
+            "tok_s": 1907.6506124597295,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b32-r1-1796582796117703573",
+            "manifest_sha256": "4a8deb91b23f7f11e90ab1e9389d0b56a5034f36943b78da705cf4bf3a1cf556",
+            "receipt_sha256": "ffe176999a8c229dd47b48994c137b3a22300aef603a4318c93bbbb7f11404bc",
+            "tokens": 29599,
+            "seconds": 16.914444413036108,
+            "tok_s": 1749.9244596640606,
+            "rounds": 256,
+            "refreshes": 229
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b32-r2-1796585273261226195",
+            "manifest_sha256": "5fd0c89b0b242c0ef401680a4f0978140413018cb7d1da4d8cfc5f65c27e1e69",
+            "receipt_sha256": "af313cd2ecbe7ef6bef0b49073cc8dd5b5261c5739cc0824276236c81aafe5c7",
+            "tokens": 29246,
+            "seconds": 16.71236550807953,
+            "tok_s": 1749.9617265946663,
+            "rounds": 256,
+            "refreshes": 224
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b32-r2-1796586576029039738",
+            "manifest_sha256": "3f28826e0fa8bacd36ab0033ac47ccd0c5b92139eb3eb074b3a822ef6e95b766",
+            "receipt_sha256": "391fc8d138d792a0fd84eea020106ac9f491b571c04933cbaf9e003d48da94dc",
+            "tokens": 29507,
+            "seconds": 19.724084585905075,
+            "tok_s": 1495.988311725546,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b32-r2-1796585862956806052",
+            "manifest_sha256": "fbbd0e2fea90adce999d6d4aa9e1d6ae9a91281699a598db4fb23f4983a2366f",
+            "receipt_sha256": "0f7069d17c59f30eeb45e1957f8947d37415a8e6065b151520749fa02ea9264e",
+            "tokens": 28567,
+            "seconds": 14.97418162971735,
+            "tok_s": 1907.7503336347086,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b32-r2-1796585567596061420",
+            "manifest_sha256": "5149263b0e7fc962db3dca7f841cdcd85003a2cf14c022c0cd87138bd66a9453",
+            "receipt_sha256": "d1850d8a3ced142e0fd1e51f0ccdb4c865d99019169c3a3f12544cc4d8df093e",
+            "tokens": 29599,
+            "seconds": 16.785273265093565,
+            "tok_s": 1763.3910114262897,
+            "rounds": 256,
+            "refreshes": 229
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "gdn-32K-lq-F-2048-b32-r3-1796588297385165864",
+            "manifest_sha256": "e8f1ea6246f80928b9841dcc04223fed1d9773e81b6fd646cff49c8ff69892a2",
+            "receipt_sha256": "fded09e8e12dd2e47b6f46ce001f78da6d7903d5021dd52707139cd7d6a4f2c9",
+            "tokens": 29246,
+            "seconds": 16.702055271714926,
+            "tok_s": 1751.0419840083007,
+            "rounds": 256,
+            "refreshes": 224
+          },
+          "B": {
+            "receipt_id": "gdn-32K-lq-B-0-b32-r3-1796586989044494918",
+            "manifest_sha256": "2d92305031160d3c1441e0d6e08329ef291fa39f6956d2e236c4aa9b76efe746",
+            "receipt_sha256": "9c50515c27b254c6d58bae6a9bac76336758141d64b4823a96b420ff5e5932f3",
+            "tokens": 29507,
+            "seconds": 19.71567526087165,
+            "tok_s": 1496.6263954732772,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "gdn-32K-lq-C-2048-b32-r3-1796587708205514764",
+            "manifest_sha256": "526a9d323f57736667f32c6158f0124f739e77a79722d40dffe74bec93d98486",
+            "receipt_sha256": "4a60085b438c8b24217db1ebdbc95c96a99804d0d7b56e22ef9953035396d29c",
+            "tokens": 28567,
+            "seconds": 14.98327837139368,
+            "tok_s": 1906.5920883203094,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "gdn-32K-lq-D-2048-b32-r3-1796588002612860623",
+            "manifest_sha256": "d55f7640856b6642bf58525ad4c9ad5d5fa3fcb3675754dfd3f0f2dde1e033ee",
+            "receipt_sha256": "c51e42e81c82c3cb2f1ec1b95ef07765fd7bc77b8990fe5c0f2bf6b13cbaca73",
+            "tokens": 29599,
+            "seconds": 16.837216090410948,
+            "tok_s": 1757.95094872347,
+            "rounds": 256,
+            "refreshes": 229
+          }
+        }
+      ],
+      "median_F_over_B": 1.169769651860565
+    },
+    {
+      "model": "kda",
+      "precision": "fp",
+      "batch": 4,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b4-r1-1796568077049469320",
+            "manifest_sha256": "eefbb8a66aa8e39b5969eea742b5f353902ee4c80efe8cc560629edf2534c15a",
+            "receipt_sha256": "af3e5ce36ebc0afb167c65a772b3f26660bb25353c648810f814bcd3e4aab23e",
+            "tokens": 12047,
+            "seconds": 23.99837250262499,
+            "tok_s": 501.9923746363332,
+            "rounds": 1024,
+            "refreshes": 93
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b4-r1-1796565509837585173",
+            "manifest_sha256": "b2b8685e0042bea8721315ad84b6fe28a3e7e3db02011cf3ddcefbd47f47a940",
+            "receipt_sha256": "65cd41d2f5a3be92ce21ef599928c086697db9a4eea6f5f668987be6a567c6a9",
+            "tokens": 12013,
+            "seconds": 30.245711356401443,
+            "tok_s": 397.18027651736725,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b4-r1-1796567591485574746",
+            "manifest_sha256": "3b68950edb97e750b19840e0b99becaa02280120707c82652958bcf711a1f9b2",
+            "receipt_sha256": "8d2de555a072344fb08f8573ae812a70c2dfb6b6a1b6f066da9213806e2fd2b4",
+            "tokens": 11468,
+            "seconds": 23.09956719726324,
+            "tok_s": 496.4595181401793,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b4-r1-1796567834463818108",
+            "manifest_sha256": "37df4a8414ea6174bbe2de8e99bb909a075f2b170b5551229e1ad90f28aa5ac1",
+            "receipt_sha256": "e767d43a45eb3819c89fbcaa6ebb8ca6f4a07235a062e8c117103503f3439e62",
+            "tokens": 11847,
+            "seconds": 24.142168313264847,
+            "tok_s": 490.7181428890419,
+            "rounds": 1024,
+            "refreshes": 93
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b4-r2-1796568213736509280",
+            "manifest_sha256": "e8a02537fa3a5954bdaa62f890d6b69952545e388a61aaa6576412159028f639",
+            "receipt_sha256": "a135df886b22a31a442cc7b2e53ca559ae5594eb67afa9f6559334f22226dfcf",
+            "tokens": 12047,
+            "seconds": 23.997036907821894,
+            "tok_s": 502.02031385271783,
+            "rounds": 1024,
+            "refreshes": 93
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b4-r2-1796570027881236275",
+            "manifest_sha256": "e5ccd84cdf25fcab1befc03802ae87a6d8f22db2ceda30f5eecfb13b9a8f506a",
+            "receipt_sha256": "7e3b42fb76089151394b8de84678a2a900d2f8e428afd3379bff6eee1b6119b3",
+            "tokens": 12013,
+            "seconds": 30.151415955275297,
+            "tok_s": 398.4224163077225,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b4-r2-1796568490528453558",
+            "manifest_sha256": "e11b5dbb21f9c2017a68ceea92424cc8c3e4ec1ec1869cacc74b9558f47dd96b",
+            "receipt_sha256": "c070078c5939542f87edb50159acf3c9d61ab79be56e7fec6ea17dc0911ff96f",
+            "tokens": 11468,
+            "seconds": 23.10108857229352,
+            "tok_s": 496.42682266299084,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b4-r2-1796568350693518349",
+            "manifest_sha256": "f04094eff1fd544a43cf7d66109832a1f916b191ad7c9d0a74553fa2f689160f",
+            "receipt_sha256": "32dd008b79d2fa041df8dfe5fc2ad3b7fd96d9034e04d775689e36a10ef6cefd",
+            "tokens": 11847,
+            "seconds": 24.0804822742939,
+            "tok_s": 491.97519655354927,
+            "rounds": 1024,
+            "refreshes": 93
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b4-r3-1796572671840803245",
+            "manifest_sha256": "f0d9c2e4a6f40b57d1b608973f9822d4f6ca936823a52ca93f9d8793d63dcaa6",
+            "receipt_sha256": "a1e5d6fa47f60d613dc207b2d26e312113003c166701284725663dc48794893d",
+            "tokens": 12047,
+            "seconds": 23.888009525835514,
+            "tok_s": 504.3115872409064,
+            "rounds": 1024,
+            "refreshes": 93
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b4-r3-1796570856703534915",
+            "manifest_sha256": "05ed0038811e517f5e588fe4d3809b03ae799ae91a2e165793b6d1572d948ced",
+            "receipt_sha256": "9efcf2a6d0069dd8d9f0a4cb6d473e89493e7fab183ab3f4a8daff49690c70b6",
+            "tokens": 12013,
+            "seconds": 30.012866523116827,
+            "tok_s": 400.26166746675864,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b4-r3-1796572395174098430",
+            "manifest_sha256": "4e6a5ed3a06411f71f1b2ccf2569986671be022ae90f3517cd5c9177012deb40",
+            "receipt_sha256": "fb364e7484fde2df4b6546ed9cebc3c7692c3b1382f859815c23ec7c30f7468c",
+            "tokens": 11468,
+            "seconds": 23.037482880055904,
+            "tok_s": 497.79743992465944,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b4-r3-1796572533693375880",
+            "manifest_sha256": "b8106f559ad29ed8f1f55233e2351230282353c630366fc00dc2a63d79829346",
+            "receipt_sha256": "779229c39217871002b1430f1725cf2997c92a52dd5b65a776b3db012906e5b6",
+            "tokens": 11847,
+            "seconds": 23.919868640601635,
+            "tok_s": 495.2786396113764,
+            "rounds": 1024,
+            "refreshes": 93
+          }
+        }
+      ],
+      "median_F_over_B": 1.2600202531400273
+    },
+    {
+      "model": "kda",
+      "precision": "fp",
+      "batch": 8,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b8-r1-1796574647960973146",
+            "manifest_sha256": "5d020d527382993c44a4a24dbce245f430381fd1dd338f49ed07aaba6582cf2d",
+            "receipt_sha256": "4a1543f6dcd84e2ce9e8b9b13eb192e1d834004e391c2ac15cf8c6133f78b2fb",
+            "tokens": 12154,
+            "seconds": 14.694528821855783,
+            "tok_s": 827.1105625328286,
+            "rounds": 512,
+            "refreshes": 94
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b8-r1-1796573099761056302",
+            "manifest_sha256": "de38c6008da7932b40b867daa474850d9d0c5d395b8cebc8eeee6475b26442c4",
+            "receipt_sha256": "e504d40a3fe3085a9571cc2b17f019958b319cfd754fad2b0c4824b70333ac74",
+            "tokens": 11990,
+            "seconds": 18.210711777210236,
+            "tok_s": 658.403699245016,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b8-r1-1796574412066028217",
+            "manifest_sha256": "ae7a8d072583151462bd27e1b2b5739772235ccec57cf5e1413e62ed1c219af9",
+            "receipt_sha256": "907bf29c495aa4ea9f94cb31302f661151ca672fdba938b4946e19d00a5c9eb7",
+            "tokens": 11593,
+            "seconds": 14.11792328953743,
+            "tok_s": 821.1547663381476,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b8-r1-1796574530094743774",
+            "manifest_sha256": "bc8a4284b37e8e3157cce48701f4ae18660b84274134fa183c96dad35bb7e0c4",
+            "receipt_sha256": "20a324494e281c6549d6ddcf34c6cfc7fbf6455956ac331b6455b0996933fdec",
+            "tokens": 12064,
+            "seconds": 14.731781397014856,
+            "tok_s": 818.9097893106507,
+            "rounds": 512,
+            "refreshes": 95
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b8-r2-1796574764557412199",
+            "manifest_sha256": "2233d604fbe44d63492e4be6b420ecb63346aee61e3272c52fc4923bccf99151",
+            "receipt_sha256": "ec05a11084c3b3ff3fbad7935154f66c6f93fd38f5c53f35d6d0e860c331631a",
+            "tokens": 12154,
+            "seconds": 14.723313331604004,
+            "tok_s": 825.4935371042535,
+            "rounds": 512,
+            "refreshes": 94
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b8-r2-1796576296904843801",
+            "manifest_sha256": "2463c88c3f1ea561772ac8b2547353474b7e9baa7c65b11da2e31720102c6723",
+            "receipt_sha256": "5e3eb77c56c2545943c4e18dc59e02f2e621ab9128006a3832b7305d96fb4fae",
+            "tokens": 11990,
+            "seconds": 18.164556842297316,
+            "tok_s": 660.0766594030265,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b8-r2-1796574998927928864",
+            "manifest_sha256": "49fb36cee0aa973dc083d44a02b63992232864d3b35ffde1871df19a2dbee590",
+            "receipt_sha256": "c8f146a05b2ed1c2db514039ce668ab3938b737dd5b7243f246aaa8f08fe55cf",
+            "tokens": 11593,
+            "seconds": 14.078001216053963,
+            "tok_s": 823.4833782213223,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b8-r2-1796574880278636649",
+            "manifest_sha256": "c0c887b83c733888c37d919dc949d19d7cb304cbaf28beef43b2e7e855522832",
+            "receipt_sha256": "aafd0384ade784e84cfded6859fd3d4c524ae0fe197f4834022a2e1e1e9fa8fc",
+            "tokens": 12064,
+            "seconds": 14.798404596745968,
+            "tok_s": 815.2230141519959,
+            "rounds": 512,
+            "refreshes": 95
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b8-r3-1796578544105953595",
+            "manifest_sha256": "b30b4aee4120224623638b64581335e135cc5179797b43cf0bdb5aa25cf9c7ef",
+            "receipt_sha256": "00387cee92437dbb55b9170875516e4c84f8a8fea1bcc17435f89b16e01ae989",
+            "tokens": 12154,
+            "seconds": 14.710810501128435,
+            "tok_s": 826.1951303816803,
+            "rounds": 512,
+            "refreshes": 94
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b8-r3-1796577001921312118",
+            "manifest_sha256": "03d262e5a20cd39ed6f1007564134375cfa84104282ea55694fb08c792179b0a",
+            "receipt_sha256": "c34ebd695d4d4e037f4e2b761978b81ecbc384864af319b3b8d6e769a0ebeb6c",
+            "tokens": 11990,
+            "seconds": 18.186392713338137,
+            "tok_s": 659.2841246195227,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b8-r3-1796578309160180448",
+            "manifest_sha256": "bf571ed09ad8f8d38edc092f59d692b89a1ef83eb13930f9cc0ed58354addf9d",
+            "receipt_sha256": "5c0e67a3bf49ad30eb4a3ca43aaeaef3aafc2bc0525fce75b8889a4441dedeac",
+            "tokens": 11593,
+            "seconds": 14.046235054731369,
+            "tok_s": 825.3457211008999,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b8-r3-1796578427326333826",
+            "manifest_sha256": "adbd5b441242099f9b10a4a2eeeba81149d428a71ac7630632c387951e73abea",
+            "receipt_sha256": "74729ba918f5284b01ca64f384c5b99ccd816475ade07db7ce1f0772086ed1c7",
+            "tokens": 12064,
+            "seconds": 14.75483064725995,
+            "tok_s": 817.6305298522926,
+            "rounds": 512,
+            "refreshes": 95
+          }
+        }
+      ],
+      "median_F_over_B": 1.253170066636267
+    },
+    {
+      "model": "kda",
+      "precision": "fp",
+      "batch": 16,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b16-r1-1796579553189691624",
+            "manifest_sha256": "26ef261679ba8c6dc4dde76c7ac46ac40494a6761f0a53b5f5c4eef9e840955f",
+            "receipt_sha256": "ff99cce6b0649dd941cb1afecec9fa70fc27b060b7cd15d3a6f8c842daefa4f3",
+            "tokens": 11917,
+            "seconds": 9.797395259141922,
+            "tok_s": 1216.3437000135602,
+            "rounds": 256,
+            "refreshes": 92
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b16-r1-1796578845365318770",
+            "manifest_sha256": "79b21dedc71b93086ecadadc7d54f138e2d838bfb6a07c21d9fd340058937cff",
+            "receipt_sha256": "575c4e3cd975414f51011dda221dde4dccbd2dd8d734df6cc34a98fc1d1e2fa1",
+            "tokens": 11960,
+            "seconds": 13.285547975450754,
+            "tok_s": 900.2263227756865,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b16-r1-1796579341768903886",
+            "manifest_sha256": "dda98e40de1329819da93ea9956afc3db83854a7c4dff06cca79dfedad7f19ae",
+            "receipt_sha256": "98b83bfac66a90973b403038f7d7a42f2cfc0dad5b1d2e168443e2d970f33daa",
+            "tokens": 11408,
+            "seconds": 9.36978517472744,
+            "tok_s": 1217.5305823200852,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b16-r1-1796579447041340673",
+            "manifest_sha256": "89f14b9846f6f9510fb82d5771ba4cc5a26075e0a48ae3963db927523ac61a17",
+            "receipt_sha256": "3a077e6024b85901a4ba9e3eb443a9997dd5ff781298e596ecf5fe98a873db5c",
+            "tokens": 11779,
+            "seconds": 9.861184295266867,
+            "tok_s": 1194.481276012014,
+            "rounds": 256,
+            "refreshes": 94
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b16-r2-1796579656972920899",
+            "manifest_sha256": "e37475b634f36cd54429ddbaaa3e4f3698221a24d24eeea9a6aeebd2686dc375",
+            "receipt_sha256": "c3b3917c6a035c1120e247e9bf35908e7389e3cc81c0712869de3707ee933dda",
+            "tokens": 11917,
+            "seconds": 9.847514003515244,
+            "tok_s": 1210.153140756745,
+            "rounds": 256,
+            "refreshes": 92
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b16-r2-1796580349798047856",
+            "manifest_sha256": "77fd5d68beaf2ff435781277c0c21a72a40de0277629ad7ec2bbf0549ee23fbf",
+            "receipt_sha256": "92496224383892df6cebc50a76d56539281bc15992101341762040d4b609b0ae",
+            "tokens": 11960,
+            "seconds": 13.242098607122898,
+            "tok_s": 903.1801042145042,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b16-r2-1796579868921986683",
+            "manifest_sha256": "90f13c56bdfbf9a28d1291ae2a04b5b726a4a67fa7e6f4e18372dbeb677bedfa",
+            "receipt_sha256": "dbaf98f04cefcfeec9a56299123faf3814681a0b41124d931fc2cdeb4491fc0f",
+            "tokens": 11408,
+            "seconds": 9.374745804816484,
+            "tok_s": 1216.8863281753074,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b16-r2-1796579762779274688",
+            "manifest_sha256": "00af62bc3430d3614f2631ea049606b3b2a7851eb21ad7b8af8d2aa90664e7e2",
+            "receipt_sha256": "b38e6d7d46e59ca40622dc243135fb6d18ee034879c2dffe5d0839be4f6b247d",
+            "tokens": 11779,
+            "seconds": 9.849426090717316,
+            "tok_s": 1195.907242869839,
+            "rounds": 256,
+            "refreshes": 94
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b16-r3-1796581526147194309",
+            "manifest_sha256": "f6b29e511c540a3e52ea3f46d42876ba88f7d9f02dceda8554b55a96b97e2051",
+            "receipt_sha256": "239cd87600ec9a8d1f266ea6213fae0d21e89d8d7a95316c1884832545d07076",
+            "tokens": 11917,
+            "seconds": 9.759648885577917,
+            "tok_s": 1221.0480253659591,
+            "rounds": 256,
+            "refreshes": 92
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b16-r3-1796580831550046076",
+            "manifest_sha256": "dfdb648d89f7842dccb4502fa1a5b0ee675db08e8259558bcf5410e2e3a88e0f",
+            "receipt_sha256": "45aa935ed359aff3f270f8541ceaaba0fcc315280071586090eed6ca84cae0bc",
+            "tokens": 11960,
+            "seconds": 13.291261874139309,
+            "tok_s": 899.8393164813392,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b16-r3-1796581315282913225",
+            "manifest_sha256": "242dd8103ed52e6880add05e0e574f3aa5721974f2cf2367fec0ec55f2f5c0be",
+            "receipt_sha256": "0dd1eceb1fedc53029d8752f31a169d5ffc399e4ba32e859d483d5b4e996035b",
+            "tokens": 11408,
+            "seconds": 9.370393514633179,
+            "tok_s": 1217.4515384209653,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b16-r3-1796581419880621470",
+            "manifest_sha256": "3a6f2e2ce1f5b34971f5f699fbd86be8d299d54f975b9a08ecf3e9e9c0a7edec",
+            "receipt_sha256": "b9f8b36ef84f430a29103bece0b2816ce0f62703a7f41989d8c04ac7e14c2f85",
+            "tokens": 11779,
+            "seconds": 9.851803310215473,
+            "tok_s": 1195.6186729576898,
+            "rounds": 256,
+            "refreshes": 94
+          }
+        }
+      ],
+      "median_F_over_B": 1.35115322585012
+    },
+    {
+      "model": "kda",
+      "precision": "fp",
+      "batch": 32,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b32-r1-1796584095792774608",
+            "manifest_sha256": "dc8830d8dcedf926984ca6ae56058241efa9d5e0977d34865840ad633c8f6c3b",
+            "receipt_sha256": "a6c2c503946649fecacdad7fec926c6f46db3f0044aa9e08763b33d592b1dca8",
+            "tokens": 24278,
+            "seconds": 13.413830824196339,
+            "tok_s": 1809.9229309055017,
+            "rounds": 256,
+            "refreshes": 190
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b32-r1-1796582031372801293",
+            "manifest_sha256": "aa45219bbf97b191b2f4e777fa7c83b5271ea5b2c156eebed44bbff8f148fc44",
+            "receipt_sha256": "ea0d6941441b2a87acec86a6088946eb13a545ca5314563dbd7ec26974bb0394",
+            "tokens": 23898,
+            "seconds": 18.73060592636466,
+            "tok_s": 1275.8797069325913,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b32-r1-1796583782612835820",
+            "manifest_sha256": "b9a37fc9fa4b4d802f3564c6e716b29e216181489df411ea31c18e6a5bf4e631",
+            "receipt_sha256": "6f14ee16f83bc8e61ab67c044da2be08bc63cde8d6da969419b4ababfe9c053e",
+            "tokens": 23299,
+            "seconds": 12.63427747786045,
+            "tok_s": 1844.1102026473432,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b32-r1-1796583938845229573",
+            "manifest_sha256": "d814ea9daa9ea9ceb8c9ddb1fd13afbb6bc4555be46414f63c9e08752d462d6a",
+            "receipt_sha256": "57a72c14780c123e82188d72fb748649fe7162ebefc1c3e91a7feaf0dbf124cf",
+            "tokens": 23683,
+            "seconds": 13.489083368331194,
+            "tok_s": 1755.716037429306,
+            "rounds": 256,
+            "refreshes": 189
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b32-r2-1796584251144990868",
+            "manifest_sha256": "688ec070ddd1a831d1596e2570e894a6b9ffe90ef1e24fa41c7409f7fa657f6a",
+            "receipt_sha256": "5802afeeccaee71b41448d31bcff45ffb451acd6118975dcf12f10ae2d96c4ed",
+            "tokens": 24278,
+            "seconds": 13.388867560774088,
+            "tok_s": 1813.2974943398685,
+            "rounds": 256,
+            "refreshes": 190
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b32-r2-1796586288993514447",
+            "manifest_sha256": "43a2021a11080e24089455a333345c5615c09baedeb13bf085417e3c5e881a19",
+            "receipt_sha256": "3c8a2a4abddcfa8d1f4493d007808c914a6e14028e529a4a279d7c2b25f5dfda",
+            "tokens": 23898,
+            "seconds": 18.657928332686424,
+            "tok_s": 1280.8495977623413,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b32-r2-1796584564560672350",
+            "manifest_sha256": "479744b30adb72d8803b0ad885c100b89926fc7ac8734379b055c1aadb73b7b7",
+            "receipt_sha256": "6a2d591260f66bf655c62425080d747226e6305ce9ec3703d612888c93049827",
+            "tokens": 23299,
+            "seconds": 12.61967346444726,
+            "tok_s": 1846.2442840251804,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b32-r2-1796584407248180675",
+            "manifest_sha256": "0e79234e7fca7daeb565b596cbe94a1a527c6f003d6b6b39974da31092fd1cda",
+            "receipt_sha256": "50087b241f8fee880af2f2443c4cc83b7c4a605256959484fe010eaf8ba57f2e",
+            "tokens": 23683,
+            "seconds": 13.467366553843021,
+            "tok_s": 1758.5472189618145,
+            "rounds": 256,
+            "refreshes": 189
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b32-r3-1796589299164025640",
+            "manifest_sha256": "a60714496fc019d4ecb94563bc6619407bffddfcfe6b26ecd94d784199289a99",
+            "receipt_sha256": "5bdf8901dfeac4c5ea0d119dc0b9e1f8ce55e0b7ebca0aecdf1ddf96c3b0e11d",
+            "tokens": 24278,
+            "seconds": 13.467331733554602,
+            "tok_s": 1802.7327521390166,
+            "rounds": 256,
+            "refreshes": 190
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b32-r3-1796587248896821076",
+            "manifest_sha256": "a9a24b20fc17b9615cd93115b85e6ecdd9230cb657601ec3e35a54dccac91e51",
+            "receipt_sha256": "bf66d8e3b04f2a0d7f27eb808ae9bd88b0bc7d35cbd5fbfaeec1e0de6b578510",
+            "tokens": 23898,
+            "seconds": 18.656498461961746,
+            "tok_s": 1280.9477645939305,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b32-r3-1796588985013225620",
+            "manifest_sha256": "6944f18c90afa6095ba015b4d1ecfb00ccdfc7b05b5ebae66195c5c6c1c0063d",
+            "receipt_sha256": "978f1af368b3000e7c05b04484301f27bdbf2983543fbeadc5b25feea9bc974e",
+            "tokens": 23299,
+            "seconds": 12.625265080481768,
+            "tok_s": 1845.4265990834097,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b32-r3-1796589140996850142",
+            "manifest_sha256": "4e099c60e1b722a8d53849a94419175bbe1724b392acd622f16e2c3422b26756",
+            "receipt_sha256": "686ebc19c960f3455d702e7b31a756ff5d859b28cc312e722e6b42744834e2d8",
+            "tokens": 23683,
+            "seconds": 13.49491761252284,
+            "tok_s": 1754.9569904763964,
+            "rounds": 256,
+            "refreshes": 189
+          }
+        }
+      ],
+      "median_F_over_B": 1.4156989997168439
+    },
+    {
+      "model": "kda",
+      "precision": "fp",
+      "batch": 64,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b64-r1-1796592060869519155",
+            "manifest_sha256": "5fc34202f31cb58cb274b80aef18ab0cfb7ac4cd8bf4eca8718599ea9190e1dd",
+            "receipt_sha256": "5996d0643bb7f5b5167b34ed54662757c09311302be86c1fe6f144fd0637309f",
+            "tokens": 48192,
+            "seconds": 22.44565750285983,
+            "tok_s": 2147.0522747600417,
+            "rounds": 256,
+            "refreshes": 371
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b64-r1-1796589744980233070",
+            "manifest_sha256": "7950fa9c0af72e1e0a22bd44e511d1a42db147db064daa9927d6ca20bb030896",
+            "receipt_sha256": "6941fe0b30b9eaf6a2ce9a1b68e5915724be45b25fb1a4907fd81e1093498d32",
+            "tokens": 47886,
+            "seconds": 33.44799134880304,
+            "tok_s": 1431.6554767260675,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b64-r1-1796591526985679864",
+            "manifest_sha256": "c317964ecf83ea4f0f1f3ea5d86ff8c29a6b62c809921df6617c1fa0a3300629",
+            "receipt_sha256": "c5b1c29794b913d9c67ad32cacffab96acf33de84d4ab4cbda93f84ccce1ce38",
+            "tokens": 46313,
+            "seconds": 20.902611922472715,
+            "tok_s": 2215.656118564216,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b64-r1-1796591793152649502",
+            "manifest_sha256": "e6a727cde5290d6bca90ff07c5e82f2a527aa1022d9840c08c99378d1bd008dc",
+            "receipt_sha256": "232ad7098bb8e0db1afc4613c541f56c93901ba8e8abfbc57a2e0cfee7dc761c",
+            "tokens": 47818,
+            "seconds": 22.464419212192297,
+            "tok_s": 2128.61056181,
+            "rounds": 256,
+            "refreshes": 382
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b64-r2-1796592327060913097",
+            "manifest_sha256": "32efb53b8085bb48fd14185de3956eb412841e31adf60a13bdf1e1acbebd1470",
+            "receipt_sha256": "a639784cc4075ba01c6068046ea3d3c8e460f87e857d9461f35b8012fddff401",
+            "tokens": 48192,
+            "seconds": 22.396433990448713,
+            "tok_s": 2151.7711266245415,
+            "rounds": 256,
+            "refreshes": 371
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b64-r2-1796594438021877487",
+            "manifest_sha256": "6a41aea2bd88303a84fb33b42b7d6169d4f60f042a3e9f475cedda0d4e9c062d",
+            "receipt_sha256": "028d54023145922f754b67f997c7f3b7c90cd7f4f12b5ceaf9f8e0832bac3c8a",
+            "tokens": 47886,
+            "seconds": 33.46262705698609,
+            "tok_s": 1431.0293067681516,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b64-r2-1796592860963417394",
+            "manifest_sha256": "c0b389cdf0cca7ba8f69b54ca8d82c43e549cddb10e6c6388d11325d70c6e4c7",
+            "receipt_sha256": "db97075d3cf4d66b9b8933b86b03d8efe31fa021fd46161cb66d33c846f37738",
+            "tokens": 46313,
+            "seconds": 20.972248397767544,
+            "tok_s": 2208.2992305646126,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b64-r2-1796592593313256776",
+            "manifest_sha256": "d35b4e109e45ce355b8003dcbb41d333f0eaf94bbc63536be07565ebe7feeef9",
+            "receipt_sha256": "9d357090dc6663d0e2337e3102bb4a74f7fd2a017866184782054716dc35f023",
+            "tokens": 47818,
+            "seconds": 22.48376214876771,
+            "tok_s": 2126.7793033747607,
+            "rounds": 256,
+            "refreshes": 382
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-fp-F-2048-b64-r3-1796597286436313167",
+            "manifest_sha256": "e0c8206ab922ef8f972bb62ff05ce9942afe88ece6d61b51d857000a4cc81099",
+            "receipt_sha256": "d278f23a9ab45650cefb16b7770480a22c54dc4b2e2882f88b7116164d0fe4db",
+            "tokens": 48192,
+            "seconds": 22.384044848382473,
+            "tok_s": 2152.9620909190803,
+            "rounds": 256,
+            "refreshes": 371
+          },
+          "B": {
+            "receipt_id": "kda-32K-fp-B-0-b64-r3-1796595140000706622",
+            "manifest_sha256": "c20f844a9b01b9bf0b6fa5c2c4d615e28d22da4e65210ed289e7b7b68e1f4e67",
+            "receipt_sha256": "a61da1eb55b72ea6db16fb915b8a0d52bf92a19dd267ea454f569dee1e3033a2",
+            "tokens": 47886,
+            "seconds": 33.44012835994363,
+            "tok_s": 1431.9921109322179,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-fp-C-2048-b64-r3-1796596747337517263",
+            "manifest_sha256": "bec9fe0fb18d5b75f8ff419d14850a42f5aedb8c37abd7c1b25d27592cf84ec1",
+            "receipt_sha256": "d0817631a11b63d8b342935cab264c6a29562d79e8cf9d65df5e03034b607036",
+            "tokens": 46313,
+            "seconds": 20.9138695448637,
+            "tok_s": 2214.463464097401,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-fp-D-2048-b64-r3-1796597013349681803",
+            "manifest_sha256": "28b9bec6ef0b0103846e68dc6e6efa8449611efd4126c561bf11ce9336fff4e6",
+            "receipt_sha256": "4f641bbff0464f57a28558f59c3b790f91dcda8a3c6fcf8fdd23a7a835dd3508",
+            "tokens": 47818,
+            "seconds": 22.599569018930197,
+            "tok_s": 2115.8810577292847,
+            "rounds": 256,
+            "refreshes": 382
+          }
+        }
+      ],
+      "median_F_over_B": 1.5034734301137425
+    },
+    {
+      "model": "kda",
+      "precision": "lq",
+      "batch": 4,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b4-r1-1796566689537120330",
+            "manifest_sha256": "ed5105472f7238c87d4e8869859ad1f750854d955c5b3c4affe41afc476de5c9",
+            "receipt_sha256": "33899869c47bedcc85ab8b901f0b706f25615177e7ac02c65462e31745fc7778",
+            "tokens": 12186,
+            "seconds": 27.379752356559038,
+            "tok_s": 445.0734192663633,
+            "rounds": 1024,
+            "refreshes": 94
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b4-r1-1796565867085291087",
+            "manifest_sha256": "fce1d7b724c8c3c4b46d5dfd53e7c3eb9fadeb45c91aa90b60e2aa1c72266667",
+            "receipt_sha256": "49b2906e4fa0a0909a23eb284ad3e6175409b25234b08255d56f09d179b7ca9e",
+            "tokens": 12202,
+            "seconds": 33.33835603296757,
+            "tok_s": 366.0048500272092,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b4-r1-1796566150553017654",
+            "manifest_sha256": "1679a622b28fdefafa2d1d344017510c1d7dd6b0d47b90dbb28c4f09f141b3ea",
+            "receipt_sha256": "2b0e7cd677e41a4706e3ee21ca1b219ad57d6f0b4f710611514233ebdc6628b1",
+            "tokens": 11194,
+            "seconds": 26.56672028452158,
+            "tok_s": 421.354231162734,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b4-r1-1796566420244131456",
+            "manifest_sha256": "76bfeb944520659428bc490f710beb9cebe5e37fdf5563e45ffe12e411eca815",
+            "receipt_sha256": "6e534f36c49b4e87752c33b1a5702de84af08cd2c431dfbeacdc382df8f440ca",
+            "tokens": 12030,
+            "seconds": 27.316084001213312,
+            "tok_s": 440.39987574593994,
+            "rounds": 1024,
+            "refreshes": 95
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b4-r2-1796568977785227556",
+            "manifest_sha256": "8d3067e8ab3e00f21ecbe128a3974bdd188c3cb7cfb1f4e88fad007d0bd0bed4",
+            "receipt_sha256": "ceae4472d096e1274ba970cfd8e6088acd829cb1081ecc986c8429e6dade6a48",
+            "tokens": 12186,
+            "seconds": 27.281236335635185,
+            "tok_s": 446.68063610014815,
+            "rounds": 1024,
+            "refreshes": 94
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b4-r2-1796569777648470393",
+            "manifest_sha256": "383e1e6294ab118a445912e8ecc42d478da18d9a50f8adfb09bc67fef2a08945",
+            "receipt_sha256": "26a8ff07f6c21d13f0ad318e21188d358196beea5a9b0d5e3ed8b787abbf2624",
+            "tokens": 12202,
+            "seconds": 33.31691322475672,
+            "tok_s": 366.2404112195211,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b4-r2-1796569508057067195",
+            "manifest_sha256": "ea902921cf729635172786a58e56ecad7dce52a44841a3cf45d349273acca361",
+            "receipt_sha256": "7d6a86b160cf38eae5942809dddd6b1a14d8c92f700bca996763f0f6e62f9d21",
+            "tokens": 11194,
+            "seconds": 26.85327984020114,
+            "tok_s": 416.85783139390816,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b4-r2-1796569243710421254",
+            "manifest_sha256": "99ed36713b9f8dc1566506c124f7dc9cb854ab5280855730cf7c56cee87627b4",
+            "receipt_sha256": "ecbaea841bdceba586488b11212a2d786231fc838526018d2bf3a270a802a2be",
+            "tokens": 12030,
+            "seconds": 27.21887905523181,
+            "tok_s": 441.97264610306144,
+            "rounds": 1024,
+            "refreshes": 95
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b4-r3-1796571906687755178",
+            "manifest_sha256": "fa0d5fc6a1a4c3fc8a2bdb7633e8e694d162398d17a9085fb1bc79e0d9117880",
+            "receipt_sha256": "4e824751dd213fecf04122d979c425db661fb5b2ed9643a6777443579cb1013c",
+            "tokens": 12186,
+            "seconds": 27.16145534068346,
+            "tok_s": 448.65048088006336,
+            "rounds": 1024,
+            "refreshes": 94
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b4-r3-1796571097217316765",
+            "manifest_sha256": "5ec11ed0fdc7d0479e6009a63b87109fcf6b987ecc475484a2dc60b5396ac3a8",
+            "receipt_sha256": "53db8124a4f32ed64e367f2f42a42a421b4423c704b20cb9ce18b044a319790e",
+            "tokens": 12202,
+            "seconds": 33.239170372486115,
+            "tok_s": 367.0970082364109,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b4-r3-1796571373729362910",
+            "manifest_sha256": "76e0bbcf3ea93d2da70552199e48d959880e7e83efba32e2bb8074d20faa2ca9",
+            "receipt_sha256": "07855626dba3aafd60f8cae9220fc8ff55e212d35127af57f75d89460507cd22",
+            "tokens": 11194,
+            "seconds": 26.50777116790414,
+            "tok_s": 422.2912567448825,
+            "rounds": 1024,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b4-r3-1796571642208761409",
+            "manifest_sha256": "0d03f2648c16ea1826a96015caab473ca210758c89dda7c2b0601b85ab69c4b0",
+            "receipt_sha256": "3e760181e98e4b1fecfb7fe7cc2b6ea490797973d2dcc7418dbf804011115adf",
+            "tokens": 12030,
+            "seconds": 27.107455112040043,
+            "tok_s": 443.7893542672236,
+            "rounds": 1024,
+            "refreshes": 95
+          }
+        }
+      ],
+      "median_F_over_B": 1.2196377636557751
+    },
+    {
+      "model": "kda",
+      "precision": "lq",
+      "batch": 8,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b8-r1-1796573995763573966",
+            "manifest_sha256": "1d4d4ba3d92917bbb841e09e491a1faedb2d36fb96096ab1479b6c0f93df8502",
+            "receipt_sha256": "5e400dd7e56463d55409a9309ac0123617c1490b583d4f436aee99f0d06a1939",
+            "tokens": 12427,
+            "seconds": 16.20498898625374,
+            "tok_s": 766.8626008040792,
+            "rounds": 512,
+            "refreshes": 96
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b8-r1-1796573313113473758",
+            "manifest_sha256": "a04724b3b228bb6013a20ce01aa61cb5ad4342f6997326ae28ed5fb6c017679c",
+            "receipt_sha256": "035f64b184c96fc61e3d8c8d2e8cd6a1528ee80a739ae315ae3377b118479e7d",
+            "tokens": 12223,
+            "seconds": 19.759413562715054,
+            "tok_s": 618.5912330446963,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b8-r1-1796573546552939536",
+            "manifest_sha256": "92d961319d862e394b6bcae289062dc828d290f2fdf71c5225bb6b7f4dcbed07",
+            "receipt_sha256": "7074e1f6b7abf871380cff3cf99c90384b9ca95609b832b2d720dcfe1aa11703",
+            "tokens": 11442,
+            "seconds": 15.915458556264639,
+            "tok_s": 718.9236778538311,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b8-r1-1796573772933585598",
+            "manifest_sha256": "fa3c4459114f3a738af3fe7039a01e0248a1520e32e74cf371a1c0fa2afcfb27",
+            "receipt_sha256": "8fe4c28b95a48a75b8841eda46ff155ce3a70c7c73da191f7add14086b6d4b06",
+            "tokens": 12378,
+            "seconds": 16.34443698078394,
+            "tok_s": 757.3218957956608,
+            "rounds": 512,
+            "refreshes": 96
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b8-r2-1796575414360958895",
+            "manifest_sha256": "a6a89240f47c1de1aec4fca0fde322145697518e737e22ecfbcd005015535449",
+            "receipt_sha256": "e4de95eb481e9b46cd7b372e60c712bfa9206efc5a27c282dba943e797e7b92b",
+            "tokens": 12427,
+            "seconds": 16.246278822422028,
+            "tok_s": 764.9136233491872,
+            "rounds": 512,
+            "refreshes": 96
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b8-r2-1796576083880953972",
+            "manifest_sha256": "84492fc40c677c731f7d6f14a008e3bb5b45f62fb53817761bfcf16cae3215a6",
+            "receipt_sha256": "29ee224c37f6f0621b3094126f1024d18ff240d4a02e9403ce743998b5b75d6d",
+            "tokens": 12223,
+            "seconds": 19.67902161553502,
+            "tok_s": 621.1182770565644,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b8-r2-1796575860219981649",
+            "manifest_sha256": "16e2fdb442def0eb2937d58f3a46af9c2c17eb8c0d34a349fa1cc022e9d65457",
+            "receipt_sha256": "b197fbd302c3902ff99179dd4757f8a9270fcc5f3c4e41d83082b4598d692fde",
+            "tokens": 11442,
+            "seconds": 15.989384915679693,
+            "tok_s": 715.5997594866589,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b8-r2-1796575636181258263",
+            "manifest_sha256": "1c91180561c3fb858233c5b95ec8d8f56d32ad53f02a73929e78c98c20847406",
+            "receipt_sha256": "7a60a564a28c4dd0997c5076902db06dc9f047b8881b68d179ba5de8df6ab452",
+            "tokens": 12378,
+            "seconds": 16.30134839937091,
+            "tok_s": 759.3236888598543,
+            "rounds": 512,
+            "refreshes": 96
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b8-r3-1796577891104796012",
+            "manifest_sha256": "d1ed561259d86193a90f4b06096bb977adeb3209ddbf28498bceea87208f4318",
+            "receipt_sha256": "1e7f7f204637caa214cc479c29858501cdc25584af672b692fb5e451d99c25e6",
+            "tokens": 12427,
+            "seconds": 16.231131941080093,
+            "tok_s": 765.6274402247913,
+            "rounds": 512,
+            "refreshes": 96
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b8-r3-1796577211185280573",
+            "manifest_sha256": "190f7cb492139857be47d3881cdf162bfe001e2a98ccfa94db303e343f853f3b",
+            "receipt_sha256": "2960a8cc02a6e71ebb392f9a671936cdf94b950e4a1c3d186a0e756ad5d6d4b3",
+            "tokens": 12223,
+            "seconds": 19.70170958340168,
+            "tok_s": 620.4030136703287,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b8-r3-1796577441932078299",
+            "manifest_sha256": "774749aede87be6aa64a691d9c767954f15e725aa9e4d349bab3e73d80822a53",
+            "receipt_sha256": "7e80a446b9d22cf3304cf6a94ded9f4ae5f0324e080959e34f06ab1373e3abeb",
+            "tokens": 11442,
+            "seconds": 15.857077106833458,
+            "tok_s": 721.5705594992143,
+            "rounds": 512,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b8-r3-1796577667757575999",
+            "manifest_sha256": "cc36feb505b8f8145289b8f2cb78f0b555bd1a8a416af161682c1f4706ab160d",
+            "receipt_sha256": "3b26106dec257d3a61b7de3ee8000a7840cbf2e9b8c7ef4a507626159bee5445",
+            "tokens": 12378,
+            "seconds": 16.290419328957796,
+            "tok_s": 759.8331111094794,
+            "rounds": 512,
+            "refreshes": 96
+          }
+        }
+      ],
+      "median_F_over_B": 1.2340807883819085
+    },
+    {
+      "model": "kda",
+      "precision": "lq",
+      "batch": 16,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b16-r1-1796558116993080209",
+            "manifest_sha256": "b96ffd90086ee1d8182ec44ed4e5ea21eebda9432bca9bdef3396c9a241f86d1",
+            "receipt_sha256": "92019629f838f2da4cbbff0efb25912a68d6c3003ad8cf000e4362e3d5152c36",
+            "tokens": 12212,
+            "seconds": 10.725073758512735,
+            "tok_s": 1138.6401879340976,
+            "rounds": 256,
+            "refreshes": 96
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b16-r1-1796578958012049635",
+            "manifest_sha256": "224f97ac4000e89c0860d322622add6c25a102a96e32ea5b93b3d2830e2f98ef",
+            "receipt_sha256": "fff5189842fcdc83005241b9f87b353f4f53c7148f87d272f68f1933ff3f5095",
+            "tokens": 11942,
+            "seconds": 14.427913263440132,
+            "tok_s": 827.7011222586598,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b16-r1-1796557446764509811",
+            "manifest_sha256": "c5ee6fcd5da205c3ae72f2da7b6675fdf78a154bafee6761d309856acc897813",
+            "receipt_sha256": "c419e06f6ecbad17ef02a79c3a2d4d7ab08512c749b161a90180f7d9c982fc65",
+            "tokens": 11632,
+            "seconds": 10.38532941415906,
+            "tok_s": 1120.0415062560526,
+            "rounds": 256,
+            "refreshes": 0
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b16-r2-1796561787841762859",
+            "manifest_sha256": "7384c0b8e75c01e8ca5f630e1b00b4851697243f6cee712a9fe956fccf513580",
+            "receipt_sha256": "12701fdb30a0dc2d45bb31b9d9d5c2d4e35c0e7a9b2d8fee13523912fabe4c2c",
+            "tokens": 12212,
+            "seconds": 10.785384684801102,
+            "tok_s": 1132.2730117553713,
+            "rounds": 256,
+            "refreshes": 96
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b16-r2-1796580234697284039",
+            "manifest_sha256": "29cf4a17cf0fc3d92d7e4a31657134209845dc287ef4dff7376b8b022a74a7b9",
+            "receipt_sha256": "7a9d196bfe651f37a4600663de0257f8ce0388233e3b95f4eefed56a5943022b",
+            "tokens": 11942,
+            "seconds": 14.391720112413168,
+            "tok_s": 829.7826741154984,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b16-r2-1796561981596505730",
+            "manifest_sha256": "6f2a638bee8e23e8eca3a66d36c9dee047da6273bf80ba29bd3ea28d18c6f305",
+            "receipt_sha256": "f88e968ea1388dea15e92e8bbd662ef010efe0758c543375265b7a4db17f8295",
+            "tokens": 11632,
+            "seconds": 10.432729441672564,
+            "tok_s": 1114.9527134804305,
+            "rounds": 256,
+            "refreshes": 0
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b16-r3-1796563645364912202",
+            "manifest_sha256": "ac0e1ba28d68abfad00670b506b4cba9c48ccdcd7d445751b6c2b49b986451db",
+            "receipt_sha256": "f0a6352f615c5f5c1f1b52599f40c556405e090bcc565f2855a21ee8486cdb96",
+            "tokens": 12212,
+            "seconds": 10.758953928947449,
+            "tok_s": 1135.0545862217205,
+            "rounds": 256,
+            "refreshes": 96
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b16-r3-1796580941857435082",
+            "manifest_sha256": "64ebf6785de21de9dde8c301cd0267fc732e88cff6d9bcf87035cc6991dc594c",
+            "receipt_sha256": "bb48c5e81a1aed66c892d4fcd60a4f9cc843441155fb8603eeec0f634eb88885",
+            "tokens": 11942,
+            "seconds": 14.393667634576559,
+            "tok_s": 829.6704011222861,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b16-r3-1796563447928447307",
+            "manifest_sha256": "7acf329691cb9495d033d2d4bba4f37b508f91f3e1e78dbf616ee171c1662f4f",
+            "receipt_sha256": "c4219e55db22dbd3c8d672565ee7ea20688f2647168eb564818657d6953d9032",
+            "tokens": 11632,
+            "seconds": 10.397797301411629,
+            "tok_s": 1118.6984764956721,
+            "rounds": 256,
+            "refreshes": 0
+          }
+        }
+      ],
+      "median_F_over_B": 1.3680789198775134
+    },
+    {
+      "model": "kda",
+      "precision": "lq",
+      "batch": 32,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b32-r1-1796583229480817630",
+            "manifest_sha256": "0f0ed604dc97ddae1ce4c9dc7fb56493af722f3f99b71649cc78d1ea838c504d",
+            "receipt_sha256": "e4733b6a3ca59bdfc5d7ca8bc16df13dd19d6b9040f293b53ba3b4245232d80a",
+            "tokens": 24452,
+            "seconds": 14.42679838091135,
+            "tok_s": 1694.9013463966737,
+            "rounds": 256,
+            "refreshes": 192
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b32-r1-1796582324221285096",
+            "manifest_sha256": "1570465bf140e09ff1fa36d27945a5624e4a1a191fec6ddc24875d5bbbee150e",
+            "receipt_sha256": "115c267916eef893bc50f27c9a9e9547a20a0b034f664f17605dc72662a86fc0",
+            "tokens": 24203,
+            "seconds": 19.758242335170507,
+            "tok_s": 1224.9571388704771,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b32-r1-1796582634868296688",
+            "manifest_sha256": "df68096b285cd5699878d59b4fdcee152674814e84db217602b338ba09e133cb",
+            "receipt_sha256": "4c73a55d4fd582d50919eebe64c38210bfa1ee374fade8c9e24627963fbd6e31",
+            "tokens": 22997,
+            "seconds": 13.64252694696188,
+            "tok_s": 1685.6847774173766,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b32-r1-1796582932244339620",
+            "manifest_sha256": "649af00f3bfdc807e5ef430c7a244cd88fb92126e2800400bcb25ab32d4447d3",
+            "receipt_sha256": "0787af3b36f86690e71da65b6f3ac0dd870a371c698570ec37b9e0e98a6cf959",
+            "tokens": 23521,
+            "seconds": 14.47877774015069,
+            "tok_s": 1624.5155787407784,
+            "rounds": 256,
+            "refreshes": 186
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b32-r2-1796585114199627657",
+            "manifest_sha256": "5621ea2e4887de1eeca30f1a71488274f9ce04a741fd99914ab731a06b8f7b91",
+            "receipt_sha256": "bb3ac348f04f47db3e13731b7c00f626b977b9b25e200ea26e4467840cdc4093",
+            "tokens": 24452,
+            "seconds": 14.436897471547127,
+            "tok_s": 1693.71570645224,
+            "rounds": 256,
+            "refreshes": 192
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b32-r2-1796585996188390383",
+            "manifest_sha256": "6b74e70ee44a347aacc2014f3729704c1e093c5c54c4c05b4c5904e063c5d5c7",
+            "receipt_sha256": "dc6644c6fe51befb02eb8f6b16465e64ff09499dbd478d3ad5fe89b0a143dda8",
+            "tokens": 24203,
+            "seconds": 19.750782262533903,
+            "tok_s": 1225.4198177209264,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b32-r2-1796585701819621088",
+            "manifest_sha256": "16ccc60faad73f090c9b46c38b179f6cc2e970ff23801506f6cb1cee22e08558",
+            "receipt_sha256": "4be1a3f162d6ce02bad6e32ad1e3c920632fd60652ef0c86f1a928df172c2845",
+            "tokens": 22997,
+            "seconds": 13.63935861736536,
+            "tok_s": 1686.0763504466167,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b32-r2-1796585407676920981",
+            "manifest_sha256": "11ccab4599492f26c8aac0e91af4d16dd64e7e6a7c67519d539962a42cb3c621",
+            "receipt_sha256": "243a47c1d630b32a4c6d4cbe958eefd0f93c920c77b8c741450fee8813e27d34",
+            "tokens": 23521,
+            "seconds": 14.44096376746893,
+            "tok_s": 1628.7694075505967,
+            "rounds": 256,
+            "refreshes": 186
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b32-r3-1796588431512456071",
+            "manifest_sha256": "4ee1d7d3d342017c84eb79ba8057c35d15f887406b862ea29865c9296857005f",
+            "receipt_sha256": "586cec26bb2f760afd5afae3b6e594ccf322ca3c4731d8c2baa1adfa9b9766ce",
+            "tokens": 24452,
+            "seconds": 14.448744460940361,
+            "tok_s": 1692.3269745756581,
+            "rounds": 256,
+            "refreshes": 192
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b32-r3-1796587537264496386",
+            "manifest_sha256": "43ab37482e05782e1f0d1de305f0faed11e255df484bbda5d184d90bfcdf3281",
+            "receipt_sha256": "7931cd20a63eb04a643da0bc6146aec50d15acc4055db7eeedf14273fa4f35a7",
+            "tokens": 24203,
+            "seconds": 19.76203115284443,
+            "tok_s": 1224.7222875426125,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b32-r3-1796587841631981822",
+            "manifest_sha256": "976743db1719db69db0f1ae9323b8acacbe30a719b77cecc6319412fab91852e",
+            "receipt_sha256": "cc502431a918f670dbb417e1615bea813152202a4da805a13b416ad5cc78ad74",
+            "tokens": 22997,
+            "seconds": 13.685410525649786,
+            "tok_s": 1680.4026416962818,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b32-r3-1796588137319207507",
+            "manifest_sha256": "397f186d2b98dc3bcdc1ab711c9b8ca0968525a1513af7e95bba857ddc96a350",
+            "receipt_sha256": "b1cf614c9b2ffc5a3e040b4bc61691a38eb77a5026148aa7fc821bb3015eb570",
+            "tokens": 23521,
+            "seconds": 14.512051656842232,
+            "tok_s": 1620.790812780092,
+            "rounds": 256,
+            "refreshes": 186
+          }
+        }
+      ],
+      "median_F_over_B": 1.3821513916775598
+    },
+    {
+      "model": "kda",
+      "precision": "lq",
+      "batch": 64,
+      "engine": "0.0.0.dev0",
+      "engine_commit": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+      "target_verify": "CUDA grouped split-KV full-history MLA",
+      "source_sha": {
+        "draft_batch.py": "1b2363ba41dddd11e9c263ca52f6a0ccaf55565414bbf2c9bbe1fa1ecbf7bc31",
+        "kda_target_grouped_verify.py": "31379ed3f6a565b050aa953be77c6186209235786eb40980507e3308df8505c1"
+      },
+      "paired": [
+        {
+          "repeat": 1,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b64-r1-1796591170708857108",
+            "manifest_sha256": "c6e0b1ca7a684e82f1c12e4874eaa8f6944231c6cf65f242602d3f5e2366c2b8",
+            "receipt_sha256": "e031738ca0fe6501990a28cbf1572b03179eef82578d7d0151dbfb5a2680a067",
+            "tokens": 48449,
+            "seconds": 23.572450026869774,
+            "tok_s": 2055.3230548701526,
+            "rounds": 256,
+            "refreshes": 378
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b64-r1-1796590243573044809",
+            "manifest_sha256": "5f7334f9dcd77f90c1cca620c24875989a4027a9d5a709ea178d714140e1e8f2",
+            "receipt_sha256": "59b883b61366710e9036739d2793a5ed9955fd6f3750c53b2d37713d106c628b",
+            "tokens": 48335,
+            "seconds": 34.57415323704481,
+            "tok_s": 1398.0096538766709,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b64-r1-1796590570056958162",
+            "manifest_sha256": "83a1f292cc017bd800591da2e2f6b1c5f7c8f51a1b9a6533d0c8505070c70263",
+            "receipt_sha256": "ba4d56f9b71e4b8ff8d838369536dbc2399f88e87e56c8c686978bf98de58a36",
+            "tokens": 46407,
+            "seconds": 21.988142397254705,
+            "tok_s": 2110.546637436461,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b64-r1-1796590870797109572",
+            "manifest_sha256": "78a1a404f1d3887a5ca093cd28d187c589c26881d1dedfbb717980df088eb17f",
+            "receipt_sha256": "577f67915e9968b374f1cd07e59db531688e247ac7288d84d37226170da83582",
+            "tokens": 47518,
+            "seconds": 23.553845435380936,
+            "tok_s": 2017.4200484741991,
+            "rounds": 256,
+            "refreshes": 374
+          }
+        },
+        {
+          "repeat": 2,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b64-r2-1796593127127859904",
+            "manifest_sha256": "751b48139ffca96763d8619bc3e1158418060a2e48ef54cd7b18c9c2c73aa2f2",
+            "receipt_sha256": "9953b47ef1a9b32c1ae2fe0604585d7c53ec86f10daede0a2b0f6e5e9bbbcc5f",
+            "tokens": 48449,
+            "seconds": 23.558671604841948,
+            "tok_s": 2056.52512215682,
+            "rounds": 256,
+            "refreshes": 378
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b64-r2-1796593939546524717",
+            "manifest_sha256": "e34605fda006054d65b81f206a8c45460a50c87254aa1d813a3ab4d58f3895f1",
+            "receipt_sha256": "2afd1cd24f795e304926b8eeb42b88735b2dba1f1fa9358052d85d4b8946921a",
+            "tokens": 48335,
+            "seconds": 34.63042912259698,
+            "tok_s": 1395.7378301287217,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b64-r2-1796593668692362791",
+            "manifest_sha256": "159c8d8629236c8d21e490cc540a5937acd16fb03f778c934e6e4558af5a5609",
+            "receipt_sha256": "442eb9c81bc6d70a096d3ec29996d80340a3c74a158cb72cf90e678341577933",
+            "tokens": 46407,
+            "seconds": 21.980502981692553,
+            "tok_s": 2111.2801667301314,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b64-r2-1796593397241779906",
+            "manifest_sha256": "b610bdf541518245bec1f539d260cfb0ef2704b759e7df5e5473986cfce37bac",
+            "receipt_sha256": "4346f7046d4dd158d61e40f31fcc2cb6237fd16209fdb8c33ff554f5bdac5d9e",
+            "tokens": 47518,
+            "seconds": 23.54910672828555,
+            "tok_s": 2017.8260070869135,
+            "rounds": 256,
+            "refreshes": 374
+          }
+        },
+        {
+          "repeat": 3,
+          "F": {
+            "receipt_id": "kda-32K-lq-F-2048-b64-r3-1796596476657089489",
+            "manifest_sha256": "44ce5ba3b788362cd4cd000c68a59fba87bfe640f3883498e3111b8fad65f329",
+            "receipt_sha256": "88af951cf104ec482c6ed0e593fe088e5aacf515c006e0414dc6421cbfc76f43",
+            "tokens": 48449,
+            "seconds": 23.531554725021124,
+            "tok_s": 2058.8949844645895,
+            "rounds": 256,
+            "refreshes": 378
+          },
+          "B": {
+            "receipt_id": "kda-32K-lq-B-0-b64-r3-1796595639740455832",
+            "manifest_sha256": "223f5809b6a12081235c13de40f866963fbec940f384d3841c981c8dbfa24ff9",
+            "receipt_sha256": "0034a39a3bc179e03d30bfc0c251be3ffddbc8d446a0223c07e798ae641bdb34",
+            "tokens": 48335,
+            "seconds": 34.58327915892005,
+            "tok_s": 1397.6407436058005,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "C": {
+            "receipt_id": "kda-32K-lq-C-2048-b64-r3-1796595933532422296",
+            "manifest_sha256": "6619a160b55e54037692516ffebead732a6a49e476bd259a30c353ace28e18e6",
+            "receipt_sha256": "19fb2252fd5157c6df420d6e00d23cb70285d8f429d4bebeada591bd3896f4a1",
+            "tokens": 46407,
+            "seconds": 21.971841037273407,
+            "tok_s": 2112.112495319549,
+            "rounds": 256,
+            "refreshes": 0
+          },
+          "D": {
+            "receipt_id": "kda-32K-lq-D-2048-b64-r3-1796596205111664884",
+            "manifest_sha256": "d7bb138626eadea38212e2dc59b96ffd8de74a3b9e4c20b422ddc60121470f46",
+            "receipt_sha256": "4ec2f76f58f20e4e97dbebbc28149f4d64f5789314f9b89bbf4de06e01fa47c5",
+            "tokens": 47518,
+            "seconds": 23.55440618097782,
+            "tok_s": 2017.3720209671349,
+            "rounds": 256,
+            "refreshes": 374
+          }
+        }
+      ],
+      "median_F_over_B": 1.4731217545596205
+    }
+  ]
+}

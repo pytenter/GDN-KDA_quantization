@@ -1,0 +1,317 @@
+{
+  "expected": 36,
+  "completed": 24,
+  "tables": [
+    {
+      "model": "gdn",
+      "context": 4096,
+      "variants": {
+        "full_b": {
+          "n": 3,
+          "median_tok_s": 3103.1390456910212
+        },
+        "old_f": {
+          "n": 3,
+          "median_tok_s": 2551.192976191096
+        },
+        "fast_f": {
+          "n": 3,
+          "median_tok_s": 2998.6028272005287
+        }
+      }
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "variants": {
+        "full_b": {
+          "n": 3,
+          "median_tok_s": 2698.3913598201316
+        },
+        "old_f": {
+          "n": 3,
+          "median_tok_s": 2248.271233087124
+        },
+        "fast_f": {
+          "n": 3,
+          "median_tok_s": 2618.1770036433622
+        }
+      }
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "variants": {
+        "full_b": {
+          "n": 0,
+          "median_tok_s": null
+        },
+        "old_f": {
+          "n": 0,
+          "median_tok_s": null
+        },
+        "fast_f": {
+          "n": 0,
+          "median_tok_s": null
+        }
+      }
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "variants": {
+        "full_b": {
+          "n": 2,
+          "median_tok_s": null
+        },
+        "old_f": {
+          "n": 2,
+          "median_tok_s": null
+        },
+        "fast_f": {
+          "n": 2,
+          "median_tok_s": null
+        }
+      }
+    }
+  ],
+  "paired": [
+    {
+      "model": "gdn",
+      "context": 4096,
+      "variant": "fast_f",
+      "reference": "old_f",
+      "n": 3,
+      "median": 1.1755592691399097,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 1.1745394812565417,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 1.1820822338331225,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 3,
+          "ratio": 1.1755592691399097,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "variant": "fast_f",
+      "reference": "full_b",
+      "n": 3,
+      "median": 0.9627718991147524,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.9627718991147524,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.9744344797555686,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 3,
+          "ratio": 0.9612495926179067,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "variant": "old_f",
+      "reference": "full_b",
+      "n": 3,
+      "median": 0.8197016060156301,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.8197016060156301,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.8243373023176085,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 3,
+          "ratio": 0.8176955580650549,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "variant": "fast_f",
+      "reference": "old_f",
+      "n": 3,
+      "median": 1.162857749037348,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 1.1522209971896886,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 1.162857749037348,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 3,
+          "ratio": 1.1657400922920356,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "variant": "fast_f",
+      "reference": "full_b",
+      "n": 3,
+      "median": 0.9674113212220943,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.957018727249942,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.9674113212220943,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 3,
+          "ratio": 0.9712823550291889,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "variant": "old_f",
+      "reference": "full_b",
+      "n": 3,
+      "median": 0.8319257639405587,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.8305860851209512,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.8319257639405587,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 3,
+          "ratio": 0.8331894574540102,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "variant": "fast_f",
+      "reference": "old_f",
+      "n": 0,
+      "median": null,
+      "pairs": []
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "variant": "fast_f",
+      "reference": "full_b",
+      "n": 0,
+      "median": null,
+      "pairs": []
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "variant": "old_f",
+      "reference": "full_b",
+      "n": 0,
+      "median": null,
+      "pairs": []
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "variant": "fast_f",
+      "reference": "old_f",
+      "n": 2,
+      "median": null,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 1.246633873020165,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 1.2336393137217896,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "variant": "fast_f",
+      "reference": "full_b",
+      "n": 2,
+      "median": null,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.9937906429787023,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.9744017992424797,
+          "output_hashes_equal": false
+        }
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "variant": "old_f",
+      "reference": "full_b",
+      "n": 2,
+      "median": null,
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.7971792396199612,
+          "output_hashes_equal": false
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.7898595548992263,
+          "output_hashes_equal": false
+        }
+      ]
+    }
+  ]
+}

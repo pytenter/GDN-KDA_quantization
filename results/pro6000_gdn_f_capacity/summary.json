@@ -1,0 +1,1628 @@
+{
+  "attempts": [
+    {
+      "context": 4096,
+      "batch": 256,
+      "precision": "fp",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": null,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l4096-b256-r1-fp/1796635070970302933",
+      "returncode": 42,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 256,
+        "requested_context": 4096,
+        "free_blocks_before_prefill": 3363,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          1024
+        ],
+        "required_lower_bound_blocks": 5120,
+        "currently_possible_by_block_count": false,
+        "explicit_kv_cache_memory_bytes": null,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 4096,
+            "per_request_blocks": 20,
+            "batch_lower_bound_blocks": 5120
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 4175,
+            "per_request_blocks": 20,
+            "batch_lower_bound_blocks": 5120
+          }
+        ],
+        "memory": {
+          "free_bytes": 12125274112,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 86520337408,
+          "reserved_bytes": 89051365376
+        },
+        "capacity_block_count": 3364,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67461709824,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 0,
+        "live_w16_storages": 0,
+        "live_w16_aux_bytes_per_block": 0
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 256,
+        "requested_context": 4096,
+        "budget_bytes": 67469151192,
+        "allocated": false,
+        "graph_capture_sizes": [
+          1024
+        ],
+        "explicit_kv_cache_memory_bytes": null,
+        "memory": {
+          "free_bytes": 76837093376,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 19024867840,
+          "reserved_bytes": 24339546112
+        },
+        "capacity_block_count": 3364,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67461709824,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "kv_pool_block_limit",
+      "detail": " requested=256 required_at_least=5120 actual_free=3363"
+    },
+    {
+      "context": 4096,
+      "batch": 256,
+      "precision": "lq",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": null,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l4096-b256-r1-lq/1796635132460314358",
+      "returncode": 1,
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 256,
+        "requested_context": 4096,
+        "budget_bytes": 67090793944,
+        "allocated": false,
+        "graph_capture_sizes": [
+          1024
+        ],
+        "explicit_kv_cache_memory_bytes": null,
+        "memory": {
+          "free_bytes": 76031787008,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 24704520704,
+          "reserved_bytes": 25142755328
+        },
+        "capacity_block_count": 3345,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67080683520,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 5120,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "device_memory",
+      "detail": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 453.56 MiB is free. Including non-PyTorch memory, this process has 94.52 GiB memory in use. Of the allocated memory 91.79 GiB is allocated by PyTorch, with 2.00 MiB allocated in private pools (e.g., CUDA Graphs), and 2.00 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "context": 8192,
+      "batch": 256,
+      "precision": "fp",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": null,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b256-r1-fp/1796635197912254810",
+      "returncode": 42,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 256,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3374,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          1024
+        ],
+        "required_lower_bound_blocks": 7168,
+        "currently_possible_by_block_count": false,
+        "explicit_kv_cache_memory_bytes": null,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 7168
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 7168
+          }
+        ],
+        "memory": {
+          "free_bytes": 11844255744,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 86740939776,
+          "reserved_bytes": 89332383744
+        },
+        "capacity_block_count": 3375,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67682304000,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 0,
+        "live_w16_storages": 0,
+        "live_w16_aux_bytes_per_block": 0
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 256,
+        "requested_context": 8192,
+        "budget_bytes": 67686385112,
+        "allocated": false,
+        "graph_capture_sizes": [
+          1024
+        ],
+        "explicit_kv_cache_memory_bytes": null,
+        "memory": {
+          "free_bytes": 76648349696,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 19024876032,
+          "reserved_bytes": 24528289792
+        },
+        "capacity_block_count": 3375,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67682304000,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "kv_pool_block_limit",
+      "detail": " requested=256 required_at_least=7168 actual_free=3374"
+    },
+    {
+      "context": 8192,
+      "batch": 256,
+      "precision": "lq",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": null,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b256-r1-lq/1796635240555589347",
+      "returncode": 1,
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 256,
+        "requested_context": 8192,
+        "budget_bytes": 67090793944,
+        "allocated": false,
+        "graph_capture_sizes": [
+          1024
+        ],
+        "explicit_kv_cache_memory_bytes": null,
+        "memory": {
+          "free_bytes": 76031787008,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 24704528896,
+          "reserved_bytes": 25142755328
+        },
+        "capacity_block_count": 3345,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67080683520,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "device_memory",
+      "detail": "[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 453.56 MiB is free. Including non-PyTorch memory, this process has 94.52 GiB memory in use. Of the allocated memory 91.79 GiB is allocated by PyTorch, with 2.00 MiB allocated in private pools (e.g., CUDA Graphs), and 2.00 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "fp",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": null,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r1-fp/1796635285471804533",
+      "returncode": 42,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3373,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": false,
+        "explicit_kv_cache_memory_bytes": null,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 13270319104,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 86661417984,
+          "reserved_bytes": 87906320384
+        },
+        "capacity_block_count": 3374,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67662249984,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 0,
+        "live_w16_storages": 0,
+        "live_w16_aux_bytes_per_block": 0
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 67673795544,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": null,
+        "memory": {
+          "free_bytes": 79401910272,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965245952,
+          "reserved_bytes": 21774729216
+        },
+        "capacity_block_count": 3374,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 67662249984,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "kv_pool_block_limit",
+      "detail": " requested=128 required_at_least=3584 actual_free=3373"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "lq",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": null,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r1-lq/1796635346751518070",
+      "returncode": 42,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3421,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": false,
+        "explicit_kv_cache_memory_bytes": null,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 4724424704,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 94923947008,
+          "reserved_bytes": 96448020480
+        },
+        "capacity_block_count": 3422,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 68624842752,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 8,
+        "live_w16_storages": 56,
+        "live_w16_aux_bytes_per_block": 2132000
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 68627362776,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": null,
+        "memory": {
+          "free_bytes": 78860845056,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 21805088768,
+          "reserved_bytes": 22313697280
+        },
+        "capacity_block_count": 3422,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 68624842752,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "kv_pool_block_limit",
+      "detail": " requested=128 required_at_least=3584 actual_free=3421"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "fp",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r1-fp/1796635391949392017",
+      "returncode": 0,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3584,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": true,
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 8977448960,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 90893470720,
+          "reserved_bytes": 92199190528
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 0,
+        "live_w16_storages": 0,
+        "live_w16_aux_bytes_per_block": 0
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 71893647360,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "memory": {
+          "free_bytes": 80976871424,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965303808,
+          "reserved_bytes": 20199768064
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "accepted",
+      "tok_s": 4385.905491923832,
+      "seconds": 6.307021446526051,
+      "committed": 27662,
+      "ms_per_round": 98.54721010196954,
+      "tokens_per_request_per_round": 3.376708984375,
+      "proposed": 24576,
+      "draft_accepted": 19470,
+      "peak_reserved_bytes": 93014982656,
+      "refreshes": 217,
+      "manifest_sha256": "720bb9e3b44aea7052a91582ee7051d74cb91d18745aa10e03cf65043f6d7b2b",
+      "timing_sha256": "2456489957548a92f1eec8e4a3955c810142336ab7f9ff6eb4b5f20e2a2c1157",
+      "input_order_sha256": "38f579d35b6181f5d9058d55b2d82a646aace6be4533fa5ba399466d693b62c0"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "lq",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r1-lq/1796635494226831333",
+      "returncode": 0,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3584,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": true,
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 1087963136,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 98543012864,
+          "reserved_bytes": 100084482048
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 8,
+        "live_w16_storages": 56,
+        "live_w16_aux_bytes_per_block": 2132000
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 71893647360,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "memory": {
+          "free_bytes": 80976871424,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965303808,
+          "reserved_bytes": 20199768064
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "status": "accepted",
+      "tok_s": 4450.563976925953,
+      "seconds": 5.711186297237873,
+      "committed": 25418,
+      "ms_per_round": 89.23728589434177,
+      "tokens_per_request_per_round": 3.102783203125,
+      "proposed": 24576,
+      "draft_accepted": 17226,
+      "peak_reserved_bytes": 100900274176,
+      "refreshes": 202,
+      "manifest_sha256": "4594dd8677a62bcdeef757cee38c3f7e4e47b8009b8a12cd1bbbdd90376e8e6f",
+      "timing_sha256": "8d14486509163265083c8b17344daf4840d2242ae740a5495eb90ea995d95a0e",
+      "input_order_sha256": "38f579d35b6181f5d9058d55b2d82a646aace6be4533fa5ba399466d693b62c0"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "lq",
+      "repeat": 2,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r2-lq/1796635635758778683",
+      "returncode": 0,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3584,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": true,
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 1087963136,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 98543012864,
+          "reserved_bytes": 100084482048
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 8,
+        "live_w16_storages": 56,
+        "live_w16_aux_bytes_per_block": 2132000
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 71893647360,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "memory": {
+          "free_bytes": 80976871424,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965303808,
+          "reserved_bytes": 20199768064
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "tok_s": 4437.040718357762,
+      "seconds": 5.728592909872532,
+      "committed": 25418,
+      "ms_per_round": 89.50926421675831,
+      "tokens_per_request_per_round": 3.102783203125,
+      "proposed": 24576,
+      "draft_accepted": 17226,
+      "peak_reserved_bytes": 100900274176,
+      "refreshes": 202,
+      "manifest_sha256": "ff45efcaac4a29f5a7c1fedddba869ad43b00e2b14f34dd43d7578189c1ea7df",
+      "timing_sha256": "d16496af95e585ae60a0dc2e0695c41fcb16f46b157d914368051fe9a0475817",
+      "input_order_sha256": "38f579d35b6181f5d9058d55b2d82a646aace6be4533fa5ba399466d693b62c0",
+      "status": "accepted"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "fp",
+      "repeat": 2,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r2-fp/1796635738903246089",
+      "returncode": 0,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3584,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": true,
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 8977448960,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 90893470720,
+          "reserved_bytes": 92199190528
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 0,
+        "live_w16_storages": 0,
+        "live_w16_aux_bytes_per_block": 0
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 71893647360,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "memory": {
+          "free_bytes": 80976871424,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965303808,
+          "reserved_bytes": 20199768064
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "tok_s": 4369.375786134679,
+      "seconds": 6.3308814242482185,
+      "committed": 27662,
+      "ms_per_round": 98.92002225387841,
+      "tokens_per_request_per_round": 3.376708984375,
+      "proposed": 24576,
+      "draft_accepted": 19470,
+      "peak_reserved_bytes": 93014982656,
+      "refreshes": 217,
+      "manifest_sha256": "a2280ef65b4c578bbef720f53324615e8243a7619c8b17b59a33a7d62fb3421b",
+      "timing_sha256": "aab9c81f6f2548abc22ccf1a95bf77dc17f08c3c62b7f6a923a74a1d08068bc7",
+      "input_order_sha256": "38f579d35b6181f5d9058d55b2d82a646aace6be4533fa5ba399466d693b62c0",
+      "status": "accepted"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "fp",
+      "repeat": 3,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r3-fp/1796635840652844852",
+      "returncode": 0,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3584,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": true,
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 8977448960,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 90893470720,
+          "reserved_bytes": 92199190528
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 0,
+        "live_w16_storages": 0,
+        "live_w16_aux_bytes_per_block": 0
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 71893647360,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "memory": {
+          "free_bytes": 80976871424,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965303808,
+          "reserved_bytes": 20199768064
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "tok_s": 4362.961153871358,
+      "seconds": 6.340189386159182,
+      "committed": 27662,
+      "ms_per_round": 99.06545915873721,
+      "tokens_per_request_per_round": 3.376708984375,
+      "proposed": 24576,
+      "draft_accepted": 19470,
+      "peak_reserved_bytes": 93014982656,
+      "refreshes": 217,
+      "manifest_sha256": "6423ba0dd9119ba6ac30b6a225e3b33343a021ec2fbffd4a7d2c698b51f3ec41",
+      "timing_sha256": "5491055ed2a005ad826b156417816c4f246229ac860bd6b0955baeb648887045",
+      "input_order_sha256": "38f579d35b6181f5d9058d55b2d82a646aace6be4533fa5ba399466d693b62c0",
+      "status": "accepted"
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "precision": "lq",
+      "repeat": 3,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "receipt": "./run/pro6000_gdn_f_capacity_20261207/cases/l8192-b128-r3-lq/1796635941393833821",
+      "returncode": 0,
+      "capacity_admission": {
+        "origin": "live initialized vLLM engine / exact scheduler allocation predictor",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "free_blocks_before_prefill": 3584,
+        "unavailable_blocks": 1,
+        "cache_mode": "none",
+        "prefix_caching": false,
+        "graph_captured": [
+          512
+        ],
+        "required_lower_bound_blocks": 3584,
+        "currently_possible_by_block_count": true,
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "stages": [
+          {
+            "stage": "prefill_complete",
+            "tokens": 8192,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          },
+          {
+            "stage": "minimum_last_measured_verify",
+            "tokens": 8271,
+            "per_request_blocks": 28,
+            "batch_lower_bound_blocks": 3584
+          }
+        ],
+        "memory": {
+          "free_bytes": 1087963136,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 98543012864,
+          "reserved_bytes": 100084482048
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ],
+        "live_w16_physical_states": 8,
+        "live_w16_storages": 56,
+        "live_w16_aux_bytes_per_block": 2132000
+      },
+      "capacity_plan": {
+        "stage": "profiled allocation plan before persistent backing allocation and final capture",
+        "requested_batch": 128,
+        "requested_context": 8192,
+        "budget_bytes": 71893647360,
+        "allocated": false,
+        "graph_capture_sizes": [
+          512
+        ],
+        "explicit_kv_cache_memory_bytes": 71893647360,
+        "memory": {
+          "free_bytes": 80976871424,
+          "total_bytes": 101975851008,
+          "allocated_bytes": 18965303808,
+          "reserved_bytes": 20199768064
+        },
+        "capacity_block_count": 3585,
+        "kv_backing_allocations": 1,
+        "aliased_tensor_descriptors": 4,
+        "physical_kv_pool_bytes": 71893647360,
+        "physical_kv_bytes_per_block": 20054016,
+        "groups": [
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "MambaSpec",
+            "block_size": 9216,
+            "layers": 8,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 3
+          },
+          {
+            "type": "FullAttentionSpec",
+            "block_size": 544,
+            "layers": 9,
+            "page_size_bytes": 2228224,
+            "speculative_blocks": 0
+          }
+        ]
+      },
+      "tok_s": 4402.542218251664,
+      "seconds": 5.773482397198677,
+      "committed": 25418,
+      "ms_per_round": 90.21066245622933,
+      "tokens_per_request_per_round": 3.102783203125,
+      "proposed": 24576,
+      "draft_accepted": 17226,
+      "peak_reserved_bytes": 100900274176,
+      "refreshes": 202,
+      "manifest_sha256": "ce5cb9515dec5d4024372de0a99d22b8a2bf60f4dc7222c92b77d0bad5e6de81",
+      "timing_sha256": "e8cd3e4854589f2f3ffd181d48d4ae05f5405400acc959306ddc8d1437b28de7",
+      "input_order_sha256": "38f579d35b6181f5d9058d55b2d82a646aace6be4533fa5ba399466d693b62c0",
+      "status": "accepted"
+    }
+  ],
+  "paired_rounds": [
+    {
+      "context": 8192,
+      "batch": 128,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "repeat": 1,
+      "fp_tok_s": 4385.905491923832,
+      "lq_tok_s": 4450.563976925953,
+      "speedup_lq_over_fp": 1.01474233430729,
+      "fp_tokens_per_request_per_round": 3.376708984375,
+      "lq_tokens_per_request_per_round": 3.102783203125
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "repeat": 2,
+      "fp_tok_s": 4369.375786134679,
+      "lq_tok_s": 4437.040718357762,
+      "speedup_lq_over_fp": 1.0154861782403344,
+      "fp_tokens_per_request_per_round": 3.376708984375,
+      "lq_tokens_per_request_per_round": 3.102783203125
+    },
+    {
+      "context": 8192,
+      "batch": 128,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "repeat": 3,
+      "fp_tok_s": 4362.961153871358,
+      "lq_tok_s": 4402.542218251664,
+      "speedup_lq_over_fp": 1.0090720643582134,
+      "fp_tokens_per_request_per_round": 3.376708984375,
+      "lq_tokens_per_request_per_round": 3.102783203125
+    }
+  ],
+  "points": [
+    {
+      "context": 8192,
+      "batch": 128,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "paired_rounds": 3,
+      "complete": true,
+      "median_fp_tok_s": 4369.375786134679,
+      "median_lq_tok_s": 4437.040718357762,
+      "median_paired_speedup_lq_over_fp": 1.01474233430729
+    }
+  ],
+  "pool_adjustment_decisions": [
+    {
+      "retry": true,
+      "explicit_kv_cache_memory_bytes": 71893647360,
+      "estimates": [
+        {
+          "precision": "fp",
+          "actual_blocks": 3374,
+          "requested_blocks": 3585,
+          "measured_free_bytes": 13270319104,
+          "extra_live_bytes_lower_estimate": 4231397376,
+          "estimated_free_after_pool_bytes": 9038921728
+        },
+        {
+          "precision": "lq",
+          "actual_blocks": 3422,
+          "requested_blocks": 3585,
+          "measured_free_bytes": 4724424704,
+          "extra_live_bytes_lower_estimate": 3616320608,
+          "estimated_free_after_pool_bytes": 1108104096
+        }
+      ],
+      "note": "live-device accounting; success requires a real full-batch run"
+    }
+  ]
+}

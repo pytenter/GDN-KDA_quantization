@@ -1,0 +1,1934 @@
+{
+  "old_and_archived_fast_flat_exact": true,
+  "fresh_and_archived_fast_rounds_exact": true,
+  "fresh_and_archived_fast_flat_exact": true,
+  "old_acceptance_change_round_zero_based": 48,
+  "old_changed_round": {
+    "bfd1bd097583543a8800dd61a70727ef": [
+      1464,
+      66,
+      17196
+    ],
+    "71e4d1714e555b2d9bb1850f97c45997": [
+      624,
+      22956
+    ]
+  },
+  "archived_fast_changed_round": {
+    "bfd1bd097583543a8800dd61a70727ef": [
+      1464,
+      66,
+      17196,
+      56661
+    ],
+    "71e4d1714e555b2d9bb1850f97c45997": [
+      624,
+      22956
+    ]
+  },
+  "fresh_fast_changed_round": {
+    "bfd1bd097583543a8800dd61a70727ef": [
+      1464,
+      66,
+      17196,
+      56661
+    ],
+    "71e4d1714e555b2d9bb1850f97c45997": [
+      624,
+      22956
+    ]
+  },
+  "observation_count": 18,
+  "samples": [
+    {
+      "engine_step": 6,
+      "timed_round_zero_based": -2,
+      "stage": 0,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4110,
+        4109
+      ],
+      "logical_sha256": "e91e86db606a1a3886012d86fbdc7967864dab177b30890d3d0597aac1187b34",
+      "physical_sha256": "7671d2cd9d67a89df23c6255022949388fea52709a5decd1fc0dc67653c80e37",
+      "indices_exact": true,
+      "selected_rows": [
+        3,
+        5
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "36ddc4b98f622d1f53481ef8a26d2f61121ebd3ca1ce5f5fa1aaeb74781c9a58",
+        "positions": [
+          4106,
+          4107,
+          4108,
+          4109,
+          4107,
+          4108,
+          4109,
+          4110
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 123,
+          "max_abs": 2.09808349609375e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1160,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 80844,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          11
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "25": 30.875
+          },
+          {
+            "11": 28.5
+          }
+        ],
+        [
+          {
+            "25": 30.875
+          },
+          {
+            "11": 28.5
+          }
+        ],
+        [
+          {
+            "25": 30.75
+          },
+          {
+            "11": 28.5
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 6,
+      "timed_round_zero_based": -2,
+      "stage": 1,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4110,
+        4109
+      ],
+      "logical_sha256": "9813977a47588599d25530c16ce29457c0797336b0889d67401ccbdfdacd3ad8",
+      "physical_sha256": "b0b73667cb4c10aa5742239d6a6558bf5eee470160aeb1d7c7c78d20c15c5a24",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "8d14c1c27ea4d97abdee77743c3cebfddee5cca5d2843aef0d1354cd8f497a45",
+        "positions": [
+          4110,
+          4109
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 1.1444091796875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1166,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 92683,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          797,
+          198
+        ],
+        [
+          797,
+          198
+        ],
+        [
+          797,
+          198
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "797": 14.6875
+          },
+          {
+            "198": 17.25
+          }
+        ],
+        [
+          {
+            "797": 14.6875
+          },
+          {
+            "198": 17.25
+          }
+        ],
+        [
+          {
+            "797": 14.6875
+          },
+          {
+            "198": 17.375
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 6,
+      "timed_round_zero_based": -2,
+      "stage": 2,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4110,
+        4109
+      ],
+      "logical_sha256": "75799f64ab3ec767777a8df9ffe44a7ac43a168d71bacabf2a19b27bf33c0dfa",
+      "physical_sha256": "25d194b093e6c6a7aff771f88e14533166bf619639ef58f84482a9ad1e4d46d4",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "b83442901de3ddc6eec3416af511119f728d05adaa9b6feb64c555e1dd89ff12",
+        "positions": [
+          4111,
+          4110
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 9.5367431640625e-06
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 512,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 49961,
+        "max_abs": 0.0625
+      },
+      "token_graph_grouped_scalar": [
+        [
+          26273,
+          198
+        ],
+        [
+          26273,
+          198
+        ],
+        [
+          26273,
+          198
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "26273": 14.0625
+          },
+          {
+            "198": 16.25
+          }
+        ],
+        [
+          {
+            "26273": 14.0625
+          },
+          {
+            "198": 16.25
+          }
+        ],
+        [
+          {
+            "26273": 14.0625
+          },
+          {
+            "198": 16.25
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 7,
+      "timed_round_zero_based": -1,
+      "stage": 0,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4112,
+        4111
+      ],
+      "logical_sha256": "e707e74a02d216392bf778eb33dd677e87822245edea5eb12596112260fd0bf9",
+      "physical_sha256": "90c07115b8d98e1e3c6264d8524cb82e0349fca07dea16748e9c152ef7569564",
+      "indices_exact": true,
+      "selected_rows": [
+        1,
+        5
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "4a65a688b64d7c76f1b37c92bd5fc596dbe17f7ed49f88060a00fdccb350bb59",
+        "positions": [
+          4110,
+          4111,
+          4112,
+          4113,
+          4109,
+          4110,
+          4111,
+          4112
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 124,
+          "max_abs": 2.47955322265625e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1474,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 104999,
+        "max_abs": 0.0625
+      },
+      "token_graph_grouped_scalar": [
+        [
+          17058,
+          28
+        ],
+        [
+          17058,
+          28
+        ],
+        [
+          17058,
+          28
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "17058": 22.125
+          },
+          {
+            "28": 32.75
+          }
+        ],
+        [
+          {
+            "17058": 22.125
+          },
+          {
+            "28": 32.75
+          }
+        ],
+        [
+          {
+            "17058": 22.125
+          },
+          {
+            "28": 32.75
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 7,
+      "timed_round_zero_based": -1,
+      "stage": 1,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4112,
+        4111
+      ],
+      "logical_sha256": "782ed509cb3644f70c9d39468bb46c8938a7aed90da8d072dc1106e634e528a2",
+      "physical_sha256": "10bba0cc0e5186b530815d0cce23b200c1dcd3e4159cca2cb970840285b91a60",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "22a315ac73fd0cf97b71e900c949c9bdf7b089fa7d3d23ef26c37eff078e2788",
+        "positions": [
+          4112,
+          4111
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 1.71661376953125e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1241,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 112152,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          75,
+          16
+        ],
+        [
+          75,
+          16
+        ],
+        [
+          75,
+          16
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "75": 23.125
+          },
+          {
+            "16": 24.625
+          }
+        ],
+        [
+          {
+            "75": 23.125
+          },
+          {
+            "16": 24.625
+          }
+        ],
+        [
+          {
+            "75": 23.125
+          },
+          {
+            "16": 24.625
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 7,
+      "timed_round_zero_based": -1,
+      "stage": 2,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4112,
+        4111
+      ],
+      "logical_sha256": "d562152f742fbb33fb371ef26b26df4e22c010240d354de0116879b0a042c887",
+      "physical_sha256": "2947a7698e86bd96cc691e7641cdfb859ebac59d6d82719e1162773e1df1b70f",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "7db15a9399b0eef4ff99c42ee757aa6a4f6ccd46d7e006272f974618bf73e62b",
+        "positions": [
+          4113,
+          4112
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 31,
+          "max_abs": 1.049041748046875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1290,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 106695,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "14": 12.625
+          },
+          {
+            "15": 14.1875
+          }
+        ],
+        [
+          {
+            "14": 12.625
+          },
+          {
+            "15": 14.1875
+          }
+        ],
+        [
+          {
+            "14": 12.625
+          },
+          {
+            "15": 14.1875
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 54,
+      "timed_round_zero_based": 46,
+      "stage": 0,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4260,
+        4242
+      ],
+      "logical_sha256": "40642c366784cf7dc96278b605c7bf9c24773d70d4b48571b1b17d25f235e455",
+      "physical_sha256": "70cca6df01cfe2a3a642241b76f43cd0c2e1fcbb511b0d18092544a0948886a3",
+      "indices_exact": true,
+      "selected_rows": [
+        2,
+        4
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "e7de4a5b6102fe1f7716f78b5434a2319a4ee6bac22d128db3544f547aa3f4d5",
+        "positions": [
+          4257,
+          4258,
+          4259,
+          4260,
+          4241,
+          4242,
+          4243,
+          4244
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 118,
+          "max_abs": 1.71661376953125e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1205,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 109675,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          1464,
+          16621
+        ],
+        [
+          1464,
+          16621
+        ],
+        [
+          1464,
+          16621
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "1464": 35.5
+          },
+          {
+            "16621": 20.5
+          }
+        ],
+        [
+          {
+            "1464": 35.5
+          },
+          {
+            "16621": 20.5
+          }
+        ],
+        [
+          {
+            "1464": 35.5
+          },
+          {
+            "16621": 20.5
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 54,
+      "timed_round_zero_based": 46,
+      "stage": 1,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4260,
+        4242
+      ],
+      "logical_sha256": "f4d424d80643167bcc09951c43b5a056cfc38829d5f02cc4d2e7241e85224434",
+      "physical_sha256": "caa245934e4e1138baa795958fb5e8d5240163d04845fdec5dfb12b4a022763a",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "a9f1ff44a5f7eb459e14fd713251d2ce263387f827cb34d82df30faca349ad50",
+        "positions": [
+          4260,
+          4242
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 29,
+          "max_abs": 1.71661376953125e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1467,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 116517,
+        "max_abs": 0.0625
+      },
+      "token_graph_grouped_scalar": [
+        [
+          66,
+          198
+        ],
+        [
+          66,
+          198
+        ],
+        [
+          66,
+          198
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "66": 26.125
+          },
+          {
+            "198": 24.75
+          }
+        ],
+        [
+          {
+            "66": 26.125
+          },
+          {
+            "198": 24.75
+          }
+        ],
+        [
+          {
+            "66": 26.125
+          },
+          {
+            "198": 24.75
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 54,
+      "timed_round_zero_based": 46,
+      "stage": 2,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4260,
+        4242
+      ],
+      "logical_sha256": "d80c2a57ce1efbd2aedc8af5e21ada9e86479e92ec5cc72642b4d1e196128702",
+      "physical_sha256": "fec5e2a69caf09791b0674463c790be2ec693fb908028a5a34aceec0e66c755f",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "70eeaf4eee5344ce3cb383a9ec15f68eabd37e07c80897b3903f8c78ccec0e45",
+        "positions": [
+          4261,
+          4243
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 31,
+          "max_abs": 1.1444091796875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 929,
+        "max_abs": 0.0234375
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 70619,
+        "max_abs": 0.0625
+      },
+      "token_graph_grouped_scalar": [
+        [
+          2470,
+          394
+        ],
+        [
+          2470,
+          394
+        ],
+        [
+          2470,
+          394
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "2470": 14.375
+          },
+          {
+            "394": 22.125
+          }
+        ],
+        [
+          {
+            "2470": 14.375
+          },
+          {
+            "394": 22.125
+          }
+        ],
+        [
+          {
+            "2470": 14.375
+          },
+          {
+            "394": 22.125
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 55,
+      "timed_round_zero_based": 47,
+      "stage": 0,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4263,
+        4245
+      ],
+      "logical_sha256": "72baa4459bff9d0fb807675a20fc4d0f831249f4df35da72a320867f9986b779",
+      "physical_sha256": "1fc76d49a05d9955ac0a595f80f505893919dbc825a8aa9064707d936811b9a3",
+      "indices_exact": true,
+      "selected_rows": [
+        2,
+        6
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "4e2afe8fc6603d3a43425ae6ba7021b72cc40d7f04845709e30b6fc0b05f0a9e",
+        "positions": [
+          4260,
+          4261,
+          4262,
+          4263,
+          4242,
+          4243,
+          4244,
+          4245
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 124,
+          "max_abs": 2.09808349609375e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1322,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 112943,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          1464,
+          624
+        ],
+        [
+          1464,
+          624
+        ],
+        [
+          1464,
+          624
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "1464": 30.0
+          },
+          {
+            "624": 23.0
+          }
+        ],
+        [
+          {
+            "1464": 30.0
+          },
+          {
+            "624": 23.0
+          }
+        ],
+        [
+          {
+            "1464": 30.0
+          },
+          {
+            "624": 23.0
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 55,
+      "timed_round_zero_based": 47,
+      "stage": 1,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4263,
+        4245
+      ],
+      "logical_sha256": "c11c273f28179395a49b4f7800b1601a996b09e3f3dd0c737d5aecbadf00b1be",
+      "physical_sha256": "6e36c7280a81c79ea6c864dd6cd48b066ebfc477586970b19297d455e1a4b40a",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "f52afa6d5a43a78cee9a11b38b2d7cc45887994efa4d2cbe700ee6ace087fd2a",
+        "positions": [
+          4263,
+          4245
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 1.52587890625e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1280,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 114201,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          66,
+          58578
+        ],
+        [
+          66,
+          58578
+        ],
+        [
+          66,
+          58578
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "66": 24.75
+          },
+          {
+            "58578": 21.5
+          }
+        ],
+        [
+          {
+            "66": 24.75
+          },
+          {
+            "58578": 21.5
+          }
+        ],
+        [
+          {
+            "66": 24.75
+          },
+          {
+            "58578": 21.5
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 55,
+      "timed_round_zero_based": 47,
+      "stage": 2,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4263,
+        4245
+      ],
+      "logical_sha256": "bdbc76822c268a6f5b4bffdbeef057138c548cbe8782eaa48b8961a5b5aab352",
+      "physical_sha256": "3b737c261f379a7f244c314436c2c309bbf56d6697326b9ac85bb747d5c9c401",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "294ff81949ab8129d5a6c15ec643793dfa1f8367c892d26070df49d6b5b55ab4",
+        "positions": [
+          4264,
+          4246
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 1.33514404296875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1177,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 125584,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          17196,
+          50611
+        ],
+        [
+          17196,
+          50611
+        ],
+        [
+          17196,
+          50611
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "17196": 14.9375
+          },
+          {
+            "50611": 19.625
+          }
+        ],
+        [
+          {
+            "17196": 14.9375
+          },
+          {
+            "50611": 19.625
+          }
+        ],
+        [
+          {
+            "17196": 14.9375
+          },
+          {
+            "50611": 19.625
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 56,
+      "timed_round_zero_based": 48,
+      "stage": 0,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4267,
+        4247
+      ],
+      "logical_sha256": "31f4838e09d23e575afb4244c8a2c0e1187806911807633b7880d222a1f4a88d",
+      "physical_sha256": "2088d288727830d9dca05aa7c1dab2746cab4917ca0373b820b0ca497a95872b",
+      "indices_exact": true,
+      "selected_rows": [
+        3,
+        5
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "71ec461fb25ef1175b491d84ad106f1527e075e7c150b65557b3b9b7384b0eda",
+        "positions": [
+          4263,
+          4264,
+          4265,
+          4266,
+          4245,
+          4246,
+          4247,
+          4248
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 123,
+          "max_abs": 1.9073486328125e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1548,
+        "max_abs": 0.0625
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 138173,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          26284,
+          7
+        ],
+        [
+          26284,
+          7
+        ],
+        [
+          26284,
+          7
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "26284": 28.375
+          },
+          {
+            "7": 21.625
+          }
+        ],
+        [
+          {
+            "26284": 28.375
+          },
+          {
+            "7": 21.625
+          }
+        ],
+        [
+          {
+            "26284": 28.375
+          },
+          {
+            "7": 21.625
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 56,
+      "timed_round_zero_based": 48,
+      "stage": 1,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4267,
+        4247
+      ],
+      "logical_sha256": "16040bc057927d02b2f8d88c3fb25577dff224e0d581f134621087d40718e804",
+      "physical_sha256": "eb10da427f71d1fd0d33fa307a15fa1ac8f2907d1d4c3ddd626a333116ca7715",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "a941441dbc6f0b1feb7972050c7cd0976a25126eff85ce0a8d702587e4ecece0",
+        "positions": [
+          4267,
+          4247
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 1.049041748046875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1458,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 147869,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          739,
+          198
+        ],
+        [
+          739,
+          198
+        ],
+        [
+          739,
+          198
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "739": 16.375
+          },
+          {
+            "198": 18.75
+          }
+        ],
+        [
+          {
+            "739": 16.375
+          },
+          {
+            "198": 18.75
+          }
+        ],
+        [
+          {
+            "739": 16.375
+          },
+          {
+            "198": 18.75
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 56,
+      "timed_round_zero_based": 48,
+      "stage": 2,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4267,
+        4247
+      ],
+      "logical_sha256": "72083d677bb3fa18b58b0c149d9a074fd754bcffb9f9b87809c3fade44fcb93d",
+      "physical_sha256": "4cbacf1ed807f580bd8eafba5f5967ba9992b04176ca3207b9db194bbbb8e571",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "6be6398a889d76cc172de0e946549d656ee6a76fc10e82a35c81d072f7e70b65",
+        "positions": [
+          4268,
+          4248
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 31,
+          "max_abs": 1.33514404296875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 738,
+        "max_abs": 0.015625
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 45698,
+        "max_abs": 0.0625
+      },
+      "token_graph_grouped_scalar": [
+        [
+          198,
+          921
+        ],
+        [
+          198,
+          921
+        ],
+        [
+          198,
+          921
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "198": 18.5
+          },
+          {
+            "921": 18.25
+          }
+        ],
+        [
+          {
+            "198": 18.5
+          },
+          {
+            "921": 18.25
+          }
+        ],
+        [
+          {
+            "198": 18.5
+          },
+          {
+            "921": 18.25
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 57,
+      "timed_round_zero_based": 49,
+      "stage": 0,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4269,
+        4248
+      ],
+      "logical_sha256": "6a02cf49ddc0f3ccf31d582238470911e4af87fe7826ed791debf74c8e48e237",
+      "physical_sha256": "a33176a12a8b1d1fe81a17ebad4b1ef49e80f3df033412697d96ccafa4b30dba",
+      "indices_exact": true,
+      "selected_rows": [
+        1,
+        4
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "617886e9648181db59af77e5eb8ef639637c648011e1c666f3f02ab88fbf89f4",
+        "positions": [
+          4267,
+          4268,
+          4269,
+          4270,
+          4247,
+          4248,
+          4249,
+          4250
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 124,
+          "max_abs": 1.52587890625e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1401,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 113430,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          9512,
+          11
+        ],
+        [
+          9512,
+          11
+        ],
+        [
+          9512,
+          11
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "9512": 31.375
+          },
+          {
+            "11": 23.5
+          }
+        ],
+        [
+          {
+            "9512": 31.375
+          },
+          {
+            "11": 23.5
+          }
+        ],
+        [
+          {
+            "9512": 31.375
+          },
+          {
+            "11": 23.5
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 57,
+      "timed_round_zero_based": 49,
+      "stage": 1,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4269,
+        4248
+      ],
+      "logical_sha256": "190c271f42099a4975e7e1e8b979612014552597fd604ef55831a3195adb808d",
+      "physical_sha256": "54c73d307d7538c71f736ae75bf3e2843496c0ddbaec065e4bf87192019f4188",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "56f52cc6d260dfb34b2d811751a3677e081b39bb0cb2d3816c5152a99e119ad2",
+        "positions": [
+          4269,
+          4248
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 31,
+          "max_abs": 1.9073486328125e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 541,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 44415,
+        "max_abs": 0.0625
+      },
+      "token_graph_grouped_scalar": [
+        [
+          739,
+          198
+        ],
+        [
+          739,
+          198
+        ],
+        [
+          739,
+          198
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "739": 23.5
+          },
+          {
+            "198": 17.125
+          }
+        ],
+        [
+          {
+            "739": 23.5
+          },
+          {
+            "198": 17.125
+          }
+        ],
+        [
+          {
+            "739": 23.5
+          },
+          {
+            "198": 17.125
+          }
+        ]
+      ]
+    },
+    {
+      "engine_step": 57,
+      "timed_round_zero_based": 49,
+      "stage": 2,
+      "requests": [
+        "bfd1bd097583543a8800dd61a70727ef-a6da6eb0",
+        "71e4d1714e555b2d9bb1850f97c45997-b8811403"
+      ],
+      "history": [
+        4269,
+        4248
+      ],
+      "logical_sha256": "f56c416b4ac11f3aab9a5a167cc550f61620566b72895f23a67dc12c5aed4888",
+      "physical_sha256": "293a372bf114bb9754af497137789b6b4cc0460252792cb483a64a87deb2406b",
+      "indices_exact": true,
+      "selected_rows": [
+        0,
+        1
+      ],
+      "graph_captured": true,
+      "shadow_attention": {
+        "query": "adefd581a7dce829218e7dc3d75a8d6fda108a3f45ed411f1e7f3a300c87cc93",
+        "positions": [
+          4270,
+          4249
+        ],
+        "lse": {
+          "exact": false,
+          "unequal": 32,
+          "max_abs": 1.33514404296875e-05
+        }
+      },
+      "graph_vs_eager_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_scalar_kv": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "graph_vs_eager_hidden": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_hidden": {
+        "exact": false,
+        "unequal": 1607,
+        "max_abs": 0.03125
+      },
+      "graph_vs_eager_logits": {
+        "exact": true,
+        "unequal": 0,
+        "max_abs": 0.0
+      },
+      "grouped_vs_scalar_logits": {
+        "exact": false,
+        "unequal": 108958,
+        "max_abs": 0.125
+      },
+      "token_graph_grouped_scalar": [
+        [
+          198,
+          921
+        ],
+        [
+          198,
+          921
+        ],
+        [
+          198,
+          921
+        ]
+      ],
+      "contender_logits_graph_grouped_scalar": [
+        [
+          {
+            "198": 22.0
+          },
+          {
+            "921": 18.25
+          }
+        ],
+        [
+          {
+            "198": 22.0
+          },
+          {
+            "921": 18.25
+          }
+        ],
+        [
+          {
+            "198": 22.0
+          },
+          {
+            "921": 18.25
+          }
+        ]
+      ]
+    }
+  ]
+}

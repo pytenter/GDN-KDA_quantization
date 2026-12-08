@@ -1,0 +1,25 @@
+{
+  "model": "gdn",
+  "context": 4096,
+  "qualified": true,
+  "commit_and_accepted_replay_exact": true,
+  "first_differing_round": {
+    "warm_frames": null,
+    "timed_frames": null,
+    "accepted_per_round": null
+  },
+  "last_selection_exact": true,
+  "rounds": 64,
+  "accepted_histogram": {
+    "0": 17,
+    "1": 22,
+    "2": 21,
+    "3": 68
+  },
+  "author_rollback_sha256": "e2111e4384f966ccbac382154fd1a0f8a0729c0bedb490e13a8c9243a21864cd",
+  "receipts": {
+    "full_b": "smoke/gdn-4096-full_b-b2-r0/1796612332205084128",
+    "old_f": "smoke/gdn-4096-old_f-b2-r0/1796612434179021556",
+    "fast_f": "smoke/gdn-4096-fast_f-b2-r0/1796613143946229121"
+  }
+}

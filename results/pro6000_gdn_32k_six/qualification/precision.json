@@ -1,0 +1,18 @@
+{
+  "fp-A": {
+    "receipt": "./run/pro6000_gdn_32k_six_20261207/smoke/fp-A-b2-r0/1796620726102239391",
+    "precision_sha256": "3008c468415f2b2f43d2dd21c4fcac9169e914215cdc54a12d8b6de79d3fe0fd"
+  },
+  "lq-A": {
+    "receipt": "./run/pro6000_gdn_32k_six_20261207/smoke/lq-A-b2-r0/1796620763810992828",
+    "precision_sha256": "67c3882f9eba691b87397345bc72a97b1098b9bdbcf1f8a0f353d32f0c382318"
+  },
+  "fp-B": {
+    "receipt": "./run/pro6000_gdn_32k_six_20261207/smoke/fp-B-b2-r0/1796620805237689007",
+    "precision_sha256": "791e5bf681db616aabb83552677c17a0a215bb2762124c15b44de1fdf741955b"
+  },
+  "fp-F": {
+    "receipt": "./run/pro6000_gdn_32k_six_20261207/smoke/fp-F-b2-r0/1796620849270437345",
+    "precision_sha256": "832e716d85ea71f5bdf1b5740bb48ae5e4f0363e96d404055c8dc1d698f7e3cd"
+  }
+}

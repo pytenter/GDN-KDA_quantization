@@ -1,0 +1,115 @@
+{
+  "expected": 9,
+  "completed": 9,
+  "paired_rounds": 3,
+  "context": 32768,
+  "batch": 32,
+  "steps": 64,
+  "table": {
+    "fp32-b": {
+      "n": 3,
+      "tok_s": [
+        1755.4160314211153,
+        1753.94467392968,
+        1753.614757058266
+      ],
+      "median_tok_s": 1753.94467392968,
+      "median_ms_per_round": 61.04097899515182,
+      "median_tokens_per_request_per_round": 3.345703125
+    },
+    "leapquant-b": {
+      "n": 3,
+      "tok_s": [
+        1701.4323361258437,
+        1697.3172323979231,
+        1700.0960435974382
+      ],
+      "median_tok_s": 1700.0960435974382,
+      "median_ms_per_round": 61.12706125713885,
+      "median_tokens_per_request_per_round": 3.24755859375
+    },
+    "shared-leapquant-b": {
+      "n": 3,
+      "tok_s": [
+        1736.8716168542644,
+        1736.3291657554134,
+        1737.147539057941
+      ],
+      "median_tok_s": 1736.8716168542644,
+      "median_ms_per_round": 59.83279016800225,
+      "median_tokens_per_request_per_round": 3.24755859375
+    }
+  },
+  "target_savings_ms_per_round": 1.83,
+  "fresh_rounds": true,
+  "orders": [
+    [
+      "fp32-b",
+      "leapquant-b",
+      "shared-leapquant-b"
+    ],
+    [
+      "leapquant-b",
+      "shared-leapquant-b",
+      "fp32-b"
+    ],
+    [
+      "shared-leapquant-b",
+      "fp32-b",
+      "leapquant-b"
+    ]
+  ],
+  "paired": [
+    {
+      "repeat": 1,
+      "old_over_fp": 0.9692473497285036,
+      "shared_over_old": 1.0208290861622602,
+      "shared_over_fp": 0.9894358862885408,
+      "saved_ms_per_round": 1.2462623417377472,
+      "shared_minus_fp_ms_per_round": -1.1570253991521895,
+      "exact_lq_output_hashes_lengths_and_round_counts": true
+    },
+    {
+      "repeat": 2,
+      "old_over_fp": 0.9677142372998094,
+      "shared_over_old": 1.0229844678489333,
+      "shared_over_fp": 0.9899566340739817,
+      "saved_ms_per_round": 1.3756544794887304,
+      "shared_minus_fp_ms_per_round": -1.1894963099621236,
+      "exact_lq_output_hashes_lengths_and_round_counts": true
+    },
+    {
+      "repeat": 3,
+      "old_over_fp": 0.9694809174903348,
+      "shared_over_old": 1.0217937660640048,
+      "shared_over_fp": 0.990609557809636,
+      "saved_ms_per_round": 1.3037747121416032,
+      "shared_minus_fp_ms_per_round": -1.2291764141991735,
+      "exact_lq_output_hashes_lengths_and_round_counts": true
+    }
+  ],
+  "qualification_sha256": "67b478493966924de50694b6432306dc49f92f0cce32ec27d18c188965213d19",
+  "old_over_fp_median": 0.9692473497285036,
+  "old_over_fp_range": [
+    0.9677142372998094,
+    0.9694809174903348
+  ],
+  "shared_over_old_median": 1.0217937660640048,
+  "shared_over_old_range": [
+    1.0208290861622602,
+    1.0229844678489333
+  ],
+  "shared_over_fp_median": 0.9899566340739817,
+  "shared_over_fp_range": [
+    0.9894358862885408,
+    0.990609557809636
+  ],
+  "saved_ms_per_round_median": 1.3037747121416032,
+  "saved_ms_per_round_range": [
+    1.2462623417377472,
+    1.3756544794887304
+  ],
+  "lq_formal_output_match": true,
+  "reaches_savings_target": false,
+  "reaches_fp_throughput": false
+}

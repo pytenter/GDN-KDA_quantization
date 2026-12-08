@@ -1,0 +1,87 @@
+{
+  "length_source": "results/kda_rift_speedbench/timing.csv",
+  "sha256": "f46a39dcc433f025ae7a83dbb4993a2ef46191be8765f3ff1b1a1dbda022cb07",
+  "minimum": 256,
+  "rows": [
+    {
+      "source_prompt_id": "bfd1bd097583543a8800dd61a70727ef",
+      "observed_output_tokens": 203,
+      "fixed_output_tokens": 256
+    },
+    {
+      "source_prompt_id": "71e4d1714e555b2d9bb1850f97c45997",
+      "observed_output_tokens": 262,
+      "fixed_output_tokens": 262
+    },
+    {
+      "source_prompt_id": "24241fdceafa5e68b29f001f96a12e51",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "48623336e7cf5bb8a87e56149cadebf6",
+      "observed_output_tokens": 737,
+      "fixed_output_tokens": 737
+    },
+    {
+      "source_prompt_id": "dd85290140c4518f952c45262ca9dcda",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "5901553cff12584e8f523b3d2008a80c",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "2d31cbbf46105e75bac0fd07b0676e60",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "f1d8760a195c531b881c21d8d2e71d96",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "87f2bbafc46d5537b66cdf77da4224dd",
+      "observed_output_tokens": 415,
+      "fixed_output_tokens": 415
+    },
+    {
+      "source_prompt_id": "83d43ebb6e845e82a609233adf35180d",
+      "observed_output_tokens": 420,
+      "fixed_output_tokens": 420
+    },
+    {
+      "source_prompt_id": "36ccb3c4f3ca51328965618a176bc35a",
+      "observed_output_tokens": 198,
+      "fixed_output_tokens": 256
+    },
+    {
+      "source_prompt_id": "02e30483a61155cfa5a7ad72200d866b",
+      "observed_output_tokens": 763,
+      "fixed_output_tokens": 763
+    },
+    {
+      "source_prompt_id": "84eeb2e88470571ca76c410fd8736878",
+      "observed_output_tokens": 701,
+      "fixed_output_tokens": 701
+    },
+    {
+      "source_prompt_id": "9ec67cb98610571f81ceb2280db96f15",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "f932ececba5c5eef9b85430612ceece6",
+      "observed_output_tokens": 1024,
+      "fixed_output_tokens": 1024
+    },
+    {
+      "source_prompt_id": "34fbb6037537500588a02a9b5b052d99",
+      "observed_output_tokens": 369,
+      "fixed_output_tokens": 369
+    }
+  ]
+}

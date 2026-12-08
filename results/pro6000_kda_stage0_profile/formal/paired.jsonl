@@ -1,0 +1,12 @@
+{"context":4096,"repeat":1,"baseline":"full_b","ratio":0.9738559769336343,"delta_ms":1.2098196893930435,"delta_commit":0.04638671875,"matching_recorded_segments":10}
+{"context":4096,"repeat":1,"baseline":"optimized_f","ratio":1.0194454127487713,"delta_ms":-0.31948776450008154,"delta_commit":0.023681640625,"matching_recorded_segments":7}
+{"context":4096,"repeat":2,"baseline":"full_b","ratio":0.9830222717671523,"delta_ms":1.0386346839368343,"delta_commit":0.05517578125,"matching_recorded_segments":15}
+{"context":4096,"repeat":2,"baseline":"optimized_f","ratio":1.0516206738123006,"delta_ms":-0.4209288745187223,"delta_commit":0.098876953125,"matching_recorded_segments":18}
+{"context":4096,"repeat":3,"baseline":"full_b","ratio":0.9989688070444062,"delta_ms":1.1630297522060573,"delta_commit":0.112548828125,"matching_recorded_segments":12}
+{"context":4096,"repeat":3,"baseline":"optimized_f","ratio":1.007416742702788,"delta_ms":-0.421842560172081,"delta_commit":-0.0205078125,"matching_recorded_segments":12}
+{"context":8192,"repeat":1,"baseline":"full_b","ratio":1.0118136679751666,"delta_ms":0.008122238796204329,"delta_commit":0.0341796875,"matching_recorded_segments":8}
+{"context":8192,"repeat":1,"baseline":"optimized_f","ratio":1.0110750904271082,"delta_ms":-0.67484489409253,"delta_commit":-0.02490234375,"matching_recorded_segments":0}
+{"context":8192,"repeat":2,"baseline":"full_b","ratio":0.978612817476045,"delta_ms":0.40394923416897655,"delta_commit":-0.02783203125,"matching_recorded_segments":1}
+{"context":8192,"repeat":2,"baseline":"optimized_f","ratio":0.972137325177962,"delta_ms":-0.09600003249943256,"delta_commit":-0.089111328125,"matching_recorded_segments":0}
+{"context":8192,"repeat":3,"baseline":"full_b","ratio":1.043503889300496,"delta_ms":0.2802344970405102,"delta_commit":0.1474609375,"matching_recorded_segments":0}
+{"context":8192,"repeat":3,"baseline":"optimized_f","ratio":1.0115460640398954,"delta_ms":-0.10571064194664359,"delta_commit":0.02490234375,"matching_recorded_segments":1}

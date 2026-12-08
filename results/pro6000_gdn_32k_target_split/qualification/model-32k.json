@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "B": {
+      "exact_target_tokens": true,
+      "exact_acceptance_per_round": true,
+      "exact_trace": true,
+      "first_differing_round": {
+        "warm_frames": null,
+        "timed_frames": null,
+        "accepted_per_round": null
+      },
+      "transcripts": {
+        "fa2": {
+          "path": "./run/pro6000_gdn_32k_target_split_20261207/smoke/gdn-32768-full_b-b2-r0/1796618527848538498",
+          "sha256": {
+            "manifest.json": "ed9752441da81c0173b97126439bccf4c954a0e6d6ab02abd253dc39c09c2019",
+            "timing.json": "c80d9eb3a447787c38e5b42425f5eb9f32af87ebdbe44271f92aa1e452bd701d",
+            "model_replay.json": "d101487fac2ff0d8d8785c4ff78d4333200608bced65cdf85353edc649652af9",
+            "exit.json": "e4dc8e696e20a03ce235b771136a1d5b0b7ab9de700764e8a1cb86c26954fa8a"
+          }
+        },
+        "split": {
+          "path": "./run/pro6000_gdn_32k_target_split_20261207/split/smoke/gdn-32768-full_b-b2-r0/1796618720426058554",
+          "sha256": {
+            "manifest.json": "409fbe7a6b3351b7ce0324b32fc6d5ea8a5168a2b946446f287812094a759dee",
+            "timing.json": "1f5ea8d6f136672ea39328ee89fd50025e5339ceff3ede9d9943e15f4dc06a2b",
+            "model_replay.json": "d101487fac2ff0d8d8785c4ff78d4333200608bced65cdf85353edc649652af9",
+            "exit.json": "8557a7e27d079a2225cdd77024968662983c318b17f862a5f30cac526f2dc109"
+          }
+        }
+      }
+    },
+    "F": {
+      "exact_target_tokens": true,
+      "exact_acceptance_per_round": true,
+      "exact_trace": true,
+      "first_differing_round": {
+        "warm_frames": null,
+        "timed_frames": null,
+        "accepted_per_round": null
+      },
+      "transcripts": {
+        "fa2": {
+          "path": "./run/pro6000_gdn_32k_target_split_20261207/smoke/gdn-32768-shared_refresh_f-b2-r0/1796618598829373951",
+          "sha256": {
+            "manifest.json": "3b72efd7da00cd0bfba4b73608287caa3983641df1906af9be7ee2f177198cd4",
+            "timing.json": "7fb867430c064e518e1fdede5b4fa93ce786f3de255d84c158069cecc21e2325",
+            "model_replay.json": "9666fd0da6ad9af0f78ceafe4ea3a9992bd6b2b700e6bda18cbecd03c14a59fc",
+            "exit.json": "94274d7329a9b24dcd5c8fb24414babd400b52a777066feda12f00d14cfd866a"
+          }
+        },
+        "split": {
+          "path": "./run/pro6000_gdn_32k_target_split_20261207/split/smoke/gdn-32768-shared_refresh_f-b2-r0/1796618791525119527",
+          "sha256": {
+            "manifest.json": "b9d13adc4c2e9339d2464a332a37b4fb64fa80bf4d2e7179e6268dbf836ec933",
+            "timing.json": "eea78e4ab68a5c13a9aad89052b24b44371e12467cb0c3d27c08f6a61d1e6d1d",
+            "model_replay.json": "9666fd0da6ad9af0f78ceafe4ea3a9992bd6b2b700e6bda18cbecd03c14a59fc",
+            "exit.json": "d9b1d47e63c239b14953d6e2f24766cfed6e07e926854805d722ad0dea548cd5"
+          }
+        }
+      }
+    }
+  },
+  "rollback_sha256": "e2111e4384f966ccbac382154fd1a0f8a0729c0bedb490e13a8c9243a21864cd",
+  "kernel_sha256": "be812bdb73c6b3b0b7c4cc319f7ca6ff66a87e6462676dc5f2ffc12209783391"
+}

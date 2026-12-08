@@ -1,0 +1,17 @@
+{
+  "implementation": "ranking.rank_remote",
+  "history_budget": 2048,
+  "prefill_calls": 2,
+  "target_refreshes": 2,
+  "timed_refreshes": 2,
+  "shadow_exact": 2,
+  "shadow_histories": [
+    8321,
+    8320
+  ],
+  "warmed_page_alignments": 2,
+  "diagnostic_rank_gpu_ms": [
+    1.6529279947280884,
+    1.0553280115127563
+  ]
+}

@@ -1,0 +1,98 @@
+--- a/pro6000_kda_batched_refresh/batch_case.py
++++ b/pro6000_kda_batched_refresh/batch_case.py
+@@ -22,7 +22,7 @@
+     return {name: sha256((HERE / name).read_bytes()).hexdigest() for name in files}
+ 
+ 
+-def validate(path, batch, check):
++def validate(path, batch, check, precision="lq"):
+     timing = read(path / "timing.json")
+     target = read(path / "target_mla_graph.json")
+     state = read(path / "state_path.json")
+@@ -54,10 +54,14 @@
+     assert rank["shadow_exact"] == (end["refreshes"] if check else 0)
+     assert rank["timed_host_checks"] == measure.STEPS
+     assert rank["timed_launches"] + rank["timed_host_skips"] == measure.STEPS
+-    assert state["precision"] == "lq" and len(state["layers"]) == len(kda_case.TARGET_LAYERS)
+-    assert all(v["author_decode_calls"] == 4 and v["whole_slot_dequantize_calls"] == 0
+-               and v["residual_dtype"] == "torch.int8" and v["writeback_window"] == 16 and v["rank"] == 4
+-               for v in state["layers"].values())
++    assert state["precision"] == precision and len(state["layers"]) == len(kda_case.TARGET_LAYERS)
++    for layer in state["layers"].values():
++        assert layer["whole_slot_dequantize_calls"] == 0
++        if precision == "lq":
++            assert layer["author_decode_calls"] == 4 and layer["residual_dtype"] == "torch.int8"
++            assert layer["writeback_window"] == 16 and layer["rank"] == 4
++        else:
++            assert layer["author_decode_calls"] == 0 and layer["backing_dtype"] == "torch.float32"
+ 
+ 
+ def run_device(args, checking):
+@@ -79,8 +83,11 @@
+             target_before = mla()
+         return original_reset(*pos, **kw)
+ 
++    precision = getattr(args, "precision", "lq")
+     with patch.object(kda_case, "BATCH", args.batch):
+-        bind, state_receipt, state_type, decode, dequantize = kda_case.state_probe("lq", "F")
++        bind, state_receipt, state_type, decode, dequantize = kda_case.state_probe(precision, "F")
++        if precision == "fp":
++            bind()
+ 
+         def install(*pos, **kw):
+             result = original_install(*pos, **kw)
+@@ -96,7 +103,7 @@
+               patch.object(state_type, "dequantize", dequantize),
+               patch.object(torch.cuda, "reset_peak_memory_stats", begin)):
+             try:
+-                measure.run(SimpleNamespace(base=args.base, out=args.out, model="kda", precision="lq",
++                measure.run(SimpleNamespace(base=args.base, out=args.out, model="kda", precision=precision,
+                                             strategy="F", length=args.length, batch=args.batch, repeat=args.repeat,
+                                             diagnostic=False))
+             finally:
+@@ -115,7 +122,7 @@
+         timed_host_checks=b["host_checks"]-a["host_checks"], timed_host_skips=b["host_skips"]-a["host_skips"],
+         shadow_exact=audit["sampled"], checked_host_bound_rows=audit["checked_bounds"],
+         refresh_acceptance_lengths_copied_to_host_in_timed_batched_path=0 if not checking else "shadow only"))
+-    validate(args.out, args.batch, checking)
++    validate(args.out, args.batch, checking, precision)
+ 
+ 
+ def run(args):
+@@ -193,11 +200,14 @@
+     parser.add_argument("--base", type=Path, default=Path(measure.DEFAULT_BASE))
+     parser.add_argument("--out", type=Path, required=True)
+     parser.add_argument("--arm", choices=("serial", "batched"), required=True)
++    parser.add_argument("--precision", choices=("fp", "lq"), default="lq")
+     parser.add_argument("--mode", choices=("check", "profile", "formal"), required=True)
+     parser.add_argument("--length", type=int, choices=(4096, 8192), required=True)
+     parser.add_argument("--batch", type=int, choices=(2, 64), required=True)
+     parser.add_argument("--repeat", type=int, required=True)
+     args = parser.parse_args()
++    if args.arm == "serial" and args.precision == "fp":
++        parser.error("FP32 qualification and timing use the batched F path")
+     assert (args.batch == 64 and args.repeat in (1, 2, 3)) or args.mode == "check"
+     run(args)
+ 
+--- a/pro6000_kda_batched_refresh/shadow_replay.py
++++ b/pro6000_kda_batched_refresh/shadow_replay.py
+@@ -15,6 +15,7 @@
+     parser.add_argument("--base",type=Path,default=Path(batch_case.measure.DEFAULT_BASE))
+     parser.add_argument("--out",type=Path,required=True)
+     parser.add_argument("--length",type=int,choices=(4096,8192),required=True)
++    parser.add_argument("--precision", choices=("fp", "lq"), default="lq")
+     args=parser.parse_args()
+     os.environ.update(VLLM_USE_V2_MODEL_RUNNER="0", VLLM_ENABLE_V1_MULTIPROCESSING="0",
+                       VLLM_PLUGINS="", VLLM_USE_BREAKABLE_CUDAGRAPH="0", HF_HUB_OFFLINE="1")
+@@ -129,9 +130,9 @@
+           patch.object(SpecDecodeBaseProposer,"_sample_draft_tokens",check_sample),
+           patch.object(RejectionSampler,"forward",check_accept)):
+         batch_case.run(SimpleNamespace(base=args.base,out=args.out,arm="batched",mode="check",
+-                                       length=args.length,batch=64,repeat=0))
++                                       length=args.length,batch=64,repeat=0,precision=args.precision))
+     assert len(validated)==6 and len(stages)==18 and waiting is None
+-    batch_case.measure.save(args.out/"same_input.json",dict(batch=64,length=args.length,
++    batch_case.measure.save(args.out/"same_input.json",dict(batch=64,length=args.length,precision=args.precision,
+          sampler="native greedy reject/accept on identical target logits",validated=validated,stages=stages))
+ 
+ 

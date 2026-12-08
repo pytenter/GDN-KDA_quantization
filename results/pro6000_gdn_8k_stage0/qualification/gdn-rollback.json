@@ -1,0 +1,271 @@
+{
+  "model": "Qwen3.5-9B",
+  "scope": "deterministic author-kernel fixture",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.13.0+cu130",
+  "tilelang": "0.1.12",
+  "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+  "graph_replay": true,
+  "trials": [
+    {
+      "start_hcnt": [
+        14,
+        13
+      ],
+      "lengths": [
+        4,
+        4
+      ],
+      "accepted": [
+        1,
+        4
+      ],
+      "candidate_outputs_exact": true,
+      "resumed_outputs_exact": true,
+      "all_candidate_and_resumed_state_bits_exact": true,
+      "cuda_graph_replay": false,
+      "path_trace": [
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 0,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 1,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 32,
+          "reset_boundary_heads": 32
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 2,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 32,
+          "reset_boundary_heads": 32
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 3,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        }
+      ]
+    },
+    {
+      "start_hcnt": [
+        14,
+        13
+      ],
+      "lengths": [
+        4,
+        4
+      ],
+      "accepted": [
+        2,
+        2
+      ],
+      "candidate_outputs_exact": true,
+      "resumed_outputs_exact": true,
+      "all_candidate_and_resumed_state_bits_exact": true,
+      "cuda_graph_replay": false,
+      "path_trace": [
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 0,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 1,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 32,
+          "reset_boundary_heads": 32
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 2,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 32,
+          "reset_boundary_heads": 32
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 3,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        }
+      ]
+    },
+    {
+      "start_hcnt": [
+        15,
+        12
+      ],
+      "lengths": [
+        4,
+        2
+      ],
+      "accepted": [
+        4,
+        1
+      ],
+      "candidate_outputs_exact": true,
+      "resumed_outputs_exact": true,
+      "all_candidate_and_resumed_state_bits_exact": true,
+      "cuda_graph_replay": false,
+      "path_trace": [
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 0,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 32,
+          "reset_boundary_heads": 32
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 1,
+          "invocation_rows": 3,
+          "active_rows": 2,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 2,
+          "invocation_rows": 3,
+          "active_rows": 1,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "eager",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 3,
+          "invocation_rows": 3,
+          "active_rows": 1,
+          "boundary_heads": 0,
+          "reset_boundary_heads": 0
+        }
+      ]
+    },
+    {
+      "start_hcnt": [
+        14,
+        13
+      ],
+      "lengths": [
+        4,
+        4
+      ],
+      "accepted": [
+        1,
+        4
+      ],
+      "candidate_outputs_exact": true,
+      "resumed_outputs_exact": true,
+      "all_candidate_and_resumed_state_bits_exact": true,
+      "cuda_graph_replay": true,
+      "path_trace": [
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "cuda_graph_capture",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 0,
+          "invocation_rows": 3
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "cuda_graph_capture",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 1,
+          "invocation_rows": 3
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "cuda_graph_capture",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 2,
+          "invocation_rows": 3
+        },
+        {
+          "model": "gdn",
+          "phase": "verify",
+          "execution": "cuda_graph_capture",
+          "step": "make_gdn_step",
+          "flush": "make_flush",
+          "candidate": 3,
+          "invocation_rows": 3
+        }
+      ]
+    }
+  ]
+}

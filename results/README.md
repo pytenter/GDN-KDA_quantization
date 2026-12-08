@@ -2,6 +2,7 @@
 
 这份索引以 AIME26 Canonical30 的逐题冻结评分和双 4090 的闭合计时为主。主表与历史档案共享运行索引，每个配置以独立的 run_id 表示。
 
+- [2026-12-08 代码与结果更新](release-20261208.md)
 - [运行配置与来源](runs.jsonl) · [题号、长度与 prompt 哈希](protocols/aime26_inputs.json) · [证据哈希与核验口径](protocols/evidence.json)
 - [正式逐题分数](aime26_cases.csv) · [可复算的总分、按 seed、共同题次、救回与退化](summary.json)
 - [双 4090 强制定长计时](long_decode/README.md) · [原始窗口端点](long_decode/windows.jsonl)

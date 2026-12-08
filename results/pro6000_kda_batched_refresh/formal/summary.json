@@ -1,0 +1,114 @@
+{
+  "accepted": 18,
+  "planned": 18,
+  "arms": [
+    {
+      "context": 4096,
+      "arm": "full_b",
+      "n": 3,
+      "tok_s": 6490.534249220528,
+      "ms_per_round": 27.807091712020338,
+      "commits_per_req_turn": 2.823974609375,
+      "refreshes": 0
+    },
+    {
+      "context": 4096,
+      "arm": "serial_f",
+      "n": 3,
+      "tok_s": 6403.926886781156,
+      "ms_per_round": 28.72494305483997,
+      "commits_per_req_turn": 2.880615234375,
+      "refreshes": 78
+    },
+    {
+      "context": 4096,
+      "arm": "batched_f",
+      "n": 3,
+      "tok_s": 6718.326744858387,
+      "ms_per_round": 27.071472839452326,
+      "commits_per_req_turn": 2.841796875,
+      "refreshes": 77
+    },
+    {
+      "context": 8192,
+      "arm": "full_b",
+      "n": 3,
+      "tok_s": 5251.806602293569,
+      "ms_per_round": 33.875020453706384,
+      "commits_per_req_turn": 2.776123046875,
+      "refreshes": 0
+    },
+    {
+      "context": 8192,
+      "arm": "serial_f",
+      "n": 3,
+      "tok_s": 5462.84660454936,
+      "ms_per_round": 34.13684997940436,
+      "commits_per_req_turn": 2.913818359375,
+      "refreshes": 86
+    },
+    {
+      "context": 8192,
+      "arm": "batched_f",
+      "n": 3,
+      "tok_s": 5736.230695830786,
+      "ms_per_round": 32.29377057868987,
+      "commits_per_req_turn": 2.888427734375,
+      "refreshes": 85
+    }
+  ],
+  "paired": [
+    {
+      "context": 4096,
+      "baseline": "full_b",
+      "n": 3,
+      "median": 1.0350961087163535,
+      "ratios": [
+        1.0137782110326492,
+        1.0350961087163535,
+        1.0376252885038353
+      ],
+      "ms_saved": 0.7743666647002101,
+      "delta_commit": 0.017822265625
+    },
+    {
+      "context": 4096,
+      "baseline": "serial_f",
+      "n": 3,
+      "median": 1.0447783156907748,
+      "ratios": [
+        1.0346971770985136,
+        1.0490948543972618,
+        1.0447783156907748
+      ],
+      "ms_saved": 1.7170155770145357,
+      "delta_commit": -0.038818359375
+    },
+    {
+      "context": 8192,
+      "baseline": "full_b",
+      "n": 3,
+      "median": 1.0922395149367572,
+      "ratios": [
+        1.0922395149367572,
+        1.0681242096427994,
+        1.1017875929105325
+      ],
+      "ms_saved": 1.6039918991737068,
+      "delta_commit": 0.1123046875
+    },
+    {
+      "context": 8192,
+      "baseline": "serial_f",
+      "n": 3,
+      "median": 1.05004425550843,
+      "ratios": [
+        1.05004425550843,
+        1.0086438495223893,
+        1.0885576703647963
+      ],
+      "ms_saved": 1.7707452061586082,
+      "delta_commit": -0.025390625
+    }
+  ]
+}

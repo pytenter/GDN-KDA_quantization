@@ -1,0 +1,104 @@
+{
+  "accepted": 18,
+  "planned": 18,
+  "arms": [
+    {
+      "context": 4096,
+      "arm": "full_b",
+      "n": 3,
+      "tok_s": 6396.14616771376,
+      "ms_per_round": 27.635139762423933,
+      "commits_per_req_per_round": 2.76025390625
+    },
+    {
+      "context": 4096,
+      "arm": "optimized_f",
+      "n": 3,
+      "tok_s": 6246.165387027193,
+      "ms_per_round": 29.22001207480207,
+      "commits_per_req_per_round": 2.8525390625
+    },
+    {
+      "context": 4096,
+      "arm": "sampled_f",
+      "n": 3,
+      "tok_s": 6349.144861693799,
+      "ms_per_round": 28.79816951462999,
+      "commits_per_req_per_round": 2.85693359375
+    },
+    {
+      "context": 8192,
+      "arm": "full_b",
+      "n": 3,
+      "tok_s": 5338.525429128928,
+      "ms_per_round": 33.9812429738231,
+      "commits_per_req_per_round": 2.835205078125
+    },
+    {
+      "context": 8192,
+      "arm": "optimized_f",
+      "n": 3,
+      "tok_s": 5411.12848801101,
+      "ms_per_round": 34.47755868546665,
+      "commits_per_req_per_round": 2.9150390625
+    },
+    {
+      "context": 8192,
+      "arm": "sampled_f",
+      "n": 3,
+      "tok_s": 5401.592996025641,
+      "ms_per_round": 34.26147747086361,
+      "commits_per_req_per_round": 2.869384765625
+    }
+  ],
+  "comparisons": [
+    {
+      "context": 4096,
+      "baseline": "full_b",
+      "n": 3,
+      "median": 0.9830222717671523,
+      "ratios": [
+        0.9738559769336343,
+        0.9830222717671523,
+        0.9989688070444062
+      ],
+      "delta_ms": 1.1630297522060573
+    },
+    {
+      "context": 4096,
+      "baseline": "optimized_f",
+      "n": 3,
+      "median": 1.0194454127487713,
+      "ratios": [
+        1.0194454127487713,
+        1.0516206738123006,
+        1.007416742702788
+      ],
+      "delta_ms": -0.4209288745187223
+    },
+    {
+      "context": 8192,
+      "baseline": "full_b",
+      "n": 3,
+      "median": 1.0118136679751666,
+      "ratios": [
+        1.0118136679751666,
+        0.978612817476045,
+        1.043503889300496
+      ],
+      "delta_ms": 0.2802344970405102
+    },
+    {
+      "context": 8192,
+      "baseline": "optimized_f",
+      "n": 3,
+      "median": 1.0110750904271082,
+      "ratios": [
+        1.0110750904271082,
+        0.972137325177962,
+        1.0115460640398954
+      ],
+      "delta_ms": -0.10571064194664359
+    }
+  ]
+}

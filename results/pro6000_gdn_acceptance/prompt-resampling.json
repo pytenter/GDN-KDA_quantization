@@ -1,0 +1,29 @@
+{
+  "unit": "tokens per verification round",
+  "bootstrap_unit": "prompt",
+  "seed": 20261207,
+  "replicates": 20000,
+  "empirical_95_percentile_intervals": {
+    "native_lq_minus_fp": [
+      -0.15504807692307693,
+      -0.011618589743589742
+    ],
+    "target_symmetric": [
+      -0.02904647435897436,
+      0.05148237179487179
+    ],
+    "draft_symmetric": [
+      -0.1374198717948718,
+      -0.05448717948717949
+    ],
+    "interaction": [
+      0.1594551282051282,
+      0.2904647435897436
+    ]
+  },
+  "prompt_counts_native_gap": {
+    "lq_higher": 11,
+    "tie": 0,
+    "fp_higher": 21
+  }
+}

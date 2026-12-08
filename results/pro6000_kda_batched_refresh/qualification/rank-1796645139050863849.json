@@ -1,0 +1,144 @@
+[
+  {
+    "history": [
+      4096,
+      4101,
+      4217,
+      4224,
+      4291,
+      4633
+    ],
+    "scenario": "mixed",
+    "exact": 4,
+    "active_rows": [
+      1,
+      2,
+      4,
+      5
+    ]
+  },
+  {
+    "history": [
+      4096,
+      4101,
+      4217,
+      4224,
+      4291,
+      4633
+    ],
+    "scenario": "empty",
+    "exact": 0,
+    "active_rows": []
+  },
+  {
+    "history": [
+      4096,
+      4101,
+      4217,
+      4224,
+      4291,
+      4633
+    ],
+    "scenario": "ties",
+    "exact": 6,
+    "active_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "history": [
+      4096,
+      4101,
+      4217,
+      4224,
+      4291,
+      4633
+    ],
+    "scenario": "partial_tail_first",
+    "exact": 6,
+    "active_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "history": [
+      8192,
+      8201,
+      8311,
+      8320,
+      8447,
+      8634
+    ],
+    "scenario": "mixed",
+    "exact": 4,
+    "active_rows": [
+      1,
+      2,
+      4,
+      5
+    ]
+  },
+  {
+    "history": [
+      8192,
+      8201,
+      8311,
+      8320,
+      8447,
+      8634
+    ],
+    "scenario": "empty",
+    "exact": 0,
+    "active_rows": []
+  },
+  {
+    "history": [
+      8192,
+      8201,
+      8311,
+      8320,
+      8447,
+      8634
+    ],
+    "scenario": "ties",
+    "exact": 6,
+    "active_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "history": [
+      8192,
+      8201,
+      8311,
+      8320,
+      8447,
+      8634
+    ],
+    "scenario": "partial_tail_first",
+    "exact": 6,
+    "active_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "model": "gdn",
+  "batch": 32,
+  "context": 32768,
+  "engine_rounds": 64,
+  "expected": 9,
+  "completed": 9,
+  "table": {
+    "full_b": {
+      "n": 3,
+      "medians": {
+        "tok_s": 1493.5266793250385,
+        "ms_per_round": 70.44986303662881,
+        "tokens_per_request_per_round": 3.2880859375,
+        "peak_reserved_bytes": 96833896448
+      }
+    },
+    "shared_f": {
+      "n": 3,
+      "medians": {
+        "tok_s": 1480.5581909870718,
+        "ms_per_round": 67.6054143696092,
+        "tokens_per_request_per_round": 3.1279296875,
+        "peak_reserved_bytes": 96133447680
+      }
+    },
+    "shared_refresh_f": {
+      "n": 3,
+      "medians": {
+        "tok_s": 1520.8740018856458,
+        "ms_per_round": 65.81330858170986,
+        "tokens_per_request_per_round": 3.1279296875,
+        "peak_reserved_bytes": 96133447680
+      }
+    }
+  },
+  "paired": [
+    {
+      "variant": "shared_refresh_f",
+      "control": "shared_f",
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 1.0255852447599572,
+          "ms_per_round_delta": -1.6838496085256338,
+          "tokens_per_request_per_round_delta": 0.0,
+          "identical_timed_request_receipts": 32
+        },
+        {
+          "repeat": 2,
+          "ratio": 1.0305485993125456,
+          "ms_per_round_delta": -2.004030393436551,
+          "tokens_per_request_per_round_delta": 0.0,
+          "identical_timed_request_receipts": 32
+        },
+        {
+          "repeat": 3,
+          "ratio": 1.0212404497079153,
+          "ms_per_round_delta": -1.41235813498497,
+          "tokens_per_request_per_round_delta": 0.0,
+          "identical_timed_request_receipts": 32
+        }
+      ],
+      "median": 1.0255852447599572
+    },
+    {
+      "variant": "shared_refresh_f",
+      "control": "full_b",
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 1.0183105684948102,
+          "ms_per_round_delta": -4.636554454918951,
+          "tokens_per_request_per_round_delta": -0.16015625,
+          "identical_timed_request_receipts": 2
+        },
+        {
+          "repeat": 2,
+          "ratio": 1.0248678065805619,
+          "ms_per_round_delta": -5.073813488706946,
+          "tokens_per_request_per_round_delta": -0.16015625,
+          "identical_timed_request_receipts": 2
+        },
+        {
+          "repeat": 3,
+          "ratio": 1.0075372204194475,
+          "ms_per_round_delta": -3.931454964913428,
+          "tokens_per_request_per_round_delta": -0.16015625,
+          "identical_timed_request_receipts": 2
+        }
+      ],
+      "median": 1.0183105684948102
+    },
+    {
+      "variant": "shared_f",
+      "control": "full_b",
+      "pairs": [
+        {
+          "repeat": 1,
+          "ratio": 0.9929068048684244,
+          "ms_per_round_delta": -2.952704846393317,
+          "tokens_per_request_per_round_delta": -0.16015625,
+          "identical_timed_request_receipts": 2
+        },
+        {
+          "repeat": 2,
+          "ratio": 0.9944876032670624,
+          "ms_per_round_delta": -3.0697830952703953,
+          "tokens_per_request_per_round_delta": -0.16015625,
+          "identical_timed_request_receipts": 2
+        },
+        {
+          "repeat": 3,
+          "ratio": 0.9865817797440485,
+          "ms_per_round_delta": -2.5190968299284577,
+          "tokens_per_request_per_round_delta": -0.16015625,
+          "identical_timed_request_receipts": 2
+        }
+      ],
+      "median": 0.9929068048684244
+    }
+  ]
+}

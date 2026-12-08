@@ -1,0 +1,171 @@
+{
+  "batch": 44,
+  "context": 32768,
+  "repeats": 1,
+  "cases": {
+    "fp-F": {
+      "status": "ok",
+      "receipt": "./run/pro6000_gdn_32k_six_20261207/capacity/fp-F-b44-r1/1796622128042272646",
+      "tok_s": 2000.4374728916544,
+      "active_rows": [
+        [
+          44,
+          176,
+          64
+        ]
+      ],
+      "blocks": 3373,
+      "groups": [
+        {
+          "layers": [
+            "language_model.model.layers.0.linear_attn",
+            "language_model.model.layers.4.linear_attn",
+            "language_model.model.layers.8.linear_attn",
+            "language_model.model.layers.12.linear_attn",
+            "language_model.model.layers.16.linear_attn",
+            "language_model.model.layers.20.linear_attn",
+            "language_model.model.layers.24.linear_attn",
+            "language_model.model.layers.28.linear_attn"
+          ],
+          "type": "MambaSpec",
+          "block_size": 33792,
+          "page_bytes": 2228224,
+          "speculative_blocks": 3
+        },
+        {
+          "layers": [
+            "language_model.model.layers.1.linear_attn",
+            "language_model.model.layers.5.linear_attn",
+            "language_model.model.layers.9.linear_attn",
+            "language_model.model.layers.13.linear_attn",
+            "language_model.model.layers.17.linear_attn",
+            "language_model.model.layers.21.linear_attn",
+            "language_model.model.layers.25.linear_attn",
+            "language_model.model.layers.29.linear_attn"
+          ],
+          "type": "MambaSpec",
+          "block_size": 33792,
+          "page_bytes": 2228224,
+          "speculative_blocks": 3
+        },
+        {
+          "layers": [
+            "language_model.model.layers.2.linear_attn",
+            "language_model.model.layers.6.linear_attn",
+            "language_model.model.layers.10.linear_attn",
+            "language_model.model.layers.14.linear_attn",
+            "language_model.model.layers.18.linear_attn",
+            "language_model.model.layers.22.linear_attn",
+            "language_model.model.layers.26.linear_attn",
+            "language_model.model.layers.30.linear_attn"
+          ],
+          "type": "MambaSpec",
+          "block_size": 33792,
+          "page_bytes": 2228224,
+          "speculative_blocks": 3
+        },
+        {
+          "layers": [
+            "language_model.model.layers.3.self_attn.attn",
+            "language_model.model.layers.7.self_attn.attn",
+            "language_model.model.layers.11.self_attn.attn",
+            "language_model.model.layers.15.self_attn.attn",
+            "language_model.model.layers.19.self_attn.attn",
+            "language_model.model.layers.23.self_attn.attn",
+            "language_model.model.layers.27.self_attn.attn",
+            "language_model.model.layers.31.self_attn.attn",
+            "mtp.layers.0.self_attn.attn"
+          ],
+          "type": "FullAttentionSpec",
+          "block_size": 544,
+          "page_bytes": 2228224,
+          "speculative_blocks": 0
+        }
+      ],
+      "refreshes": 71,
+      "peak_reserved_bytes": 87371546624
+    },
+    "lq-F": {
+      "status": "ok",
+      "receipt": "./run/pro6000_gdn_32k_six_20261207/capacity/lq-F-b44-r1/1796622278770433825",
+      "tok_s": 1886.2159669789828,
+      "active_rows": [
+        [
+          44,
+          176,
+          64
+        ]
+      ],
+      "blocks": 3456,
+      "groups": [
+        {
+          "layers": [
+            "language_model.model.layers.0.linear_attn",
+            "language_model.model.layers.4.linear_attn",
+            "language_model.model.layers.8.linear_attn",
+            "language_model.model.layers.12.linear_attn",
+            "language_model.model.layers.16.linear_attn",
+            "language_model.model.layers.20.linear_attn",
+            "language_model.model.layers.24.linear_attn",
+            "language_model.model.layers.28.linear_attn"
+          ],
+          "type": "MambaSpec",
+          "block_size": 33792,
+          "page_bytes": 2228224,
+          "speculative_blocks": 3
+        },
+        {
+          "layers": [
+            "language_model.model.layers.1.linear_attn",
+            "language_model.model.layers.5.linear_attn",
+            "language_model.model.layers.9.linear_attn",
+            "language_model.model.layers.13.linear_attn",
+            "language_model.model.layers.17.linear_attn",
+            "language_model.model.layers.21.linear_attn",
+            "language_model.model.layers.25.linear_attn",
+            "language_model.model.layers.29.linear_attn"
+          ],
+          "type": "MambaSpec",
+          "block_size": 33792,
+          "page_bytes": 2228224,
+          "speculative_blocks": 3
+        },
+        {
+          "layers": [
+            "language_model.model.layers.2.linear_attn",
+            "language_model.model.layers.6.linear_attn",
+            "language_model.model.layers.10.linear_attn",
+            "language_model.model.layers.14.linear_attn",
+            "language_model.model.layers.18.linear_attn",
+            "language_model.model.layers.22.linear_attn",
+            "language_model.model.layers.26.linear_attn",
+            "language_model.model.layers.30.linear_attn"
+          ],
+          "type": "MambaSpec",
+          "block_size": 33792,
+          "page_bytes": 2228224,
+          "speculative_blocks": 3
+        },
+        {
+          "layers": [
+            "language_model.model.layers.3.self_attn.attn",
+            "language_model.model.layers.7.self_attn.attn",
+            "language_model.model.layers.11.self_attn.attn",
+            "language_model.model.layers.15.self_attn.attn",
+            "language_model.model.layers.19.self_attn.attn",
+            "language_model.model.layers.23.self_attn.attn",
+            "language_model.model.layers.27.self_attn.attn",
+            "language_model.model.layers.31.self_attn.attn",
+            "mtp.layers.0.self_attn.attn"
+          ],
+          "type": "FullAttentionSpec",
+          "block_size": 544,
+          "page_bytes": 2228224,
+          "speculative_blocks": 0
+        }
+      ],
+      "refreshes": 61,
+      "peak_reserved_bytes": 96636764160
+    }
+  }
+}

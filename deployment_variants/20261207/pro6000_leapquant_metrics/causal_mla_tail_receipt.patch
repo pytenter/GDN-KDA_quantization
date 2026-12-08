@@ -1,0 +1,12 @@
+--- a/pro6000_vllm_lq/kda_mla_graph.py
++++ b/pro6000_vllm_lq/kda_mla_graph.py
+@@ -112,7 +112,8 @@
+         output, lse = original_forward(self, q, kv_c_and_k_pe_cache, single, layer)
+         if attn_metadata.max_query_len == WIDTH and _FINAL_MLA.search(layer.layer_name):
+             rounds.add_(1)
+-            last_prefixes.copy_(lengths[:WIDTH])
++            if count >= WIDTH:
++                last_prefixes.copy_(lengths[:WIDTH])
+             last_target_layer = layer.layer_name
+             compiled_queries.add(count)
+         # Graph-padded rows have no original sequence, even though the

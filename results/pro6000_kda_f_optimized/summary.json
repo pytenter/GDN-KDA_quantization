@@ -1,0 +1,172 @@
+{
+  "batch": 64,
+  "rounds_per_case": 64,
+  "accepted": 18,
+  "planned": 18,
+  "measurements": [
+    {
+      "context": 4096,
+      "arm": "full_b",
+      "n": 3,
+      "tok_s": 6508.872515656416,
+      "ms_per_round": 27.697769401129335,
+      "commits_per_request_round": 2.81689453125,
+      "refreshes": 0,
+      "peak_allocated_bytes": 67011362304
+    },
+    {
+      "context": 4096,
+      "arm": "old_f",
+      "n": 3,
+      "tok_s": 4698.81234296415,
+      "ms_per_round": 38.66668569389731,
+      "commits_per_request_round": 2.8388671875,
+      "refreshes": 69,
+      "peak_allocated_bytes": 67062220288
+    },
+    {
+      "context": 4096,
+      "arm": "optimized_f",
+      "n": 3,
+      "tok_s": 6188.123008930394,
+      "ms_per_round": 29.396030062343925,
+      "commits_per_request_round": 2.84228515625,
+      "refreshes": 76,
+      "peak_allocated_bytes": 67098536960
+    },
+    {
+      "context": 8192,
+      "arm": "full_b",
+      "n": 3,
+      "tok_s": 5219.657340170787,
+      "ms_per_round": 34.209031611680984,
+      "commits_per_request_round": 2.79443359375,
+      "refreshes": 0,
+      "peak_allocated_bytes": 67011387904
+    },
+    {
+      "context": 8192,
+      "arm": "old_f",
+      "n": 3,
+      "tok_s": 4089.251979394283,
+      "ms_per_round": 44.23562693409622,
+      "commits_per_request_round": 2.826416015625,
+      "refreshes": 85,
+      "peak_allocated_bytes": 67062245888
+    },
+    {
+      "context": 8192,
+      "arm": "optimized_f",
+      "n": 3,
+      "tok_s": 5326.398493112923,
+      "ms_per_round": 34.415844071190804,
+      "commits_per_request_round": 2.8642578125,
+      "refreshes": 85,
+      "peak_allocated_bytes": 67098563584
+    }
+  ],
+  "paired": [
+    {
+      "context": 4096,
+      "candidate": "optimized_f",
+      "baseline": "full_b",
+      "n": 3,
+      "median": 0.952236793670145,
+      "range": [
+        0.9507211877395827,
+        0.9757157382580383
+      ],
+      "rounds": [
+        0.9757157382580383,
+        0.952236793670145,
+        0.9507211877395827
+      ],
+      "median_ms_saved": -1.625726348720491
+    },
+    {
+      "context": 4096,
+      "candidate": "optimized_f",
+      "baseline": "old_f",
+      "n": 3,
+      "median": 1.3109710338988634,
+      "range": [
+        1.3034780554288596,
+        1.3736974648807816
+      ],
+      "rounds": [
+        1.3034780554288596,
+        1.3109710338988634,
+        1.3736974648807816
+      ],
+      "median_ms_saved": 9.232045209500939
+    },
+    {
+      "context": 4096,
+      "candidate": "old_f",
+      "baseline": "full_b",
+      "n": 3,
+      "median": 0.7263599034970032,
+      "range": [
+        0.6920892059898301,
+        0.7485478824858438
+      ],
+      "rounds": [
+        0.7485478824858438,
+        0.7263599034970032,
+        0.6920892059898301
+      ],
+      "median_ms_saved": -10.834727436304092
+    },
+    {
+      "context": 8192,
+      "candidate": "optimized_f",
+      "baseline": "full_b",
+      "n": 3,
+      "median": 1.0208073999589484,
+      "range": [
+        0.9870986476898947,
+        1.0429801684217739
+      ],
+      "rounds": [
+        0.9870986476898947,
+        1.0429801684217739,
+        1.0208073999589484
+      ],
+      "median_ms_saved": -0.15512778190895915
+    },
+    {
+      "context": 8192,
+      "candidate": "optimized_f",
+      "baseline": "old_f",
+      "n": 3,
+      "median": 1.3103914593627444,
+      "range": [
+        1.2952616706933908,
+        1.3180586764539326
+      ],
+      "rounds": [
+        1.3103914593627444,
+        1.3180586764539326,
+        1.2952616706933908
+      ],
+      "median_ms_saved": 9.880337514914572
+    },
+    {
+      "context": 8192,
+      "candidate": "old_f",
+      "baseline": "full_b",
+      "n": 3,
+      "median": 0.7881090153872002,
+      "range": [
+        0.7532853183963287,
+        0.7913002562433546
+      ],
+      "rounds": [
+        0.7532853183963287,
+        0.7913002562433546,
+        0.7881090153872002
+      ],
+      "median_ms_saved": -10.035465296823531
+    }
+  ]
+}

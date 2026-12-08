@@ -1,0 +1,25 @@
+{
+  "model": "kda",
+  "context": 4096,
+  "qualified": false,
+  "commit_and_accepted_replay_exact": false,
+  "first_differing_round": {
+    "warm_frames": null,
+    "timed_frames": 48,
+    "accepted_per_round": 48
+  },
+  "last_selection_exact": true,
+  "rounds": 64,
+  "accepted_histogram": {
+    "0": 4,
+    "1": 41,
+    "2": 45,
+    "3": 38
+  },
+  "author_rollback_sha256": "6d8f708c236cdce0b155c117aeb226ff7f1844de94ca268184b635f9f66159de",
+  "receipts": {
+    "full_b": "smoke/kda-4096-full_b-b2-r0/1796612570887773539",
+    "old_f": "smoke/kda-4096-old_f-b2-r0/1796612610567161101",
+    "fast_f": "smoke/kda-4096-fast_f-b2-r0/1796613189624591495"
+  }
+}

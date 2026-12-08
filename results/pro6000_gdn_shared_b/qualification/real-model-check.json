@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "failed_checks": {},
+  "requests": 2,
+  "verified_rounds": 16,
+  "context_tokens": 32768,
+  "grouped_split_kv": 16,
+  "cuda_graph": true,
+  "exact_raw_logits": true,
+  "raw_logits_max_abs_error": 0.0,
+  "exact_accepted_lengths": true,
+  "exact_committed_tokens": true,
+  "capture_source_sha256": {
+    "old": "436249a96f79c2bc4f4ea13ce14230cf8b5f0d59055c99ff533af93e29e51a95",
+    "shared": "59cfe666389b566185aad68ce78c4cad8188142df51bb694166c0f52875f8eee"
+  },
+  "rollback_followup_definition": "For each rejection followed by another captured round, compare the next round's raw target logits and accepted prefix",
+  "old": {
+    "counts": {
+      "verification_logit_rows": 128,
+      "all_drafts_accepted": 22,
+      "rounds_with_rejected_drafts": 10,
+      "verified_followups_after_rejection": 10
+    },
+    "receipt_sha256": {
+      "manifest.json": "09c8e96c447bfa0bd0f65deff3c1b2add8c5e568757629fd8e62845308d040a9",
+      "timing.json": "00d277bd024d48a8645e251b5aed8f8134c6617eee466b65c1dc6e30841eb1f3",
+      "model_replay.json": "c1fff208b08beb54816627537adcc587b7b20b5982f31a62128453621ddd902b",
+      "target_verifier.json": "de427e56602e7d47e0b9381cfcac00364aa3418180debcfac24393d1385d88b2",
+      "full_history.json": "438cb632b8043276e19f1e130da8e90022d296865a3b33316c47a4c12645a915",
+      "raw_target_logits.json": "0dec88e4cdff74d52215e78b225bffa33f62279b69920d65004d2f1e8825a52e"
+    }
+  },
+  "shared": {
+    "counts": {
+      "verification_logit_rows": 128,
+      "all_drafts_accepted": 22,
+      "rounds_with_rejected_drafts": 10,
+      "verified_followups_after_rejection": 10
+    },
+    "receipt_sha256": {
+      "manifest.json": "f7daf6ab4aec9828c9442b7e5876c3ab1360b00a84459484d8fa2e8a4fe972ae",
+      "timing.json": "daa4267fb3bfb9d59f4fa77683dd7bc39a522fa9a212087ac9b8a688dd20089e",
+      "model_replay.json": "c1fff208b08beb54816627537adcc587b7b20b5982f31a62128453621ddd902b",
+      "target_verifier.json": "de427e56602e7d47e0b9381cfcac00364aa3418180debcfac24393d1385d88b2",
+      "full_history.json": "438cb632b8043276e19f1e130da8e90022d296865a3b33316c47a4c12645a915",
+      "raw_target_logits.json": "2f8039ac310b6c6932bcdf58c007f30b5ac62d41113298953d3083ac0defe2b1"
+    }
+  }
+}

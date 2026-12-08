@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "B",
+    "repeat": 1,
+    "same_start": 31,
+    "same_count": 13,
+    "fully_identical": 13,
+    "same_span_different_hash": 0
+  },
+  {
+    "variant": "B",
+    "repeat": 2,
+    "same_start": 31,
+    "same_count": 13,
+    "fully_identical": 13,
+    "same_span_different_hash": 0
+  },
+  {
+    "variant": "B",
+    "repeat": 3,
+    "same_start": 31,
+    "same_count": 13,
+    "fully_identical": 13,
+    "same_span_different_hash": 0
+  },
+  {
+    "variant": "F",
+    "repeat": 1,
+    "same_start": 31,
+    "same_count": 15,
+    "fully_identical": 15,
+    "same_span_different_hash": 0
+  },
+  {
+    "variant": "F",
+    "repeat": 2,
+    "same_start": 31,
+    "same_count": 15,
+    "fully_identical": 15,
+    "same_span_different_hash": 0
+  },
+  {
+    "variant": "F",
+    "repeat": 3,
+    "same_start": 31,
+    "same_count": 15,
+    "fully_identical": 15,
+    "same_span_different_hash": 0
+  }
+]

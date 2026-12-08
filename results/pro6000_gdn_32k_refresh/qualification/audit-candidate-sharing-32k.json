@@ -1,0 +1,35 @@
+{
+  "context": 32768,
+  "batch": 2,
+  "exact_token_and_acceptance_trace": true,
+  "exact_last_selection": true,
+  "checked_token_counts": {
+    "bfd1bd097583543a8800dd61a70727ef": 252,
+    "71e4d1714e555b2d9bb1850f97c45997": 237
+  },
+  "first_differing_round": {
+    "warm_frames": null,
+    "timed_frames": null,
+    "accepted_per_round": null
+  },
+  "receipts": {
+    "fast_f": {
+      "path": "./run/pro6000_gdn_32k_refresh_20261207/smoke/gdn-32768-fast_f-b2-r0/1796618220524363881",
+      "sha256": {
+        "manifest.json": "39146406a6f8403bcecac517e5644f39ba54c63712dafb8ded09f297e55763a0",
+        "timing.json": "b368b9e313e06dd8ea653e9b8a8b859fc4c5916301d6dc6cf52b210f3e8f3bd0",
+        "model_replay.json": "9666fd0da6ad9af0f78ceafe4ea3a9992bd6b2b700e6bda18cbecd03c14a59fc",
+        "exit.json": "761c3da1b0c48d31cab05fe5f5fbe9efcb898c42a95009a46b507d77b0b303a8"
+      }
+    },
+    "shared_f": {
+      "path": "./run/pro6000_gdn_32k_refresh_20261207/smoke/gdn-32768-shared_f-b2-r0/1796617094117892873",
+      "sha256": {
+        "manifest.json": "758876508e07c8b79a9e0849763c1ed540b6ca7376f9059183a71d7b7b5f1cd1",
+        "timing.json": "87dd36d367346e1e956abdf84d3846b2514f3882f1c5f30141e3d675027e5dd8",
+        "model_replay.json": "9666fd0da6ad9af0f78ceafe4ea3a9992bd6b2b700e6bda18cbecd03c14a59fc",
+        "exit.json": "14ff89cf43e9ca6ba5eb2da59936ec6b61fd17aab2a1ba7cc4d1046b94e92191"
+      }
+    }
+  }
+}

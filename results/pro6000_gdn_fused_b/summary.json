@@ -1,0 +1,126 @@
+{
+  "expected": 9,
+  "completed": 9,
+  "paired_rounds": 3,
+  "context": 32768,
+  "batch": 32,
+  "steps": 64,
+  "table": {
+    "fp32-b": {
+      "n": 3,
+      "tok_s": [
+        1754.6626630959825,
+        1753.8918485839665,
+        1754.3895398689772
+      ],
+      "median_tok_s": 1754.3895398689772,
+      "median_ms_per_round": 61.02550064679235,
+      "median_tokens_per_request_per_round": 3.345703125
+    },
+    "shared-leapquant-b": {
+      "n": 3,
+      "tok_s": [
+        1736.191726335069,
+        1738.5750887366635,
+        1734.0013281022552
+      ],
+      "median_tok_s": 1736.191726335069,
+      "median_ms_per_round": 59.85622061416507,
+      "median_tokens_per_request_per_round": 3.24755859375
+    },
+    "fused-leapquant-b": {
+      "n": 3,
+      "tok_s": [
+        1735.2950808010414,
+        1727.7265801457904,
+        1735.4513780218426
+      ],
+      "median_tok_s": 1735.2950808010414,
+      "median_ms_per_round": 59.887148963753134,
+      "median_tokens_per_request_per_round": 3.24755859375
+    }
+  },
+  "target_savings_ms_per_round": 0.6,
+  "fresh_rounds": true,
+  "orders": [
+    [
+      "fp32-b",
+      "shared-leapquant-b",
+      "fused-leapquant-b"
+    ],
+    [
+      "shared-leapquant-b",
+      "fused-leapquant-b",
+      "fp32-b"
+    ],
+    [
+      "fused-leapquant-b",
+      "fp32-b",
+      "shared-leapquant-b"
+    ]
+  ],
+  "paired": [
+    {
+      "repeat": 1,
+      "shared_over_fp": 0.989473226307601,
+      "fused_over_shared": 0.9994835561531442,
+      "fused_over_fp": 0.988962218948246,
+      "saved_ms_per_round": -0.03092834958806634,
+      "fused_minus_fp_ms_per_round": -1.1288527166470885,
+      "headroom_at_fp_throughput_ms_per_round": -0.6610212380756835,
+      "changed_lq_output_hashes_or_lengths": [],
+      "exact_lq_round_counts": true
+    },
+    {
+      "repeat": 2,
+      "shared_over_fp": 0.9912669872662506,
+      "fused_over_shared": 0.9937601150153623,
+      "fused_over_fp": 0.9850815952766409,
+      "saved_ms_per_round": -0.3753259079530835,
+      "fused_minus_fp_ms_per_round": -0.8933261269703507,
+      "headroom_at_fp_throughput_ms_per_round": -0.8973344559701815,
+      "changed_lq_output_hashes_or_lengths": [],
+      "exact_lq_round_counts": true
+    },
+    {
+      "repeat": 3,
+      "shared_over_fp": 0.9883787429738982,
+      "fused_over_shared": 1.0008362449878712,
+      "fused_over_fp": 0.9892052697438284,
+      "saved_ms_per_round": 0.05007581785321236,
+      "fused_minus_fp_ms_per_round": -1.14374520489946,
+      "headroom_at_fp_throughput_ms_per_round": -0.6464073972612567,
+      "changed_lq_output_hashes_or_lengths": [],
+      "exact_lq_round_counts": true
+    }
+  ],
+  "qualification_sha256": "8f955da0558b83a0a01c2a07c02f87c6711d6abaa89f5dde24f974d9e5ae934b",
+  "shared_over_fp_median": 0.989473226307601,
+  "shared_over_fp_range": [
+    0.9883787429738982,
+    0.9912669872662506
+  ],
+  "fused_over_shared_median": 0.9994835561531442,
+  "fused_over_shared_range": [
+    0.9937601150153623,
+    1.0008362449878712
+  ],
+  "fused_over_fp_median": 0.988962218948246,
+  "fused_over_fp_range": [
+    0.9850815952766409,
+    0.9892052697438284
+  ],
+  "saved_ms_per_round_median": -0.03092834958806634,
+  "saved_ms_per_round_range": [
+    -0.3753259079530835,
+    0.05007581785321236
+  ],
+  "headroom_at_fp_throughput_ms_per_round_median": -0.6610212380756835,
+  "headroom_at_fp_throughput_ms_per_round_range": [
+    -0.8973344559701815,
+    -0.6464073972612567
+  ],
+  "lq_formal_output_match": true,
+  "reaches_savings_target": false,
+  "reaches_fp_throughput": false
+}

@@ -1,0 +1,179 @@
+{
+  "mode": "scalar_chain",
+  "proposal_round_zero_based": 47,
+  "verified_round_zero_based": 48,
+  "preceding_commits_exact": true,
+  "complete_commits_exact": true,
+  "observed_verified": {
+    "bfd1bd097583543a8800dd61a70727ef": [
+      1464,
+      66,
+      17196
+    ],
+    "71e4d1714e555b2d9bb1850f97c45997": [
+      624,
+      22956
+    ]
+  },
+  "candidates": [
+    {
+      "stage": 0,
+      "token": [
+        1464,
+        624
+      ],
+      "top_id": [
+        [
+          1464,
+          23339,
+          6121,
+          3349
+        ],
+        [
+          624,
+          1260,
+          352,
+          2164
+        ]
+      ],
+      "top_logit": [
+        [
+          30.0,
+          19.25,
+          19.0,
+          18.75
+        ],
+        [
+          23.0,
+          17.125,
+          16.625,
+          14.375
+        ]
+      ],
+      "sampled_hidden_sha256": "55aa491fdc434a612029640e8aebde840283083867f5dbe23dd47e93be24461c",
+      "attention": {
+        "logical_sha256": "4a6855ddfe10c4091a8898d70c081230e7cf4bfd3e345faf7646cf0db1bc424e",
+        "per_request_cache_sha256": [
+          "8625283e07f2afcf26f38466f892a91646c7cd6fd66e3fb772b9256035beeafb",
+          "bf55afea4038327fd1ebf394d83316397030717990f8fbdfa25be4c963fb27f6"
+        ],
+        "valid_counts": [
+          [
+            2048
+          ],
+          [
+            2048
+          ]
+        ],
+        "positions_sha256": "35bc4e5a967290413f717f9425b88d8bec5cb04e8eb2dab93b432224b44665c5",
+        "incoming_hidden_sha256": "658ca8fbeca6b4993e298d44b659a5a013772665af5a9ea5b5c2b09700bc5fca"
+      }
+    },
+    {
+      "stage": 1,
+      "token": [
+        66,
+        58578
+      ],
+      "top_id": [
+        [
+          66,
+          34,
+          344,
+          9502
+        ],
+        [
+          58578,
+          22956,
+          477,
+          526
+        ]
+      ],
+      "top_logit": [
+        [
+          24.75,
+          16.75,
+          15.9375,
+          15.9375
+        ],
+        [
+          21.375,
+          17.75,
+          16.25,
+          16.125
+        ]
+      ],
+      "sampled_hidden_sha256": "32fc523e26d44c5e192657c3d167157884ed2120a55a9e1d7cf59704dee23f0a",
+      "attention": {
+        "logical_sha256": "af934f3c4434690ec9d711a7e730d27b3baeeb7ab902dfc44095d0b63873753a",
+        "per_request_cache_sha256": [
+          "4804df397f3de7007f565e360c05448301e326147b97635549b687edf9f4c13e",
+          "8f84efcf998d02aa45c834e0223032b7f635b2ae252587e3830192a64eb21ced"
+        ],
+        "valid_counts": [
+          [
+            2049
+          ],
+          [
+            2049
+          ]
+        ],
+        "positions_sha256": "79e874afe69735ae893b3f20baf853304952268741f4bd67f251bffe52da4ee4",
+        "incoming_hidden_sha256": "55aa491fdc434a612029640e8aebde840283083867f5dbe23dd47e93be24461c"
+      }
+    },
+    {
+      "stage": 2,
+      "token": [
+        9512,
+        50611
+      ],
+      "top_id": [
+        [
+          9512,
+          17196,
+          13011,
+          4517
+        ],
+        [
+          50611,
+          3239,
+          7,
+          15544
+        ]
+      ],
+      "top_logit": [
+        [
+          14.9375,
+          14.875,
+          14.6875,
+          14.625
+        ],
+        [
+          19.625,
+          19.125,
+          18.25,
+          15.4375
+        ]
+      ],
+      "sampled_hidden_sha256": "9ad41fc04f0d5d682faf249027d0ca4bb745637d664887f7c611ff9382540265",
+      "attention": {
+        "logical_sha256": "0d4a064e170c2b926015cce98bcc6fb15400020b51a259dc1327bb8aedf0e1d7",
+        "per_request_cache_sha256": [
+          "5519243992e07e900af44c4f81b60ff677eb8c2e162274c24a096a69071f242b",
+          "ed4798b12b75ff9e81974607a48ec25c6dd6ed61e03b91880fa8d13dd13427ad"
+        ],
+        "valid_counts": [
+          [
+            2050
+          ],
+          [
+            2050
+          ]
+        ],
+        "positions_sha256": "472cc9522277ba543e05329bc9026d1e8be0cc6751e981d8126bfa54a76279a1",
+        "incoming_hidden_sha256": "32fc523e26d44c5e192657c3d167157884ed2120a55a9e1d7cf59704dee23f0a"
+      }
+    }
+  ]
+}

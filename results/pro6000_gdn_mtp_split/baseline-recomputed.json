@@ -1,0 +1,140 @@
+{
+  "estimand": "greedy drafts accepted plus one target token, before the forced replay advance",
+  "bootstrap": {
+    "unit": "prompt",
+    "draws": 20000,
+    "seed": 20261207
+  },
+  "inputs": [],
+  "failure_rows": [],
+  "groups": {},
+  "archived_B": {
+    "prefixes": 2496,
+    "prompts": 32,
+    "sources": [
+      {
+        "path": "results/pro6000_gdn_acceptance/fp-fp/acceptance.jsonl",
+        "rows": 2496,
+        "sha256": "3573eb263e7175f5950d37ed967a25a78ba10958be41fc01fe4f7b2a630bf060",
+        "manifest_sha256": "71f3e0fa0eeb4c0aca6c5f96c6fd1f8de69b62fb8f06d23f9067bb435d5bb9cd",
+        "reference_sha256": "8a7e8b822246dd4a6f902939dff7438d34b7b34fc5430dfd6a87a8a65b1c25b9"
+      },
+      {
+        "path": "results/pro6000_gdn_acceptance/fp-lq/acceptance.jsonl",
+        "rows": 2496,
+        "sha256": "c4e84082a038d6b3c3ac2e00547450303abf054e5b2303182da7ee4bd75d5b78",
+        "manifest_sha256": "71f3e0fa0eeb4c0aca6c5f96c6fd1f8de69b62fb8f06d23f9067bb435d5bb9cd",
+        "reference_sha256": "8a7e8b822246dd4a6f902939dff7438d34b7b34fc5430dfd6a87a8a65b1c25b9"
+      },
+      {
+        "path": "results/pro6000_gdn_acceptance/lq-fp/acceptance.jsonl",
+        "rows": 2496,
+        "sha256": "f745b131a5d2cf7d7fb9527ec61c3aea29501f6e9af57f10e525f5ff2ed51e78",
+        "manifest_sha256": "6f87cbe153433dd5f3688e5483c99f837314d87e9850d35bd16ceda920db6c6e",
+        "reference_sha256": "8a7e8b822246dd4a6f902939dff7438d34b7b34fc5430dfd6a87a8a65b1c25b9"
+      },
+      {
+        "path": "results/pro6000_gdn_acceptance/lq-lq/acceptance.jsonl",
+        "rows": 2496,
+        "sha256": "1ee6d205f1017e7923b49d1651cab9469f485a1a89392c3daa21129a8ea6b1a1",
+        "manifest_sha256": "6f87cbe153433dd5f3688e5483c99f837314d87e9850d35bd16ceda920db6c6e",
+        "reference_sha256": "8a7e8b822246dd4a6f902939dff7438d34b7b34fc5430dfd6a87a8a65b1c25b9"
+      }
+    ],
+    "cells": {
+      "fp/fp": {
+        "prefixes": 2496,
+        "mean_committed": 3.3689903846153846,
+        "first_hit_count": 2290,
+        "first_hit_rate": 0.9174679487179487,
+        "first_rejection_count": 206,
+        "first_rejection_rate": 0.08253205128205128,
+        "accept_through_position_rates": [
+          0.9174679487179487,
+          0.7944711538461539,
+          0.657051282051282
+        ],
+        "accepted_draft_count": {
+          "0": 206,
+          "1": 307,
+          "2": 343,
+          "3": 1640
+        },
+        "verification_coverage": {
+          "direct": 2496,
+          "causal": 0
+        }
+      },
+      "fp/lq": {
+        "prefixes": 2496,
+        "mean_committed": 3.1642628205128207,
+        "first_hit_count": 2140,
+        "first_hit_rate": 0.8573717948717948,
+        "first_rejection_count": 356,
+        "first_rejection_rate": 0.14262820512820512,
+        "accept_through_position_rates": [
+          0.8573717948717948,
+          0.7251602564102564,
+          0.5817307692307693
+        ],
+        "accepted_draft_count": {
+          "0": 356,
+          "1": 330,
+          "2": 358,
+          "3": 1452
+        },
+        "verification_coverage": {
+          "direct": 2496,
+          "causal": 0
+        }
+      },
+      "lq/fp": {
+        "prefixes": 2496,
+        "mean_committed": 3.2672275641025643,
+        "first_hit_count": 2194,
+        "first_hit_rate": 0.8790064102564102,
+        "first_rejection_count": 302,
+        "first_rejection_rate": 0.12099358974358974,
+        "accept_through_position_rates": [
+          0.8790064102564102,
+          0.7528044871794872,
+          0.6354166666666666
+        ],
+        "accepted_draft_count": {
+          "0": 302,
+          "1": 315,
+          "2": 293,
+          "3": 1586
+        },
+        "verification_coverage": {
+          "direct": 2496,
+          "causal": 0
+        }
+      },
+      "lq/lq": {
+        "prefixes": 2496,
+        "mean_committed": 3.284455128205128,
+        "first_hit_count": 2225,
+        "first_hit_rate": 0.891426282051282,
+        "first_rejection_count": 271,
+        "first_rejection_rate": 0.10857371794871795,
+        "accept_through_position_rates": [
+          0.891426282051282,
+          0.7652243589743589,
+          0.6278044871794872
+        ],
+        "accepted_draft_count": {
+          "0": 271,
+          "1": 315,
+          "2": 343,
+          "3": 1567
+        },
+        "verification_coverage": {
+          "direct": 2496,
+          "causal": 0
+        }
+      }
+    }
+  },
+  "validation_errors": 0
+}

@@ -1,0 +1,12 @@
+{"context":4096,"repeat":1,"baseline":"full_b","ratio":1.0137782110326492,"ms_saved":0.16307790065184236,"delta_commit":0.021728515625,"same_timed_output_segments":11}
+{"context":4096,"repeat":1,"baseline":"serial_f","ratio":1.0346971770985136,"ms_saved":1.0923001100309193,"delta_commit":-0.013671875,"same_timed_output_segments":18}
+{"context":4096,"repeat":2,"baseline":"full_b","ratio":1.0350961087163535,"ms_saved":0.7743666647002101,"delta_commit":0.017822265625,"same_timed_output_segments":14}
+{"context":4096,"repeat":2,"baseline":"serial_f","ratio":1.0490948543972618,"ms_saved":1.7170155770145357,"delta_commit":-0.038818359375,"same_timed_output_segments":17}
+{"context":4096,"repeat":3,"baseline":"full_b","ratio":1.0376252885038353,"ms_saved":0.8898138185031712,"delta_commit":0.0126953125,"same_timed_output_segments":10}
+{"context":4096,"repeat":3,"baseline":"serial_f","ratio":1.0447783156907748,"ms_saved":1.8076651613228023,"delta_commit":-0.061767578125,"same_timed_output_segments":12}
+{"context":8192,"repeat":1,"baseline":"full_b","ratio":1.0922395149367572,"ms_saved":1.6039918991737068,"delta_commit":0.1123046875,"same_timed_output_segments":5}
+{"context":8192,"repeat":1,"baseline":"serial_f","ratio":1.05004425550843,"ms_saved":1.910221588332206,"delta_commit":-0.025390625,"same_timed_output_segments":0}
+{"context":8192,"repeat":2,"baseline":"full_b","ratio":1.0681242096427994,"ms_saved":1.670235302299261,"delta_commit":0.043212890625,"same_timed_output_segments":1}
+{"context":8192,"repeat":2,"baseline":"serial_f","ratio":1.0086438495223893,"ms_saved":1.664021227043122,"delta_commit":-0.11962890625,"same_timed_output_segments":12}
+{"context":8192,"repeat":3,"baseline":"full_b","ratio":1.1017875929105325,"ms_saved":1.497292483691126,"delta_commit":0.14794921875,"same_timed_output_segments":0}
+{"context":8192,"repeat":3,"baseline":"serial_f","ratio":1.0885576703647963,"ms_saved":1.7707452061586082,"delta_commit":0.09130859375,"same_timed_output_segments":9}

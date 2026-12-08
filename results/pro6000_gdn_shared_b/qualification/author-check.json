@@ -1,0 +1,4689 @@
+{
+  "scope": "synthetic post-convolution GDN recurrence with two active rows and one null row",
+  "comparison": "original and shared verify against ordered author steps",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.13.0+cu130",
+  "tilelang": "0.1.12",
+  "source_sha256": {
+    "qualify_gdn_shared.py": "c5b2ff4ebff88c152465966fdd1648f7e0de06018d603d8ffd9de3b10cb28d75",
+    "gdn_verify.py": "496c540f962a361c1a783a4db08fb91a6ab81d0f653081721183bd6f6988f3b1",
+    "qualify_gdn_verify.py": "16620d6aaee2581b3f7ddf2a37e3b1dee5e10897027e01379ca9ef90ea9486e2",
+    "gdn_shared_verify.py": "83d2df2ef3056783f1961390eff386b0190f5ee3a32b98dca140da50c625ff57"
+  },
+  "trials": [
+    {
+      "graph_replay": false,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            3,
+            11
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            1,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            4,
+            15
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 1,
+                "legacy_rows": 1
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            0
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            9,
+            3
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            11,
+            7
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            12,
+            8
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            4,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 1,
+                "legacy_rows": 1
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "graph_replay": false,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            11,
+            15
+          ],
+          "lengths": [
+            4,
+            1
+          ],
+          "accepted": [
+            3,
+            1
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 1,
+                "legacy_rows": 1
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            14,
+            0
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 1,
+                "legacy_rows": 1
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 32,
+                "reset_boundary_heads": 32
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            2,
+            1
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 1,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            3,
+            4
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            8
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 0,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            9
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {
+            "original": [
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ],
+            "shared": [
+              {
+                "phase": "shared_checkpoint",
+                "execution": "eager",
+                "rows": 3,
+                "width": 4,
+                "shared_rows": 2,
+                "legacy_rows": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 0,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 1,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 2,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              },
+              {
+                "model": "gdn",
+                "phase": "verify_shared",
+                "execution": "eager",
+                "step": "make_gdn_step",
+                "flush": "make_flush",
+                "candidate": 3,
+                "invocation_rows": 3,
+                "active_rows": 2,
+                "boundary_heads": 0,
+                "reset_boundary_heads": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            12,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            1,
+            4
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            4,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            13,
+            9
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            3,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            1,
+            10
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            2,
+            13
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            3
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            4,
+            1
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            2
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            12,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            3
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            4,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            14,
+            8
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            2,
+            9
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            3,
+            12
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            4
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            0
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            1
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            12,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            3,
+            2
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            4,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            15,
+            7
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            3,
+            8
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            4,
+            11
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            15
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            0
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            12,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            4,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            0,
+            6
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            4,
+            7
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            5,
+            10
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            14
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            15
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            13,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            1,
+            4
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            3,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            14,
+            9
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            2,
+            10
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            3,
+            13
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            3
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            1
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            2
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            13,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            3
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            3,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            15,
+            8
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            3,
+            9
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            4,
+            12
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            4
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            0
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            1
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            13,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            3,
+            2
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            3,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            0,
+            7
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            4,
+            8
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            5,
+            11
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            15
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            0
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            13,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            3,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            1,
+            6
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            7
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            6,
+            10
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            14
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            9,
+            15
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            14,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            1,
+            4
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            15,
+            9
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            3,
+            10
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            4,
+            13
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            3
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            1
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            2
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            14,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            3
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            0,
+            8
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            4,
+            9
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            5,
+            12
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            4
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            0
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            1
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            14,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            3,
+            2
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            1,
+            7
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            8
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            6,
+            11
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            15
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            9,
+            0
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            14,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            2,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            2,
+            6
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            7
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            7,
+            10
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            9,
+            14
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            10,
+            15
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            15,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            1,
+            4
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            0,
+            9
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            4,
+            10
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            5,
+            13
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            3
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            1
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            2
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            15,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            3
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            1,
+            8
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            5,
+            9
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            6,
+            12
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            4
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            8,
+            0
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            9,
+            1
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            15,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            3,
+            2
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            2,
+            7
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            6,
+            8
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            7,
+            11
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            9,
+            15
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            10,
+            0
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    },
+    {
+      "graph_replay": true,
+      "null_slot_preserved": true,
+      "terminal_committed_state_exact": true,
+      "rounds": [
+        {
+          "step": 0,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            15,
+            5
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            true,
+            false
+          ],
+          "boundary_position": [
+            1,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 1,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            3,
+            6
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 2,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            7,
+            7
+          ],
+          "lengths": [
+            2,
+            3
+          ],
+          "accepted": [
+            1,
+            3
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 3,
+          "row_order": [
+            1,
+            0
+          ],
+          "before": [
+            8,
+            10
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            2,
+            4
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 4,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            10,
+            14
+          ],
+          "lengths": [
+            1,
+            1
+          ],
+          "accepted": [
+            1,
+            1
+          ],
+          "crosses_window": [
+            false,
+            false
+          ],
+          "boundary_position": [
+            null,
+            null
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        },
+        {
+          "step": 5,
+          "row_order": [
+            0,
+            1
+          ],
+          "before": [
+            11,
+            15
+          ],
+          "lengths": [
+            4,
+            4
+          ],
+          "accepted": [
+            4,
+            3
+          ],
+          "crosses_window": [
+            false,
+            true
+          ],
+          "boundary_position": [
+            null,
+            1
+          ],
+          "outputs_exact": true,
+          "accepted_prefix_counters_exact": true,
+          "path_trace": {}
+        }
+      ]
+    }
+  ]
+}

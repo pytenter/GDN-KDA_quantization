@@ -1,0 +1,81 @@
+{
+  "ordinary_backend": "vLLM A, native one-token target attention",
+  "verify_backend": "grouped_split_kv_16",
+  "conditional_comparison": "only positions reached by the frozen ordinary continuation",
+  "w16_clock": "inferred from generated token count under one-token forced commits",
+  "frozen_reference_sha256": "8a7e8b822246dd4a6f902939dff7438d34b7b34fc5430dfd6a87a8a65b1c25b9",
+  "by_target_and_category": {
+    "fp": {
+      "all": {
+        "scored_roots": 2679,
+        "compared_positions": 8522,
+        "top1_agrees": 8480,
+        "candidate_decisions": 7039,
+        "candidate_decisions_agree": 7009
+      },
+      "first_draft_rejected": {
+        "scored_roots": 279,
+        "compared_positions": 296,
+        "top1_agrees": 288,
+        "candidate_decisions": 291,
+        "candidate_decisions_agree": 286
+      },
+      "interior": {
+        "scored_roots": 1998,
+        "compared_positions": 6432,
+        "top1_agrees": 6401,
+        "candidate_decisions": 5293,
+        "candidate_decisions_agree": 5270
+      },
+      "window_edge": {
+        "scored_roots": 681,
+        "compared_positions": 2090,
+        "top1_agrees": 2079,
+        "candidate_decisions": 1746,
+        "candidate_decisions_agree": 1739
+      },
+      "writeback_position": {
+        "compared_positions": 506,
+        "top1_agrees": 504,
+        "candidate_decisions": 427,
+        "candidate_decisions_agree": 426
+      }
+    },
+    "lq": {
+      "all": {
+        "scored_roots": 2792,
+        "compared_positions": 8355,
+        "top1_agrees": 7665,
+        "candidate_decisions": 6998,
+        "candidate_decisions_agree": 6573
+      },
+      "first_draft_rejected": {
+        "scored_roots": 335,
+        "compared_positions": 448,
+        "top1_agrees": 310,
+        "candidate_decisions": 426,
+        "candidate_decisions_agree": 359
+      },
+      "interior": {
+        "scored_roots": 2089,
+        "compared_positions": 6307,
+        "top1_agrees": 5793,
+        "candidate_decisions": 5263,
+        "candidate_decisions_agree": 4945
+      },
+      "window_edge": {
+        "scored_roots": 703,
+        "compared_positions": 2048,
+        "top1_agrees": 1872,
+        "candidate_decisions": 1735,
+        "candidate_decisions_agree": 1628
+      },
+      "writeback_position": {
+        "compared_positions": 493,
+        "top1_agrees": 440,
+        "candidate_decisions": 425,
+        "candidate_decisions_agree": 398
+      }
+    }
+  }
+}

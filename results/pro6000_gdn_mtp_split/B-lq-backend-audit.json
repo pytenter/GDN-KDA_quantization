@@ -1,0 +1,74 @@
+{
+  "roots": 2496,
+  "requests": 32,
+  "comparison": {
+    "all": {
+      "four_position_rounds": 2496,
+      "verify_round_accepts_equal": 2489,
+      "verify_top1_all_four_equal": 2471,
+      "compared_positions": 7892,
+      "fa2_matches_grouped": 7881,
+      "fa2_matches_ordinary": 7287,
+      "grouped_matches_ordinary": 7288,
+      "ordinary_matches_only_fa2": 5,
+      "ordinary_matches_only_grouped": 6,
+      "candidate_decisions": 6440,
+      "fa2_decision_matches_ordinary": 6062,
+      "grouped_decision_matches_ordinary": 6063
+    },
+    "inferred_edge": {
+      "four_position_rounds": 623,
+      "verify_round_accepts_equal": 619,
+      "verify_top1_all_four_equal": 614,
+      "compared_positions": 1955,
+      "fa2_matches_grouped": 1948,
+      "fa2_matches_ordinary": 1802,
+      "grouped_matches_ordinary": 1803,
+      "ordinary_matches_only_fa2": 3,
+      "ordinary_matches_only_grouped": 4,
+      "candidate_decisions": 1603,
+      "fa2_decision_matches_ordinary": 1513,
+      "grouped_decision_matches_ordinary": 1513
+    },
+    "root": {
+      "compared_positions": 2496,
+      "fa2_matches_grouped": 2492,
+      "fa2_matches_ordinary": 2257,
+      "grouped_matches_ordinary": 2257,
+      "ordinary_matches_only_fa2": 2,
+      "ordinary_matches_only_grouped": 2,
+      "candidate_decisions": 2496,
+      "fa2_decision_matches_ordinary": 2313,
+      "grouped_decision_matches_ordinary": 2313
+    },
+    "later": {
+      "compared_positions": 5396,
+      "fa2_matches_grouped": 5389,
+      "fa2_matches_ordinary": 5030,
+      "grouped_matches_ordinary": 5031,
+      "ordinary_matches_only_fa2": 3,
+      "ordinary_matches_only_grouped": 4,
+      "candidate_decisions": 3944,
+      "fa2_decision_matches_ordinary": 3749,
+      "grouped_decision_matches_ordinary": 3750
+    },
+    "inferred_interior": {
+      "four_position_rounds": 1873,
+      "verify_round_accepts_equal": 1870,
+      "verify_top1_all_four_equal": 1857,
+      "compared_positions": 5937,
+      "fa2_matches_grouped": 5933,
+      "fa2_matches_ordinary": 5485,
+      "grouped_matches_ordinary": 5485,
+      "ordinary_matches_only_fa2": 2,
+      "ordinary_matches_only_grouped": 2,
+      "candidate_decisions": 4837,
+      "fa2_decision_matches_ordinary": 4549,
+      "grouped_decision_matches_ordinary": 4550
+    }
+  },
+  "input_sha256": {
+    "reference.json": "8a7e8b822246dd4a6f902939dff7438d34b7b34fc5430dfd6a87a8a65b1c25b9",
+    "ordinary-top1.jsonl": "3f33984b798e3e1d3798c674d5f42bf65bf56324de00e63fcd0ebb33234dfa9d"
+  }
+}

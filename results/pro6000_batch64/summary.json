@@ -1,0 +1,3135 @@
+{
+  "accepted": 72,
+  "expected": 72,
+  "invalid_index_or_receipts": [],
+  "cohorts": [
+    {
+      "model": "gdn",
+      "context": 4096,
+      "batch": 64,
+      "accepted": 18,
+      "expected": 18,
+      "complete_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "groups": {
+        "FP32-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-4096-b64-fp-A-r1/1796636546594612150",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.7136393710970879,
+              "committed": 4096,
+              "tok_s": 2390.234531888528,
+              "ms_per_round": 26.775615173391998,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 87092990976,
+              "peak_reserved_bytes": 88562728960,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-4096-b64-fp-A-r2/1796638232807862613",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.6399131566286087,
+              "committed": 4096,
+              "tok_s": 2497.693236647178,
+              "ms_per_round": 25.62364307232201,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 88373826560,
+              "peak_reserved_bytes": 89829408768,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-4096-b64-fp-A-r3/1796639268829796302",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.6401222944259644,
+              "committed": 4096,
+              "tok_s": 2497.374746944454,
+              "ms_per_round": 25.626910850405693,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 88373826560,
+              "peak_reserved_bytes": 89829408768,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 2497.374746944454,
+            "min": 2390.234531888528,
+            "max": 2497.693236647178
+          }
+        },
+        "LQ-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-4096-b64-lq-A-r1/1796636615245255724",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.4667009897530079,
+              "committed": 4096,
+              "tok_s": 2792.661918561714,
+              "ms_per_round": 22.91720296489075,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 96807080960,
+              "peak_reserved_bytes": 98324971520,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-4096-b64-lq-A-r2/1796638178376720084",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.457782071083784,
+              "committed": 4096,
+              "tok_s": 2809.7478225636564,
+              "ms_per_round": 22.777844860684127,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 96807080960,
+              "peak_reserved_bytes": 98324971520,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-4096-b64-lq-A-r3/1796639321609576025",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.469684660434723,
+              "committed": 4096,
+              "tok_s": 2786.992414269623,
+              "ms_per_round": 22.963822819292545,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 96807080960,
+              "peak_reserved_bytes": 98324971520,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 2792.661918561714,
+            "min": 2786.992414269623,
+            "max": 2809.7478225636564
+          }
+        },
+        "FP32-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-4096-b64-fp-B-r1/1796636711109175154",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.0553789623081684,
+              "committed": 13444,
+              "tok_s": 4400.108846021447,
+              "ms_per_round": 47.74029628606513,
+              "tokens_per_request_per_round": 3.2822265625,
+              "peak_allocated_bytes": 87228877312,
+              "peak_reserved_bytes": 88451579904,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-4096-b64-fp-B-r2/1796638121650168782",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.0525805838406086,
+              "committed": 13444,
+              "tok_s": 4404.142538011368,
+              "ms_per_round": 47.69657162250951,
+              "tokens_per_request_per_round": 3.2822265625,
+              "peak_allocated_bytes": 88813087232,
+              "peak_reserved_bytes": 90022346752,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-4096-b64-fp-B-r3/1796639376406568272",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.0563113912940025,
+              "committed": 13444,
+              "tok_s": 4398.766447128277,
+              "ms_per_round": 47.75486548896879,
+              "tokens_per_request_per_round": 3.2822265625,
+              "peak_allocated_bytes": 88813087232,
+              "peak_reserved_bytes": 90022346752,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4400.108846021447,
+            "min": 4398.766447128277,
+            "max": 4404.142538011368
+          }
+        },
+        "LQ-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-4096-b64-lq-B-r1/1796636787885547445",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.74095718562603,
+              "committed": 13233,
+              "tok_s": 4827.875484300061,
+              "ms_per_round": 42.82745602540672,
+              "tokens_per_request_per_round": 3.230712890625,
+              "peak_allocated_bytes": 96040598016,
+              "peak_reserved_bytes": 97301561344,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-4096-b64-lq-B-r2/1796638063692010657",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.717659678310156,
+              "committed": 13233,
+              "tok_s": 4869.263103696742,
+              "ms_per_round": 42.463432473596185,
+              "tokens_per_request_per_round": 3.230712890625,
+              "peak_allocated_bytes": 96040598016,
+              "peak_reserved_bytes": 97301561344,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-4096-b64-lq-B-r3/1796639096157007488",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.7183788307011127,
+              "committed": 13233,
+              "tok_s": 4867.974930700517,
+              "ms_per_round": 42.47466922970489,
+              "tokens_per_request_per_round": 3.230712890625,
+              "peak_allocated_bytes": 96040598016,
+              "peak_reserved_bytes": 97301561344,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4867.974930700517,
+            "min": 4827.875484300061,
+            "max": 4869.263103696742
+          }
+        },
+        "FP32-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-4096-b64-fp-F-r1/1796636866607871538",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.102827813476324,
+              "committed": 13447,
+              "tok_s": 4333.7886625859355,
+              "ms_per_round": 48.481684585567564,
+              "tokens_per_request_per_round": 3.282958984375,
+              "peak_allocated_bytes": 88984808448,
+              "peak_reserved_bytes": 89401589760,
+              "refreshes": 96,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-4096-b64-fp-F-r2/1796638008226487957",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.1148835979402065,
+              "committed": 13447,
+              "tok_s": 4317.015251835465,
+              "ms_per_round": 48.67005621781573,
+              "tokens_per_request_per_round": 3.282958984375,
+              "peak_allocated_bytes": 88984808448,
+              "peak_reserved_bytes": 89401589760,
+              "refreshes": 96,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-4096-b64-fp-F-r3/1796639154137921013",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.1228829845786095,
+              "committed": 13447,
+              "tok_s": 4305.957048792365,
+              "ms_per_round": 48.79504663404077,
+              "tokens_per_request_per_round": 3.282958984375,
+              "peak_allocated_bytes": 88984808448,
+              "peak_reserved_bytes": 89401589760,
+              "refreshes": 96,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4317.015251835465,
+            "min": 4305.957048792365,
+            "max": 4333.7886625859355
+          }
+        },
+        "LQ-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-4096-b64-lq-F-r1/1796636924995784845",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.7676302157342434,
+              "committed": 13196,
+              "tok_s": 4767.978006953195,
+              "ms_per_round": 43.24422212084755,
+              "tokens_per_request_per_round": 3.2216796875,
+              "peak_allocated_bytes": 96212556800,
+              "peak_reserved_bytes": 96680804352,
+              "refreshes": 88,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-4096-b64-lq-F-r2/1796637948887323082",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.756679367274046,
+              "committed": 13196,
+              "tok_s": 4786.918695244895,
+              "ms_per_round": 43.07311511365697,
+              "tokens_per_request_per_round": 3.2216796875,
+              "peak_allocated_bytes": 96212556800,
+              "peak_reserved_bytes": 96680804352,
+              "refreshes": 88,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-4096-b64-lq-F-r3/1796639209192183023",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.7626066878437996,
+              "committed": 13196,
+              "tok_s": 4776.648104873521,
+              "ms_per_round": 43.16572949755937,
+              "tokens_per_request_per_round": 3.2216796875,
+              "peak_allocated_bytes": 96212556800,
+              "peak_reserved_bytes": 96680804352,
+              "refreshes": 88,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "3fdd4d1dd3c95f4ecdd737ac71e4aa35319497d1329bc1cae0c5bfc92d4314ff",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4776.648104873521,
+            "min": 4767.978006953195,
+            "max": 4786.918695244895
+          }
+        }
+      },
+      "paired": {
+        "LQ-A / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.1683631381374227,
+            "2": 1.1249371145094544,
+            "3": 1.1159688459569463
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.1249371145094544,
+            "min": 1.1159688459569463,
+            "max": 1.1683631381374227
+          }
+        },
+        "LQ-B / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 1.097217285582696,
+            "2": 1.1056097893451453,
+            "3": 1.1066681964618879
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.1056097893451453,
+            "min": 1.097217285582696,
+            "max": 1.1066681964618879
+          }
+        },
+        "LQ-F / FP32-F": {
+          "n": 3,
+          "repeats": {
+            "1": 1.100187013759038,
+            "2": 1.1088491506277727,
+            "3": 1.109311600359127
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.1088491506277727,
+            "min": 1.100187013759038,
+            "max": 1.109311600359127
+          }
+        },
+        "LQ-F / LQ-B": {
+          "n": 3,
+          "repeats": {
+            "1": 0.9875934088313487,
+            "2": 0.9830889383674234,
+            "3": 0.9812392571598857
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.9830889383674234,
+            "min": 0.9812392571598857,
+            "max": 0.9875934088313487
+          }
+        },
+        "LQ-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.9947741292089893,
+            "2": 1.9165358759871967,
+            "3": 1.9126677366773912
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.9165358759871967,
+            "min": 1.9126677366773912,
+            "max": 1.9947741292089893
+          }
+        },
+        "FP32-B / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.8408690809704409,
+            "2": 1.763284006775526,
+            "3": 1.7613561811298772
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.763284006775526,
+            "min": 1.7613561811298772,
+            "max": 1.8408690809704409
+          }
+        },
+        "FP32-F / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 0.9849276038942815,
+            "2": 0.9802169694954415,
+            "3": 0.9789010397684327
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.9802169694954415,
+            "min": 0.9789010397684327,
+            "max": 0.9849276038942815
+          }
+        },
+        "FP32-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.8131227730032844,
+            "2": 1.7284009054812857,
+            "3": 1.7241933971105927
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.7284009054812857,
+            "min": 1.7241933971105927,
+            "max": 1.8131227730032844
+          }
+        },
+        "LQ-B / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.7287719119206986,
+            "2": 1.7329893681540263,
+            "3": 1.7466767780838215
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.7329893681540263,
+            "min": 1.7287719119206986,
+            "max": 1.7466767780838215
+          }
+        },
+        "LQ-F / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.7073237455856507,
+            "2": 1.7036826781405736,
+            "3": 1.7139078242253918
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.7073237455856507,
+            "min": 1.7036826781405736,
+            "max": 1.7139078242253918
+          }
+        }
+      }
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "batch": 64,
+      "accepted": 18,
+      "expected": 18,
+      "complete_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "groups": {
+        "FP32-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-8192-b64-fp-A-r1/1796637223053668172",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.9971679896116257,
+              "committed": 4096,
+              "tok_s": 2050.9040908454167,
+              "ms_per_round": 31.20574983768165,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 87135394816,
+              "peak_reserved_bytes": 88594186240,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-8192-b64-fp-A-r2/1796638818503317174",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.0027036517858505,
+              "committed": 4096,
+              "tok_s": 2045.2351981020836,
+              "ms_per_round": 31.292244559153914,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 88416230400,
+              "peak_reserved_bytes": 89860866048,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-8192-b64-fp-A-r3/1796639825270443067",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.0028276443481445,
+              "committed": 4096,
+              "tok_s": 2045.108580141011,
+              "ms_per_round": 31.29418194293976,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 88416230400,
+              "peak_reserved_bytes": 89860866048,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 2045.2351981020836,
+            "min": 2045.108580141011,
+            "max": 2050.9040908454167
+          }
+        },
+        "LQ-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-8192-b64-lq-A-r1/1796637305046609870",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.8401366360485554,
+              "committed": 4096,
+              "tok_s": 2225.9216624237242,
+              "ms_per_round": 28.752134938258678,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 96849484800,
+              "peak_reserved_bytes": 98356428800,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-8192-b64-lq-A-r2/1796638750987059965",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.8219716176390648,
+              "committed": 4096,
+              "tok_s": 2248.1140542176236,
+              "ms_per_round": 28.468306525610387,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 96849484800,
+              "peak_reserved_bytes": 98356428800,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-8192-b64-lq-A-r3/1796639891126306412",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.821710079908371,
+              "committed": 4096,
+              "tok_s": 2248.4368095531545,
+              "ms_per_round": 28.464219998568296,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 96849484800,
+              "peak_reserved_bytes": 98356428800,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 2248.1140542176236,
+            "min": 2225.9216624237242,
+            "max": 2248.4368095531545
+          }
+        },
+        "FP32-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-8192-b64-fp-B-r1/1796637373550095620",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.616100810468197,
+              "committed": 14107,
+              "tok_s": 3901.1633633558704,
+              "ms_per_round": 56.501575163565576,
+              "tokens_per_request_per_round": 3.444091796875,
+              "peak_allocated_bytes": 87270306304,
+              "peak_reserved_bytes": 88451579904,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-8192-b64-fp-B-r2/1796638679666173867",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.610304992645979,
+              "committed": 14107,
+              "tok_s": 3907.4261118479726,
+              "ms_per_round": 56.41101551009342,
+              "tokens_per_request_per_round": 3.444091796875,
+              "peak_allocated_bytes": 88855491072,
+              "peak_reserved_bytes": 90022346752,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-8192-b64-fp-B-r3/1796639959551080273",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.607301875948906,
+              "committed": 14107,
+              "tok_s": 3910.6790851234578,
+              "ms_per_round": 56.364091811701655,
+              "tokens_per_request_per_round": 3.444091796875,
+              "peak_allocated_bytes": 88855491072,
+              "peak_reserved_bytes": 90022346752,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 3907.4261118479726,
+            "min": 3901.1633633558704,
+            "max": 3910.6790851234578
+          }
+        },
+        "LQ-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-8192-b64-lq-B-r1/1796637463750288353",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.2821524143218994,
+              "committed": 13255,
+              "tok_s": 4038.5083709583046,
+              "ms_per_round": 51.28363147377968,
+              "tokens_per_request_per_round": 3.236083984375,
+              "peak_allocated_bytes": 96083001856,
+              "peak_reserved_bytes": 97301561344,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-8192-b64-lq-B-r2/1796638607019631529",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.2874219678342342,
+              "committed": 13255,
+              "tok_s": 4032.034867958385,
+              "ms_per_round": 51.36596824740991,
+              "tokens_per_request_per_round": 3.236083984375,
+              "peak_allocated_bytes": 96083001856,
+              "peak_reserved_bytes": 97301561344,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-8192-b64-lq-B-r3/1796639609887139912",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.283357188105583,
+              "committed": 13255,
+              "tok_s": 4037.0265068991202,
+              "ms_per_round": 51.30245606414974,
+              "tokens_per_request_per_round": 3.236083984375,
+              "peak_allocated_bytes": 96083001856,
+              "peak_reserved_bytes": 97301561344,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4037.0265068991202,
+            "min": 4032.034867958385,
+            "max": 4038.5083709583046
+          }
+        },
+        "FP32-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-8192-b64-fp-F-r1/1796637537677824206",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.556681502610445,
+              "committed": 13944,
+              "tok_s": 3920.508482349552,
+              "ms_per_round": 55.5731484782882,
+              "tokens_per_request_per_round": 3.404296875,
+              "peak_allocated_bytes": 89027533824,
+              "peak_reserved_bytes": 89401589760,
+              "refreshes": 105,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-8192-b64-fp-F-r2/1796638536320867341",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.562259789556265,
+              "committed": 13944,
+              "tok_s": 3914.3691992595923,
+              "ms_per_round": 55.66030921181664,
+              "tokens_per_request_per_round": 3.404296875,
+              "peak_allocated_bytes": 89027533824,
+              "peak_reserved_bytes": 89401589760,
+              "refreshes": 105,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-8192-b64-fp-F-r3/1796639682666457078",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.5534070171415806,
+              "committed": 13944,
+              "tok_s": 3924.121253978044,
+              "ms_per_round": 55.5219846428372,
+              "tokens_per_request_per_round": 3.404296875,
+              "peak_allocated_bytes": 89027533824,
+              "peak_reserved_bytes": 89401589760,
+              "refreshes": 105,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 3920.508482349552,
+            "min": 3914.3691992595923,
+            "max": 3924.121253978044
+          }
+        },
+        "LQ-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/gdn-8192-b64-lq-F-r1/1796637609749687275",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.1998598724603653,
+              "committed": 13080,
+              "tok_s": 4087.6789988752903,
+              "ms_per_round": 49.99781050719321,
+              "tokens_per_request_per_round": 3.193359375,
+              "peak_allocated_bytes": 96255282176,
+              "peak_reserved_bytes": 96680804352,
+              "refreshes": 94,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/gdn-8192-b64-lq-F-r2/1796638464095119012",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.205030217766762,
+              "committed": 13080,
+              "tok_s": 4081.084767155186,
+              "ms_per_round": 50.07859715260565,
+              "tokens_per_request_per_round": 3.193359375,
+              "peak_allocated_bytes": 96255282176,
+              "peak_reserved_bytes": 96680804352,
+              "refreshes": 94,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/gdn-8192-b64-lq-F-r3/1796639752442723758",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 3.2248663902282715,
+              "committed": 13080,
+              "tok_s": 4055.9819903342213,
+              "ms_per_round": 50.38853734731674,
+              "tokens_per_request_per_round": 3.193359375,
+              "peak_allocated_bytes": 96255282176,
+              "peak_reserved_bytes": 96680804352,
+              "refreshes": 94,
+              "graph_replays": 256,
+              "protocol": {
+                "ordered_inputs_sha256": "79ccd6d4d8efc5dada59ca658ea8188971a9cbd7f588e8f4290242c65ac223c3",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 16,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/assets/Qwen3.5-9B",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4081.084767155186,
+            "min": 4055.9819903342213,
+            "max": 4087.6789988752903
+          }
+        }
+      },
+      "paired": {
+        "LQ-A / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0853367899354875,
+            "2": 1.0991958559601387,
+            "3": 1.0994217282087408
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0991958559601387,
+            "min": 1.0853367899354875,
+            "max": 1.0994217282087408
+          }
+        },
+        "LQ-B / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0352061666764671,
+            "2": 1.0318902399030854,
+            "3": 1.0323083073362624
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0323083073362624,
+            "min": 1.0318902399030854,
+            "max": 1.0352061666764671
+          }
+        },
+        "LQ-F / FP32-F": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0426400088861822,
+            "2": 1.0425906600550423,
+            "3": 1.033602615164479
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0425906600550423,
+            "min": 1.033602615164479,
+            "max": 1.0426400088861822
+          }
+        },
+        "LQ-F / LQ-B": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0121754428616716,
+            "2": 1.0121650483696432,
+            "3": 1.0046954072267564
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0121650483696432,
+            "min": 1.0046954072267564,
+            "max": 1.0121754428616716
+          }
+        },
+        "LQ-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.993110753994489,
+            "2": 1.9954109781321527,
+            "3": 1.9832599744188446
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.993110753994489,
+            "min": 1.9832599744188446,
+            "max": 1.9954109781321527
+          }
+        },
+        "FP32-B / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.9021676248876884,
+            "2": 1.9105020857620414,
+            "3": 1.9122109814109796
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.9105020857620414,
+            "min": 1.9021676248876884,
+            "max": 1.9122109814109796
+          }
+        },
+        "FP32-F / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0049588077175626,
+            "2": 1.0017768953814807,
+            "3": 1.0034372978610597
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0034372978610597,
+            "min": 1.0017768953814807,
+            "max": 1.0049588077175626
+          }
+        },
+        "FP32-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.9116001083860794,
+            "2": 1.913896848094541,
+            "3": 1.9187838201272787
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.913896848094541,
+            "min": 1.9116001083860794,
+            "max": 1.9187838201272787
+          }
+        },
+        "LQ-B / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.8143084004856314,
+            "2": 1.7935188209841924,
+            "3": 1.7954814161316914
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.7954814161316914,
+            "min": 1.7935188209841924,
+            "max": 1.8143084004856314
+          }
+        },
+        "LQ-F / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.8363984087491951,
+            "2": 1.8153370641933302,
+            "3": 1.803911932548503
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.8153370641933302,
+            "min": 1.803911932548503,
+            "max": 1.8363984087491951
+          }
+        }
+      }
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "batch": 64,
+      "accepted": 18,
+      "expected": 18,
+      "complete_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "groups": {
+        "FP32-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-4096-b64-fp-A-r1/1796636988356593904",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.9891449324786663,
+              "committed": 4096,
+              "tok_s": 4140.950295055312,
+              "ms_per_round": 15.455389569979161,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 59488003072,
+              "peak_reserved_bytes": 60471377920,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-4096-b64-fp-A-r2/1796638437633278853",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.9920366406440735,
+              "committed": 4096,
+              "tok_s": 4128.879753212238,
+              "ms_per_round": 15.500572510063648,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 59488003072,
+              "peak_reserved_bytes": 60507029504,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-4096-b64-fp-A-r3/1796639524846347500",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.9881070367991924,
+              "committed": 4096,
+              "tok_s": 4145.299899156986,
+              "ms_per_round": 15.439172449987382,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 59488003072,
+              "peak_reserved_bytes": 60507029504,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4140.950295055312,
+            "min": 4128.879753212238,
+            "max": 4145.299899156986
+          }
+        },
+        "LQ-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-4096-b64-lq-A-r1/1796637041177549596",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.8235822059214115,
+              "committed": 4096,
+              "tok_s": 4973.395455305468,
+              "ms_per_round": 12.868471967522055,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 67001891840,
+              "peak_reserved_bytes": 67998056448,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-4096-b64-lq-A-r2/1796638408795297963",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.8305218815803528,
+              "committed": 4096,
+              "tok_s": 4931.838752045828,
+              "ms_per_round": 12.976904399693012,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 67001891840,
+              "peak_reserved_bytes": 67998056448,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-4096-b64-lq-A-r3/1796639551415852809",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.8234203495085239,
+              "committed": 4096,
+              "tok_s": 4974.373055566073,
+              "ms_per_round": 12.865942961070687,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 67001891840,
+              "peak_reserved_bytes": 67998056448,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4973.395455305468,
+            "min": 4931.838752045828,
+            "max": 4974.373055566073
+          }
+        },
+        "FP32-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-4096-b64-fp-B-r1/1796637070223779221",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.8629344701766968,
+              "committed": 11930,
+              "tok_s": 6403.87527902066,
+              "ms_per_round": 29.108351096510887,
+              "tokens_per_request_per_round": 2.91259765625,
+              "peak_allocated_bytes": 60568698368,
+              "peak_reserved_bytes": 61291364352,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-4096-b64-fp-B-r2/1796638378155462713",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.8533537350594997,
+              "committed": 11971,
+              "tok_s": 6459.1015592690865,
+              "ms_per_round": 28.958652110304683,
+              "tokens_per_request_per_round": 2.922607421875,
+              "peak_allocated_bytes": 60568698368,
+              "peak_reserved_bytes": 61278781440,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-4096-b64-fp-B-r3/1796639580081598247",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.864456720650196,
+              "committed": 11977,
+              "tok_s": 6423.855199933649,
+              "ms_per_round": 29.132136260159314,
+              "tokens_per_request_per_round": 2.924072265625,
+              "peak_allocated_bytes": 60568698368,
+              "peak_reserved_bytes": 61278781440,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 6423.855199933649,
+            "min": 6403.87527902066,
+            "max": 6459.1015592690865
+          }
+        },
+        "LQ-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-4096-b64-lq-B-r1/1796637127375046439",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.7631427831947803,
+              "committed": 11330,
+              "tok_s": 6426.025224951017,
+              "ms_per_round": 27.549105987418443,
+              "tokens_per_request_per_round": 2.76611328125,
+              "peak_allocated_bytes": 67011362304,
+              "peak_reserved_bytes": 67805118464,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-4096-b64-lq-B-r2/1796638347727243913",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.7727165296673775,
+              "committed": 11600,
+              "tok_s": 6543.629399211705,
+              "ms_per_round": 27.698695776052773,
+              "tokens_per_request_per_round": 2.83203125,
+              "peak_allocated_bytes": 67011362304,
+              "peak_reserved_bytes": 67805118464,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-4096-b64-lq-B-r3/1796639432771882762",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.785707265138626,
+              "committed": 11246,
+              "tok_s": 6297.784759881661,
+              "ms_per_round": 27.901676017791033,
+              "tokens_per_request_per_round": 2.74560546875,
+              "peak_allocated_bytes": 67011362304,
+              "peak_reserved_bytes": 67805118464,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 6426.025224951017,
+            "min": 6297.784759881661,
+            "max": 6543.629399211705
+          }
+        },
+        "FP32-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-4096-b64-fp-F-r1/1796637159145023223",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.5892394557595253,
+              "committed": 11811,
+              "tok_s": 4561.571149291548,
+              "ms_per_round": 40.45686649624258,
+              "tokens_per_request_per_round": 2.883544921875,
+              "peak_allocated_bytes": 60619556352,
+              "peak_reserved_bytes": 61295558656,
+              "refreshes": 64,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-4096-b64-fp-F-r2/1796638316793126619",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.555338740348816,
+              "committed": 11964,
+              "tok_s": 4681.962438516804,
+              "ms_per_round": 39.92716781795025,
+              "tokens_per_request_per_round": 2.9208984375,
+              "peak_allocated_bytes": 60619556352,
+              "peak_reserved_bytes": 61295558656,
+              "refreshes": 64,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-4096-b64-fp-F-r3/1796639464016176294",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.553130716085434,
+              "committed": 11848,
+              "tok_s": 4640.577125704651,
+              "ms_per_round": 39.892667438834906,
+              "tokens_per_request_per_round": 2.892578125,
+              "peak_allocated_bytes": 60619556352,
+              "peak_reserved_bytes": 61295558656,
+              "refreshes": 64,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4640.577125704651,
+            "min": 4561.571149291548,
+            "max": 4681.962438516804
+          }
+        },
+        "LQ-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-4096-b64-lq-F-r1/1796637190644641093",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.501850962638855,
+              "committed": 11726,
+              "tok_s": 4686.929867169974,
+              "ms_per_round": 39.09142129123211,
+              "tokens_per_request_per_round": 2.86279296875,
+              "peak_allocated_bytes": 67062220288,
+              "peak_reserved_bytes": 67821895680,
+              "refreshes": 74,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-4096-b64-lq-F-r2/1796638285261699840",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.486499734222889,
+              "committed": 12126,
+              "tok_s": 4876.734886838733,
+              "ms_per_round": 38.85155834723264,
+              "tokens_per_request_per_round": 2.96044921875,
+              "peak_allocated_bytes": 67062220288,
+              "peak_reserved_bytes": 67821895680,
+              "refreshes": 73,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-4096-b64-lq-F-r3/1796639493836576663",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.458072405308485,
+              "committed": 11885,
+              "tok_s": 4835.0894686149195,
+              "ms_per_round": 38.40738133294508,
+              "tokens_per_request_per_round": 2.901611328125,
+              "peak_allocated_bytes": 67062220288,
+              "peak_reserved_bytes": 67821895680,
+              "refreshes": 74,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "720bf3d3807627793e026c6c783a3a55db1c0d45e1d1651f2c6da395d6b39aaa",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4835.0894686149195,
+            "min": 4686.929867169974,
+            "max": 4876.734886838733
+          }
+        }
+      },
+      "paired": {
+        "LQ-A / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.201027566364217,
+            "2": 1.1944738153754402,
+            "3": 1.2000031786789884
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.2000031786789884,
+            "min": 1.1944738153754402,
+            "max": 1.201027566364217
+          }
+        },
+        "LQ-B / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0034588346845106,
+            "2": 1.0130866249999302,
+            "3": 0.9803746448000119
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0034588346845106,
+            "min": 0.9803746448000119,
+            "max": 1.0130866249999302
+          }
+        },
+        "LQ-F / FP32-F": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0274814781520827,
+            "2": 1.0416006003635585,
+            "3": 1.0419155500795028
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0416006003635585,
+            "min": 1.0274814781520827,
+            "max": 1.0419155500795028
+          }
+        },
+        "LQ-F / LQ-B": {
+          "n": 3,
+          "repeats": {
+            "1": 0.7293668641342287,
+            "2": 0.7452645297159128,
+            "3": 0.767744477298677
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.7452645297159128,
+            "min": 0.7293668641342287,
+            "max": 0.767744477298677
+          }
+        },
+        "LQ-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.131848859129416,
+            "2": 1.181127855090638,
+            "3": 1.1664028143291185
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.1664028143291185,
+            "min": 1.131848859129416,
+            "max": 1.181127855090638
+          }
+        },
+        "FP32-B / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.546474799919114,
+            "2": 1.5643714385830572,
+            "3": 1.5496720035238087
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.5496720035238087,
+            "min": 1.546474799919114,
+            "max": 1.5643714385830572
+          }
+        },
+        "FP32-F / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 0.7123141770476744,
+            "2": 0.724862799501579,
+            "3": 0.7223975294076652
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.7223975294076652,
+            "min": 0.7123141770476744,
+            "max": 0.724862799501579
+          }
+        },
+        "FP32-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.1015759244293506,
+            "2": 1.133954660431627,
+            "3": 1.1194792267378262
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.1194792267378262,
+            "min": 1.1015759244293506,
+            "max": 1.133954660431627
+          }
+        },
+        "LQ-B / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.2920800854667462,
+            "2": 1.326813330321733,
+            "3": 1.2660459297146514
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.2920800854667462,
+            "min": 1.2660459297146514,
+            "max": 1.326813330321733
+          }
+        },
+        "LQ-F / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 0.9424004001471669,
+            "2": 0.9888269126430305,
+            "3": 0.9719997705448926
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.9719997705448926,
+            "min": 0.9424004001471669,
+            "max": 0.9888269126430305
+          }
+        }
+      }
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "batch": 64,
+      "accepted": 18,
+      "expected": 18,
+      "complete_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "groups": {
+        "FP32-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-8192-b64-fp-A-r1/1796637685272205749",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.1053043194115162,
+              "committed": 4096,
+              "tok_s": 3705.7667540653274,
+              "ms_per_round": 17.27037999080494,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 59488016384,
+              "peak_reserved_bytes": 60471377920,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-8192-b64-fp-A-r2/1796639064404312884",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.0999591164290905,
+              "committed": 4096,
+              "tok_s": 3723.774764736041,
+              "ms_per_round": 17.18686119420454,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 59488016384,
+              "peak_reserved_bytes": 60507029504,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-8192-b64-fp-A-r3/1796640138203602445",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 1.10704081133008,
+              "committed": 4096,
+              "tok_s": 3699.95392950217,
+              "ms_per_round": 17.2975126770325,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 59488016384,
+              "peak_reserved_bytes": 60507029504,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 3705.7667540653274,
+            "min": 3699.95392950217,
+            "max": 3723.774764736041
+          }
+        },
+        "LQ-A": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-8192-b64-lq-A-r1/1796637741571218969",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.9369319677352905,
+              "committed": 4096,
+              "tok_s": 4371.715493816126,
+              "ms_per_round": 14.639561995863914,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 67001905152,
+              "peak_reserved_bytes": 67998056448,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-8192-b64-lq-A-r2/1796639030763485720",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.9381607621908188,
+              "committed": 4096,
+              "tok_s": 4365.989460521572,
+              "ms_per_round": 14.658761909231544,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 67001905152,
+              "peak_reserved_bytes": 67998056448,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-8192-b64-lq-A-r3/1796640169703423943",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 0.922630175948143,
+              "committed": 4096,
+              "tok_s": 4439.481936292335,
+              "ms_per_round": 14.416096499189734,
+              "tokens_per_request_per_round": 1.0,
+              "peak_allocated_bytes": 67001905152,
+              "peak_reserved_bytes": 67998056448,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4371.715493816126,
+            "min": 4365.989460521572,
+            "max": 4439.481936292335
+          }
+        },
+        "FP32-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-8192-b64-fp-B-r1/1796637774807255384",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.2348927818238735,
+              "committed": 11525,
+              "tok_s": 5156.846938578666,
+              "ms_per_round": 34.920199715998024,
+              "tokens_per_request_per_round": 2.813720703125,
+              "peak_allocated_bytes": 60568723968,
+              "peak_reserved_bytes": 61425582080,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-8192-b64-fp-B-r2/1796638994941447377",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.2306335382163525,
+              "committed": 11671,
+              "tok_s": 5232.145845584436,
+              "ms_per_round": 34.85364903463051,
+              "tokens_per_request_per_round": 2.849365234375,
+              "peak_allocated_bytes": 60568723968,
+              "peak_reserved_bytes": 61278781440,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-8192-b64-fp-B-r3/1796640202463910499",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.229755114763975,
+              "committed": 11668,
+              "tok_s": 5232.861637021107,
+              "ms_per_round": 34.83992366818711,
+              "tokens_per_request_per_round": 2.8486328125,
+              "peak_allocated_bytes": 60568723968,
+              "peak_reserved_bytes": 61278781440,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 5232.145845584436,
+            "min": 5156.846938578666,
+            "max": 5232.861637021107
+          }
+        },
+        "LQ-B": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-8192-b64-lq-B-r1/1796637838024580125",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.174521379172802,
+              "committed": 11952,
+              "tok_s": 5496.381923155244,
+              "ms_per_round": 33.97689654957503,
+              "tokens_per_request_per_round": 2.91796875,
+              "peak_allocated_bytes": 67011387904,
+              "peak_reserved_bytes": 67805118464,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-8192-b64-lq-B-r2/1796638957979591815",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.171302668750286,
+              "committed": 11647,
+              "tok_s": 5364.061016285464,
+              "ms_per_round": 33.92660419922322,
+              "tokens_per_request_per_round": 2.843505859375,
+              "peak_allocated_bytes": 67011387904,
+              "peak_reserved_bytes": 67805118464,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-8192-b64-lq-B-r3/1796640029073901424",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.1739377193152905,
+              "committed": 11545,
+              "tok_s": 5310.639719539088,
+              "ms_per_round": 33.96777686430141,
+              "tokens_per_request_per_round": 2.818603515625,
+              "peak_allocated_bytes": 67011387904,
+              "peak_reserved_bytes": 67805118464,
+              "refreshes": null,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 5364.061016285464,
+            "min": 5310.639719539088,
+            "max": 5496.381923155244
+          }
+        },
+        "FP32-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-8192-b64-fp-F-r1/1796637875453279635",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.876891441643238,
+              "committed": 11592,
+              "tok_s": 4029.349120444677,
+              "ms_per_round": 44.951428775675595,
+              "tokens_per_request_per_round": 2.830078125,
+              "peak_allocated_bytes": 60619581952,
+              "peak_reserved_bytes": 61295558656,
+              "refreshes": 75,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-8192-b64-fp-F-r2/1796638921988738118",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.868197787553072,
+              "committed": 11661,
+              "tok_s": 4065.619201926893,
+              "ms_per_round": 44.81559043051675,
+              "tokens_per_request_per_round": 2.846923828125,
+              "peak_allocated_bytes": 60619581952,
+              "peak_reserved_bytes": 61295558656,
+              "refreshes": 73,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-8192-b64-fp-F-r3/1796640066027160936",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.870515137910843,
+              "committed": 11575,
+              "tok_s": 4032.3772716364315,
+              "ms_per_round": 44.85179902985692,
+              "tokens_per_request_per_round": 2.825927734375,
+              "peak_allocated_bytes": 60619581952,
+              "peak_reserved_bytes": 61295558656,
+              "refreshes": 72,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4032.3772716364315,
+            "min": 4029.349120444677,
+            "max": 4065.619201926893
+          }
+        },
+        "LQ-F": {
+          "n": 3,
+          "repeats": [
+            {
+              "repeat": 1,
+              "receipt": "cases/kda-8192-b64-lq-F-r1/1796637910998102528",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.809488121420145,
+              "committed": 11535,
+              "tok_s": 4105.730119324821,
+              "ms_per_round": 43.898251897189766,
+              "tokens_per_request_per_round": 2.816162109375,
+              "peak_allocated_bytes": 67062245888,
+              "peak_reserved_bytes": 67821895680,
+              "refreshes": 81,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 2,
+              "receipt": "cases/kda-8192-b64-lq-F-r2/1796638883749104348",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.8309723548591137,
+              "committed": 12173,
+              "tok_s": 4299.936019900061,
+              "ms_per_round": 44.23394304467365,
+              "tokens_per_request_per_round": 2.971923828125,
+              "peak_allocated_bytes": 67062245888,
+              "peak_reserved_bytes": 67821895680,
+              "refreshes": 82,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            },
+            {
+              "repeat": 3,
+              "receipt": "cases/kda-8192-b64-lq-F-r3/1796640101027396791",
+              "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+              "seconds": 2.827636506408453,
+              "committed": 11752,
+              "tok_s": 4156.121189327445,
+              "ms_per_round": 44.18182041263208,
+              "tokens_per_request_per_round": 2.869140625,
+              "peak_allocated_bytes": 67062245888,
+              "peak_reserved_bytes": 67821895680,
+              "refreshes": 86,
+              "graph_replays": 64,
+              "protocol": {
+                "ordered_inputs_sha256": "ff8b994e5a67c263cf445b6736cc7d11487ecc5094832a6c6e50e1e15f893800",
+                "steps": 64,
+                "vllm": "0.30.0",
+                "tilelang": "0.1.12",
+                "torch": "2.13.0+cu130",
+                "cuda": "13.0",
+                "warm_min": 8,
+                "max_new_tokens": 768,
+                "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+                "prefill_policy": "suppress draft IDs until all requests have emitted one token",
+                "model": "$PRO6000_ASSETS/experiments/pro6000_kda_32k_tilelang_20261206/assets/Ling-3.0-tiny",
+                "tensor_parallel_size": 1,
+                "dtype": "bfloat16",
+                "kv_cache_dtype": "auto"
+              }
+            }
+          ],
+          "unavailable": {},
+          "tok_s": {
+            "median": 4156.121189327445,
+            "min": 4105.730119324821,
+            "max": 4299.936019900061
+          }
+        }
+      },
+      "paired": {
+        "LQ-A / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.179706059217093,
+            "2": 1.1724633567710034,
+            "3": 1.199874923007398
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.179706059217093,
+            "min": 1.1724633567710034,
+            "max": 1.199874923007398
+          }
+        },
+        "LQ-B / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0658415866556943,
+            "2": 1.0252124414330603,
+            "3": 1.0148633936673812
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0252124414330603,
+            "min": 1.0148633936673812,
+            "max": 1.0658415866556943
+          }
+        },
+        "LQ-F / FP32-F": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0189561630419643,
+            "2": 1.0576337345765472,
+            "3": 1.0306875843590884
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0306875843590884,
+            "min": 1.0189561630419643,
+            "max": 1.0576337345765472
+          }
+        },
+        "LQ-F / LQ-B": {
+          "n": 3,
+          "repeats": {
+            "1": 0.7469877779104354,
+            "2": 0.8016195205172565,
+            "3": 0.7826027388067959
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.7826027388067959,
+            "min": 0.7469877779104354,
+            "max": 0.8016195205172565
+          }
+        },
+        "LQ-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.1079299890692589,
+            "2": 1.1547250549684793,
+            "3": 1.12328998374492
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.12328998374492,
+            "min": 1.1079299890692589,
+            "max": 1.1547250549684793
+          }
+        },
+        "FP32-B / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.3915735341198858,
+            "2": 1.405065068685838,
+            "3": 1.4143045391176505
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.405065068685838,
+            "min": 1.3915735341198858,
+            "max": 1.4143045391176505
+          }
+        },
+        "FP32-F / FP32-B": {
+          "n": 3,
+          "repeats": {
+            "1": 0.7813590685232262,
+            "2": 0.7770462295805439,
+            "3": 0.7705874053898986
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.7770462295805439,
+            "min": 0.7705874053898986,
+            "max": 0.7813590685232262
+          }
+        },
+        "FP32-F / FP32-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.0873186004014879,
+            "2": 1.0918005139376585,
+            "3": 1.0898452652298265
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.0898452652298265,
+            "min": 1.0873186004014879,
+            "max": 1.0918005139376585
+          }
+        },
+        "LQ-B / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 1.2572597487027646,
+            "2": 1.2286014578799875,
+            "3": 1.196229604207897
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 1.2286014578799875,
+            "min": 1.196229604207897,
+            "max": 1.2572597487027646
+          }
+        },
+        "LQ-F / LQ-A": {
+          "n": 3,
+          "repeats": {
+            "1": 0.9391576659397105,
+            "2": 0.9848709115725579,
+            "3": 0.9361725644948696
+          },
+          "incompatible": [],
+          "ratio": {
+            "median": 0.9391576659397105,
+            "min": 0.9361725644948696,
+            "max": 0.9848709115725579
+          }
+        }
+      }
+    }
+  ],
+  "nonaccepted_attempts": [
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "A",
+      "precision": "fp",
+      "repeat": 1,
+      "batch": 64,
+      "receipt": "cases/gdn-4096-b64-fp-A-r1/1796636546594612150",
+      "returncode": 0,
+      "runner_sha256": "81af146af1a7565e90cd84ae3212cb1d699f35a1f07a13bb8fe1ba599ad2c75d",
+      "status": "receipt_failed",
+      "detail": "AssertionError('independent inputs')"
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "A",
+      "precision": "lq",
+      "repeat": 1,
+      "batch": 64,
+      "receipt": "cases/gdn-4096-b64-lq-A-r1/1796636615245255724",
+      "returncode": 0,
+      "runner_sha256": "81af146af1a7565e90cd84ae3212cb1d699f35a1f07a13bb8fe1ba599ad2c75d",
+      "status": "receipt_failed",
+      "detail": "AssertionError('independent inputs')"
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "B",
+      "precision": "fp",
+      "repeat": 1,
+      "batch": 64,
+      "receipt": "cases/gdn-4096-b64-fp-B-r1/1796636711109175154",
+      "returncode": 0,
+      "runner_sha256": "81af146af1a7565e90cd84ae3212cb1d699f35a1f07a13bb8fe1ba599ad2c75d",
+      "status": "receipt_failed",
+      "detail": "AssertionError('independent inputs')"
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "B",
+      "precision": "lq",
+      "repeat": 1,
+      "batch": 64,
+      "receipt": "cases/gdn-4096-b64-lq-B-r1/1796636787885547445",
+      "returncode": 0,
+      "runner_sha256": "81af146af1a7565e90cd84ae3212cb1d699f35a1f07a13bb8fe1ba599ad2c75d",
+      "status": "receipt_failed",
+      "detail": "AssertionError('independent inputs')"
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "F",
+      "precision": "fp",
+      "repeat": 1,
+      "batch": 64,
+      "receipt": "cases/gdn-4096-b64-fp-F-r1/1796636866607871538",
+      "returncode": 0,
+      "runner_sha256": "81af146af1a7565e90cd84ae3212cb1d699f35a1f07a13bb8fe1ba599ad2c75d",
+      "status": "receipt_failed",
+      "detail": "AssertionError('independent inputs')"
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "F",
+      "precision": "lq",
+      "repeat": 1,
+      "batch": 64,
+      "receipt": "cases/gdn-4096-b64-lq-F-r1/1796636924995784845",
+      "returncode": 0,
+      "runner_sha256": "81af146af1a7565e90cd84ae3212cb1d699f35a1f07a13bb8fe1ba599ad2c75d",
+      "status": "receipt_failed",
+      "detail": "AssertionError('independent inputs')"
+    }
+  ]
+}

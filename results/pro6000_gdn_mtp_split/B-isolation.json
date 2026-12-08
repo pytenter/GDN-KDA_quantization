@@ -1,0 +1,78 @@
+{
+  "fp": {
+    "prefixes": 2496,
+    "native_hidden_bitwise_equal": true,
+    "native_token_position_equal": true,
+    "verification_equal": true,
+    "exact_restore": {
+      "counts": {
+        "swap": 2496,
+        "restored_transactions": 78,
+        "native": 2496
+      },
+      "last_transaction": {
+        "requests": 32,
+        "write_slots": 128,
+        "slot_map_stage_lengths": [
+          128,
+          32,
+          32
+        ],
+        "actual_write_maps_verified": true,
+        "restore_exact": true,
+        "writes_current_root_or_later": true
+      },
+      "skipped": [],
+      "injected_factors": [
+        "target_hidden_states at accepted MTP root only"
+      ],
+      "stable_factors": [
+        "target_token_id",
+        "next_token_id",
+        "logical_position",
+        "persistent historical KV bytes",
+        "proposal rule"
+      ]
+    },
+    "selection": null,
+    "native_tape_sha256": "e0d7aac300bb844a4cb2783c64d9dcf1c263410758ab4904e81fa4bfca212327"
+  },
+  "lq": {
+    "prefixes": 2496,
+    "native_hidden_bitwise_equal": true,
+    "native_token_position_equal": true,
+    "verification_equal": true,
+    "exact_restore": {
+      "counts": {
+        "swap": 2496,
+        "restored_transactions": 78,
+        "native": 2496
+      },
+      "last_transaction": {
+        "requests": 32,
+        "write_slots": 128,
+        "slot_map_stage_lengths": [
+          128,
+          32,
+          32
+        ],
+        "actual_write_maps_verified": true,
+        "restore_exact": true,
+        "writes_current_root_or_later": true
+      },
+      "skipped": [],
+      "injected_factors": [
+        "target_hidden_states at accepted MTP root only"
+      ],
+      "stable_factors": [
+        "target_token_id",
+        "next_token_id",
+        "logical_position",
+        "persistent historical KV bytes",
+        "proposal rule"
+      ]
+    },
+    "selection": null,
+    "native_tape_sha256": "2a558f3149524903b31b988ca71b95d34aa494defd83841b3fefdcb1251b8760"
+  }
+}

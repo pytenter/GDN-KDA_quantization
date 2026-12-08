@@ -1,0 +1,273 @@
+{
+  "expected": 72,
+  "accepted": 72,
+  "reused": 6,
+  "points": [
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "A",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 3373.2669752703396,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "A",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 4000.027589806664,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "B",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 4986.595705297849,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "B",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 5296.819458995697,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "F",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 4973.877694481621,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 4096,
+      "strategy": "F",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 5267.681782024501,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "strategy": "A",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 6009.071140892288,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "strategy": "A",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 7279.361479145314,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "strategy": "B",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 8425.14996748581,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "strategy": "B",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 8501.363401843333,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "strategy": "F",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 8584.11646394008,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 4096,
+      "strategy": "F",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 8883.601710287006,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "strategy": "A",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 2604.811823267213,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "strategy": "A",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 2963.1446584539603,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "strategy": "B",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 4236.460460691808,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "strategy": "B",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 4270.357173959595,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "strategy": "F",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 4369.375786134679,
+      "origins": [
+        "verified_reuse"
+      ]
+    },
+    {
+      "model": "gdn",
+      "context": 8192,
+      "strategy": "F",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 4437.040718357762,
+      "origins": [
+        "verified_reuse"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "strategy": "A",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 5189.915565786056,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "strategy": "A",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 6108.824565608968,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "strategy": "B",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 6575.828117360835,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "strategy": "B",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 6831.695503989008,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "strategy": "F",
+      "precision": "fp",
+      "repeats": 3,
+      "tok_s": 6914.7571364346795,
+      "origins": [
+        "new"
+      ]
+    },
+    {
+      "model": "kda",
+      "context": 8192,
+      "strategy": "F",
+      "precision": "lq",
+      "repeats": 3,
+      "tok_s": 7579.891932627454,
+      "origins": [
+        "new"
+      ]
+    }
+  ],
+  "paired_rounds": 36,
+  "failures": []
+}

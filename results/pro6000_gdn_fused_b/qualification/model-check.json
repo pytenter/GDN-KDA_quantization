@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "failed_checks": {},
+  "requests": 2,
+  "verified_rounds": 16,
+  "context_tokens": 32768,
+  "grouped_split_kv": 16,
+  "cuda_graph": true,
+  "exact_raw_logits": true,
+  "exact_accepted_lengths": true,
+  "exact_committed_tokens": true,
+  "numerical_diagnostics": {
+    "aligned": true,
+    "elements": 31784960,
+    "different_elements": 0,
+    "max_abs_error": 0.0
+  },
+  "shared": {
+    "counts": {
+      "verification_logit_rows": 128,
+      "all_drafts_accepted": 22,
+      "rounds_with_rejected_drafts": 10,
+      "verified_followups_after_rejection": 10
+    },
+    "receipt_sha256": {
+      "manifest.json": "9a037a057add2e1678e9c061cdd1bab67f30a46cd1941a1476ff76a7f0b5601e",
+      "timing.json": "0a4294349758c091d5eee564e6600990cbdc54c2ef86d20e1cf4f262f4b41bd7",
+      "model_replay.json": "c1fff208b08beb54816627537adcc587b7b20b5982f31a62128453621ddd902b",
+      "target_verifier.json": "de427e56602e7d47e0b9381cfcac00364aa3418180debcfac24393d1385d88b2",
+      "full_history.json": "438cb632b8043276e19f1e130da8e90022d296865a3b33316c47a4c12645a915",
+      "raw_target_logits.json": "47fe8be3cc52f8fb937c3a62f918344b8d65ef593e4456ab9fb101c95400fc1c",
+      "implementation.json": "20757ec499a74869d9e1d05c891b17eed21d59c2ac8928538608097346907bf5"
+    }
+  },
+  "fused": {
+    "counts": {
+      "verification_logit_rows": 128,
+      "all_drafts_accepted": 22,
+      "rounds_with_rejected_drafts": 10,
+      "verified_followups_after_rejection": 10
+    },
+    "receipt_sha256": {
+      "manifest.json": "c78b12bd7f30b5c4f2542ad70d8412231ab4601f482f7ebea3eea17edbc9a9e7",
+      "timing.json": "f1c8066cd2e4be0381b44e7e02d7904720aa87598e3c8ecb665b339b26fa0c38",
+      "model_replay.json": "c1fff208b08beb54816627537adcc587b7b20b5982f31a62128453621ddd902b",
+      "target_verifier.json": "de427e56602e7d47e0b9381cfcac00364aa3418180debcfac24393d1385d88b2",
+      "full_history.json": "438cb632b8043276e19f1e130da8e90022d296865a3b33316c47a4c12645a915",
+      "raw_target_logits.json": "609940d680d519510cb54438767a159be674329e9e0e93feff8e209cbfd04065",
+      "implementation.json": "2980f079ff32f88c8f61aab8c4fa0e018b644d6d2c4f8699d0fb4224875a1b8f"
+    }
+  }
+}

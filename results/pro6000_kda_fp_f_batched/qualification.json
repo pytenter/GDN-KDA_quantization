@@ -1,0 +1,38 @@
+{
+  "4096": {
+    "context": 4096,
+    "receipt": "qualification/4096/1796647794622869751",
+    "exact_refresh_requests": 64,
+    "exact_draft_stages": 18,
+    "exact_target_request_rounds": 384,
+    "files": {
+      "qualification/4096/1796647794622869751/manifest.json": "e4264eab90bb7f706be710efe6fa9665d0388f11fea70c13ab79edc842d219ca",
+      "qualification/4096/1796647794622869751/timing.json": "d00912dcffafa87e86c500cd39e4f733acc5f61bc7043a1439384ec5dc02a8f5",
+      "qualification/4096/1796647794622869751/state_path.json": "5e37d16cfd685370647b023fb346566671ee4b06ed5ed4ff9bbe60cfc2e71c78",
+      "qualification/4096/1796647794622869751/target_mla_graph.json": "ac9a1f087b6f1c59968bbecd1451ef1270d8e76b80f72b44f9ed17ab162965d7",
+      "qualification/4096/1796647794622869751/batched_refresh.json": "9a56ff28896d8837615d3c73e2b11be61c15b833f17c6c27a4e5dc4cb89a0d6e",
+      "qualification/4096/1796647794622869751/exit.json": "bda3b2cafc10c6732a2024ec273baa7753781d852f70e7a08a5806c5c50942ce",
+      "qualification/4096/1796647794622869751/same_input.json": "5e9b340d19342fff234b340820b536abe6a3e1b4d36d0de55e7d51eeafdf70a8",
+      "qualification/4096/1796647794622869751/rank_shadow.json": "5df47b61fd4689785e4bd6ea97682a2de79a949bdf4cdfc6e78828e8ff520bf5",
+      "qualification/4096/1796647794622869751/replay.json": "13197fa52ed51d876696a2812ad2139632d4682cab69918ac12b95524ee88225"
+    }
+  },
+  "8192": {
+    "context": 8192,
+    "receipt": "qualification/8192/1796647824881183158",
+    "exact_refresh_requests": 73,
+    "exact_draft_stages": 18,
+    "exact_target_request_rounds": 384,
+    "files": {
+      "qualification/8192/1796647824881183158/manifest.json": "92e98a94669d6daa6d2d52a02f2aff3f376491f8a4478be2406f6e6499b4e392",
+      "qualification/8192/1796647824881183158/timing.json": "87cd39c4c0cc1e31ea499c17453632fd78159c0c826e260d9b6bb45a99fd6229",
+      "qualification/8192/1796647824881183158/state_path.json": "5e37d16cfd685370647b023fb346566671ee4b06ed5ed4ff9bbe60cfc2e71c78",
+      "qualification/8192/1796647824881183158/target_mla_graph.json": "b911fa7ddad8abd4add83a86b2de05f2a8e450c66f2eb926efbf2aa8e87d8e1a",
+      "qualification/8192/1796647824881183158/batched_refresh.json": "2e748bbdc72520d044e63973a93ddb81daf94606d8ad5baf6dee89cd2092e003",
+      "qualification/8192/1796647824881183158/exit.json": "78036f277047c5b66d9747336a94663ebed528ba0fc37a69073dc4034db4f3de",
+      "qualification/8192/1796647824881183158/same_input.json": "a471c3a344d505cdeb08194895919597bf2ca7b14476eeb3bcff548a5f20842b",
+      "qualification/8192/1796647824881183158/rank_shadow.json": "a26120b63a1e5fd8bf11822a049ec3172069cbae1d4ca7051dafcde4b841a0ed",
+      "qualification/8192/1796647824881183158/replay.json": "6ee721acf64c7f8a9fd5c1460b0f27883406f36fd5c6dd8b08e65bd76cd1afbd"
+    }
+  }
+}

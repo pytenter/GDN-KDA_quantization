@@ -1,0 +1,56 @@
+{
+  "model": "gdn",
+  "context": 8192,
+  "max_common_batch": 128,
+  "repeats_per_arm": 3,
+  "admission_upper": 130,
+  "reused_batch128": true,
+  "points": [
+    {
+      "strategy": "A",
+      "precision": "fp",
+      "tok_s": 2604.811823267213
+    },
+    {
+      "strategy": "A",
+      "precision": "lq",
+      "tok_s": 2963.1446584539603
+    },
+    {
+      "strategy": "B",
+      "precision": "fp",
+      "tok_s": 4236.460460691808
+    },
+    {
+      "strategy": "B",
+      "precision": "lq",
+      "tok_s": 4270.357173959595
+    },
+    {
+      "strategy": "F",
+      "precision": "fp",
+      "tok_s": 4369.375786134679
+    },
+    {
+      "strategy": "F",
+      "precision": "lq",
+      "tok_s": 4437.040718357762
+    }
+  ],
+  "upper_failure": [
+    {
+      "model": "gdn",
+      "context": 8192,
+      "batch": 129,
+      "phase": "formal",
+      "strategy": "F",
+      "precision": "lq",
+      "repeat": 1,
+      "explicit_kv_cache_memory_bytes": 72455159808,
+      "returncode": 1,
+      "receipt": "formal/b129-lq-F-r1/1796654202051471682",
+      "status": "device_memory"
+    }
+  ],
+  "attempt_count": 4
+}

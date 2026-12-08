@@ -1,0 +1,94 @@
+{
+  "scope": "synthetic single-layer recurrence after convolution, attention and model weights excluded",
+  "cohort": "both policies B and F use the same candidate recurrence",
+  "batch": 32,
+  "query_heads": 16,
+  "value_heads": 32,
+  "state_k": 128,
+  "state_v": 128,
+  "lq_window": 16,
+  "lq_rank": 4,
+  "vllm": "0.30.0",
+  "tilelang": "0.1.12",
+  "torch": "2.13.0+cu130",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "advertised_author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+  "candidate_schedule": "previous counts 1–4, rotating by request and round",
+  "graph_rounds": 16,
+  "cuda_event_replays_per_repeat": 4,
+  "source_sha256": {
+    "profile_recurrent.py": "b7a1736a59890b875fde9f762c90b7cf307e23b479d7ab7b476dfeb3918cb357",
+    "gdn_verify.py": "ae45f4f4aed8529a89881afae37597acc0d7afffabe64313235aba15b6bd6a4c",
+    "qualify_gdn_verify.py": "16620d6aaee2581b3f7ddf2a37e3b1dee5e10897027e01379ca9ef90ea9486e2"
+  },
+  "results": {
+    "A": {
+      "candidate_positions": 1,
+      "measured_us_per_round": {
+        "fp": [
+          25.07700026035309,
+          24.687500670552254,
+          24.575499817728996
+        ],
+        "lq": [
+          18.94400082528591,
+          19.039999693632126,
+          18.94400082528591
+        ]
+      },
+      "median_us_per_round": {
+        "fp": 24.687500670552254,
+        "lq": 18.94400082528591
+      },
+      "per_repeat_lq_speedup": [
+        1.3237436216156107,
+        1.29661245103953,
+        1.2972708375796902
+      ],
+      "paired_median_lq_speedup": 1.2972708375796902,
+      "lq_boundary_requests_by_position_in_one_graph": [
+        32
+      ],
+      "lq_boundary_heads_by_position_in_one_graph": [
+        1024
+      ]
+    },
+    "verify": {
+      "candidate_positions": 4,
+      "measured_us_per_round": {
+        "fp": [
+          243.9035028219223,
+          243.80800127983093,
+          243.82349848747253
+        ],
+        "lq": [
+          188.55999410152435,
+          184.57549810409546,
+          182.9340010881424
+        ]
+      },
+      "median_us_per_round": {
+        "fp": 243.82349848747253,
+        "lq": 184.57549810409546
+      },
+      "per_repeat_lq_speedup": [
+        1.2935061012496634,
+        1.3209120592069592,
+        1.3328495361012302
+      ],
+      "paired_median_lq_speedup": 1.3209120592069592,
+      "lq_boundary_requests_by_position_in_one_graph": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "lq_boundary_heads_by_position_in_one_graph": [
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    }
+  }
+}
