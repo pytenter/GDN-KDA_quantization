@@ -14,6 +14,7 @@
 - [GDN LeapQuant W16 · A/B/D 的 180 条正式评分](gdn_leapquant_abd/README.md)
 - [RTX PRO 6000 上的 GDN 4K 普通解码 · FP32 与 LeapQuant](gdn_pro6000_4k/README.md)
 - [RTX PRO 6000 上的 KDA 4K 普通解码 · FP32、旧 W16 与 TileLang 直接读出](kda_pro6000_4k_tilelang/README.md)
+- [RTX PRO 6000 上的 GDN / KDA 1K 前缀状态快照显存](pro6000_prefix_memory/README.md)
 - [源码、原始与发布版 SHA 和复现入口](../deployment_variants/20261205/README.md)
 
 ## Ling-3.0-tiny / KDA 256K

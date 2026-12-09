@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-09",
+  "device": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "total_mib": 97887,
+    "power_limit_w": 600.0
+  },
+  "models": {
+    "gdn": {
+      "checkpoint": "Qwen3.5-9B",
+      "kv_pool_requested_bytes": 42949672960,
+      "warm_min": 16,
+      "runtimes": {
+        "vllm": "0.30.0",
+        "tilelang": "0.1.12",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0"
+      },
+      "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+      "frozen_input_sha256": "fb4b76efeb799c46bdfebd346826568ad2b8d90441892fa268d13f500c2950a6"
+    },
+    "kda": {
+      "checkpoint": "Ling-3.0-tiny",
+      "kv_pool_requested_bytes": 25769803776,
+      "warm_min": 8,
+      "runtimes": {
+        "vllm": "0.30.0",
+        "tilelang": "0.1.12",
+        "torch": "2.13.0+cu130",
+        "cuda": "13.0"
+      },
+      "author_commit": "cd137e74928ce7284aef087233a390360d3ff073",
+      "frozen_input_sha256": "f6155e0728911be767cc99ad8b8f01420d3127b40648a14636e7dae0d7ccb835"
+    }
+  },
+  "tensor_parallel_size": 1,
+  "batch": 64,
+  "input_tokens": 8192,
+  "context_limit": 9216,
+  "decode_rounds": 64,
+  "repeats_per_case": 1,
+  "native_prefix_lookup": false,
+  "prefix_interval_tokens": 1024,
+  "nvml_poll_interval_ms": 25,
+  "prefix_storage": "Dedicated GPU snapshots of actual recurrent and convolution states, deduplicated by token-prefix hash.",
+  "precision": {
+    "fp": "FP32 recurrent state",
+    "lq": "LeapQuant INT8 with rank-4 correction and W16"
+  },
+  "strategies": {
+    "A": "Ordinary decoding",
+    "B": "Full-history NEXTN draft",
+    "F": "2K target-guided NEXTN draft"
+  },
+  "cases": {
+    "gdn-A-fp": {
+      "graph_positions_per_request": 1,
+      "cuda_graph_capture_sizes": [
+        64
+      ]
+    },
+    "gdn-A-lq": {
+      "graph_positions_per_request": 1,
+      "cuda_graph_capture_sizes": [
+        64
+      ]
+    },
+    "gdn-B-fp": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "gdn-B-lq": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "gdn-F-fp": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "gdn-F-lq": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "kda-A-fp": {
+      "graph_positions_per_request": 1,
+      "cuda_graph_capture_sizes": [
+        64
+      ]
+    },
+    "kda-A-lq": {
+      "graph_positions_per_request": 1,
+      "cuda_graph_capture_sizes": [
+        64
+      ]
+    },
+    "kda-B-fp": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "kda-B-lq": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "kda-F-fp": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    },
+    "kda-F-lq": {
+      "graph_positions_per_request": 4,
+      "cuda_graph_capture_sizes": [
+        256
+      ]
+    }
+  },
+  "driver_exit_code": 0,
+  "accepted_measurements": 12,
+  "matched_pairs": 6,
+  "discarded_attempt": {
+    "case_id": "kda-A-fp",
+    "returncode": 1,
+    "reason": "Post-run validation asserted the legacy 40 GiB pool size. Validation was corrected to check the configured 24 GiB pool and the case was rerun."
+  },
+  "adapter_provenance": {
+    "path": "pro6000_batch64/kda_case.py",
+    "original_sha256": "af96d62ee8629697b75a7efad5b4e4ccfd394fd7f4f6b4c7d0b8e36a2d314da4",
+    "adapter_sha256": "42610a5bec6c483801da32989ae8dc1f09fc9010bc6790a06319099381786d2f",
+    "change": "Validate the requested KV-pool size, with the original 40 GiB default."
+  }
+}
