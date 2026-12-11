@@ -1,0 +1,32 @@
+{
+  "run_id": "table1_gpqa_lcb_s1_20261208",
+  "seed": 1,
+  "ordinary_configurations": [
+    1,
+    2,
+    4
+  ],
+  "discontinued_configurations": [
+    3,
+    5,
+    6
+  ],
+  "snapshot_source_utc": [
+    "2026-12-11T15:31:15.161230+00:00",
+    "2026-12-11T15:29:56.944197+00:00",
+    "2026-12-11T15:30:20.163635+00:00",
+    "2026-12-11T15:28:06.565654+00:00",
+    "2026-12-11T15:37:39.343693+00:00"
+  ],
+  "checked_live_files": 2553,
+  "archived_kda_ordinary_gpqa_rows": 198,
+  "frozen_table_sha256": "220cbdf45a81f2602a0e7e1a2af5247606bb0f456fbdd0c93b4aff9b02edee64",
+  "prepared_sha256": {
+    "gdn/gpqa": "24f8bb04537083fd2c9f49b0925611bcfc1dcd16a2f68c347b6ea0ca5d0132e3",
+    "gdn/lcb": "adf359f03e88292a56c8ea2d9e30a2610aa85895067f01f5f064eab144a1d9a9",
+    "kda/gpqa": "4800b8cc8bffac3d7b840282f8b0ee99dc0e0c263055aa427275c4bf81d86b82",
+    "kda/lcb": "83a946b55c4e43143e42ea81385955806e225bf2ffe39c251d940390fb1cd4fc"
+  },
+  "cases_sha256": "ce39a6c7e3feec3b9b94734777eec1a08a203bc49b19fcad6721c2e4e1478725",
+  "archived_kda_ordinary_gpqa_rows_crosschecked_live": 198
+}

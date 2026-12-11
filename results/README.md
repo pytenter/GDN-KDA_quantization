@@ -15,6 +15,9 @@
 - [RTX PRO 6000 上的 GDN 4K 普通解码 · FP32 与 LeapQuant](gdn_pro6000_4k/README.md)
 - [RTX PRO 6000 上的 KDA 4K 普通解码 · FP32、旧 W16 与 TileLang 直接读出](kda_pro6000_4k_tilelang/README.md)
 - [RTX PRO 6000 上的 GDN / KDA 1K 前缀状态快照显存](pro6000_prefix_memory/README.md)
+- [GDN FP32 ReplaySSM · GSM8K、单层状态和 8K／32K 草稿窗口](gdn_replay_motivation/README.md)
+- [AIME26 Table 1 · 三个 seed 的早期六组和新版 LeapQuant 投机](aime26_table1_20261211/README.md)
+- [GPQA Diamond 和 LiveCodeBench · 2026-12-11 三组普通解码](table1_gpqa_livecodebench/ordinary3_20261211/README.md)
 - [源码、原始与发布版 SHA 和复现入口](../deployment_variants/20261205/README.md)
 
 ## Ling-3.0-tiny / KDA 256K

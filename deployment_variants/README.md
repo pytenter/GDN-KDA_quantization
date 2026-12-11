@@ -17,3 +17,5 @@ Ling 上的 `run/kda_rental_20261201/results_graph.py` 对应主目录的 `kda_r
 GDN 的图模式完整入口保存在 `gdn_cuda_graph/gdn_sglang_graph.py`，也可以从 eager 入口和 `entry.patch` 生成。性能 A/B 的四份候选源码由 `python decode_ab/build.py /tmp/gdn-kda-candidates` 在指定目录生成。已发布的每份补丁都以其对应底本为准。
 
 [2026-12-07 PRO 6000 与长序列源码](20261207/README.md) · [2026-12-08 表一冻结及迁移评测](20261208/README.md)
+
+[2026-12-11 GDN FP32 ReplaySSM 实现与复现](20261211/gdn_replay_motivation/README.md)

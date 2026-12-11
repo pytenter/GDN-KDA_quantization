@@ -1,0 +1,137 @@
+{
+  "maximum": 13,
+  "first_larger_failed": 14,
+  "probes": [
+    {
+      "batch": 1,
+      "arms": {
+        "B-Snapshot": {
+          "success": true,
+          "attempt": "capacity-b1-B-Snapshot"
+        },
+        "B-Replay": {
+          "success": true,
+          "attempt": "capacity-b1-B-Replay"
+        },
+        "A": {
+          "success": true,
+          "attempt": "capacity-b1-A"
+        }
+      },
+      "common": true
+    },
+    {
+      "batch": 2,
+      "arms": {
+        "B-Snapshot": {
+          "success": true,
+          "attempt": "capacity-b2-B-Snapshot"
+        },
+        "B-Replay": {
+          "success": true,
+          "attempt": "capacity-b2-B-Replay"
+        },
+        "A": {
+          "success": true,
+          "attempt": "capacity-b2-A"
+        }
+      },
+      "common": true
+    },
+    {
+      "batch": 4,
+      "arms": {
+        "B-Snapshot": {
+          "success": true,
+          "attempt": "capacity-b4-B-Snapshot"
+        },
+        "B-Replay": {
+          "success": true,
+          "attempt": "capacity-b4-B-Replay"
+        },
+        "A": {
+          "success": true,
+          "attempt": "capacity-b4-A"
+        }
+      },
+      "common": true
+    },
+    {
+      "batch": 8,
+      "arms": {
+        "B-Snapshot": {
+          "success": true,
+          "attempt": "capacity-b8-B-Snapshot"
+        },
+        "B-Replay": {
+          "success": true,
+          "attempt": "capacity-b8-B-Replay"
+        },
+        "A": {
+          "success": true,
+          "attempt": "capacity-b8-A"
+        }
+      },
+      "common": true
+    },
+    {
+      "batch": 16,
+      "arms": {
+        "B-Snapshot": {
+          "success": false,
+          "attempt": "capacity-b16-B-Snapshot"
+        }
+      },
+      "common": false
+    },
+    {
+      "batch": 12,
+      "arms": {
+        "B-Snapshot": {
+          "success": true,
+          "attempt": "capacity-b12-B-Snapshot"
+        },
+        "B-Replay": {
+          "success": true,
+          "attempt": "capacity-b12-B-Replay"
+        },
+        "A": {
+          "success": true,
+          "attempt": "capacity-b12-A"
+        }
+      },
+      "common": true
+    },
+    {
+      "batch": 14,
+      "arms": {
+        "B-Snapshot": {
+          "success": false,
+          "attempt": "capacity-b14-B-Snapshot"
+        }
+      },
+      "common": false
+    },
+    {
+      "batch": 13,
+      "arms": {
+        "B-Snapshot": {
+          "success": true,
+          "attempt": "capacity-b13-B-Snapshot"
+        },
+        "B-Replay": {
+          "success": true,
+          "attempt": "capacity-b13-B-Replay"
+        },
+        "A": {
+          "success": true,
+          "attempt": "capacity-b13-A"
+        }
+      },
+      "common": true
+    }
+  ],
+  "cap": 256,
+  "require_sustained_full_real_batch": true,
+  "source": "SGLang cost includes prefill, GPU graphs, and native state allocations"
+}

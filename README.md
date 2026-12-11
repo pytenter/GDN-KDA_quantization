@@ -7,6 +7,7 @@
 本目录包含两套现有 checkpoint 的写回实现、校准、留出验证和端点评测。数据输出在服务器同目录的 run 下。各命令均从本目录执行，使用实验服务器已有运行环境。每个阶段可以单独执行。
 
 [近期实验与代码](results/release-20261208.md)收录 PRO 6000 的 4K／8K 六组实测、GDN 同前缀诊断，以及表一冻结配置和 GPQA／LiveCodeBench 的阶段性结果。
+[最新结果](results/README.md)收录 ReplaySSM 的三张实验表、AIME26 三 seed 记录和 GPQA／LiveCodeBench 的普通解码快照。
 
 ## 当前实验面板
 

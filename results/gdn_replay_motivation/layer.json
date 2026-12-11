@@ -1,0 +1,990 @@
+{
+  "Snapshot": {
+    "batch": 32,
+    "positions": 4,
+    "buffer": 16,
+    "batch_construction": "Replicated one real GSM8K layer-0 trace into 32 independent state slots.",
+    "count": 77,
+    "repeat_total_us": [
+      41223.167419433594,
+      41233.4098815918,
+      41235.45455932617,
+      41241.600036621094,
+      41205.76095581055,
+      41149.44076538086,
+      41120.76950073242,
+      41120.76950073242,
+      41108.47854614258
+    ],
+    "repeat_us_per_round": [
+      535.3658106419947,
+      535.4988296310623,
+      535.5253838873529,
+      535.6051952807934,
+      535.1397526728642,
+      534.4083216283228,
+      534.0359675419795,
+      534.0359675419795,
+      533.8763447550984
+    ],
+    "rounds": [
+      {
+        "round": 0,
+        "elapsed_us": 531.4559936523438,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 1,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 2,
+        "elapsed_us": 541.6960120201111,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 3,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 4,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 5,
+        "elapsed_us": 539.6479964256287,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 6,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 7,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 8,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 9,
+        "elapsed_us": 533.5040092468262,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 10,
+        "elapsed_us": 539.6479964256287,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 11,
+        "elapsed_us": 540.6720042228699,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 12,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 13,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 14,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 15,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 16,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 17,
+        "elapsed_us": 533.5040092468262,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 18,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 19,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 20,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 21,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 22,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 23,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 24,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 25,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 26,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 27,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 28,
+        "elapsed_us": 539.6479964256287,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 29,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 30,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 31,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 32,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 33,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 34,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 35,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 36,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 37,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 38,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 39,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 40,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 41,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 42,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 43,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 44,
+        "elapsed_us": 540.6720042228699,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 45,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 46,
+        "elapsed_us": 533.5040092468262,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 47,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 48,
+        "elapsed_us": 539.6479964256287,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 49,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 50,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 51,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 52,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 53,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 54,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 55,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 56,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 57,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 58,
+        "elapsed_us": 535.5520248413086,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 59,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 60,
+        "elapsed_us": 539.6479964256287,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 61,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 62,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 63,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 64,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 65,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 66,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 67,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 68,
+        "elapsed_us": 534.5280170440674,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 69,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 70,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 71,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 72,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 73,
+        "elapsed_us": 536.575973033905,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 74,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 75,
+        "elapsed_us": 537.5999808311462,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 76,
+        "elapsed_us": 538.6239886283875,
+        "merged": false,
+        "accepted": 4
+      }
+    ],
+    "full_state_bytes_per_slot": 2097152
+  },
+  "Replay": {
+    "batch": 32,
+    "positions": 4,
+    "buffer": 16,
+    "batch_construction": "Replicated one real GSM8K layer-0 trace into 32 independent state slots.",
+    "count": 77,
+    "repeat_total_us": [
+      9920.512199401855,
+      9924.60823059082,
+      9913.344383239746,
+      9924.60823059082,
+      9914.36767578125,
+      9928.704261779785,
+      9923.583984375,
+      9920.512199401855,
+      9920.512199401855
+    ],
+    "repeat_us_per_round": [
+      128.83782077145267,
+      128.89101598169896,
+      128.74473224986684,
+      128.89101598169896,
+      128.75802176339286,
+      128.94421119194527,
+      128.8777140827922,
+      128.83782077145267,
+      128.83782077145267
+    ],
+    "rounds": [
+      {
+        "round": 0,
+        "elapsed_us": 105.47199845314026,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 1,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 2,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 3,
+        "elapsed_us": 191.48799777030945,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 4,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 5,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 6,
+        "elapsed_us": 206.84799551963806,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 7,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 8,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 9,
+        "elapsed_us": 212.99199759960175,
+        "merged": true,
+        "accepted": 3
+      },
+      {
+        "round": 10,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 11,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 12,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 13,
+        "elapsed_us": 214.01600539684296,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 14,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 15,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 16,
+        "elapsed_us": 211.96800470352173,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 17,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 18,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 19,
+        "elapsed_us": 211.96800470352173,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 20,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 21,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 22,
+        "elapsed_us": 211.96800470352173,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 23,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 24,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 25,
+        "elapsed_us": 200.70399343967438,
+        "merged": true,
+        "accepted": 2
+      },
+      {
+        "round": 26,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 27,
+        "elapsed_us": 97.28000313043594,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 28,
+        "elapsed_us": 198.65599274635315,
+        "merged": true,
+        "accepted": 3
+      },
+      {
+        "round": 29,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 30,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 31,
+        "elapsed_us": 206.84799551963806,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 32,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 33,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 34,
+        "elapsed_us": 217.0879989862442,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 35,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 36,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 37,
+        "elapsed_us": 206.84799551963806,
+        "merged": true,
+        "accepted": 3
+      },
+      {
+        "round": 38,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 39,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 40,
+        "elapsed_us": 207.87200331687927,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 41,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 42,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 43,
+        "elapsed_us": 214.01600539684296,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 44,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 45,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 46,
+        "elapsed_us": 201.7280012369156,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 47,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 48,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 49,
+        "elapsed_us": 215.03999829292297,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 50,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 51,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 52,
+        "elapsed_us": 212.99199759960175,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 53,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 2
+      },
+      {
+        "round": 54,
+        "elapsed_us": 100.35199671983719,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 55,
+        "elapsed_us": 193.53599846363068,
+        "merged": true,
+        "accepted": 2
+      },
+      {
+        "round": 56,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 57,
+        "elapsed_us": 98.30400347709656,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 58,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 59,
+        "elapsed_us": 191.48799777030945,
+        "merged": true,
+        "accepted": 1
+      },
+      {
+        "round": 60,
+        "elapsed_us": 97.28000313043594,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 61,
+        "elapsed_us": 97.28000313043594,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 62,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 63,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 64,
+        "elapsed_us": 196.60800695419312,
+        "merged": true,
+        "accepted": 3
+      },
+      {
+        "round": 65,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 66,
+        "elapsed_us": 97.28000313043594,
+        "merged": false,
+        "accepted": 3
+      },
+      {
+        "round": 67,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 1
+      },
+      {
+        "round": 68,
+        "elapsed_us": 103.42399775981903,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 69,
+        "elapsed_us": 209.9200040102005,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 70,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 71,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 72,
+        "elapsed_us": 215.03999829292297,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 73,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 74,
+        "elapsed_us": 101.3759970664978,
+        "merged": false,
+        "accepted": 4
+      },
+      {
+        "round": 75,
+        "elapsed_us": 211.96800470352173,
+        "merged": true,
+        "accepted": 4
+      },
+      {
+        "round": 76,
+        "elapsed_us": 99.32799637317657,
+        "merged": false,
+        "accepted": 4
+      }
+    ],
+    "full_state_bytes_per_slot": 2097152
+  }
+}

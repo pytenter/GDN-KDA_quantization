@@ -1,0 +1,6155 @@
+{
+  "status": {
+    "status": "complete",
+    "utc": "2026-12-11T15:32:28.109031+00:00",
+    "receipt": "receipt-audit.json"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "driver": "580.119.02",
+    "gpu_memory_mib": 24564,
+    "power_limit_w": 425,
+    "compute_capability": "8.9"
+  },
+  "target": {
+    "id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "model_files": {
+      "model.safetensors-00001-of-00004.safetensors": {
+        "bytes": 5276436216,
+        "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+      },
+      "model.safetensors-00002-of-00004.safetensors": {
+        "bytes": 5335161512,
+        "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+      },
+      "model.safetensors-00003-of-00004.safetensors": {
+        "bytes": 5368717440,
+        "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+      },
+      "model.safetensors-00004-of-00004.safetensors": {
+        "bytes": 3325995712,
+        "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+      }
+    }
+  },
+  "framework": {
+    "sglang": "0.5.19",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "triton": "3.5.1"
+  },
+  "datasets": {
+    "gsm8k": {
+      "dataset": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "split": "main/test",
+      "ignore_eos": true,
+      "max_new_tokens": 256,
+      "inputs": [
+        {
+          "id": "gsm8k_0000",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "114661f7db135d154bcbffa60e221c77d81a7688a27d18d1b22e9c30e3eee51a"
+        },
+        {
+          "id": "gsm8k_0001",
+          "prompt_tokens": 38,
+          "input_sha256_uint32le": "d9ddc810819d6b24cf17cb2742192a6ad7df7471676eebb670948b29ff5e30a2"
+        },
+        {
+          "id": "gsm8k_0002",
+          "prompt_tokens": 69,
+          "input_sha256_uint32le": "713755877152b8afa5a8ebf6a9eec3ae29b79b2f1a5f970780eef12822917e1c"
+        },
+        {
+          "id": "gsm8k_0003",
+          "prompt_tokens": 47,
+          "input_sha256_uint32le": "de30cc6103e923355a643748a5e247fa95f3eb05f90a2737cb4bb577e6b7110b"
+        },
+        {
+          "id": "gsm8k_0004",
+          "prompt_tokens": 123,
+          "input_sha256_uint32le": "066e8407e7f949301a440b5278483180b0b7ce9c9614b7a5b1483d70da09f2bf"
+        },
+        {
+          "id": "gsm8k_0005",
+          "prompt_tokens": 67,
+          "input_sha256_uint32le": "9c067e42d22306a8062acde22665171e673e6c91316809d0ff3b4272d581bf46"
+        },
+        {
+          "id": "gsm8k_0006",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "9d48d8f49e23551d9a3b852d6c9b26600e207fe21609ee979e01b5e11c00ef4e"
+        },
+        {
+          "id": "gsm8k_0007",
+          "prompt_tokens": 82,
+          "input_sha256_uint32le": "0e4341d0aedb9395af696514c46f2136c136d31bdb00e53b5e28dd72965fcb31"
+        },
+        {
+          "id": "gsm8k_0008",
+          "prompt_tokens": 116,
+          "input_sha256_uint32le": "e2f803338106e87beaa211414028495d4ef07f371df4bd036052274a4792c470"
+        },
+        {
+          "id": "gsm8k_0009",
+          "prompt_tokens": 72,
+          "input_sha256_uint32le": "368f57891ab508ae9b7b5888fdd09134c7328853d27cb787fd2aab52893bb68d"
+        },
+        {
+          "id": "gsm8k_0010",
+          "prompt_tokens": 72,
+          "input_sha256_uint32le": "cc67bdcc0c7573c6533854a04d7cad8f06febe3d5334746dffd473bb173d3a22"
+        },
+        {
+          "id": "gsm8k_0011",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "c2c0d6cca9936284665449bf98d61a767b7d7ec45e831e132962d1aaacc2b8f7"
+        },
+        {
+          "id": "gsm8k_0012",
+          "prompt_tokens": 79,
+          "input_sha256_uint32le": "3c1e8af7270f79bd8627494115834df2ef91e36bef631df93d323488479f4679"
+        },
+        {
+          "id": "gsm8k_0013",
+          "prompt_tokens": 70,
+          "input_sha256_uint32le": "5b856a8222c944b7d0eab499a2642893185178413b5880654da47e6e531eab66"
+        },
+        {
+          "id": "gsm8k_0014",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "abf03473c108e565f568a8c44d8031a5aafc4292f479de29cb9a5b42588f98ab"
+        },
+        {
+          "id": "gsm8k_0015",
+          "prompt_tokens": 106,
+          "input_sha256_uint32le": "1b64e12c487e2c6157cba3e8c848a260a08cd2670324ee3e1aab840583d81b5b"
+        },
+        {
+          "id": "gsm8k_0016",
+          "prompt_tokens": 65,
+          "input_sha256_uint32le": "abb50512b7193bd9228b8348eb430851b15f22a9da8154187ac374dfc2615814"
+        },
+        {
+          "id": "gsm8k_0017",
+          "prompt_tokens": 70,
+          "input_sha256_uint32le": "599aa96be3f3340d30011f99990eef6f7d932f984a35c226a856b087856a3ceb"
+        },
+        {
+          "id": "gsm8k_0018",
+          "prompt_tokens": 41,
+          "input_sha256_uint32le": "a68ec8390343a41a2dc4a759e54aa37e236cba7e6e021a5da5034dc9570e4a40"
+        },
+        {
+          "id": "gsm8k_0019",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "249d80737cc21a4962f075932abee4320631ea6894e7ac606bb7b4acd02730e1"
+        },
+        {
+          "id": "gsm8k_0020",
+          "prompt_tokens": 75,
+          "input_sha256_uint32le": "c4d062fc737b6e23104d2d8311d49c874246bffd38b39b6ea636c8e51efbda8c"
+        },
+        {
+          "id": "gsm8k_0021",
+          "prompt_tokens": 58,
+          "input_sha256_uint32le": "b7a47132c89fc7b7e4a0d74f35efa1744de1e5b72aad58985a95ea82312512c8"
+        },
+        {
+          "id": "gsm8k_0022",
+          "prompt_tokens": 67,
+          "input_sha256_uint32le": "958beb4ee41436b9a739b72219f3c748935392966befcffc8e0eb382cfa0b3eb"
+        },
+        {
+          "id": "gsm8k_0023",
+          "prompt_tokens": 52,
+          "input_sha256_uint32le": "247700fffa657900188f6064e9f4b64afbdd5e3ea828de94b0768fa1de05e756"
+        },
+        {
+          "id": "gsm8k_0024",
+          "prompt_tokens": 51,
+          "input_sha256_uint32le": "c0399b40367160f94f05206cb69ad3b0c3c781852d296420c2326672916ea3d7"
+        },
+        {
+          "id": "gsm8k_0025",
+          "prompt_tokens": 79,
+          "input_sha256_uint32le": "ee221efde94c860e0f04f6084447e1b0b6831854e340c68d707c1589aba8d602"
+        },
+        {
+          "id": "gsm8k_0026",
+          "prompt_tokens": 81,
+          "input_sha256_uint32le": "87afde2560b2530a1f839d6321dc6abd4ac3aa2d00e12026cb89d77164c4ac13"
+        },
+        {
+          "id": "gsm8k_0027",
+          "prompt_tokens": 69,
+          "input_sha256_uint32le": "5c16813d12374ff8c27955bf590e62351f28046e1bc6934e00515d7a7ff17679"
+        },
+        {
+          "id": "gsm8k_0028",
+          "prompt_tokens": 62,
+          "input_sha256_uint32le": "9492771c2661059396a38175916988574f993341401e326d1d25e6ca046cc420"
+        },
+        {
+          "id": "gsm8k_0029",
+          "prompt_tokens": 81,
+          "input_sha256_uint32le": "a0a5e8ec659e9b6d88f0e190262daecd8a4525e173bb22f716fb068ea7214b03"
+        },
+        {
+          "id": "gsm8k_0030",
+          "prompt_tokens": 51,
+          "input_sha256_uint32le": "11af395d30c0d812a8db5590aaf80fe5c165737d7a715524b92751fbc9afa9a7"
+        },
+        {
+          "id": "gsm8k_0031",
+          "prompt_tokens": 75,
+          "input_sha256_uint32le": "ed4200974203ba133fa8e809678f87946bd5aabfacfc35e05c677b69a099670b"
+        },
+        {
+          "id": "gsm8k_0032",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "78c9e46f0f2189646e3ef5999b0cea1583cdc5e411ce5d6aca03a4ca92d3bf69"
+        },
+        {
+          "id": "gsm8k_0033",
+          "prompt_tokens": 43,
+          "input_sha256_uint32le": "f45eb72b5dd500b097c5dec45369d9f7a03564606a97ece210f76315acc9fbc8"
+        },
+        {
+          "id": "gsm8k_0034",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "09807f41c24160e1b7d9f5baa508ce5ae09feb3ed5d46ca7f14cdeef22323df9"
+        },
+        {
+          "id": "gsm8k_0035",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "5b723c8a40cd6100a1b37f21f109f222e826290674f1de182c323af699e26798"
+        },
+        {
+          "id": "gsm8k_0036",
+          "prompt_tokens": 54,
+          "input_sha256_uint32le": "e419565fa94f9953c37126ebf21206896c45c3766d41011759e152f0070e2c5d"
+        },
+        {
+          "id": "gsm8k_0037",
+          "prompt_tokens": 75,
+          "input_sha256_uint32le": "c462c8da90d826bd77cb3683d420af488b07ce08e7ca06ee7c2c256e2aea6b96"
+        },
+        {
+          "id": "gsm8k_0038",
+          "prompt_tokens": 56,
+          "input_sha256_uint32le": "d425c5531ddcc3f44e0cb64ebc451b4ae3997857c7bd7f180a1e7eac56ab5716"
+        },
+        {
+          "id": "gsm8k_0039",
+          "prompt_tokens": 85,
+          "input_sha256_uint32le": "27a28a7770ed8f8160c7a174ae1efd297c29a3e71acb622e1e85b73b832d3a33"
+        },
+        {
+          "id": "gsm8k_0040",
+          "prompt_tokens": 56,
+          "input_sha256_uint32le": "f804a45969ffdab1216697464f71ef5ebe5727c882243a839206f8c579fda938"
+        },
+        {
+          "id": "gsm8k_0041",
+          "prompt_tokens": 139,
+          "input_sha256_uint32le": "d651e3dc1d6eb747665963adc97c87681a27dba85515b6c1fb4488bf322da528"
+        },
+        {
+          "id": "gsm8k_0042",
+          "prompt_tokens": 94,
+          "input_sha256_uint32le": "7ccd813de4973469a21d0dc50a8428423b77c180507acebc58559e151392552d"
+        },
+        {
+          "id": "gsm8k_0043",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "80922e2a00ad8b27afbbda1b9ca55b2dc2036e6498c6d3e287100356acbb6ee1"
+        },
+        {
+          "id": "gsm8k_0044",
+          "prompt_tokens": 89,
+          "input_sha256_uint32le": "986a11e74ceacf5d06c6a12ca1dd7f3d5fcd9e0b7124668ef515ef44e8adfcf0"
+        },
+        {
+          "id": "gsm8k_0045",
+          "prompt_tokens": 106,
+          "input_sha256_uint32le": "8b52b794df1761420a1c2ebbdfcb516c70019e3cdb354488c06dec4b5fbb3324"
+        },
+        {
+          "id": "gsm8k_0046",
+          "prompt_tokens": 106,
+          "input_sha256_uint32le": "c53358e8380fbb7fe4a0c6324a0f9c4815f136e7ab424bed77fad2714847344b"
+        },
+        {
+          "id": "gsm8k_0047",
+          "prompt_tokens": 62,
+          "input_sha256_uint32le": "d8b0f973fef4d79e9c9278c44afd35704d6627437fd61391f0af7343c8f12d42"
+        },
+        {
+          "id": "gsm8k_0048",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "74e2c365ff6af20081d65d898b4607646379a64a410a22c02cd2282c43e2241f"
+        },
+        {
+          "id": "gsm8k_0049",
+          "prompt_tokens": 55,
+          "input_sha256_uint32le": "5d1b240650db71dfb09db3d88ac69d733b7ecb43d5e687dac94595166fa165e3"
+        },
+        {
+          "id": "gsm8k_0050",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "57cc12f795be4c3932dfb66a1a3ca5a2a285bda1dff75c6fad6a7f56bc04849f"
+        },
+        {
+          "id": "gsm8k_0051",
+          "prompt_tokens": 61,
+          "input_sha256_uint32le": "ada78cf5d2c4b576da488318a35d27707aa54a8e9ae8452e6fe3041217a13300"
+        },
+        {
+          "id": "gsm8k_0052",
+          "prompt_tokens": 74,
+          "input_sha256_uint32le": "e38dd444369ce9862a8aa7d30e928e700b57930511c81bcc3166e06b7c8fb214"
+        },
+        {
+          "id": "gsm8k_0053",
+          "prompt_tokens": 112,
+          "input_sha256_uint32le": "c13549f5b3c4b039568bf38f22337c4ce9746f851a867962e943640fd2915239"
+        },
+        {
+          "id": "gsm8k_0054",
+          "prompt_tokens": 93,
+          "input_sha256_uint32le": "35c83ae5f978fb1a23f1dede9c89a76a77d576a4d8d9766be91cd5b486146495"
+        },
+        {
+          "id": "gsm8k_0055",
+          "prompt_tokens": 62,
+          "input_sha256_uint32le": "34386ea70c1181d2f89a09e829a17da4f0e37d308d76f5fe5e39f9f26a76d08c"
+        },
+        {
+          "id": "gsm8k_0056",
+          "prompt_tokens": 57,
+          "input_sha256_uint32le": "5641d5603f9a5851e92e1fc9d8e9e14f542f163dbaa5decc94d66cd4ab4e1df2"
+        },
+        {
+          "id": "gsm8k_0057",
+          "prompt_tokens": 89,
+          "input_sha256_uint32le": "ad52727166e14b3b81cbd83911d22c1f3104c29ecb14a84794a9c637987c2965"
+        },
+        {
+          "id": "gsm8k_0058",
+          "prompt_tokens": 96,
+          "input_sha256_uint32le": "4332f6857c4eab0dee10e2ca7a3736275d40bb70d2a7866d457806a6f58fbba8"
+        },
+        {
+          "id": "gsm8k_0059",
+          "prompt_tokens": 44,
+          "input_sha256_uint32le": "590d6231c980ed45e4bb862b22e12503342a5d09fc1be3790646dbe27697fb8c"
+        },
+        {
+          "id": "gsm8k_0060",
+          "prompt_tokens": 50,
+          "input_sha256_uint32le": "548b7d1c8fe1c3deccd2146caf57bb868827f9ef11116de1fc90ec72d72f5e87"
+        },
+        {
+          "id": "gsm8k_0061",
+          "prompt_tokens": 74,
+          "input_sha256_uint32le": "f055ed4ba1e11312d6713f0e31900fe34c7df158da782866b9306ce5076f9893"
+        },
+        {
+          "id": "gsm8k_0062",
+          "prompt_tokens": 80,
+          "input_sha256_uint32le": "44bf150ced921392163eb39db2de919c028cb6936c429c04f499819a2197982f"
+        },
+        {
+          "id": "gsm8k_0063",
+          "prompt_tokens": 81,
+          "input_sha256_uint32le": "5c566dc52a5afadcc63aec60e696da5fb6fa31ce6f97b98bf7c2a26c63f8d195"
+        },
+        {
+          "id": "gsm8k_0064",
+          "prompt_tokens": 105,
+          "input_sha256_uint32le": "20171359c46f94d6e2b6224cdc5e381362e4b629b94cfc24027418febce8cbcb"
+        },
+        {
+          "id": "gsm8k_0065",
+          "prompt_tokens": 59,
+          "input_sha256_uint32le": "c22c72e2058b9a9ebf8785244bb14b3af216c7fab5d5b930332fa465278f121c"
+        },
+        {
+          "id": "gsm8k_0066",
+          "prompt_tokens": 70,
+          "input_sha256_uint32le": "4c68de1d1d41f03d491935a7d87334a33166d4137acbedd72022b7abde4d3677"
+        },
+        {
+          "id": "gsm8k_0067",
+          "prompt_tokens": 66,
+          "input_sha256_uint32le": "06a58abf24637f619d469e8b568c48eaed501f0a4f50a4f837098ac6ec32219b"
+        },
+        {
+          "id": "gsm8k_0068",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "b69526600965e0dc33382b8e40124abadbd98684fda5ff1993ac96c82df3bc09"
+        },
+        {
+          "id": "gsm8k_0069",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "56d3dcbfc49c4afe3cb1e11417fa1f497f0e5bdbc0e1e795973b07453d415dfe"
+        },
+        {
+          "id": "gsm8k_0070",
+          "prompt_tokens": 65,
+          "input_sha256_uint32le": "4629fbbd0707c00bfbe385631033355d16c91e064595766f57915691315a5b69"
+        },
+        {
+          "id": "gsm8k_0071",
+          "prompt_tokens": 56,
+          "input_sha256_uint32le": "9155a18a90fbf226aadc32ddd62ee1f66a3fa24adbeaf18e8abd3ecf4d7624b1"
+        },
+        {
+          "id": "gsm8k_0072",
+          "prompt_tokens": 62,
+          "input_sha256_uint32le": "e315d4166e86d3bab1df05b0ea7b6d8780868d8c3533f296294d49d1d0dd6725"
+        },
+        {
+          "id": "gsm8k_0073",
+          "prompt_tokens": 57,
+          "input_sha256_uint32le": "dba5d42972e6adb88279fff2a32300a2dd126426ec6d6c8090ec6e32e9ed81f2"
+        },
+        {
+          "id": "gsm8k_0074",
+          "prompt_tokens": 135,
+          "input_sha256_uint32le": "373b7763187ae0538b06903bb4993aca7eacec8e8e79466707df7aa104083581"
+        },
+        {
+          "id": "gsm8k_0075",
+          "prompt_tokens": 78,
+          "input_sha256_uint32le": "60fe78ebc2a071b9a409f7586882593a50bac949c386b9b2a6c5a9dbd5403420"
+        },
+        {
+          "id": "gsm8k_0076",
+          "prompt_tokens": 98,
+          "input_sha256_uint32le": "8cba71e470f1a066fd283c2b7653c38340a32f0286875b588644e62344790237"
+        },
+        {
+          "id": "gsm8k_0077",
+          "prompt_tokens": 57,
+          "input_sha256_uint32le": "eeff7ddd8e24ded0d636e065b2b47e65fb76d110b8122aa1163ec73fd5fa3dca"
+        },
+        {
+          "id": "gsm8k_0078",
+          "prompt_tokens": 55,
+          "input_sha256_uint32le": "e15f3a856998945139ca2adc2d0723559f7375a0d43cb0d166b054693c24cb8c"
+        },
+        {
+          "id": "gsm8k_0079",
+          "prompt_tokens": 60,
+          "input_sha256_uint32le": "ade246c79fc363227df6581bbf897712351f9a6c50202eb7513c4e030bbf82bd"
+        },
+        {
+          "id": "gsm8k_0080",
+          "prompt_tokens": 47,
+          "input_sha256_uint32le": "0cbb78defdb554835a492143a413e83f954d981235fa07b25b643255e464182a"
+        },
+        {
+          "id": "gsm8k_0081",
+          "prompt_tokens": 71,
+          "input_sha256_uint32le": "3804e39af386ed4e059e1a5909992a432ebe14dff45948217be989e835e91167"
+        },
+        {
+          "id": "gsm8k_0082",
+          "prompt_tokens": 42,
+          "input_sha256_uint32le": "a2837f4370f3c78f290dbf0c7b42c4f744936c86211d2b0701afd999c161beb6"
+        },
+        {
+          "id": "gsm8k_0083",
+          "prompt_tokens": 44,
+          "input_sha256_uint32le": "1cd9f047d18deaeb01e0c2052fc4ad256a6fc1b6d13032a2af9d15b8985ec941"
+        },
+        {
+          "id": "gsm8k_0084",
+          "prompt_tokens": 36,
+          "input_sha256_uint32le": "99993e0072f3e6727180b386d5be7cc399ba92194c1d5e4a0c5fa03c344c1482"
+        },
+        {
+          "id": "gsm8k_0085",
+          "prompt_tokens": 95,
+          "input_sha256_uint32le": "12880bc553e43ba1f2208f7b35f2493b1355654b03058b0635e1086d309ceb70"
+        },
+        {
+          "id": "gsm8k_0086",
+          "prompt_tokens": 100,
+          "input_sha256_uint32le": "047b69ec6589154b20d1a8d3019ea07e9892a5f3d524a0ed60d1d66a5b0792c6"
+        },
+        {
+          "id": "gsm8k_0087",
+          "prompt_tokens": 91,
+          "input_sha256_uint32le": "c449b5f59b6c872fb840b4a4419c94672f4e836d7164aa0a40ca1692eb200ff2"
+        },
+        {
+          "id": "gsm8k_0088",
+          "prompt_tokens": 50,
+          "input_sha256_uint32le": "b65b2c24a3a7b60670514712a4b595e7a9db65eb0c8589c6fbada39025b1756b"
+        },
+        {
+          "id": "gsm8k_0089",
+          "prompt_tokens": 62,
+          "input_sha256_uint32le": "a307064413837a6188d3edc458db82c8cbdc930c6833b82fa39527dc22961e8f"
+        },
+        {
+          "id": "gsm8k_0090",
+          "prompt_tokens": 98,
+          "input_sha256_uint32le": "7efddb62d676cfacc3db5bb9ebae0f49ff1a7f79a33a15aa28b0099de236d90a"
+        },
+        {
+          "id": "gsm8k_0091",
+          "prompt_tokens": 48,
+          "input_sha256_uint32le": "fd78efa36dc14e824c6f69d2aabcf011a500172aa274c0bb6fdcd782c7ebf518"
+        },
+        {
+          "id": "gsm8k_0092",
+          "prompt_tokens": 63,
+          "input_sha256_uint32le": "90d1fab1e5af2c4d70c486bc47e2cf5d323c39cf799a99e1e3af9e6023d52f50"
+        },
+        {
+          "id": "gsm8k_0093",
+          "prompt_tokens": 96,
+          "input_sha256_uint32le": "5e39562d56282370f576015cfda0d961fc7bccf6be46f6781137f8d01f797ea1"
+        },
+        {
+          "id": "gsm8k_0094",
+          "prompt_tokens": 63,
+          "input_sha256_uint32le": "8a265901a672e50835566085a28922eca6d834ae69eaf33ff7512587b9df184f"
+        },
+        {
+          "id": "gsm8k_0095",
+          "prompt_tokens": 54,
+          "input_sha256_uint32le": "70c8227a3cde6dba545a26fa32a9a32767371b5a23e5747487ed2b4997076db9"
+        },
+        {
+          "id": "gsm8k_0096",
+          "prompt_tokens": 44,
+          "input_sha256_uint32le": "4134fc6ea707f84e273c79aebad718c867d9c8d6e598439c8bff3386b74b3127"
+        },
+        {
+          "id": "gsm8k_0097",
+          "prompt_tokens": 66,
+          "input_sha256_uint32le": "be515f2b514471b791a7ea614b06d7b545e31a698fb72a0f66e02f929708bbd9"
+        },
+        {
+          "id": "gsm8k_0098",
+          "prompt_tokens": 108,
+          "input_sha256_uint32le": "b952df5e757fa04c1473104d0d1749ace87e19eb7366dd89a82888660e1595ec"
+        },
+        {
+          "id": "gsm8k_0099",
+          "prompt_tokens": 94,
+          "input_sha256_uint32le": "03459c8a71083e73caad680f3b186a5e4bf000d3048648f8c0b3d7e218eb302f"
+        },
+        {
+          "id": "gsm8k_0100",
+          "prompt_tokens": 107,
+          "input_sha256_uint32le": "63203bf650750ccac206c1061571639336da27056309195da5baf42ec24606e2"
+        },
+        {
+          "id": "gsm8k_0101",
+          "prompt_tokens": 89,
+          "input_sha256_uint32le": "eb055bb724b900b497832f740511c0bba09784e7f31e749b13dc138d481033d9"
+        },
+        {
+          "id": "gsm8k_0102",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "b1da9b7f6565494ba5c5ba15201110495f63cf788de64ab7a7bdde54a505645c"
+        },
+        {
+          "id": "gsm8k_0103",
+          "prompt_tokens": 76,
+          "input_sha256_uint32le": "746a93c1eb881b14113d6a0c7d13978d4aeb6ea766f27977aabadeeedb3b481e"
+        },
+        {
+          "id": "gsm8k_0104",
+          "prompt_tokens": 60,
+          "input_sha256_uint32le": "b266aa63608f9f61099fd9b569c3d6a390fc792cb7b6f044add4ff009bbc925a"
+        },
+        {
+          "id": "gsm8k_0105",
+          "prompt_tokens": 42,
+          "input_sha256_uint32le": "3a97fd27630f1bd80e6ba4f9a7661614615507949532908e10560196bb951279"
+        },
+        {
+          "id": "gsm8k_0106",
+          "prompt_tokens": 56,
+          "input_sha256_uint32le": "8c6947b7d65b4381c84d6e4055d5e5540791792cd928ad6756a9416ee6633422"
+        },
+        {
+          "id": "gsm8k_0107",
+          "prompt_tokens": 127,
+          "input_sha256_uint32le": "bffc491fc048ace956113696f7ecea21205491a99732129dfb3f1fcaeb9e8495"
+        },
+        {
+          "id": "gsm8k_0108",
+          "prompt_tokens": 92,
+          "input_sha256_uint32le": "96450643d50e74723d6d05efb0d7eea10cddc46ea658e5664f88e4bcdffaacb8"
+        },
+        {
+          "id": "gsm8k_0109",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "bc8eb804bf5f55e650ceb929a3c95b6fdee9bf3e0ef8fd6a8ac2b7427d3037b1"
+        },
+        {
+          "id": "gsm8k_0110",
+          "prompt_tokens": 99,
+          "input_sha256_uint32le": "f74feddf85819c18c2d52211739c66005358240fe89c61b370f5f6a79ea45160"
+        },
+        {
+          "id": "gsm8k_0111",
+          "prompt_tokens": 82,
+          "input_sha256_uint32le": "efbccb07fb1a99957ecade375bbd0fc7c8422033b8fd5a1b5b49d2942c9a72c1"
+        },
+        {
+          "id": "gsm8k_0112",
+          "prompt_tokens": 74,
+          "input_sha256_uint32le": "2dc98955280586595b82f0adf0fb276c59ca8481b89791779427641ffc8ec252"
+        },
+        {
+          "id": "gsm8k_0113",
+          "prompt_tokens": 42,
+          "input_sha256_uint32le": "abe1b2ca01cc30ce41b6e22a862351fd946c26f55423182215de6a229cac3d1a"
+        },
+        {
+          "id": "gsm8k_0114",
+          "prompt_tokens": 93,
+          "input_sha256_uint32le": "5eeaef5d87c4cae5e62d03bdb834e8f76a73b9aa8a1a49b7e5984e0be16570db"
+        },
+        {
+          "id": "gsm8k_0115",
+          "prompt_tokens": 105,
+          "input_sha256_uint32le": "d386e09e824a029579c89e70296f1cc5bcb04d1300d846a389a9ab94566361db"
+        },
+        {
+          "id": "gsm8k_0116",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "7e934ed04bf9cc9b3a50370d0d7641642a752aeace5ab97ac1d0db3f35194ea7"
+        },
+        {
+          "id": "gsm8k_0117",
+          "prompt_tokens": 42,
+          "input_sha256_uint32le": "b11fdef1588b0ea50364a899a6162135a1e7547cba209abca6567acdeba01f2c"
+        },
+        {
+          "id": "gsm8k_0118",
+          "prompt_tokens": 85,
+          "input_sha256_uint32le": "15995f23559870b9e76c1732048a799ad7e776acc4a971a3122aaa2ec1736072"
+        },
+        {
+          "id": "gsm8k_0119",
+          "prompt_tokens": 95,
+          "input_sha256_uint32le": "5eb6ca75b822810bcbab45dfc82f65115ed56568ce6cdc99a7c9b081b8023736"
+        },
+        {
+          "id": "gsm8k_0120",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "db76a2dd96c36cc5a5aacb60c3702de0c4460017e34baab9726b23515c87e419"
+        },
+        {
+          "id": "gsm8k_0121",
+          "prompt_tokens": 65,
+          "input_sha256_uint32le": "90006109c5fbeee6b08d90b94b0262cc60fc01d2c720f51fab7b457b6f98257d"
+        },
+        {
+          "id": "gsm8k_0122",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "655282472255b584986d15b75695cc4d3895a8c258d07d44e52d7bfe4975e3ca"
+        },
+        {
+          "id": "gsm8k_0123",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "7066561be2210eee410dc0f3eb523c111d031a8db48adefeb19ada9e85e1fe5f"
+        },
+        {
+          "id": "gsm8k_0124",
+          "prompt_tokens": 82,
+          "input_sha256_uint32le": "d9178f64c1823d4bd52c25177683cc1791df8ed463d50e378206dc50f32dbffd"
+        },
+        {
+          "id": "gsm8k_0125",
+          "prompt_tokens": 129,
+          "input_sha256_uint32le": "ba230348b66eb5b04f63fbf08cf726c1728e6c21f882362d179449ca1c7b4c2f"
+        },
+        {
+          "id": "gsm8k_0126",
+          "prompt_tokens": 61,
+          "input_sha256_uint32le": "44edc646c3b41078c00cef5b675907955dc99a35eaa09c104d21c615e733e84d"
+        },
+        {
+          "id": "gsm8k_0127",
+          "prompt_tokens": 47,
+          "input_sha256_uint32le": "75e12381ec8f36bd06ab01173ce17095ee6083d39d1957abf9d1b55daad4916d"
+        },
+        {
+          "id": "gsm8k_0128",
+          "prompt_tokens": 97,
+          "input_sha256_uint32le": "5fa37616e06e6142d647f2513ec0d63dbaa118e3a3e190c00b33f0ac8c4ae36f"
+        },
+        {
+          "id": "gsm8k_0129",
+          "prompt_tokens": 75,
+          "input_sha256_uint32le": "c5ab89c6b0c0b410faf0bb6552ea72d29c138e701669541a2ab9405d4bbba54d"
+        },
+        {
+          "id": "gsm8k_0130",
+          "prompt_tokens": 66,
+          "input_sha256_uint32le": "400c771f14017e00546b496c73210cab21813380e9e0bc020c897f3105703c05"
+        },
+        {
+          "id": "gsm8k_0131",
+          "prompt_tokens": 46,
+          "input_sha256_uint32le": "98ad980099c4036ab3214c77376b0dab73441f2104382d58782cddf543f7a566"
+        },
+        {
+          "id": "gsm8k_0132",
+          "prompt_tokens": 70,
+          "input_sha256_uint32le": "e459b72429e9d2e7be1be9a5ce650a6ab9e3d2fab39b4d40511f59be04bee835"
+        },
+        {
+          "id": "gsm8k_0133",
+          "prompt_tokens": 58,
+          "input_sha256_uint32le": "8ac944c7724c5a58ba1f228f00085705b55beb2f4f9f2012336fff7121265362"
+        },
+        {
+          "id": "gsm8k_0134",
+          "prompt_tokens": 40,
+          "input_sha256_uint32le": "734e2b6ee1395ca2f98d4b4066bf6e39b6352524990e79c187d88785368143be"
+        },
+        {
+          "id": "gsm8k_0135",
+          "prompt_tokens": 58,
+          "input_sha256_uint32le": "bd60bf241abc413f2d452295e4a29642150d4b2f65ae8bdbc9ed7b27bf598965"
+        },
+        {
+          "id": "gsm8k_0136",
+          "prompt_tokens": 56,
+          "input_sha256_uint32le": "8c39e911d0d6ebb10d76da6a8d857e3edf2a142552d7a6314b54d0ec869f5520"
+        },
+        {
+          "id": "gsm8k_0137",
+          "prompt_tokens": 87,
+          "input_sha256_uint32le": "44c810f4f5228cb91a672a86bc3162fb9f3362762017cc309bdd5112fd392726"
+        },
+        {
+          "id": "gsm8k_0138",
+          "prompt_tokens": 85,
+          "input_sha256_uint32le": "ebfba51c424e88c34cda318f4058ff7e493f67af4886713204cf2532de1c91cc"
+        },
+        {
+          "id": "gsm8k_0139",
+          "prompt_tokens": 58,
+          "input_sha256_uint32le": "8a68583eb85fb30f997b54106426df802ff4225367041c451eb1b48a5731ef18"
+        },
+        {
+          "id": "gsm8k_0140",
+          "prompt_tokens": 51,
+          "input_sha256_uint32le": "80bdb4da03f249ce6f938060405b7fcc0a09cfaf81b3c1b2a08ef80ed99d66bd"
+        },
+        {
+          "id": "gsm8k_0141",
+          "prompt_tokens": 52,
+          "input_sha256_uint32le": "e26fa74d2223cfba2dd9df39f259284f8469ab207ee684b3162373dc8b582e36"
+        },
+        {
+          "id": "gsm8k_0142",
+          "prompt_tokens": 58,
+          "input_sha256_uint32le": "1830ed8c168c7809e7a7ba9733b4d1cd5125e5c72b9ce3fb9db1032242c583b1"
+        },
+        {
+          "id": "gsm8k_0143",
+          "prompt_tokens": 69,
+          "input_sha256_uint32le": "5bd5190fe305f197031123a535773fc27d9ec245d998d4ed0992bf050bff5ef6"
+        },
+        {
+          "id": "gsm8k_0144",
+          "prompt_tokens": 145,
+          "input_sha256_uint32le": "8698241e0ce2b58a9a55c0428640b5aa6d209e5adb695db2a5523b14b4968806"
+        },
+        {
+          "id": "gsm8k_0145",
+          "prompt_tokens": 60,
+          "input_sha256_uint32le": "32609b42615ee517811cedfbba1d573a09e52ddb9b7cf13e70d465338047ba76"
+        },
+        {
+          "id": "gsm8k_0146",
+          "prompt_tokens": 94,
+          "input_sha256_uint32le": "a26d2fd0a96d490df2c0167ebe7ebe1489377f83b92a82100bb2325429defb9d"
+        },
+        {
+          "id": "gsm8k_0147",
+          "prompt_tokens": 137,
+          "input_sha256_uint32le": "15ff9482bc61b74d1e8e3c5e7da9b2035c5faadc8b8c63b6a63dbee58d98332f"
+        },
+        {
+          "id": "gsm8k_0148",
+          "prompt_tokens": 79,
+          "input_sha256_uint32le": "7cc4c0d5e55f2efda10e755b56328534045dbd743c777ae5466fac4ffb559ff4"
+        },
+        {
+          "id": "gsm8k_0149",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "bfda19ed90818631aec9d2e6e92059b168207c3f210daeb838e1bbd3f12f6a8d"
+        },
+        {
+          "id": "gsm8k_0150",
+          "prompt_tokens": 105,
+          "input_sha256_uint32le": "7915b56bac5fae8e1d98f950f7be6cadc6195ae1c79bd69baf2a8c4517c9433e"
+        },
+        {
+          "id": "gsm8k_0151",
+          "prompt_tokens": 103,
+          "input_sha256_uint32le": "59f2f87fe572d80157caf8f300adc3496af6b0057405d2061689393519c7b1cf"
+        },
+        {
+          "id": "gsm8k_0152",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "104fc4e489d1988a84ecc51f44cd54d286e0cc98db3e6b3759fe7c177bb9af45"
+        },
+        {
+          "id": "gsm8k_0153",
+          "prompt_tokens": 115,
+          "input_sha256_uint32le": "8be9ecf9c156aa014710a8f442083df13c9228bd68ee0aebd9bec5be788c6dec"
+        },
+        {
+          "id": "gsm8k_0154",
+          "prompt_tokens": 83,
+          "input_sha256_uint32le": "b332bb668db2593cafb0a437d382f3b113777dfd958bae589b9f82578d04f757"
+        },
+        {
+          "id": "gsm8k_0155",
+          "prompt_tokens": 85,
+          "input_sha256_uint32le": "40a8c82b7539d4b6adffbf350d40c5871a527c6e38269806fff108fc25bac5a5"
+        },
+        {
+          "id": "gsm8k_0156",
+          "prompt_tokens": 86,
+          "input_sha256_uint32le": "718d3d8ef5653de44ecc20683a2e32f685a2717a519d92d8b3815df30b599ebf"
+        },
+        {
+          "id": "gsm8k_0157",
+          "prompt_tokens": 115,
+          "input_sha256_uint32le": "4efde2d1291d9de9c4ab3bf49f790c55a585cb88953c3c75a38968794d5a28fe"
+        },
+        {
+          "id": "gsm8k_0158",
+          "prompt_tokens": 63,
+          "input_sha256_uint32le": "209b53a57483262e82700cc8ea44635a4cbbe7a2884a5f7a82655dfd69e622aa"
+        },
+        {
+          "id": "gsm8k_0159",
+          "prompt_tokens": 71,
+          "input_sha256_uint32le": "59ab8f6ef21fd1a559fe11a69bb272ffa887d695ca00454706ba513609b44b95"
+        },
+        {
+          "id": "gsm8k_0160",
+          "prompt_tokens": 67,
+          "input_sha256_uint32le": "de2289b3e6d72798618a0f1efb5e7fcc31bdb33d5bd452bc52126540fd2ac242"
+        },
+        {
+          "id": "gsm8k_0161",
+          "prompt_tokens": 84,
+          "input_sha256_uint32le": "282e8d9e08d045a0d4104255ad520f91df9df35a33fb8faa05aca4d75d1aa82d"
+        },
+        {
+          "id": "gsm8k_0162",
+          "prompt_tokens": 54,
+          "input_sha256_uint32le": "a861e0de82b6f3d52599e18e378d0d1ba4163c988073d44fd156fefc7da89daf"
+        },
+        {
+          "id": "gsm8k_0163",
+          "prompt_tokens": 68,
+          "input_sha256_uint32le": "4f45574e757b97175b12194fc1c66f658a7d599342c0983b325243cfc1eb0989"
+        },
+        {
+          "id": "gsm8k_0164",
+          "prompt_tokens": 80,
+          "input_sha256_uint32le": "4717aeb01109ee9e184b109e8429f2fee6c292e42460cf7304b102ef52376a24"
+        },
+        {
+          "id": "gsm8k_0165",
+          "prompt_tokens": 129,
+          "input_sha256_uint32le": "fbc711e9bfdb1cce2b59dc6a362a6334cb4110fb8162541be496339e6b801324"
+        },
+        {
+          "id": "gsm8k_0166",
+          "prompt_tokens": 72,
+          "input_sha256_uint32le": "69de0fc1d7b954d69ebaee22eb34effdd37e3e1b8ad93f628eab0e7b8a6fb35e"
+        },
+        {
+          "id": "gsm8k_0167",
+          "prompt_tokens": 42,
+          "input_sha256_uint32le": "26666b243b58225cc8bdbd0fcc34b5c399308689b58412f5c05e571b05ef1fd8"
+        },
+        {
+          "id": "gsm8k_0168",
+          "prompt_tokens": 39,
+          "input_sha256_uint32le": "d0c358514c081dc35e6685cb597a4b11e0869379cd9ff39f2c85acf74870df3a"
+        },
+        {
+          "id": "gsm8k_0169",
+          "prompt_tokens": 43,
+          "input_sha256_uint32le": "85739b44029d7a23a44b52a4010e3803ea2286335a68b874fbaf6492b5c7606f"
+        },
+        {
+          "id": "gsm8k_0170",
+          "prompt_tokens": 67,
+          "input_sha256_uint32le": "661a1497a0a77780c6e0c23978fe36ecabaace9634544844e2fd1380d8d431ae"
+        },
+        {
+          "id": "gsm8k_0171",
+          "prompt_tokens": 68,
+          "input_sha256_uint32le": "d290c85866a2268f6366868755a4144332bee274e5bb7407ee6b9647b31db1df"
+        },
+        {
+          "id": "gsm8k_0172",
+          "prompt_tokens": 74,
+          "input_sha256_uint32le": "a6ae4bca0b74c66900d5b610ae9b385fa6f12bdaed84738a0f253653ad23a6f7"
+        },
+        {
+          "id": "gsm8k_0173",
+          "prompt_tokens": 90,
+          "input_sha256_uint32le": "1d4336ab6ed3f73097c925c00486ade65ee1e598d2a23db847612ae2be6db7f5"
+        },
+        {
+          "id": "gsm8k_0174",
+          "prompt_tokens": 111,
+          "input_sha256_uint32le": "ea52e57bfc4cf67995161934683b028d4ae375df72165b8498de8b95af37742c"
+        },
+        {
+          "id": "gsm8k_0175",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "116e6668d410987e593864b826f5a131a3125e6e9ff726dea844333c9f36e86f"
+        },
+        {
+          "id": "gsm8k_0176",
+          "prompt_tokens": 57,
+          "input_sha256_uint32le": "ef31285df71def4125bfe732e57dbc27a90035b3f1577bd0bbeab49f9e2e8550"
+        },
+        {
+          "id": "gsm8k_0177",
+          "prompt_tokens": 105,
+          "input_sha256_uint32le": "e66e0c87bd2edda90337098a9bb20180378e6403971466b8b4982ff40a6e3ad3"
+        },
+        {
+          "id": "gsm8k_0178",
+          "prompt_tokens": 54,
+          "input_sha256_uint32le": "3ad931cd1fc5bcb43830fc7099819f6236e96f313617701959353b7f3f38ef25"
+        },
+        {
+          "id": "gsm8k_0179",
+          "prompt_tokens": 55,
+          "input_sha256_uint32le": "db0c896524c83d0560360aedfd43784bdfede0748234df736ce33e221df8da5b"
+        },
+        {
+          "id": "gsm8k_0180",
+          "prompt_tokens": 61,
+          "input_sha256_uint32le": "1fd713673ec4dfec6cce106c31f7ae9b447daadf43389bc655682a08de0039a5"
+        },
+        {
+          "id": "gsm8k_0181",
+          "prompt_tokens": 107,
+          "input_sha256_uint32le": "3bd6ce4ea5bedac62822f39fc66e1b4911234b6eb6e992d48288e283c90f2c24"
+        },
+        {
+          "id": "gsm8k_0182",
+          "prompt_tokens": 48,
+          "input_sha256_uint32le": "be08f11d4d06ad3a09a961ec6ac1070e67ab23013666428bb311d9a0e2802bd1"
+        },
+        {
+          "id": "gsm8k_0183",
+          "prompt_tokens": 146,
+          "input_sha256_uint32le": "aaf361d17fe121fbbb12a9be14bcfdbd8ea23b670487f96932c0eeac3a3973b5"
+        },
+        {
+          "id": "gsm8k_0184",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "540e9ce490e4441eaa798845861dea9044f4d3d3f28f83409d5d8696385324cb"
+        },
+        {
+          "id": "gsm8k_0185",
+          "prompt_tokens": 52,
+          "input_sha256_uint32le": "fdf6142cad8459cf547d57f62da52a5392d404fed1e30c9708f30d5e856cabba"
+        },
+        {
+          "id": "gsm8k_0186",
+          "prompt_tokens": 128,
+          "input_sha256_uint32le": "d20922de7a59e8c46a23e586676cbe9727153c7ec6900a7391c5a24271c4d04e"
+        },
+        {
+          "id": "gsm8k_0187",
+          "prompt_tokens": 52,
+          "input_sha256_uint32le": "aa917a2dbbc7311554cbd8d1d8f96389120820db038d9892c8ee450b0403feae"
+        },
+        {
+          "id": "gsm8k_0188",
+          "prompt_tokens": 81,
+          "input_sha256_uint32le": "82062e4e33a4b187b23cc7fddfbdc81ca4c6cb0165dd3a9d041eadda0c8a059d"
+        },
+        {
+          "id": "gsm8k_0189",
+          "prompt_tokens": 80,
+          "input_sha256_uint32le": "1f178c7b22b84ce04af95b812dc0026c7b4ee34f5e01c29c3678c0022584252c"
+        },
+        {
+          "id": "gsm8k_0190",
+          "prompt_tokens": 41,
+          "input_sha256_uint32le": "ecab4e575f2e48e2df8b8b9611fa234906ba3ac69f6d23ad1ccf87aedc1e478e"
+        },
+        {
+          "id": "gsm8k_0191",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "3add57b96b66ac781f5c117f52ae8072a82140305c0c1126214084b1aff52d40"
+        },
+        {
+          "id": "gsm8k_0192",
+          "prompt_tokens": 67,
+          "input_sha256_uint32le": "d54d1049856883d9c6257500f7f21228af6c8dbcca26edebea1c589a64f54852"
+        },
+        {
+          "id": "gsm8k_0193",
+          "prompt_tokens": 133,
+          "input_sha256_uint32le": "5b6f4daef944b4872f91d3bafe5ee76a9ed0d8be6d7a4e2649622941759e3825"
+        },
+        {
+          "id": "gsm8k_0194",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "bfd9f936ce2fa5a7d050e79a1d877a4284c11caa4007ec5f8afc26c1f48db24c"
+        },
+        {
+          "id": "gsm8k_0195",
+          "prompt_tokens": 52,
+          "input_sha256_uint32le": "2f6d741f73e86307f1e09d1cbf24bf752f26e14fa22bbd4ddc34fa5258e6ffc4"
+        },
+        {
+          "id": "gsm8k_0196",
+          "prompt_tokens": 53,
+          "input_sha256_uint32le": "d84a442c9b85531dc6d859cd5531bd3b6d5b68c25973124aa3e0c2ccc09a17ca"
+        },
+        {
+          "id": "gsm8k_0197",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "b8bf65eaaf226ac0a78443f817b22922f90bf1827404a169859a444c74b73a85"
+        },
+        {
+          "id": "gsm8k_0198",
+          "prompt_tokens": 88,
+          "input_sha256_uint32le": "294f16fc9b8511414a6ed6ef331f9843c35e33b1f6acbe53828f0b2cc296c6a3"
+        },
+        {
+          "id": "gsm8k_0199",
+          "prompt_tokens": 90,
+          "input_sha256_uint32le": "5e6811828f7a0ff6337f8403d6dfb044ab5902fd0dadc9498d0e03caece9fcd0"
+        },
+        {
+          "id": "gsm8k_0200",
+          "prompt_tokens": 63,
+          "input_sha256_uint32le": "41629149e8b30e0f69168f05927ba5cddc60bcc1b50c2f2ad993219a0ff89444"
+        },
+        {
+          "id": "gsm8k_0201",
+          "prompt_tokens": 82,
+          "input_sha256_uint32le": "8995d075d7c201fe494bfbf2c49c74d150072c667e49ce4fdb96e220bac96049"
+        },
+        {
+          "id": "gsm8k_0202",
+          "prompt_tokens": 61,
+          "input_sha256_uint32le": "1c316cd4c90f7c80acc23493ad182c56921748eea4fcb00d1b3e8ccfdb0232c3"
+        },
+        {
+          "id": "gsm8k_0203",
+          "prompt_tokens": 108,
+          "input_sha256_uint32le": "f0b96d4600691cd8eb09431da61d408e3372796e273d5ce876d5329f8dd51249"
+        },
+        {
+          "id": "gsm8k_0204",
+          "prompt_tokens": 72,
+          "input_sha256_uint32le": "1a3426cf84959b25cd08a5ad751d5a97a5e64893d9371e626ee69f28e2adbe3c"
+        },
+        {
+          "id": "gsm8k_0205",
+          "prompt_tokens": 99,
+          "input_sha256_uint32le": "b350b129e5fab6bceb89a369f33e7b861d64e1379f2c960c00298622724701db"
+        },
+        {
+          "id": "gsm8k_0206",
+          "prompt_tokens": 90,
+          "input_sha256_uint32le": "7e4a13eca234a396daa7805341574ce9cd9c518527fb89389561a525c6981c98"
+        },
+        {
+          "id": "gsm8k_0207",
+          "prompt_tokens": 68,
+          "input_sha256_uint32le": "af872b0931993b2b81b3790ea4f651dcd81632e3c4206a8968fe8ace2b818726"
+        },
+        {
+          "id": "gsm8k_0208",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "af5ae5456c7b4c5a89c7e5c93f15a71255b40c0f33c6153f745184b49b63afdf"
+        },
+        {
+          "id": "gsm8k_0209",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "c2642fe51c1c0e93beb4f2744bf246c3605792dc0f44ce600e1f9c535be753d0"
+        },
+        {
+          "id": "gsm8k_0210",
+          "prompt_tokens": 113,
+          "input_sha256_uint32le": "301017a552854bc8b2544eedfea5c690cb074e46fef633838ff174775112cba7"
+        },
+        {
+          "id": "gsm8k_0211",
+          "prompt_tokens": 68,
+          "input_sha256_uint32le": "4514a5679ff5a427d62046f330063d1c4ac61d15e12562e715ad51924e0ccd3b"
+        },
+        {
+          "id": "gsm8k_0212",
+          "prompt_tokens": 58,
+          "input_sha256_uint32le": "e0d9a43a8e2b94ca9423f6878e448f353ebad9f4b0d7b6f2a4d0a68f43842448"
+        },
+        {
+          "id": "gsm8k_0213",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "de5e40a587822d0f9b911de5efd339f71e14727c8988dfaeaf033844239efd7e"
+        },
+        {
+          "id": "gsm8k_0214",
+          "prompt_tokens": 74,
+          "input_sha256_uint32le": "45b254d7fb0baf2ad686f27d5cee33733b5126c8ac96e4eb439d286f7f17e436"
+        },
+        {
+          "id": "gsm8k_0215",
+          "prompt_tokens": 72,
+          "input_sha256_uint32le": "0d97b95e54e7ee370e6ba304940577665ab448b44ec68530ecbe519cba8fee7a"
+        },
+        {
+          "id": "gsm8k_0216",
+          "prompt_tokens": 66,
+          "input_sha256_uint32le": "271928e44a9ef85ebe61539dbd44d72685c6f1c296c3b51f5c949716d0bbc98f"
+        },
+        {
+          "id": "gsm8k_0217",
+          "prompt_tokens": 45,
+          "input_sha256_uint32le": "10a9a107d82aa28c162ef12bdc2f35ec1cc0509bd81053dab00390dd6db78f3c"
+        },
+        {
+          "id": "gsm8k_0218",
+          "prompt_tokens": 56,
+          "input_sha256_uint32le": "3f8c32ae952578ff6c931e34a1f3e6c064fe111080d8c1323453936bffbbb071"
+        },
+        {
+          "id": "gsm8k_0219",
+          "prompt_tokens": 70,
+          "input_sha256_uint32le": "0602a02484cec310368717bfcce3067ea9ab42f5d4a7e42e52010dd0ecda42c3"
+        },
+        {
+          "id": "gsm8k_0220",
+          "prompt_tokens": 61,
+          "input_sha256_uint32le": "ebda36291e784e93ef70ac653daef9f20ee869e6d6ba8af06ee11106641d75aa"
+        },
+        {
+          "id": "gsm8k_0221",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "d501de54416af163283e92deb78a703e6b4f620729d172315e3437ba4bbc4c15"
+        },
+        {
+          "id": "gsm8k_0222",
+          "prompt_tokens": 41,
+          "input_sha256_uint32le": "fe18d4ad7ef0a3b2d4acd3bb4b11146a599c0a02f90ad183c52d4244d2451e71"
+        },
+        {
+          "id": "gsm8k_0223",
+          "prompt_tokens": 57,
+          "input_sha256_uint32le": "e3220dc847575827e15b117f9535db0cb227552d82c82813a76b1583220d4e6e"
+        },
+        {
+          "id": "gsm8k_0224",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "93c7841cb5be401483c5e6b38b5f0844992bdc5949e3a894b92c6599b003e14e"
+        },
+        {
+          "id": "gsm8k_0225",
+          "prompt_tokens": 69,
+          "input_sha256_uint32le": "ee862ee1d04394c306682a8d7c8c0048c041261868fc263bd24ba6e8d351aeb9"
+        },
+        {
+          "id": "gsm8k_0226",
+          "prompt_tokens": 80,
+          "input_sha256_uint32le": "f24f637d211552b13d4e6a9b633237475b6082dc83e8301eff531dc44b6164de"
+        },
+        {
+          "id": "gsm8k_0227",
+          "prompt_tokens": 127,
+          "input_sha256_uint32le": "1dc343948c55f246fc0b819e98d0f3a8635547717c525c1d1f1f5decd6a96bc9"
+        },
+        {
+          "id": "gsm8k_0228",
+          "prompt_tokens": 67,
+          "input_sha256_uint32le": "3bbeca186a8038e23aaac7b3718a7d37485a65607e3c5c1550a221c6a53c48f8"
+        },
+        {
+          "id": "gsm8k_0229",
+          "prompt_tokens": 99,
+          "input_sha256_uint32le": "eb5375985039aca9b6a4abb1221b4ed83e2c1c5e1b441f2f14a2570efa66d02a"
+        },
+        {
+          "id": "gsm8k_0230",
+          "prompt_tokens": 73,
+          "input_sha256_uint32le": "80bf783e228b4f57e1594068256fcfffa1eefeafebbc8fa2b567df2f9213d68c"
+        },
+        {
+          "id": "gsm8k_0231",
+          "prompt_tokens": 69,
+          "input_sha256_uint32le": "b4a8e0ca498a5ab8df2d55b02ad93e53f8d93bd98738aafa68ec6d1e96d011d4"
+        },
+        {
+          "id": "gsm8k_0232",
+          "prompt_tokens": 52,
+          "input_sha256_uint32le": "e33b362e9941370ef822a97ac61ab3ff0aac2d124b0784e628cd8529375c5e32"
+        },
+        {
+          "id": "gsm8k_0233",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "7db5e36c39ca594705563e060fbd152b5ddf5d6823f5c2a94a9e17232372d6e9"
+        },
+        {
+          "id": "gsm8k_0234",
+          "prompt_tokens": 64,
+          "input_sha256_uint32le": "f0645b69a02342a6adea47fb35db9ce552231a6e556f283bfd25eba352503d0f"
+        },
+        {
+          "id": "gsm8k_0235",
+          "prompt_tokens": 68,
+          "input_sha256_uint32le": "872f7a8b1e18263fde2931c6d1f5e41b600ea73b188ee1975a9849205f0e5bce"
+        },
+        {
+          "id": "gsm8k_0236",
+          "prompt_tokens": 71,
+          "input_sha256_uint32le": "f879110dc6923b93a7c2f7a91b4870af5054e3791f6013d19a804b453e1bd871"
+        },
+        {
+          "id": "gsm8k_0237",
+          "prompt_tokens": 57,
+          "input_sha256_uint32le": "8450ec9cc1dd2b7d5e4b86e7ded6c4274a2c8cc2f22312f7a54bae9095d863c2"
+        },
+        {
+          "id": "gsm8k_0238",
+          "prompt_tokens": 51,
+          "input_sha256_uint32le": "5c1b3e218ac7662a37bd45ef0fcac8314d5292fc5abd1e0e5d47543cffa7e961"
+        },
+        {
+          "id": "gsm8k_0239",
+          "prompt_tokens": 100,
+          "input_sha256_uint32le": "b776bd1919257bac9deae8d717110e21ccfa3b33f175da0462ce818e776b544e"
+        },
+        {
+          "id": "gsm8k_0240",
+          "prompt_tokens": 48,
+          "input_sha256_uint32le": "d771125e24e2f4d4dea34c4708e4847305b8954802b33c5a6180c68425316275"
+        },
+        {
+          "id": "gsm8k_0241",
+          "prompt_tokens": 50,
+          "input_sha256_uint32le": "dd97a0c2fac0270d416b7033335fdec68a92b7f9db08de342be5cd68acf54aae"
+        },
+        {
+          "id": "gsm8k_0242",
+          "prompt_tokens": 79,
+          "input_sha256_uint32le": "bc2cd29c5047cdb6cd8c4994c7da8bebf5b5b2696b10601da01cca55d2e48853"
+        },
+        {
+          "id": "gsm8k_0243",
+          "prompt_tokens": 75,
+          "input_sha256_uint32le": "c9e19daf7af3caee5fd8cab078eb268447706513d15a790ee15fd116bfd1f34b"
+        },
+        {
+          "id": "gsm8k_0244",
+          "prompt_tokens": 88,
+          "input_sha256_uint32le": "544066e7e2fade036645a231456856cc1a2480c95088f9e7e2868d6c948d26ec"
+        },
+        {
+          "id": "gsm8k_0245",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "d8c036fa9e243bd0889481f525f9b4b13c0a687e5943328afe11ffe2f00c632e"
+        },
+        {
+          "id": "gsm8k_0246",
+          "prompt_tokens": 100,
+          "input_sha256_uint32le": "0dbf47accf593509c485689b479659b4ef00434ed1b43b441a72f1f09665fabb"
+        },
+        {
+          "id": "gsm8k_0247",
+          "prompt_tokens": 87,
+          "input_sha256_uint32le": "71cfd85ec94d1d1e4c01f7aaadbae3414b5990f465479ca7be4a8c5d9c643121"
+        },
+        {
+          "id": "gsm8k_0248",
+          "prompt_tokens": 47,
+          "input_sha256_uint32le": "259713ef110545a9babfa2f2267a4eaa86bf04d4e743abcb39a1a8c81b242ecc"
+        },
+        {
+          "id": "gsm8k_0249",
+          "prompt_tokens": 78,
+          "input_sha256_uint32le": "694c3bd8bb850b45403d092933c88f46db9f6d7302a5bf8a3a630c0abc979e43"
+        },
+        {
+          "id": "gsm8k_0250",
+          "prompt_tokens": 74,
+          "input_sha256_uint32le": "ef42566c017cf2d2e440d5546cd4258b85c3fadfebdc27b2d948fbf31a614e87"
+        },
+        {
+          "id": "gsm8k_0251",
+          "prompt_tokens": 49,
+          "input_sha256_uint32le": "d04c5e7204083385dd4c85c6d16fbfde3fb2901d11db1ac81eead103e61a7d9e"
+        },
+        {
+          "id": "gsm8k_0252",
+          "prompt_tokens": 55,
+          "input_sha256_uint32le": "562de1e3b7d93a42c66aa5248399edad23a9004c28c2b5b6618ba47d03ae623c"
+        },
+        {
+          "id": "gsm8k_0253",
+          "prompt_tokens": 50,
+          "input_sha256_uint32le": "af674102caf73a95ac8ad4b24cad5907f6b450dbca67bcca47ee3f29a4d5cd1c"
+        },
+        {
+          "id": "gsm8k_0254",
+          "prompt_tokens": 77,
+          "input_sha256_uint32le": "59313d83eff76fee973796592f76f5a3cf44032e489727a7368b911abef3ffc0"
+        },
+        {
+          "id": "gsm8k_0255",
+          "prompt_tokens": 61,
+          "input_sha256_uint32le": "9a7b822ae2eeacd193073a0e8ee5dc7a413368d2b18fe6018786f7213d47f9d9"
+        }
+      ]
+    },
+    "speed8": {
+      "dataset": "nvidia/SPEED-Bench",
+      "revision": "fa4e669bee2a4393c56aa8ed05a7c667897f9590",
+      "split": "throughput_8k/test",
+      "ignore_eos": false,
+      "max_new_tokens": 4096,
+      "inputs": [
+        {
+          "id": "075cef565c3852099018f382e264d50d",
+          "prompt_tokens": 8711,
+          "input_sha256_uint32le": "8c11b3201f83fbb1b95c7f45b182f8c5727693defaec331312a4406c4e359b26"
+        },
+        {
+          "id": "0b884d5f830f54a5b6278d58d3313633",
+          "prompt_tokens": 8600,
+          "input_sha256_uint32le": "d9fb7c82890ae274d36d4b66713efa2657b96f675e27493776e9a122fc41d432"
+        },
+        {
+          "id": "2bf42bae5d3356e38d7ae361a4b1f654",
+          "prompt_tokens": 8923,
+          "input_sha256_uint32le": "ae69256f19f5d8d8176258a1813568e6d2ef155eb6c4b90625b797ef17e483e3"
+        },
+        {
+          "id": "3ef5b8b4c79250ff84edeaa2e5550bbc",
+          "prompt_tokens": 8781,
+          "input_sha256_uint32le": "fc1a72e3fc5eaef0367069f4951d8a70f8a1f263aa11f664f9cdf593ef5475fa"
+        },
+        {
+          "id": "439c54b261225eaaa32d40705d8d92fd",
+          "prompt_tokens": 8935,
+          "input_sha256_uint32le": "0bed722e35f64c14b46e225b206fe6d1b96fcc0844a2182b875ec65a5efb2b83"
+        },
+        {
+          "id": "45557427afd5505fa140c0e0aba7f024",
+          "prompt_tokens": 8711,
+          "input_sha256_uint32le": "25416e96bc0e037ff9b7acec8d4def48ae3ff8823172bddfe1d4a9e97c6de342"
+        },
+        {
+          "id": "51da926f550c5d459afa5416acd5c610",
+          "prompt_tokens": 8743,
+          "input_sha256_uint32le": "7beef1d9dde4f87c29be34a0d2ebefa189b3e6071012f679f9f7eecb3f308548"
+        },
+        {
+          "id": "683573f230f9598b9ca7a67a7c8fefa4",
+          "prompt_tokens": 8839,
+          "input_sha256_uint32le": "d1b32d8b129afbadc08d16f32c31a648b29f0d39e0fde0c218bd7be9d2377a56"
+        },
+        {
+          "id": "a2398fefb1595b5d925414f9e3732ad4",
+          "prompt_tokens": 8701,
+          "input_sha256_uint32le": "f28f525e5c4b4032b951b961d7ab8b508b478a090155e9c6d9e66648eb92f7d0"
+        },
+        {
+          "id": "ab7df19f764450208965aeedb532f945",
+          "prompt_tokens": 8714,
+          "input_sha256_uint32le": "a373ef9f6c5e8d75ab7aa794d49765dcba3ba9473381c159f1374f6d75705ddd"
+        },
+        {
+          "id": "b9d294d4edd05239ba1dba3afbfc16a1",
+          "prompt_tokens": 8952,
+          "input_sha256_uint32le": "f54f604eb31c4144124cc5940dbd1e0539e2cd72d7d18f39ffcc87b212a17357"
+        },
+        {
+          "id": "cf04395f7cca59dd85e7047667c744da",
+          "prompt_tokens": 8623,
+          "input_sha256_uint32le": "3a59d9c8be9925ccb343e8778b1339e67d58b9ef9f7046dd8d3a57118cb0d511"
+        },
+        {
+          "id": "daaf7461a94d53d3933849a6474fde76",
+          "prompt_tokens": 8694,
+          "input_sha256_uint32le": "6a86f73d679bde2829a27b8980479912928ad82b604babd4c8cfe8b21803b25f"
+        },
+        {
+          "id": "dae3af9f09905fd6a1e072297ded4e26",
+          "prompt_tokens": 9062,
+          "input_sha256_uint32le": "05f8c0d644a47f56259125e8af2471ed9b2bfa80e8f52dfe3e374329719b76dd"
+        },
+        {
+          "id": "df569167d78359bcab48c56b54f71d6f",
+          "prompt_tokens": 8487,
+          "input_sha256_uint32le": "fe03897662b48bf3cf53e9b1e2b8d85991e2a6e84b441fe4183cc49435554004"
+        },
+        {
+          "id": "f3274c978bcc5fd8ab55955ddbb01ce5",
+          "prompt_tokens": 8493,
+          "input_sha256_uint32le": "4587fddba8dd0f77e4e4a30eb5293fd3a89b9f42ff9de734d4d902478e5a6aef"
+        }
+      ]
+    },
+    "speed32": {
+      "dataset": "nvidia/SPEED-Bench",
+      "revision": "fa4e669bee2a4393c56aa8ed05a7c667897f9590",
+      "split": "throughput_32k/test",
+      "ignore_eos": false,
+      "max_new_tokens": 4096,
+      "inputs": [
+        {
+          "id": "02e30483a61155cfa5a7ad72200d866b",
+          "prompt_tokens": 34086,
+          "input_sha256_uint32le": "83943bb2c39ca30535ebcf33fcf9e48ed1e1ca7436d6cc9ee16bffb1271d4b46"
+        },
+        {
+          "id": "24241fdceafa5e68b29f001f96a12e51",
+          "prompt_tokens": 35330,
+          "input_sha256_uint32le": "40da2443b26fd3724fb93230dc1e7844bb51b07c6adbbe939d13985c15329322"
+        },
+        {
+          "id": "2d31cbbf46105e75bac0fd07b0676e60",
+          "prompt_tokens": 34899,
+          "input_sha256_uint32le": "81500786464feef2d8cdf7d87dba7e618e2b05bc7d92f28503bcca39a624883e"
+        },
+        {
+          "id": "34fbb6037537500588a02a9b5b052d99",
+          "prompt_tokens": 35193,
+          "input_sha256_uint32le": "1ea52029ee2956c8e97d272cffa9122c8303a461f66f9e12e0a00382c9f2616e"
+        },
+        {
+          "id": "36ccb3c4f3ca51328965618a176bc35a",
+          "prompt_tokens": 34914,
+          "input_sha256_uint32le": "af1473ef7f160a10b1b0d42612b67e58e07d703329bcc6fa0731cdc5c7e70574"
+        },
+        {
+          "id": "48623336e7cf5bb8a87e56149cadebf6",
+          "prompt_tokens": 35302,
+          "input_sha256_uint32le": "69a7dd22c2ad7d0ca8722b5bb4042b618dbe6c4988c32db5b82152c599956306"
+        },
+        {
+          "id": "5901553cff12584e8f523b3d2008a80c",
+          "prompt_tokens": 34568,
+          "input_sha256_uint32le": "92f80c3fae3c11fac9799df5f29f662fc8da80165ecec273e447f21f004ea202"
+        },
+        {
+          "id": "71e4d1714e555b2d9bb1850f97c45997",
+          "prompt_tokens": 34623,
+          "input_sha256_uint32le": "9470579b01be7ea1d21aa61cd2a7519b6cf5433a1e7278c2459a1b7b3f455a4c"
+        },
+        {
+          "id": "83d43ebb6e845e82a609233adf35180d",
+          "prompt_tokens": 34448,
+          "input_sha256_uint32le": "e85f81210407a5f3adb11fe607e3dc9ff008ae4dee710e16c1c0ec0bf151f28a"
+        },
+        {
+          "id": "84eeb2e88470571ca76c410fd8736878",
+          "prompt_tokens": 35459,
+          "input_sha256_uint32le": "378d83b6338e5ab57d59a2c943d1dfe64ee54694f01d219451558eed5dfb943a"
+        },
+        {
+          "id": "87f2bbafc46d5537b66cdf77da4224dd",
+          "prompt_tokens": 34261,
+          "input_sha256_uint32le": "fd41e98e3e1aa7005683a7f04ca37804f940caf3abfb0a0fbd7d97bcccd4f0d1"
+        },
+        {
+          "id": "9ec67cb98610571f81ceb2280db96f15",
+          "prompt_tokens": 35569,
+          "input_sha256_uint32le": "09e3a3245c14b8a29df3486ec145501c341e9e931bf21799e15446265e25c4d0"
+        },
+        {
+          "id": "bfd1bd097583543a8800dd61a70727ef",
+          "prompt_tokens": 35441,
+          "input_sha256_uint32le": "3524c81a03e941e5c67b3631e6009999ba0f17231a6724398d99a4de8e8aa888"
+        },
+        {
+          "id": "dd85290140c4518f952c45262ca9dcda",
+          "prompt_tokens": 35351,
+          "input_sha256_uint32le": "33461572cb0d8e827a619ca3e4c829273a24b9d2ce7d8781cff2ce16a6d9d32e"
+        },
+        {
+          "id": "f1d8760a195c531b881c21d8d2e71d96",
+          "prompt_tokens": 36590,
+          "input_sha256_uint32le": "3bdb82b21082e052c790a8435d9e683a293d4e406ff376737026887b258c776c"
+        },
+        {
+          "id": "f932ececba5c5eef9b85430612ceece6",
+          "prompt_tokens": 35198,
+          "input_sha256_uint32le": "09c537af4991666f2952457e73f169ea734e79024860fdb294f3a5a46c5f9db9"
+        }
+      ]
+    }
+  },
+  "experiment_sources": {
+    "draft_window.py": {
+      "run_sha256": "81b31419526aacf0d0f382d3151929e9d9e054185f51814d878915abe97a1ec1",
+      "public_sha256": "81b31419526aacf0d0f382d3151929e9d9e054185f51814d878915abe97a1ec1"
+    },
+    "drive.py": {
+      "run_sha256": "69714e02cb9bf70d056a61af6ea11fe03e3b88a07bf5f644f104028c1d1e5c01",
+      "public_sha256": "69714e02cb9bf70d056a61af6ea11fe03e3b88a07bf5f644f104028c1d1e5c01"
+    },
+    "layer_bench.py": {
+      "run_sha256": "d4361d4c4b8971e909f7a405321aacbc6b20d8a3537b0c4a91a465c21d8c09f6",
+      "public_sha256": "d4361d4c4b8971e909f7a405321aacbc6b20d8a3537b0c4a91a465c21d8c09f6"
+    },
+    "prepare_inputs.py": {
+      "run_sha256": "75ee8c72a98fe27f6d23428f1088ad3986629696f01fa6bdf80246e74502241f",
+      "public_sha256": "75ee8c72a98fe27f6d23428f1088ad3986629696f01fa6bdf80246e74502241f"
+    },
+    "prepare_runtime.py": {
+      "run_sha256": "b05f69c2e79e08c20bb415410a13f71aedec54429786847c9c890fc40b41b83d",
+      "public_sha256": "b05f69c2e79e08c20bb415410a13f71aedec54429786847c9c890fc40b41b83d"
+    },
+    "replay_trace.py": {
+      "run_sha256": "328b2157b17359e688a5ce6a3db89f19ff7f236ca46e0a428a08b30df6326785",
+      "public_sha256": "328b2157b17359e688a5ce6a3db89f19ff7f236ca46e0a428a08b30df6326785"
+    },
+    "run.sh": {
+      "run_sha256": "0b4daf1d34c13edc3a1fa1ed5de293e07fd2caf6a8c134553d5475d33a94df30",
+      "public_sha256": "4ec75d56381556921ba38fa6f065cd5d273f5a16628c5060b5f15af84a24ef72"
+    },
+    "runner.py": {
+      "run_sha256": "33cbf40ee48187304db6864eb6dd3409d4827c3b75a21400ecbe026ce519d32c",
+      "public_sha256": "33cbf40ee48187304db6864eb6dd3409d4827c3b75a21400ecbe026ce519d32c"
+    },
+    "summarize.py": {
+      "run_sha256": "a11f08a142d02f8eb7a630f54945711c6a6a397c71856b1b3ddc2e79733c3780",
+      "public_sha256": "a11f08a142d02f8eb7a630f54945711c6a6a397c71856b1b3ddc2e79733c3780"
+    },
+    "verify_trace.py": {
+      "run_sha256": "cb4304c3e8d400fd9b0881a5b67acebfac1297d8113063769ad9ff6ed1c1e73f",
+      "public_sha256": "cb4304c3e8d400fd9b0881a5b67acebfac1297d8113063769ad9ff6ed1c1e73f"
+    },
+    "batch_trace.py": {
+      "run_sha256": null,
+      "public_sha256": "7ce268b98aefeed1c79c31e5c3dc4f7f1378df606bf956d91cc390f28f93b000"
+    }
+  },
+  "sglang_overlay": {
+    "sglang/srt/mem_cache/memory_pool.py": {
+      "base_sha256": "7955db1470ea36b99eb43483a5bd999dbda62119ff54aee7f9e8e01f31b2a9b5",
+      "experiment_sha256": "a6058ba2b4d69e65d0892cfdba183a07277f4ed469e8b58fbf7a7a1187288005"
+    },
+    "sglang/srt/mem_cache/kv_cache_configurator.py": {
+      "base_sha256": "40a4d40ba17dbd5065048a96077484b3158a26c00638a087c4678569597f5f04",
+      "experiment_sha256": "f50a039804714aa2af1c262eb568fa18daba033237e4e227c4157ef8a865aa27"
+    },
+    "sglang/srt/configs/mamba_utils.py": {
+      "base_sha256": "820627a476130e36e8c9aeec2f1ded01d0c068369149e014cc0ef074f1e90808",
+      "experiment_sha256": "3b47d7b53a9cf051fad68060fd0d29cbeeb86d71f2ef585d108ba87e9607c7c8"
+    }
+  },
+  "attempts": {
+    "gsm-b1-r1-A": {
+      "phase": "gsm",
+      "config": "A",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 65536
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        }
+      }
+    },
+    "gsm-b1-r1-B-Snapshot": {
+      "phase": "gsm",
+      "config": "B-Snapshot",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 19230
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            2,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 402653184
+        }
+      }
+    },
+    "gsm-b1-r1-B-Replay": {
+      "phase": "gsm",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 19226
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "gsm-b1-r2-A": {
+      "phase": "gsm",
+      "config": "A",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 65536
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        }
+      }
+    },
+    "gsm-b1-r2-B-Snapshot": {
+      "phase": "gsm",
+      "config": "B-Snapshot",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 19230
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            2,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 402653184
+        }
+      }
+    },
+    "gsm-b1-r2-B-Replay": {
+      "phase": "gsm",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 19226
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "gsm-b1-r3-A": {
+      "phase": "gsm",
+      "config": "A",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 65536
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        }
+      }
+    },
+    "gsm-b1-r3-B-Snapshot": {
+      "phase": "gsm",
+      "config": "B-Snapshot",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 19230
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            2,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 402653184
+        }
+      }
+    },
+    "gsm-b1-r3-B-Replay": {
+      "phase": "gsm",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 256,
+        "DECODE/1/1": 19226
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "gsm-b13-r1-A": {
+      "phase": "gsm",
+      "config": "A",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 4864,
+        "EXTEND/9/0": 1,
+        "DECODE/9/1": 256
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        }
+      }
+    },
+    "gsm-b13-r1-B-Snapshot": {
+      "phase": "gsm",
+      "config": "B-Snapshot",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 1322,
+        "DECODE/6/1": 17,
+        "DECODE/1/1": 51,
+        "DECODE/12/1": 26,
+        "DECODE/11/1": 21,
+        "DECODE/10/1": 13,
+        "DECODE/9/1": 81,
+        "DECODE/7/1": 16,
+        "DECODE/5/1": 11,
+        "DECODE/4/1": 19,
+        "DECODE/3/1": 22,
+        "DECODE/2/1": 38,
+        "DECODE/8/1": 10,
+        "EXTEND/9/0": 1
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            14,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 2818572288
+        }
+      }
+    },
+    "gsm-b13-r1-B-Replay": {
+      "phase": "gsm",
+      "config": "B-Replay",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 1320,
+        "DECODE/7/1": 19,
+        "DECODE/1/1": 63,
+        "DECODE/12/1": 27,
+        "DECODE/11/1": 21,
+        "DECODE/10/1": 15,
+        "DECODE/8/1": 9,
+        "DECODE/6/1": 16,
+        "DECODE/4/1": 19,
+        "DECODE/3/1": 17,
+        "DECODE/2/1": 27,
+        "DECODE/5/1": 10,
+        "DECODE/9/1": 85,
+        "EXTEND/9/0": 1
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        }
+      }
+    },
+    "gsm-b13-r2-A": {
+      "phase": "gsm",
+      "config": "A",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 4864,
+        "EXTEND/9/0": 1,
+        "DECODE/9/1": 256
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        }
+      }
+    },
+    "gsm-b13-r2-B-Snapshot": {
+      "phase": "gsm",
+      "config": "B-Snapshot",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 1322,
+        "DECODE/6/1": 17,
+        "DECODE/1/1": 51,
+        "DECODE/12/1": 26,
+        "DECODE/11/1": 21,
+        "DECODE/10/1": 13,
+        "DECODE/9/1": 81,
+        "DECODE/7/1": 16,
+        "DECODE/5/1": 11,
+        "DECODE/4/1": 19,
+        "DECODE/3/1": 22,
+        "DECODE/2/1": 38,
+        "DECODE/8/1": 10,
+        "EXTEND/9/0": 1
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            14,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 2818572288
+        }
+      }
+    },
+    "gsm-b13-r2-B-Replay": {
+      "phase": "gsm",
+      "config": "B-Replay",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 1320,
+        "DECODE/7/1": 19,
+        "DECODE/1/1": 63,
+        "DECODE/12/1": 27,
+        "DECODE/11/1": 21,
+        "DECODE/10/1": 15,
+        "DECODE/8/1": 9,
+        "DECODE/6/1": 16,
+        "DECODE/4/1": 19,
+        "DECODE/3/1": 17,
+        "DECODE/2/1": 27,
+        "DECODE/5/1": 10,
+        "DECODE/9/1": 85,
+        "EXTEND/9/0": 1
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        }
+      }
+    },
+    "gsm-b13-r3-A": {
+      "phase": "gsm",
+      "config": "A",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 4864,
+        "EXTEND/9/0": 1,
+        "DECODE/9/1": 256
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        }
+      }
+    },
+    "gsm-b13-r3-B-Snapshot": {
+      "phase": "gsm",
+      "config": "B-Snapshot",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 1322,
+        "DECODE/6/1": 17,
+        "DECODE/1/1": 51,
+        "DECODE/12/1": 26,
+        "DECODE/11/1": 21,
+        "DECODE/10/1": 13,
+        "DECODE/9/1": 81,
+        "DECODE/7/1": 16,
+        "DECODE/5/1": 11,
+        "DECODE/4/1": 19,
+        "DECODE/3/1": 22,
+        "DECODE/2/1": 38,
+        "DECODE/8/1": 10,
+        "EXTEND/9/0": 1
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            14,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 2818572288
+        }
+      }
+    },
+    "gsm-b13-r3-B-Replay": {
+      "phase": "gsm",
+      "config": "B-Replay",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 19,
+        "DECODE/13/1": 1320,
+        "DECODE/7/1": 19,
+        "DECODE/1/1": 63,
+        "DECODE/12/1": 27,
+        "DECODE/11/1": 21,
+        "DECODE/10/1": 15,
+        "DECODE/8/1": 9,
+        "DECODE/6/1": 16,
+        "DECODE/4/1": 19,
+        "DECODE/3/1": 17,
+        "DECODE/2/1": 27,
+        "DECODE/5/1": 10,
+        "DECODE/9/1": 85,
+        "EXTEND/9/0": 1
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        }
+      }
+    },
+    "speed8-B-Replay-block1": {
+      "phase": "speed",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "speed8",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "13222",
+        "--max-total-tokens",
+        "13254",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 24,
+        "DECODE/1/1": 1485
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed8-B-Replay-block2": {
+      "phase": "speed",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "speed8",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "13222",
+        "--max-total-tokens",
+        "13254",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 24,
+        "DECODE/1/1": 2739
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed8-C-Replay-block1": {
+      "phase": "speed",
+      "config": "C-Replay",
+      "batch": 1,
+      "dataset": "speed8",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "13222",
+        "--max-total-tokens",
+        "13254",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 24,
+        "DECODE/1/1": 1612
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed8-C-Replay-block2": {
+      "phase": "speed",
+      "config": "C-Replay",
+      "batch": 1,
+      "dataset": "speed8",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "13222",
+        "--max-total-tokens",
+        "13254",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 24,
+        "DECODE/1/1": 2391
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed32-B-Replay-block1": {
+      "phase": "speed",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "speed32",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "40750",
+        "--max-total-tokens",
+        "40782",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 72,
+        "DECODE/1/1": 2296
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed32-B-Replay-block2": {
+      "phase": "speed",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "speed32",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "40750",
+        "--max-total-tokens",
+        "40782",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 72,
+        "DECODE/1/1": 1705
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed32-C-Replay-block1": {
+      "phase": "speed",
+      "config": "C-Replay",
+      "batch": 1,
+      "dataset": "speed32",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "40750",
+        "--max-total-tokens",
+        "40782",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 72,
+        "DECODE/1/1": 2936
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed32-C-Replay-block2": {
+      "phase": "speed",
+      "config": "C-Replay",
+      "batch": 1,
+      "dataset": "speed32",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "40750",
+        "--max-total-tokens",
+        "40782",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 72,
+        "DECODE/1/1": 1849
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "gsm-diagnostic-b1-B-Snapshot": {
+      "phase": "diagnostic",
+      "config": "B-Snapshot",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 4,
+        "DECODE/1/1": 311
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            2,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 402653184
+        }
+      }
+    },
+    "gsm-diagnostic-b1-B-Replay": {
+      "phase": "diagnostic",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "498",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 4,
+        "DECODE/1/1": 312
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "gsm-diagnostic-b13-B-Snapshot": {
+      "phase": "diagnostic",
+      "config": "B-Snapshot",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": true,
+      "periodic_replay": false,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 1,
+        "DECODE/13/1": 66,
+        "DECODE/1/1": 1,
+        "DECODE/12/1": 3,
+        "DECODE/11/1": 1,
+        "DECODE/10/1": 3,
+        "DECODE/9/1": 1,
+        "DECODE/7/1": 2,
+        "DECODE/5/1": 2,
+        "DECODE/4/1": 1,
+        "DECODE/3/1": 4,
+        "DECODE/2/1": 2
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "intermediate_ssm": {
+          "shape": [
+            24,
+            14,
+            4,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 2818572288
+        }
+      }
+    },
+    "gsm-diagnostic-b13-B-Replay": {
+      "phase": "diagnostic",
+      "config": "B-Replay",
+      "batch": 13,
+      "dataset": "gsm8k",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "466",
+        "--max-total-tokens",
+        "6474",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1, 13], \"max_bs\": 13}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "13",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/13/0": 1,
+        "DECODE/13/1": 66,
+        "DECODE/1/1": 1,
+        "DECODE/12/1": 3,
+        "DECODE/11/1": 1,
+        "DECODE/10/1": 4,
+        "DECODE/8/1": 2,
+        "DECODE/6/1": 1,
+        "DECODE/4/1": 3,
+        "DECODE/3/1": 4
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            14,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 704643072
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            14,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 44040192
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            14,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 22020096
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            14,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 688128
+        }
+      }
+    },
+    "speed8-diagnostic-B-Replay": {
+      "phase": "diagnostic",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "speed8",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "13222",
+        "--max-total-tokens",
+        "13254",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 12,
+        "DECODE/1/1": 570
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed8-diagnostic-C-Replay": {
+      "phase": "diagnostic",
+      "config": "C-Replay",
+      "batch": 1,
+      "dataset": "speed8",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "13222",
+        "--max-total-tokens",
+        "13254",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 12,
+        "DECODE/1/1": 584
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed32-diagnostic-B-Replay": {
+      "phase": "diagnostic",
+      "config": "B-Replay",
+      "batch": 1,
+      "dataset": "speed32",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "40750",
+        "--max-total-tokens",
+        "40782",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 36,
+        "DECODE/1/1": 1342
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    },
+    "speed32-diagnostic-C-Replay": {
+      "phase": "diagnostic",
+      "config": "C-Replay",
+      "batch": 1,
+      "dataset": "speed32",
+      "argv": [
+        "--model-path",
+        "<qwen-checkpoint>",
+        "--language-only",
+        "--tp-size",
+        "1",
+        "--dtype",
+        "bfloat16",
+        "--device",
+        "cuda",
+        "--context-length",
+        "40750",
+        "--max-total-tokens",
+        "40782",
+        "--mem-fraction-static",
+        "0.94",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--linear-attn-verify-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "<allocated-local-port>",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--random-seed",
+        "1",
+        "--stream-interval",
+        "1",
+        "--decode-log-interval",
+        "1000000",
+        "--log-level",
+        "warning",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "<qwen-checkpoint>",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "16"
+      ],
+      "recurrent_state_dtype": "torch.float32",
+      "snapshot": false,
+      "periodic_replay": true,
+      "ring_length": 16,
+      "state_kv_dtype": "torch.bfloat16",
+      "graph_batches": {
+        "EXTEND/1/0": 36,
+        "DECODE/1/1": 1914
+      },
+      "buffers": {
+        "temporal": {
+          "shape": [
+            24,
+            2,
+            32,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 100663296
+        },
+        "replayssm_d": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_k": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_g": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        },
+        "replayssm_rawv": {
+          "shape": [
+            24,
+            2,
+            32,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 6291456
+        },
+        "replayssm_rawk": {
+          "shape": [
+            24,
+            2,
+            16,
+            16,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 3145728
+        },
+        "replayssm_beta": {
+          "shape": [
+            24,
+            2,
+            32,
+            16
+          ],
+          "dtype": "torch.float32",
+          "bytes": 98304
+        }
+      }
+    }
+  }
+}
