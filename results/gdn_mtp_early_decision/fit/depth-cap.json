@@ -1,0 +1,16 @@
+{
+  "speed8": {
+    "prefixes": 1400,
+    "full7": 378,
+    "oracle7": 378,
+    "high": 378,
+    "high_full7": 227
+  },
+  "speed32": {
+    "prefixes": 1492,
+    "full7": 491,
+    "oracle7": 491,
+    "high": 480,
+    "high_full7": 323
+  }
+}

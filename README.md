@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 13 日实验更新](results/release-20261213.md)收录 4090 长解码、MTP 深度与决策时机、State Reader 和 GDN FP32 LiveCodeBench 结果。
+
 [已运行实验与可复算结果](results/README.md)涵盖 KDA 256K、GDN W16、双 RTX 4090 长解码吞吐和 128K RULER。
 
 [PRO 6000 上的 KDA TileLang 批量直接读出](results/kda_pro6000_4k_tilelang/README.md)收录 4K 三路配对计时、数值核验和复跑入口。

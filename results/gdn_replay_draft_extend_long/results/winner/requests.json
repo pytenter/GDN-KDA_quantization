@@ -1,0 +1,1 @@
+[{"rid":"replay-long-0","case_id":"aime26_30","prompt_tokens":178,"output_tokens":81920,"output_sha256":"5becf8ab110117c85a4ba469ea859e425d30aa9cc6f6158e463519309207682f","finish_reason":{"type":"length","length":81920},"cached_tokens":0,"retractions":0,"verify_rounds":21739,"accepted_drafts":60181,"proposed_drafts":65217}]

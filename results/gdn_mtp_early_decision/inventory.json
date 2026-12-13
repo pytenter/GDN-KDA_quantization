@@ -1,0 +1,113 @@
+[
+  {
+    "group": "speed8",
+    "role": "development",
+    "prompts": 64,
+    "usable_prompts": 64,
+    "collected": 1430,
+    "usable": 1400,
+    "excluded": {
+      "boundary": 24,
+      "eos_branch": 9,
+      "reference_disagreement": 7,
+      "nonmonotonic": 4
+    }
+  },
+  {
+    "group": "speed8",
+    "role": "historical",
+    "prompts": 4,
+    "usable_prompts": 4,
+    "collected": 260,
+    "usable": 253,
+    "excluded": {
+      "boundary": 4,
+      "eos_branch": 4,
+      "reference_disagreement": 3,
+      "nonmonotonic": 2
+    }
+  },
+  {
+    "group": "speed8",
+    "role": "recall",
+    "prompts": 16,
+    "usable_prompts": 16,
+    "collected": 161,
+    "usable": 156,
+    "excluded": {
+      "boundary": 2,
+      "reference_disagreement": 3,
+      "nonmonotonic": 2
+    }
+  },
+  {
+    "group": "speed8",
+    "role": "test",
+    "prompts": 64,
+    "usable_prompts": 64,
+    "collected": 575,
+    "usable": 563,
+    "excluded": {
+      "reference_disagreement": 5,
+      "boundary": 7,
+      "eos_branch": 2,
+      "nonmonotonic": 1
+    }
+  },
+  {
+    "group": "speed32",
+    "role": "development",
+    "prompts": 64,
+    "usable_prompts": 64,
+    "collected": 1524,
+    "usable": 1492,
+    "excluded": {
+      "boundary": 19,
+      "eos_branch": 10,
+      "reference_disagreement": 13,
+      "nonmonotonic": 5
+    }
+  },
+  {
+    "group": "speed32",
+    "role": "historical",
+    "prompts": 4,
+    "usable_prompts": 4,
+    "collected": 260,
+    "usable": 253,
+    "excluded": {
+      "boundary": 4,
+      "eos_branch": 3,
+      "reference_disagreement": 3,
+      "nonmonotonic": 1
+    }
+  },
+  {
+    "group": "speed32",
+    "role": "recall",
+    "prompts": 16,
+    "usable_prompts": 16,
+    "collected": 166,
+    "usable": 162,
+    "excluded": {
+      "reference_disagreement": 2,
+      "nonmonotonic": 2,
+      "boundary": 2,
+      "eos_branch": 1
+    }
+  },
+  {
+    "group": "speed32",
+    "role": "test",
+    "prompts": 64,
+    "usable_prompts": 64,
+    "collected": 645,
+    "usable": 631,
+    "excluded": {
+      "boundary": 7,
+      "reference_disagreement": 8,
+      "nonmonotonic": 2,
+      "eos_branch": 1
+    }
+  }
+]

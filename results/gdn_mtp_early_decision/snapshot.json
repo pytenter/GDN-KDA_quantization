@@ -1,0 +1,17 @@
+{
+  "status": "partial",
+  "planned": 5376,
+  "completed": 896,
+  "stages": {
+    "ar-primary-r0": "2026-12-13T13:22:41Z",
+    "online-primary-r0": "2026-12-13T12:56:03Z"
+  },
+  "depth_diagnostics": {
+    "first_exit": {
+      "depth-16": 137,
+      "depth-32": 137
+    },
+    "included": false,
+    "issue": "First attempt failed the prefix check before all committed tokens were visible. The corrected device-side prefix audit and distinct development prompt sampling are in deep_probe.py. No repaired or wide-depth measurements included."
+  }
+}

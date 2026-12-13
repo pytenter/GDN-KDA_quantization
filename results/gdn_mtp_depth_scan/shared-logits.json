@@ -1,0 +1,928 @@
+[
+  {
+    "k": 1,
+    "first_query": 8952,
+    "shared_rows": 2,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.02305004931986332,
+        "max_abs": 0.328125,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.011573047377169132,
+        "max_abs": 0.1953125,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        }
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "first_query": 8952,
+    "shared_rows": 3,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.02305004931986332,
+        "max_abs": 0.328125,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.011573047377169132,
+        "max_abs": 0.1953125,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.02151927910745144,
+        "max_abs": 0.21875,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      }
+    ]
+  },
+  {
+    "k": 3,
+    "first_query": 8952,
+    "shared_rows": 4,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      },
+      {
+        "query_position": 8955,
+        "candidate_token": 727,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        },
+        "measured": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        }
+      }
+    ]
+  },
+  {
+    "k": 4,
+    "first_query": 8952,
+    "shared_rows": 4,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      },
+      {
+        "query_position": 8955,
+        "candidate_token": 727,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        },
+        "measured": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        }
+      }
+    ]
+  },
+  {
+    "k": 5,
+    "first_query": 8952,
+    "shared_rows": 4,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      },
+      {
+        "query_position": 8955,
+        "candidate_token": 727,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        },
+        "measured": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        }
+      }
+    ]
+  },
+  {
+    "k": 6,
+    "first_query": 8952,
+    "shared_rows": 4,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      },
+      {
+        "query_position": 8955,
+        "candidate_token": 727,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "k3": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        },
+        "measured": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        }
+      }
+    ]
+  },
+  {
+    "k": 7,
+    "first_query": 8952,
+    "shared_rows": 4,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.01977056823670864,
+        "max_abs": 0.21875,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.012742600403726101,
+        "max_abs": 0.25,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.75,
+            18.125
+          ],
+          "margin": 7.625
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.024995744228363037,
+        "max_abs": 0.28125,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      },
+      {
+        "query_position": 8955,
+        "candidate_token": 727,
+        "relative_l2": 0.01209336332976818,
+        "max_abs": 0.140625,
+        "k3": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        },
+        "measured": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        }
+      }
+    ]
+  },
+  {
+    "k": 8,
+    "first_query": 8952,
+    "shared_rows": 4,
+    "positions": [
+      {
+        "query_position": 8952,
+        "candidate_token": 71093,
+        "relative_l2": 0.01977056823670864,
+        "max_abs": 0.21875,
+        "k3": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        },
+        "measured": {
+          "top1": 12305,
+          "rank_ids": [
+            12305,
+            198
+          ],
+          "rank_logits": [
+            27.375,
+            17.625
+          ],
+          "margin": 9.75
+        }
+      },
+      {
+        "query_position": 8953,
+        "candidate_token": 12305,
+        "relative_l2": 0.015536111779510975,
+        "max_abs": 0.255859375,
+        "k3": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.625,
+            18.125
+          ],
+          "margin": 7.5
+        },
+        "measured": {
+          "top1": 198,
+          "rank_ids": [
+            198,
+            271
+          ],
+          "rank_logits": [
+            25.75,
+            18.125
+          ],
+          "margin": 7.625
+        }
+      },
+      {
+        "query_position": 8954,
+        "candidate_token": 198,
+        "relative_l2": 0.021618029102683067,
+        "max_abs": 0.28125,
+        "k3": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        },
+        "measured": {
+          "top1": 727,
+          "rank_ids": [
+            727,
+            262
+          ],
+          "rank_logits": [
+            22.125,
+            19.625
+          ],
+          "margin": 2.5
+        }
+      },
+      {
+        "query_position": 8955,
+        "candidate_token": 727,
+        "relative_l2": 0.013169864192605019,
+        "max_abs": 0.1875,
+        "k3": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        },
+        "measured": {
+          "top1": 1228,
+          "rank_ids": [
+            1228,
+            22222
+          ],
+          "rank_logits": [
+            22.875,
+            18.875
+          ],
+          "margin": 4.0
+        }
+      }
+    ]
+  }
+]

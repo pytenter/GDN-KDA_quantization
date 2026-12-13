@@ -1,0 +1,225 @@
+{
+  "route": "grouped-32",
+  "windows": [
+    {
+      "point": 10240,
+      "timed_rounds": 472,
+      "profile_rounds": 41,
+      "timed_tokens": 1827,
+      "profile_tokens": 160,
+      "wall_ms_per_round": 28.718702438559323,
+      "profile_wall_ms_per_round": 121.46075556097561,
+      "terminal_rounds_excluded": 0,
+      "tok_s": 134.78194985116411,
+      "wall_ms_per_token": 7.419391106185003,
+      "submitted_per_round": 3.8707627118644066,
+      "profile_submitted_per_round": 3.902439024390244,
+      "timed_output_bounds": [
+        8195,
+        10237
+      ],
+      "profiled_output_bounds": [
+        9095,
+        9255
+      ],
+      "actual_end_context": [
+        8376,
+        10414
+      ],
+      "profiled_context": [
+        9276,
+        9432
+      ],
+      "gpu_ms_per_round": {
+        "attention_scan": 0.38624831707317075,
+        "attention_merge": 0.06149912195121951,
+        "gdn_flush": 0.41444470731707317,
+        "verify_other": 18.276509609756097,
+        "draft": 9.49836957163927,
+        "draft_propose": 5.574680188807045,
+        "draft_extend": 3.9236893828322246,
+        "verify": 19.16572966226717,
+        "accept": 0.024984195056121525,
+        "commit": 0.03330107296748859,
+        "accept_commit": 0.058285268023610115,
+        "attention": 0.4477474390243903,
+        "graph_and_timer_residual": 0.027027906169612377,
+        "verify_kernel_union": 19.13870175609756,
+        "verify_kernel_overlap": 4.3325776570737815e-16,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.14946380487804878,
+        "draft_extend_attention": 1.0903618780487805
+      },
+      "gpu_ms_per_token": {
+        "attention_scan": 0.09897613125,
+        "attention_merge": 0.01575915,
+        "gdn_flush": 0.10620145624999999,
+        "verify_other": 4.6833555875,
+        "draft": 2.433957202732563,
+        "draft_propose": 1.4285117983818054,
+        "draft_extend": 1.0054454043507577,
+        "verify": 4.911218225955963,
+        "accept": 0.006402199983131141,
+        "commit": 0.008533399947918952,
+        "accept_commit": 0.014935599931050092,
+        "attention": 0.11473528125000002,
+        "graph_and_timer_residual": 0.006925900955963171,
+        "verify_kernel_union": 4.904292325,
+        "verify_kernel_overlap": 1.1102230246251565e-16,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.0383001,
+        "draft_extend_attention": 0.27940523125
+      }
+    },
+    {
+      "point": 40960,
+      "timed_rounds": 510,
+      "profile_rounds": 40,
+      "timed_tokens": 1831,
+      "profile_tokens": 158,
+      "wall_ms_per_round": 34.04145621372549,
+      "profile_wall_ms_per_round": 126.905030725,
+      "terminal_rounds_excluded": 0,
+      "tok_s": 105.46540829189934,
+      "wall_ms_per_token": 9.481781905516112,
+      "submitted_per_round": 3.5901960784313727,
+      "profile_submitted_per_round": 3.95,
+      "timed_output_bounds": [
+        38914,
+        40957
+      ],
+      "profiled_output_bounds": [
+        39815,
+        39973
+      ],
+      "actual_end_context": [
+        39095,
+        41134
+      ],
+      "profiled_context": [
+        39996,
+        40150
+      ],
+      "gpu_ms_per_round": {
+        "attention_scan": 1.463055875,
+        "attention_merge": 0.06427415,
+        "gdn_flush": 0.4156053,
+        "verify_other": 18.26544115,
+        "draft": 13.735217583179473,
+        "draft_propose": 6.241123986244202,
+        "draft_extend": 7.494093596935272,
+        "verify": 20.23353519439697,
+        "accept": 0.02528799991123378,
+        "commit": 0.03340720012784004,
+        "accept_commit": 0.058695200039073823,
+        "attention": 1.526852425,
+        "graph_and_timer_residual": 0.026148319396972663,
+        "verify_kernel_union": 20.207386875,
+        "verify_kernel_overlap": 0.0009896000000001238,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.74923155,
+        "draft_extend_attention": 4.6452542
+      },
+      "gpu_ms_per_token": {
+        "attention_scan": 0.3703938924050633,
+        "attention_merge": 0.01627193670886076,
+        "gdn_flush": 0.10521653164556961,
+        "verify_other": 4.624162316455696,
+        "draft": 3.4772702742226516,
+        "draft_propose": 1.5800313889225828,
+        "draft_extend": 1.897238885300069,
+        "verify": 5.122413973265056,
+        "accept": 0.006402025293983236,
+        "commit": 0.00845751901970634,
+        "accept_commit": 0.014859544313689577,
+        "attention": 0.386544917721519,
+        "graph_and_timer_residual": 0.0066198276954361175,
+        "verify_kernel_union": 5.1157941455696205,
+        "verify_kernel_overlap": 0.0002505316455696516,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.18967887341772152,
+        "draft_extend_attention": 1.1760137215189874
+      }
+    },
+    {
+      "point": 81920,
+      "timed_rounds": 457,
+      "profile_rounds": 40,
+      "timed_tokens": 1828,
+      "profile_tokens": 160,
+      "wall_ms_per_round": 41.15842882275711,
+      "profile_wall_ms_per_round": 157.7629986,
+      "terminal_rounds_excluded": 1,
+      "tok_s": 97.18543963923959,
+      "wall_ms_per_token": 10.289607205689277,
+      "submitted_per_round": 4.0,
+      "profile_submitted_per_round": 4.0,
+      "timed_output_bounds": [
+        79875,
+        81919
+      ],
+      "profiled_output_bounds": [
+        80775,
+        80935
+      ],
+      "actual_end_context": [
+        80056,
+        82096
+      ],
+      "profiled_context": [
+        80956,
+        81112
+      ],
+      "gpu_ms_per_round": {
+        "attention_scan": 2.895279075,
+        "attention_merge": 0.0642757,
+        "gdn_flush": 0.417853275,
+        "verify_other": 18.268394725,
+        "draft": 19.39640805721283,
+        "draft_propose": 7.142593598365783,
+        "draft_extend": 12.253814458847046,
+        "verify": 21.670752143859865,
+        "accept": 0.025128800049424173,
+        "commit": 0.033451199717819693,
+        "accept_commit": 0.05857999976724386,
+        "attention": 2.959084375,
+        "graph_and_timer_residual": 0.02592056885986338,
+        "verify_kernel_union": 21.644831575,
+        "verify_kernel_overlap": 0.0009711999999998611,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 1.574474675,
+        "draft_extend_attention": 9.3822194
+      },
+      "gpu_ms_per_token": {
+        "attention_scan": 0.72381976875,
+        "attention_merge": 0.016068925,
+        "gdn_flush": 0.10446331875,
+        "verify_other": 4.56709868125,
+        "draft": 4.849102014303208,
+        "draft_propose": 1.7856483995914458,
+        "draft_extend": 3.0634536147117615,
+        "verify": 5.417688035964966,
+        "accept": 0.006282200012356043,
+        "commit": 0.008362799929454923,
+        "accept_commit": 0.014644999941810965,
+        "attention": 0.73977109375,
+        "graph_and_timer_residual": 0.006480142214965845,
+        "verify_kernel_union": 5.41120789375,
+        "verify_kernel_overlap": 0.00024279999999996527,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.39361866875,
+        "draft_extend_attention": 2.34555485
+      }
+    }
+  ],
+  "output_tokens": 81920,
+  "output_sha256": "55cf55cb61133d258f2f4c323e5372f44b0c1d7265f5d52d32e7ebca991f2693",
+  "capture_vs_winner_first_token_fork": 956,
+  "first_eos": 60062,
+  "nsight": [
+    "winner-nodes.1.sqlite",
+    "winner-nodes.2.sqlite",
+    "winner-nodes.3.sqlite"
+  ],
+  "separated_profiling_rounds": true
+}

@@ -1,0 +1,114 @@
+{
+  "physical": {
+    "batch_histogram": {},
+    "buffers": {
+      "temporal": {
+        "shape": [
+          24,
+          2,
+          32,
+          128,
+          128
+        ],
+        "dtype": "torch.float32",
+        "bytes": 100663296
+      },
+      "replayssm_d": {
+        "shape": [
+          24,
+          2,
+          32,
+          16,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_k": {
+        "shape": [
+          24,
+          2,
+          16,
+          16,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 3145728
+      },
+      "replayssm_g": {
+        "shape": [
+          24,
+          2,
+          32,
+          16
+        ],
+        "dtype": "torch.float32",
+        "bytes": 98304
+      },
+      "replayssm_rawv": {
+        "shape": [
+          24,
+          2,
+          32,
+          16,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_rawk": {
+        "shape": [
+          24,
+          2,
+          16,
+          16,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 3145728
+      },
+      "replayssm_beta": {
+        "shape": [
+          24,
+          2,
+          32,
+          16
+        ],
+        "dtype": "torch.float32",
+        "bytes": 98304
+      }
+    },
+    "snapshot": false,
+    "periodic_replay": true,
+    "ring_length": 16,
+    "state_kv_dtype": "torch.bfloat16",
+    "allocator": [
+      23466763776,
+      23486005248
+    ],
+    "diagnostic_stages_ms": null,
+    "diagnostic_verify_commits": null,
+    "shared_mtp_weights": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ]
+  },
+  "available_kv_tokens": 82130,
+  "total_prompt_tokens": 178,
+  "effective_running_slots": 1,
+  "memory_usage": {
+    "weight": 17.617,
+    "kvcache": 2.506,
+    "startup_available": 1.858,
+    "token_capacity": 82130,
+    "token_capacity_swa": null,
+    "graph": {
+      "prefill": 0.0,
+      "decode": 0.0,
+      "target_verify": 0.096,
+      "draft_prefill": 0.0,
+      "draft_decode": 0.002,
+      "draft_extend": 0.0
+    }
+  }
+}

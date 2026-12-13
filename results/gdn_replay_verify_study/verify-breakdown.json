@@ -1,0 +1,115 @@
+{
+  "early": {
+    "rounds": 276,
+    "history_kv_ranges": [
+      [
+        35444,
+        36457
+      ],
+      [
+        34626,
+        35595
+      ]
+    ],
+    "gpu_ms": {
+      "other_forward_kernels": 18.486011579710144,
+      "checkpoint_fold": 0.3051162608695652,
+      "gdn_verify": 0.34113853260869564,
+      "full_attention": 37.45079413043478,
+      "verify_forward": 56.60480503413988,
+      "graph_and_boundary": 0.021744530516693776,
+      "cross_category_overlap": 4.891417383855762e-16,
+      "accept": 0.018811710185600794,
+      "commit": 0.024053681115417377
+    },
+    "flush_request_rate": 0.3170289855072464,
+    "flush_round_rate": 0.5869565217391305,
+    "flush_groups": {
+      "0": {
+        "rounds": 114,
+        "gpu_ms": {
+          "gdn_verify": 0.29482265789473683,
+          "checkpoint_fold": 0.028171991228070174,
+          "verify_forward": 56.20131559539259,
+          "full_attention": 37.402088859649126
+        }
+      },
+      "1": {
+        "rounds": 149,
+        "gpu_ms": {
+          "gdn_verify": 0.38877974496644296,
+          "checkpoint_fold": 0.49487679194630874,
+          "verify_forward": 56.923584368404924,
+          "full_attention": 37.51395952348993
+        }
+      },
+      "2": {
+        "rounds": 13,
+        "gpu_ms": {
+          "gdn_verify": 0.20125153846153845,
+          "checkpoint_fold": 0.5587568461538461,
+          "verify_forward": 56.48939543503981,
+          "full_attention": 37.15392930769231
+        }
+      }
+    }
+  },
+  "late": {
+    "rounds": 246,
+    "history_kv_ranges": [
+      [
+        42650,
+        43630
+      ],
+      [
+        41791,
+        42771
+      ]
+    ],
+    "gpu_ms": {
+      "other_forward_kernels": 18.48691569105691,
+      "checkpoint_fold": 0.35270995528455285,
+      "gdn_verify": 0.35775605284552847,
+      "full_attention": 44.86762713414634,
+      "verify_forward": 64.08675626429115,
+      "graph_and_boundary": 0.02174782120172801,
+      "cross_category_overlap": 3.9024390281129424e-07,
+      "accept": 0.018703609848834152,
+      "commit": 0.023929365857587596
+    },
+    "flush_request_rate": 0.3333333333333333,
+    "flush_round_rate": 0.6666666666666666,
+    "flush_groups": {
+      "0": {
+        "rounds": 82,
+        "gpu_ms": {
+          "gdn_verify": 0.29669358536585366,
+          "checkpoint_fold": 0.028187207317073172,
+          "verify_forward": 63.667902178880645,
+          "full_attention": 44.867750146341464
+        }
+      },
+      "1": {
+        "rounds": 164,
+        "gpu_ms": {
+          "gdn_verify": 0.3882872865853659,
+          "checkpoint_fold": 0.5149713292682927,
+          "verify_forward": 64.29618330699641,
+          "full_attention": 44.86756562804878
+        }
+      }
+    }
+  },
+  "delta_gpu_ms": {
+    "other_forward_kernels": 0.0009041113467667117,
+    "checkpoint_fold": 0.04759369441498762,
+    "gdn_verify": 0.016617520236832828,
+    "full_attention": 7.4168330037115595,
+    "verify_forward": 7.4819512301512745,
+    "graph_and_boundary": 3.2906850342337424e-06,
+    "cross_category_overlap": 3.902439023221525e-07,
+    "accept": -0.00010810033676664221,
+    "commit": -0.00012431525782978167
+  },
+  "same_output_and_verify_rounds": true
+}

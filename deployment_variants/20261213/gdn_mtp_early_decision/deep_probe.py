@@ -1,0 +1,315 @@
+"""Probe short and long MTP chains on authenticated development prefixes."""
+
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+from functools import wraps
+from hashlib import sha256
+from pathlib import Path
+from types import SimpleNamespace
+import os
+
+import attention
+import paired_deep
+import runner
+from collect_early import request
+from plan import write
+from prepare import CAP, DATASETS, file_hash, ids_hash, read
+
+
+def select(plan):
+    chosen = []
+    def usable(sample):
+        return sample["distance_to_archived_stop"] >= 16 and not sample["region"].startswith(("edge","outside"))
+    for group in DATASETS:
+        eligible = sorted(
+            (p for p in plan["prompts"] if p["role"] == "development" and p["group"] == group
+             and len([s for s in p["samples"] if usable(s)]) >= 12),
+            key=lambda p: (p["archived_output_tokens"], p["key"]),
+        )
+        assert len(eligible) >= 6, (group,len(eligible))
+        for i in range(6):
+            low = i * len(eligible) // 6
+            high = (i+1) * len(eligible) // 6
+            key = lambda row: sha256(("deep-mtp-v1:"+row["key"]).encode()).digest()
+            prompt = min(eligible[low:high], key=key).copy()
+            points = [s for s in prompt["samples"] if usable(s)]
+            prompt["samples"] = [points[(2*j+1)*len(points)//16] for j in range(8)]
+            chosen.append(prompt)
+    assert Counter(p["group"] for p in chosen) == {group: 6 for group in DATASETS}
+    assert len({p["key"] for p in chosen}) == len(chosen)
+    return chosen
+
+
+def install():
+    import torch
+    from sglang.srt.managers.scheduler import Scheduler
+    from sglang.srt.models.qwen3_5_mtp import Qwen3_5ForCausalLMMTP
+    from sglang.srt.speculative import eagle_worker_common
+    from sglang.srt.speculative.eagle_draft_cuda_graph_runner import EAGLEDraftCudaGraphRunner
+    from sglang.srt.speculative.eagle_worker_v2 import EAGLEWorkerV2
+
+    root = Path(os.environ["MOTIVATION_ROOT"])
+    out = Path(os.environ["DEPTH_OUT"])
+    manifest = read(out/"manifest.json")
+    ring = manifest["ring"]
+    depths = manifest["depths"]
+    width = max(depths)+1
+    cases = {p["key"]: p for p in read(out/"plan.json")}
+    positions = {p["key"]: {s["position"]: s for s in p["samples"]} for p in cases.values()}
+    control = {}
+    runner.install()
+    paired_deep.install(out, True, depths=depths, ring_length=ring,
+        runtime_factory=lambda apply, branch, extend: control.update(apply=apply, branch=branch, extend=extend))
+    base = EAGLEWorkerV2.forward_batch_generation
+    old_status = Scheduler.get_internal_state
+    sample = eagle_worker_common.eagle_sample
+    mtp = Qwen3_5ForCausalLMMTP.forward
+    capture = EAGLEDraftCudaGraphRunner.capture_one_shape
+    references = []
+    seed_output = None
+    teachers = {}
+    issued = defaultdict(list)
+    traces = defaultdict(list)
+    seeds = {}
+    overrides = defaultdict(list)
+    active = None
+    warmed = set()
+
+    @wraps(capture)
+    def capture_max(self,*args,**kwargs):
+        if attention.WIDTH == width:
+            references.clear()
+        return capture(self,*args,**kwargs)
+
+    @wraps(mtp)
+    def capture_logits(self,ids,pos,frame,*args,**kwargs):
+        nonlocal seed_output
+        output = mtp(self,ids,pos,frame,*args,**kwargs)
+        if torch.cuda.is_current_stream_capturing():
+            if attention.WIDTH == 4 and frame.forward_mode.is_draft_extend_v2():
+                seed_output = output.next_token_logits
+            if attention.WIDTH == width and frame.forward_mode.is_decode():
+                references.append(output.next_token_logits)
+        return output
+
+    @wraps(sample)
+    def keep_archived(info,batch,logits,mask):
+        predicted, length, indices = sample(info,batch,logits,mask)
+        if active is None:
+            return predicted, length, indices
+        key, position, archived = active
+        wanted = archived["output"]
+        n = len(wanted)
+        got_count = int(length[0])
+        got = predicted.reshape(-1)[:got_count].tolist()
+        if got_count != n or got != wanted:
+            assert ring==32, ("W16 canonical trajectory changed",position,got,wanted)
+            overrides[key].append(dict(position=position,native=got,forced=wanted))
+            target = predicted.reshape(-1)
+            target[:n].copy_(target.new_tensor(wanted))
+            length.fill_(n)
+            indices.fill_(-1)
+            indices[0,:n].copy_(indices.new_tensor(list(range(n))))
+        return predicted, length, indices
+
+    validate = EAGLEWorkerV2.verify
+
+    @wraps(validate)
+    def teacher_chain(self,batch,*args,**kwargs):
+        if active is not None:
+            key, position, archived = active
+            draft = batch.spec_info.draft_token
+            prefix = archived["output"][:-1]
+            if len(prefix) and draft[1:len(prefix)+1].tolist()!=prefix:
+                assert ring==32
+                overrides[key].append(dict(position=position,native_candidates=draft.tolist(),forced_prefix=prefix))
+                draft[1:len(prefix)+1].copy_(draft.new_tensor(prefix))
+        return validate(self,batch,*args,**kwargs)
+
+    def archived_rows(case):
+        key = case["key"]
+        if key not in teachers:
+            path = root/"previous/results"/case["source_split"]/"history"/f"{key}.json"
+            assert file_hash(path)==case["old_history_sha256"]
+            teachers[key] = {h["position"]: h for h in read(path)}
+        return teachers[key]
+
+    @wraps(base)
+    def round_forward(self,batch,*args,**kwargs):
+        nonlocal active
+        if not batch.forward_mode.is_decode() or len(batch.reqs)!=1:
+            return base(self,batch,*args,**kwargs)
+        req, = batch.reqs
+        key = req.rid
+        if key not in cases:
+            return base(self,batch,*args,**kwargs)
+        case=cases[key]
+        prefix = int(batch.seq_lens[0])
+        position = prefix-case["prompt_tokens"]+1
+        archived = archived_rows(case).get(position)
+        if archived is None and position >= case["archived_output_tokens"]:
+            return base(self,batch,*args,**kwargs)
+        assert archived is not None, (key,position)
+        if not issued[key]:
+            assert position==1
+            prompt_ids=list(req.origin_input_ids)
+            assert ids_hash(prompt_ids)==case["input_sha256"] and len(prompt_ids)==case["prompt_tokens"]
+            issued[key].append(int(batch.spec_info.bonus_tokens[0]))
+        assert len(issued[key])==position,(key,position,len(issued[key]))
+        assert issued[key][-1]==int(batch.spec_info.bonus_tokens[0])
+        if position in positions[key]:
+            spec = positions[key][position]
+            assert batch.spec_info.bonus_tokens.tolist()==[spec["anchor"]]
+            # The overlap scheduler can still be publishing its last round.
+            # Check the prefix from actual device outputs already consumed here.
+            assert ids_hash(list(req.origin_input_ids)+issued[key])==spec["prefix_sha256"]
+            pool = self.req_to_token_pool
+            slot = int(pool.translate_mamba_indices(pool.get_mamba_indices(batch.req_pool_indices))[0])
+            wp = int(pool.mamba_pool.replayssm_write_pos[slot])
+            flush = bool(pool.mamba_pool.replayssm_is_flush[slot])
+            if not flush and wp+width>ring:
+                traces[key].append(dict(position=position,hash=spec["prefix_sha256"],
+                                            exclusion="physical ring cannot hold widest candidate chain",write_pos=wp))
+            else:
+                snap = paired_deep.Snapshot(torch,self,batch,prefix,attention.LAYERS,control["extend"][4]["layer"],
+                                              False,width,ring)
+                branch = control["branch"]
+                if case["group"] not in warmed:
+                    for k in depths:
+                        branch(self,batch,snap,k)
+                    warmed.add(case["group"])
+                rows = []
+                max_logits = None
+                for rep in range(3):
+                    order=depths if rep%2==0 else depths[::-1]
+                    turn=(case["index"]+position+3*rep)%len(order)
+                    for i,k in enumerate(order[turn:]+order[:turn]):
+                        row=branch(self,batch,snap,k)
+                        row.update(repeat=rep,order=i)
+                        rows.append(row)
+                        if k==width-1 and max_logits is None:
+                            scores=torch.cat((seeds[key],*references)).float()
+                            logp=torch.log_softmax(scores,dim=-1)
+                            assert scores.argmax(-1).tolist()==row["candidates"][1:]
+                            max_logits=logp.gather(1,scores.argmax(-1,keepdim=True)).flatten().tolist()
+                widest=next(r["candidates"] for r in rows if r["k"]==width-1)
+                lookup={}
+                for row in rows:
+                    k=row["k"]
+                    force=tuple(row["candidates"]+widest[k+1:])
+                    if force not in lookup:
+                        lookup[force]=branch(self,batch,snap,width-1,forced=list(force))["raw_output"]
+                    row["reference_raw_output"]=lookup[force][:k+1]
+                control["apply"](self,3)
+                snap.restore()
+                snap.check()
+                traces[key].append(dict(position=position,hash=spec["prefix_sha256"],physical_ring=snap.initial_ring,
+                                        snapshot=snap.sha256,rows=rows,draft_logp=max_logits))
+        active=key,position,archived
+        try:
+            value=base(self,batch,*args,**kwargs)
+        finally:
+            active=None
+        n=int(value.accept_lens[0])
+        output=value.next_token_ids.reshape(-1)[:n].tolist()
+        assert n==len(archived["output"]) and output==archived["output"]
+        issued[key].extend(output)
+        if position+n in positions[key]:
+            seeds[key]=seed_output[n-1:n].clone()
+        return value
+
+    @wraps(old_status)
+    def export(self,*args,**kwargs):
+        value=old_status(self,*args,**kwargs)
+        for key, rows in traces.items():
+            write(out/"prefixes"/f"{key}.json",rows)
+            write(out/"teacher-overrides"/f"{key}.json",overrides[key])
+            issued.pop(key,None)
+        traces.clear()
+        overrides.clear()
+        return value
+
+    EAGLEDraftCudaGraphRunner.capture_one_shape=capture_max
+    Qwen3_5ForCausalLMMTP.forward=capture_logits
+    EAGLEWorkerV2.verify=teacher_chain
+    EAGLEWorkerV2.forward_batch_generation=round_forward
+    Scheduler.get_internal_state=export
+    eagle_worker_common.eagle_sample=keep_archived
+
+
+def main(args):
+    import sglang
+    import torch
+    from sglang.srt.server_args import ServerArgs
+
+    root=Path(os.environ["MOTIVATION_ROOT"])
+    out=args.output.resolve()
+    for d in ("prefixes","teacher-overrides","receipts"):
+        (out/d).mkdir(parents=True,exist_ok=True)
+    plan=read(root/"revisit.json")
+    cases=select(plan)
+    tokens=read(root/"input-tokens.json")
+    reference=plan["archived_manifest"]
+    gpu=torch.cuda.get_device_properties(0)
+    assert torch.cuda.device_count()==1 and gpu.name==reference["gpu"]
+    assert "GPU-"+str(gpu.uuid).removeprefix("GPU-")==reference["gpu_uuid"]
+    cap=int(reference["argv"][reference["argv"].index("--context-length")+1])
+    service=SimpleNamespace(config="B-Replay",eager=False,batch=1,mem_fraction=.94,port=33871,phase="speed")
+    argv=runner.flags(service,root/"models/Qwen3.5-9B",cap,cap+32,4096)
+    depths=list(range(1,8)) if args.ring==16 else list(range(3,13))
+    for flag,number in (("--linear-replayssm-cache-len",args.ring),
+                        ("--speculative-num-steps",depths[-1]),("--speculative-num-draft-tokens",depths[-1]+1)):
+        argv[argv.index(flag)+1]=str(number)
+    manifest=dict(ring=args.ring,depths=depths,argv=argv,gpu=gpu.name,gpu_uuid=reference["gpu_uuid"],
+                  checkpoint=reference["model"],torch=torch.__version__,sglang=sglang.__version__,
+                  code_sha256=file_hash(Path(__file__)),paired_sha256=file_hash(Path(paired_deep.__file__)))
+    if (out/"manifest.json").exists():
+        assert read(out/"manifest.json")==manifest and read(out/"plan.json")==cases
+    else:
+        write(out/"manifest.json",manifest)
+        write(out/"plan.json",cases)
+    parser=ArgumentParser()
+    ServerArgs.add_cli_args(parser)
+    os.environ.update(DEPTH_OUT=str(out),MOTIVATION_CONFIG="B-Replay")
+    install()
+    engine=sglang.Engine(server_args=ServerArgs.from_cli_args(parser.parse_args(argv)))
+    try:
+        props=engine.get_server_info()["internal_states"][0]["motivation"]
+        assert props["ring_length"]==args.ring and props["buffers"]["temporal"]["dtype"]=="torch.float32"
+        write(out/"physical.json",props)
+        for case in cases:
+            key=case["key"]
+            fp=out/"receipts"/f"{key}.json"
+            if fp.exists():
+                continue
+            ids=tokens[key]["input_ids"]
+            assert ids_hash(ids)==case["input_sha256"]
+            end=case["samples"][-1]["position"]
+            results,meta,seconds=request(engine,key,ids,min(CAP,end+12))
+            engine.get_server_info()
+            archive=read(root/"previous/results"/case["source_split"]/"receipts"/f"{key}.json")
+            expected=archive["output_ids"][:len(results)]
+            assert results==expected and len(results)>end
+            path=out/"prefixes"/f"{key}.json"
+            extra=out/"teacher-overrides"/f"{key}.json"
+            rows=read(path)
+            assert [r["hash"] for r in rows]==[x["prefix_sha256"] for x in case["samples"]]
+            receipt=dict(key=key,group=case["group"],observations=len(rows),compared=sum("rows" in r for r in rows),
+                         ring=args.ring,prefix_sha256=file_hash(path),teacher_sha256=file_hash(extra),
+                         teacher_changes=len(read(extra)),seconds=seconds,output_sha256=ids_hash(results),
+                         stop=meta["finish_reason"])
+            write(fp,receipt)
+            print("EARLY_DEPTH",args.ring,key,receipt["compared"],receipt["teacher_changes"],flush=True)
+    finally:
+        engine.shutdown()
+    assert len(list((out/"receipts").glob("*.json"))) == len(cases)
+    write(out/"complete.json",dict(passed=True,prompts=len(cases),ring=args.ring))
+
+
+if __name__=="__mp_main__":
+    install()
+elif __name__=="__main__":
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("output",type=Path)
+    parser.add_argument("--ring",type=int,choices=(16,32),required=True)
+    main(parser.parse_args())

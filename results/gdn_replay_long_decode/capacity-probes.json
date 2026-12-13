@@ -1,0 +1,74 @@
+[
+  {
+    "label": "32k-b2-throughput",
+    "band": 32,
+    "batch": 2,
+    "passed": true,
+    "returncode": 0,
+    "limit": null,
+    "available_kv_tokens": 86512,
+    "total_prompt_tokens": 70064,
+    "full_decode_rounds": 2071,
+    "result": "artifact/32k-b2-throughput"
+  },
+  {
+    "label": "32k-b3-throughput",
+    "band": 32,
+    "batch": 3,
+    "passed": false,
+    "returncode": 0,
+    "limit": "profiled_kv_pool_smaller_than_batched_prompts",
+    "available_kv_tokens": 94660,
+    "total_prompt_tokens": 105394,
+    "full_decode_rounds": null,
+    "result": "artifact/32k-b3-throughput"
+  },
+  {
+    "label": "8k-b2-throughput",
+    "band": 8,
+    "batch": 2,
+    "passed": true,
+    "returncode": 0,
+    "limit": null,
+    "available_kv_tokens": 34114,
+    "total_prompt_tokens": 17666,
+    "full_decode_rounds": 2070,
+    "result": "artifact/8k-b2-throughput"
+  },
+  {
+    "label": "8k-b3-throughput",
+    "band": 8,
+    "batch": 3,
+    "passed": false,
+    "returncode": 0,
+    "limit": "scheduler_split_before_requests_finished",
+    "available_kv_tokens": 50825,
+    "total_prompt_tokens": 26153,
+    "full_decode_rounds": 0,
+    "result": "artifact/8k-b3-throughput"
+  },
+  {
+    "label": "32k-b1-throughput",
+    "band": 32,
+    "batch": 1,
+    "passed": true,
+    "returncode": 0,
+    "limit": null,
+    "available_kv_tokens": 43665,
+    "total_prompt_tokens": 35441,
+    "full_decode_rounds": 2065,
+    "result": "artifact/32k-b1-throughput"
+  },
+  {
+    "label": "8k-b1-throughput",
+    "band": 8,
+    "batch": 1,
+    "passed": true,
+    "returncode": 0,
+    "limit": null,
+    "available_kv_tokens": 17176,
+    "total_prompt_tokens": 8952,
+    "full_decode_rounds": 2104,
+    "result": "artifact/8k-b1-throughput"
+  }
+]

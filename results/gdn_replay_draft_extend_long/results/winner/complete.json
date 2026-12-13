@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "failures": [],
+  "full_decode_rounds": 21739,
+  "early_partial_decode_rounds": 0,
+  "active_decode_batches": {
+    "1": 21739
+  },
+  "scheduler_committed": {
+    "replay-long-0": 81920
+  },
+  "full_round_target_shapes": [
+    {
+      "verify_positions_per_request": 4,
+      "target_query_rows": 4,
+      "graph_requests": 1,
+      "rounds": 21739
+    }
+  ],
+  "wall_seconds": 656.9752387506887,
+  "peak_gpu_mib": 22887,
+  "output_tokens": 81920
+}

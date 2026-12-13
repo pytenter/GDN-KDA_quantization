@@ -1,5 +1,7 @@
 # GDN / KDA 实验结果
 
+[2026-12-13 实验索引](release-20261213.md) · [自适应 MTP 首轮](gdn_mtp_early_decision/REPORT.md) · [LiveCodeBench 完整 FP32 评分](table1_gpqa_livecodebench/gdn_fp_20261213/README.md)
+
 这份索引以 AIME26 Canonical30 的逐题冻结评分和双 4090 的闭合计时为主。主表与历史档案共享运行索引，每个配置以独立的 run_id 表示。
 
 - [2026-12-08 代码与结果更新](release-20261208.md)

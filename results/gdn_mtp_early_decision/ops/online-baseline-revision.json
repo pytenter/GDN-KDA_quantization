@@ -1,0 +1,11 @@
+{
+  "reason": "Use upstream AcceptanceDepth to smooth accepted and tested counters separately",
+  "upstream": "https://github.com/sharar-project/hibana/blob/c572dd1b2a811ffab69172aa747e35649d409a8e/hibana/engine/depth.py",
+  "published_at": "2026-12-13T09:26:58.029888+00:00",
+  "live_test_receipts": 9,
+  "no_scores_viewed": true,
+  "independent_output_scores_used": false,
+  "controller_sha256": "b8b7cdcf9daeb3aa982772544a5ead0c465a1ab4b04002868d1d2ee5aae2f8c7",
+  "old_source_sha256": "fbf5249b2897a909a7b517eed3c20c98d0419e7b0b73cceb8402fbbcaf279d05",
+  "new_source_sha256": "3505d5a9eb63279d4df0294b35fd39298cf567dcc64c04fa3f769084ef157a50"
+}

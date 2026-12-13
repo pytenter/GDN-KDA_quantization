@@ -1,0 +1,7 @@
+stage,group,collected,usable,usable_prompts,failures
+development,speed8,1430,1400,64,"{'boundary': 24, 'reference_disagreement': 7, 'nonmonotonic': 4, 'eos_branch': 9}"
+development,speed32,1524,1492,64,"{'eos_branch': 10, 'boundary': 19, 'reference_disagreement': 13, 'nonmonotonic': 5}"
+historical,speed8,260,253,4,"{'eos_branch': 4, 'boundary': 4, 'reference_disagreement': 3, 'nonmonotonic': 2}"
+historical,speed32,260,253,4,"{'eos_branch': 3, 'boundary': 4, 'reference_disagreement': 3, 'nonmonotonic': 1}"
+test,speed8,161,156,16,"{'boundary': 2, 'reference_disagreement': 3, 'nonmonotonic': 2}"
+test,speed32,166,162,16,"{'reference_disagreement': 2, 'nonmonotonic': 2, 'boundary': 2, 'eos_branch': 1}"

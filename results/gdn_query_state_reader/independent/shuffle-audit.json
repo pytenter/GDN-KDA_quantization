@@ -1,0 +1,110 @@
+[
+  {
+    "seed": 446,
+    "group": "speed8",
+    "role": "historical",
+    "pairs": 253,
+    "different_prompt": 253,
+    "median_absolute_token_gap": 385.9986079759947,
+    "p95_absolute_token_gap": 714.2034485098006
+  },
+  {
+    "seed": 446,
+    "group": "speed8",
+    "role": "test",
+    "pairs": 156,
+    "different_prompt": 156,
+    "median_absolute_token_gap": 118.99757343888632,
+    "p95_absolute_token_gap": 1276.7487588862568
+  },
+  {
+    "seed": 446,
+    "group": "speed32",
+    "role": "historical",
+    "pairs": 253,
+    "different_prompt": 253,
+    "median_absolute_token_gap": 577.0043157653054,
+    "p95_absolute_token_gap": 1405.5962986700606
+  },
+  {
+    "seed": 446,
+    "group": "speed32",
+    "role": "test",
+    "pairs": 162,
+    "different_prompt": 162,
+    "median_absolute_token_gap": 142.98129503969903,
+    "p95_absolute_token_gap": 1045.6068988201714
+  },
+  {
+    "seed": 953,
+    "group": "speed8",
+    "role": "historical",
+    "pairs": 253,
+    "different_prompt": 253,
+    "median_absolute_token_gap": 497.0004987305565,
+    "p95_absolute_token_gap": 1006.6002116391275
+  },
+  {
+    "seed": 953,
+    "group": "speed8",
+    "role": "test",
+    "pairs": 156,
+    "different_prompt": 156,
+    "median_absolute_token_gap": 104.99887705181482,
+    "p95_absolute_token_gap": 1549.7524151492935
+  },
+  {
+    "seed": 953,
+    "group": "speed32",
+    "role": "historical",
+    "pairs": 253,
+    "different_prompt": 253,
+    "median_absolute_token_gap": 620.988878285847,
+    "p95_absolute_token_gap": 1425.4005228220992
+  },
+  {
+    "seed": 953,
+    "group": "speed32",
+    "role": "test",
+    "pairs": 162,
+    "different_prompt": 162,
+    "median_absolute_token_gap": 183.01707907503078,
+    "p95_absolute_token_gap": 1045.6068988201714
+  },
+  {
+    "seed": 2145,
+    "group": "speed8",
+    "role": "historical",
+    "pairs": 253,
+    "different_prompt": 253,
+    "median_absolute_token_gap": 473.9933603476602,
+    "p95_absolute_token_gap": 680.8001757287789
+  },
+  {
+    "seed": 2145,
+    "group": "speed8",
+    "role": "test",
+    "pairs": 156,
+    "different_prompt": 156,
+    "median_absolute_token_gap": 108.49962093163049,
+    "p95_absolute_token_gap": 1549.7524151492935
+  },
+  {
+    "seed": 2145,
+    "group": "speed32",
+    "role": "historical",
+    "pairs": 253,
+    "different_prompt": 253,
+    "median_absolute_token_gap": 575.007723050956,
+    "p95_absolute_token_gap": 1436.7896189433043
+  },
+  {
+    "seed": 2145,
+    "group": "speed32",
+    "role": "test",
+    "pairs": 162,
+    "different_prompt": 162,
+    "median_absolute_token_gap": 151.49308875982751,
+    "p95_absolute_token_gap": 722.2973385512529
+  }
+]

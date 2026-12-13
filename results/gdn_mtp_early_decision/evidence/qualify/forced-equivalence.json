@@ -1,0 +1,246 @@
+{
+  "rows": [
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-A",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-B",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-C",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-D",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-E",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-F",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-G",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed8-050",
+      "group": "speed8",
+      "repeat": 0,
+      "method": "forced-H",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-A",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-B",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-C",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-D",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-E",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-F",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-G",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    },
+    {
+      "key": "reader-new-speed32-020",
+      "group": "speed32",
+      "repeat": 0,
+      "method": "forced-H",
+      "compared_rounds": 13,
+      "first_round_mismatch": null,
+      "same_output": true,
+      "exact_logit_hash_matches": 3,
+      "exact_state_hash_matches": 3,
+      "audited_rounds": 3,
+      "final_widths": [
+        8
+      ]
+    }
+  ],
+  "passed": true,
+  "physical_trace": true
+}

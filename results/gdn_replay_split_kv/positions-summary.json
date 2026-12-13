@@ -1,0 +1,98 @@
+[
+  {
+    "horizon": 10240,
+    "actual_start": 8193,
+    "actual_end": 10241,
+    "prompt_tokens": 178,
+    "total_context_end": 10419,
+    "history_kv": [
+      8370,
+      10411
+    ],
+    "includes_post_eos": false,
+    "first_eos": null,
+    "left_window_expanded": false,
+    "rounds": 568,
+    "seconds": 16.325491544790566,
+    "tokens": 2048,
+    "tok_s": 125.44798387118169,
+    "wall_ms_per_round": 28.74206257885663,
+    "committed_per_round": 3.6056338028169015,
+    "profile_positions": [
+      8193,
+      10238
+    ],
+    "profile_rounds": 567,
+    "scheduler_tokens": 2045,
+    "scheduler_seconds": 16.296870445999986,
+    "profile_scheduler_tok_s": 125.48421531459978,
+    "scheduler_committed_per_round": 3.6067019400352733,
+    "scheduler_wall_ms_per_round": 28.74227591887123,
+    "draft_gpu_ms": 9.44596430654038,
+    "verify_gpu_ms": 19.13110487801688
+  },
+  {
+    "horizon": 40960,
+    "actual_start": 38913,
+    "actual_end": 40961,
+    "prompt_tokens": 178,
+    "total_context_end": 41139,
+    "history_kv": [
+      39090,
+      41130
+    ],
+    "includes_post_eos": false,
+    "first_eos": null,
+    "left_window_expanded": false,
+    "rounds": 512,
+    "seconds": 17.558368522673845,
+    "tokens": 2048,
+    "tok_s": 116.63953842609769,
+    "wall_ms_per_round": 34.293688520847354,
+    "committed_per_round": 4.0,
+    "profile_positions": [
+      38913,
+      40957
+    ],
+    "profile_rounds": 511,
+    "scheduler_tokens": 2044,
+    "scheduler_seconds": 17.523353332,
+    "profile_scheduler_tok_s": 116.64434091318476,
+    "scheduler_committed_per_round": 4.0,
+    "scheduler_wall_ms_per_round": 34.29227657925636,
+    "draft_gpu_ms": 13.681735436277147,
+    "verify_gpu_ms": 20.42507273903565
+  },
+  {
+    "horizon": 81920,
+    "actual_start": 79873,
+    "actual_end": 81920,
+    "prompt_tokens": 178,
+    "total_context_end": 82098,
+    "history_kv": [
+      80050,
+      82094
+    ],
+    "includes_post_eos": false,
+    "first_eos": null,
+    "left_window_expanded": false,
+    "rounds": 512,
+    "seconds": 21.345009453594685,
+    "tokens": 2047,
+    "tok_s": 95.90063684208242,
+    "wall_ms_per_round": 41.68947158905212,
+    "committed_per_round": 3.998046875,
+    "profile_positions": [
+      79873,
+      81920
+    ],
+    "profile_rounds": 512,
+    "scheduler_tokens": 2047,
+    "scheduler_seconds": 21.341963348999997,
+    "profile_scheduler_tok_s": 95.91432458794446,
+    "scheduler_committed_per_round": 3.998046875,
+    "scheduler_wall_ms_per_round": 41.68352216601562,
+    "draft_gpu_ms": 19.33447424415499,
+    "verify_gpu_ms": 22.13634803891182
+  }
+]

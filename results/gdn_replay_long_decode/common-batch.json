@@ -1,0 +1,55 @@
+{
+  "batch": 2,
+  "chosen": {
+    "32": {
+      "label": "32k-b2-throughput",
+      "band": 32,
+      "batch": 2,
+      "passed": true,
+      "returncode": 0,
+      "limit": null,
+      "available_kv_tokens": 86512,
+      "total_prompt_tokens": 70064,
+      "full_decode_rounds": 2071,
+      "result": "artifact/32k-b2-throughput"
+    },
+    "8": {
+      "label": "8k-b2-throughput",
+      "band": 8,
+      "batch": 2,
+      "passed": true,
+      "returncode": 0,
+      "limit": null,
+      "available_kv_tokens": 34114,
+      "total_prompt_tokens": 17666,
+      "full_decode_rounds": 2070,
+      "result": "artifact/8k-b2-throughput"
+    }
+  },
+  "next_batch": {
+    "32": {
+      "label": "32k-b3-throughput",
+      "band": 32,
+      "batch": 3,
+      "passed": false,
+      "returncode": 0,
+      "limit": "profiled_kv_pool_smaller_than_batched_prompts",
+      "available_kv_tokens": 94660,
+      "total_prompt_tokens": 105394,
+      "full_decode_rounds": null,
+      "result": "artifact/32k-b3-throughput"
+    },
+    "8": {
+      "label": "8k-b3-throughput",
+      "band": 8,
+      "batch": 3,
+      "passed": false,
+      "returncode": 0,
+      "limit": "scheduler_split_before_requests_finished",
+      "available_kv_tokens": 50825,
+      "total_prompt_tokens": 26153,
+      "full_decode_rounds": 0,
+      "result": "artifact/8k-b3-throughput"
+    }
+  }
+}

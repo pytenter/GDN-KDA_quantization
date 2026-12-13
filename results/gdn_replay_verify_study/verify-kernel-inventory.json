@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Kernel2",
+    "launches": 81549,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128o409640961_tensorptrbf16gmemalign128o409640961_tensorptrbf16gmemalign_0",
+    "launches": 34112,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "gdn_replayssm_spec_circular_kernel",
+    "launches": 25584,
+    "category": "gdn_verify"
+  },
+  {
+    "name": "act_and_mul_kernel",
+    "launches": 17056,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "splitKreduce_kernel",
+    "launches": 12792,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "fused_qkvzba_split_reshape_cat_contiguous_kernel",
+    "launches": 12792,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "_causal_conv1d_update_kernel",
+    "launches": 12792,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "fused_qkv_split_gdn_prefill_kernel",
+    "launches": 12792,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "gdn_replayssm_exact_fold_kernel",
+    "launches": 12792,
+    "category": "checkpoint_fold"
+  },
+  {
+    "name": "_layer_norm_fwd_1pass_kernel",
+    "launches": 12792,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+    "launches": 4264,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "store_kvcache",
+    "launches": 4264,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "elementwise_kernel",
+    "launches": 4264,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "_fwd_kernel",
+    "launches": 4264,
+    "category": "full_attention"
+  },
+  {
+    "name": "_fused_sigmoid_mul_kernel",
+    "launches": 4264,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "indexSelectSmallIndex",
+    "launches": 533,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "kernel_cutlass_kernel_flashinfernormkernelsrmsnormRMSNormKernel_object_at__tensorptrbf16gmemalign128o409640961_tensorptrbf16gmemalign16o40961_tensorptrbf16gmemalign128o409640961___False_2_0",
+    "launches": 533,
+    "category": "other_forward_kernels"
+  },
+  {
+    "name": "unrolled_elementwise_kernel",
+    "launches": 533,
+    "category": "other_forward_kernels"
+  }
+]

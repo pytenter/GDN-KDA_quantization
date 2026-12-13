@@ -1,0 +1,781 @@
+{
+  "capacity": {
+    "batch": 2,
+    "chosen": {
+      "32": {
+        "label": "32k-b2-throughput",
+        "band": 32,
+        "batch": 2,
+        "passed": true,
+        "returncode": 0,
+        "limit": null,
+        "available_kv_tokens": 86512,
+        "total_prompt_tokens": 70064,
+        "full_decode_rounds": 2071,
+        "result": "artifact/32k-b2-throughput"
+      },
+      "8": {
+        "label": "8k-b2-throughput",
+        "band": 8,
+        "batch": 2,
+        "passed": true,
+        "returncode": 0,
+        "limit": null,
+        "available_kv_tokens": 34114,
+        "total_prompt_tokens": 17666,
+        "full_decode_rounds": 2070,
+        "result": "artifact/8k-b2-throughput"
+      }
+    },
+    "next_batch": {
+      "32": {
+        "label": "32k-b3-throughput",
+        "band": 32,
+        "batch": 3,
+        "passed": false,
+        "returncode": 0,
+        "limit": "profiled_kv_pool_smaller_than_batched_prompts",
+        "available_kv_tokens": 94660,
+        "total_prompt_tokens": 105394,
+        "full_decode_rounds": null,
+        "result": "artifact/32k-b3-throughput"
+      },
+      "8": {
+        "label": "8k-b3-throughput",
+        "band": 8,
+        "batch": 3,
+        "passed": false,
+        "returncode": 0,
+        "limit": "scheduler_split_before_requests_finished",
+        "available_kv_tokens": 50825,
+        "total_prompt_tokens": 26153,
+        "full_decode_rounds": 0,
+        "result": "artifact/8k-b3-throughput"
+      }
+    }
+  },
+  "common_batch": [
+    {
+      "input_band": 8,
+      "batch": 2,
+      "input_min": 8714,
+      "input_max": 8952,
+      "output_hashes_and_verify_counts_match": true,
+      "divergences": [],
+      "graph_shapes": [
+        {
+          "shape": [
+            [
+              "draft",
+              2,
+              2,
+              null
+            ],
+            [
+              "draft_extend",
+              2,
+              2,
+              8
+            ],
+            [
+              "verify",
+              2,
+              2,
+              8
+            ]
+          ],
+          "rounds": 2069
+        }
+      ],
+      "full_rounds": {
+        "throughput": 2069,
+        "profile": 2069
+      },
+      "windows": {
+        "early": {
+          "throughput": {
+            "rounds": 276,
+            "tokens": 1992,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 4,
+              "replay-long-1": 4
+            },
+            "ends": {
+              "replay-long-0": 977,
+              "replay-long-1": 1023
+            },
+            "wall_ms": 39.05642013043482,
+            "tok_per_request_round": 3.608695652173913,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.5253623188405796,
+              "replay-long-1": 3.6920289855072466
+            },
+            "wall_ms_per_token": 5.411431704819282,
+            "tokens_per_second": 184.7939795875878
+          },
+          "profile": {
+            "rounds": 276,
+            "tokens": 1992,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 4,
+              "replay-long-1": 4
+            },
+            "ends": {
+              "replay-long-0": 977,
+              "replay-long-1": 1023
+            },
+            "wall_ms": 38.81016098550727,
+            "tok_per_request_round": 3.608695652173913,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.5253623188405796,
+              "replay-long-1": 3.6920289855072466
+            },
+            "wall_ms_per_token": 5.377311461847392,
+            "tokens_per_second": 185.96653868668542,
+            "gpu_ms_per_round": {
+              "draft": 9.649305736673051,
+              "verify_forward": 29.042941238569178,
+              "accept": 0.01804695698176173,
+              "state_commit": 0.023777623600124018,
+              "verify_other": 0.04949402674843652,
+              "draft_propose": 5.737192354340484,
+              "draft_extend": 3.9121133823325667
+            },
+            "gpu_ms_per_token": {
+              "draft": 1.3369519996595192,
+              "verify_forward": 4.024021978837898,
+              "accept": 0.002500481991448915,
+              "state_commit": 0.003294490016884653,
+              "verify_other": 0.006857606115747228,
+              "draft_propose": 0.7949121936736815,
+              "draft_extend": 0.5420398059858376
+            }
+          }
+        },
+        "late": {
+          "throughput": {
+            "rounds": 217,
+            "tokens": 1717,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 7171,
+              "replay-long-1": 7327
+            },
+            "ends": {
+              "replay-long-0": 8023,
+              "replay-long-1": 8192
+            },
+            "wall_ms": 47.2379268847926,
+            "tok_per_request_round": 3.956221198156682,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.9262672811059907,
+              "replay-long-1": 3.986175115207373
+            },
+            "wall_ms_per_token": 5.970081615608616,
+            "tokens_per_second": 167.50189769358045
+          },
+          "profile": {
+            "rounds": 217,
+            "tokens": 1717,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 7171,
+              "replay-long-1": 7327
+            },
+            "ends": {
+              "replay-long-0": 8023,
+              "replay-long-1": 8192
+            },
+            "wall_ms": 47.25831385253457,
+            "tok_per_request_round": 3.956221198156682,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.9262672811059907,
+              "replay-long-1": 3.986175115207373
+            },
+            "wall_ms_per_token": 5.9726581863715795,
+            "tokens_per_second": 167.42963832783894,
+            "gpu_ms_per_round": {
+              "draft": 10.675820695639755,
+              "verify_forward": 36.45673542637979,
+              "accept": 0.01803310645512447,
+              "state_commit": 0.0236339911578163,
+              "verify_other": 0.05352520953846692,
+              "draft_propose": 5.936450962646766,
+              "draft_extend": 4.73936973299299
+            },
+            "gpu_ms_per_token": {
+              "draft": 1.3492446656690897,
+              "verify_forward": 4.607519852955395,
+              "accept": 0.0022790821786616245,
+              "state_commit": 0.0029869400589668826,
+              "verify_other": 0.0067646886836618065,
+              "draft_propose": 0.7502678269623461,
+              "draft_extend": 0.5989768387067436
+            }
+          }
+        }
+      },
+      "full_end_positions": {
+        "throughput": {
+          "replay-long-0": 8023,
+          "replay-long-1": 8192
+        },
+        "profile": {
+          "replay-long-0": 8023,
+          "replay-long-1": 8192
+        }
+      },
+      "paths": {
+        "throughput": "run/gdn_replay_long_decode_20261212/results/8k-b2-throughput",
+        "profile": "run/gdn_replay_long_decode_20261212/results/8k-b2-profile"
+      }
+    },
+    {
+      "input_band": 32,
+      "batch": 2,
+      "input_min": 34623,
+      "input_max": 35441,
+      "output_hashes_and_verify_counts_match": true,
+      "divergences": [],
+      "graph_shapes": [
+        {
+          "shape": [
+            [
+              "draft",
+              2,
+              2,
+              null
+            ],
+            [
+              "draft_extend",
+              2,
+              2,
+              8
+            ],
+            [
+              "verify",
+              2,
+              2,
+              8
+            ]
+          ],
+          "rounds": 2070
+        }
+      ],
+      "full_rounds": {
+        "throughput": 2070,
+        "profile": 2070
+      },
+      "windows": {
+        "early": {
+          "throughput": {
+            "rounds": 276,
+            "tokens": 1990,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 4,
+              "replay-long-1": 4
+            },
+            "ends": {
+              "replay-long-0": 1021,
+              "replay-long-1": 977
+            },
+            "wall_ms": 70.28607640579706,
+            "tok_per_request_round": 3.6050724637681157,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.6847826086956523,
+              "replay-long-1": 3.5253623188405796
+            },
+            "wall_ms_per_token": 9.74821964221105,
+            "tokens_per_second": 102.58283427159057
+          },
+          "profile": {
+            "rounds": 276,
+            "tokens": 1990,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 4,
+              "replay-long-1": 4
+            },
+            "ends": {
+              "replay-long-0": 1021,
+              "replay-long-1": 977
+            },
+            "wall_ms": 70.15180096739128,
+            "tok_per_request_round": 3.6050724637681157,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.6847826086956523,
+              "replay-long-1": 3.5253623188405796
+            },
+            "wall_ms_per_token": 9.729596516080399,
+            "tokens_per_second": 102.77918496900357,
+            "gpu_ms_per_round": {
+              "draft": 13.4597953506138,
+              "verify_forward": 56.55971112458602,
+              "accept": 0.017978898985176416,
+              "state_commit": 0.02345715984162213,
+              "verify_other": 0.06364209934448202,
+              "draft_propose": 6.474601489910181,
+              "draft_extend": 6.98519386070362
+            },
+            "gpu_ms_per_token": {
+              "draft": 1.8667856868187986,
+              "verify_forward": 7.844462447430021,
+              "accept": 0.0024935558391500955,
+              "state_commit": 0.003253354832305381,
+              "verify_other": 0.008826743426671878,
+              "draft_propose": 0.8979849302588995,
+              "draft_extend": 0.9688007565598991
+            }
+          }
+        },
+        "late": {
+          "throughput": {
+            "rounds": 246,
+            "tokens": 1966,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 7210,
+              "replay-long-1": 7169
+            },
+            "ends": {
+              "replay-long-0": 8192,
+              "replay-long-1": 8153
+            },
+            "wall_ms": 78.73640915853655,
+            "tok_per_request_round": 3.9959349593495936,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.991869918699187,
+              "replay-long-1": 4.0
+            },
+            "wall_ms_per_token": 9.85206340437436,
+            "tokens_per_second": 101.50157981687325
+          },
+          "profile": {
+            "rounds": 246,
+            "tokens": 1966,
+            "observed_batch": 2,
+            "starts": {
+              "replay-long-0": 7210,
+              "replay-long-1": 7169
+            },
+            "ends": {
+              "replay-long-0": 8192,
+              "replay-long-1": 8153
+            },
+            "wall_ms": 78.7283954552845,
+            "tok_per_request_round": 3.9959349593495936,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.991869918699187,
+              "replay-long-1": 4.0
+            },
+            "wall_ms_per_token": 9.851060672431327,
+            "tokens_per_second": 101.5119115851706,
+            "gpu_ms_per_round": {
+              "draft": 14.487013861415832,
+              "verify_forward": 64.10286360639867,
+              "accept": 0.017916618331479346,
+              "state_commit": 0.023388228008175284,
+              "verify_other": 0.06765218069246871,
+              "draft_propose": 6.667639674209967,
+              "draft_extend": 7.819374187205865
+            },
+            "gpu_ms_per_token": {
+              "draft": 1.8127189267081865,
+              "verify_forward": 8.02100938309973,
+              "accept": 0.002241855599971475,
+              "state_commit": 0.002926502589018881,
+              "verify_other": 0.008465125356229555,
+              "draft_propose": 0.8343028280038921,
+              "draft_extend": 0.9784160987042945
+            }
+          }
+        }
+      },
+      "full_end_positions": {
+        "throughput": {
+          "replay-long-0": 8192,
+          "replay-long-1": 8153
+        },
+        "profile": {
+          "replay-long-0": 8192,
+          "replay-long-1": 8153
+        }
+      },
+      "paths": {
+        "throughput": "run/gdn_replay_long_decode_20261212/results/32k-b2-throughput",
+        "profile": "run/gdn_replay_long_decode_20261212/results/32k-b2-profile"
+      }
+    }
+  ],
+  "batch_one": [
+    {
+      "input_band": 8,
+      "batch": 1,
+      "input_min": 8952,
+      "input_max": 8952,
+      "output_hashes_and_verify_counts_match": true,
+      "divergences": [],
+      "graph_shapes": [
+        {
+          "shape": [
+            [
+              "draft",
+              1,
+              1,
+              null
+            ],
+            [
+              "draft_extend",
+              1,
+              1,
+              4
+            ],
+            [
+              "verify",
+              1,
+              1,
+              4
+            ]
+          ],
+          "rounds": 2103
+        }
+      ],
+      "full_rounds": {
+        "throughput": 2103,
+        "profile": 2103
+      },
+      "windows": {
+        "early": {
+          "throughput": {
+            "rounds": 287,
+            "tokens": 1020,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 4
+            },
+            "ends": {
+              "replay-long-0": 1024
+            },
+            "wall_ms": 38.2875481672474,
+            "tok_per_request_round": 3.554006968641115,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.554006968641115
+            },
+            "wall_ms_per_token": 10.773065023529416,
+            "tokens_per_second": 92.82409396173729
+          },
+          "profile": {
+            "rounds": 287,
+            "tokens": 1020,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 4
+            },
+            "ends": {
+              "replay-long-0": 1024
+            },
+            "wall_ms": 38.31375073519165,
+            "tok_per_request_round": 3.554006968641115,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.554006968641115
+            },
+            "wall_ms_per_token": 10.780437706862749,
+            "tokens_per_second": 92.7606120634051,
+            "gpu_ms_per_round": {
+              "draft": 9.45229972530325,
+              "verify_forward": 28.713284728419076,
+              "accept": 0.022656446212467832,
+              "state_commit": 0.03061296134693905,
+              "verify_other": 0.0700351256513741,
+              "draft_propose": 5.531054071433037,
+              "draft_extend": 3.921245653870214
+            },
+            "gpu_ms_per_token": {
+              "draft": 2.659617667805915,
+              "verify_forward": 8.079130114761053,
+              "accept": 0.006374902022527713,
+              "state_commit": 0.008613646967226968,
+              "verify_other": 0.01970596182543565,
+              "draft_propose": 1.5562867828443938,
+              "draft_extend": 1.1033308849615209
+            }
+          }
+        },
+        "late": {
+          "throughput": {
+            "rounds": 259,
+            "tokens": 1024,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 7168
+            },
+            "ends": {
+              "replay-long-0": 8192
+            },
+            "wall_ms": 46.755510791505785,
+            "tok_per_request_round": 3.9536679536679538,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.9536679536679538
+            },
+            "wall_ms_per_token": 11.825856733398435,
+            "tokens_per_second": 84.56046970159994
+          },
+          "profile": {
+            "rounds": 259,
+            "tokens": 1024,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 7168
+            },
+            "ends": {
+              "replay-long-0": 8192
+            },
+            "wall_ms": 46.78331312741313,
+            "tok_per_request_round": 3.9536679536679538,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.9536679536679538
+            },
+            "wall_ms_per_token": 11.83288876953125,
+            "tokens_per_second": 84.51021719860333,
+            "gpu_ms_per_round": {
+              "draft": 10.460055417535848,
+              "verify_forward": 36.16411372593471,
+              "accept": 0.022642656585424564,
+              "state_commit": 0.0305499919909538,
+              "verify_other": 0.076594339906594,
+              "draft_propose": 5.702427135010944,
+              "draft_extend": 4.757628282524904
+            },
+            "gpu_ms_per_token": {
+              "draft": 2.645658547990024,
+              "verify_forward": 9.146977983415127,
+              "accept": 0.005727000054321252,
+              "state_commit": 0.007726999927399447,
+              "verify_other": 0.0193729824568436,
+              "draft_propose": 1.4423131132498384,
+              "draft_extend": 1.2033454347401857
+            }
+          }
+        }
+      },
+      "full_end_positions": {
+        "throughput": {
+          "replay-long-0": 8192
+        },
+        "profile": {
+          "replay-long-0": 8192
+        }
+      },
+      "paths": {
+        "throughput": "run/gdn_replay_long_decode_20261212/results/8k-b1-throughput",
+        "profile": "run/gdn_replay_long_decode_20261212/results/8k-b1-profile"
+      }
+    },
+    {
+      "input_band": 32,
+      "batch": 1,
+      "input_min": 35441,
+      "input_max": 35441,
+      "output_hashes_and_verify_counts_match": true,
+      "divergences": [],
+      "graph_shapes": [
+        {
+          "shape": [
+            [
+              "draft",
+              1,
+              1,
+              null
+            ],
+            [
+              "draft_extend",
+              1,
+              1,
+              4
+            ],
+            [
+              "verify",
+              1,
+              1,
+              4
+            ]
+          ],
+          "rounds": 2064
+        }
+      ],
+      "full_rounds": {
+        "throughput": 2064,
+        "profile": 2064
+      },
+      "windows": {
+        "early": {
+          "throughput": {
+            "rounds": 269,
+            "tokens": 1018,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 4
+            },
+            "ends": {
+              "replay-long-0": 1022
+            },
+            "wall_ms": 69.35869310780667,
+            "tok_per_request_round": 3.7843866171003717,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.7843866171003717
+            },
+            "wall_ms_per_token": 18.327591793713157,
+            "tokens_per_second": 54.56254216350596
+          },
+          "profile": {
+            "rounds": 269,
+            "tokens": 1018,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 4
+            },
+            "ends": {
+              "replay-long-0": 1022
+            },
+            "wall_ms": 69.38666493680294,
+            "tok_per_request_round": 3.7843866171003717,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.7843866171003717
+            },
+            "wall_ms_per_token": 18.33498317092337,
+            "tokens_per_second": 54.54054637944011,
+            "gpu_ms_per_round": {
+              "draft": 13.097062800453498,
+              "verify_forward": 56.12438547921447,
+              "accept": 0.02263458757263134,
+              "state_commit": 0.030594378772112074,
+              "verify_other": 0.08725321649480265,
+              "draft_propose": 6.101989373841693,
+              "draft_extend": 6.995073426611804
+            },
+            "gpu_ms_per_token": {
+              "draft": 3.460815219373272,
+              "verify_forward": 14.830510504821897,
+              "accept": 0.005981045242669775,
+              "state_commit": 0.008084369243318417,
+              "verify_other": 0.023056105340964552,
+              "draft_propose": 1.612411730415929,
+              "draft_extend": 1.8484034889573433
+            }
+          }
+        },
+        "late": {
+          "throughput": {
+            "rounds": 256,
+            "tokens": 1023,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 7169
+            },
+            "ends": {
+              "replay-long-0": 8192
+            },
+            "wall_ms": 77.82097913671878,
+            "tok_per_request_round": 3.99609375,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.99609375
+            },
+            "wall_ms_per_token": 19.474262618768336,
+            "tokens_per_second": 51.34982615651128
+          },
+          "profile": {
+            "rounds": 256,
+            "tokens": 1023,
+            "observed_batch": 1,
+            "starts": {
+              "replay-long-0": 7169
+            },
+            "ends": {
+              "replay-long-0": 8192
+            },
+            "wall_ms": 77.85983480468757,
+            "tok_per_request_round": 3.99609375,
+            "tokens_per_round_by_request": {
+              "replay-long-0": 3.99609375
+            },
+            "wall_ms_per_token": 19.483986031280565,
+            "tokens_per_second": 51.32420021214089,
+            "gpu_ms_per_round": {
+              "draft": 14.103316988795996,
+              "verify_forward": 63.58033607900143,
+              "accept": 0.022628000209806487,
+              "state_commit": 0.03057199970498914,
+              "verify_other": 0.09120806218561484,
+              "draft_propose": 6.274027878418565,
+              "draft_extend": 7.829289110377431
+            },
+            "gpu_ms_per_token": {
+              "draft": 3.529275805602908,
+              "verify_forward": 15.910621736289702,
+              "accept": 0.005662529866774644,
+              "state_commit": 0.007650471089420547,
+              "verify_other": 0.022824304906664122,
+              "draft_propose": 1.5700402119991717,
+              "draft_extend": 1.9592355936037364
+            }
+          }
+        }
+      },
+      "full_end_positions": {
+        "throughput": {
+          "replay-long-0": 8192
+        },
+        "profile": {
+          "replay-long-0": 8192
+        }
+      },
+      "paths": {
+        "throughput": "run/gdn_replay_long_decode_20261212/results/32k-b1-throughput",
+        "profile": "run/gdn_replay_long_decode_20261212/results/32k-b1-profile"
+      }
+    }
+  ],
+  "cross_batch": [
+    {
+      "input_band": 8,
+      "case_id": "b9d294d4edd05239ba1dba3afbfc16a1",
+      "windows": {
+        "early": {
+          "throughput_ratio": 1.990797558053851,
+          "wall_per_round_ratio": 1.0200815147480544,
+          "tokens_per_request_round_ratio": 1.01538789428815,
+          "common_prompt_tokens_per_round_ratio": 0.9919401818698493
+        },
+        "late": {
+          "throughput_ratio": 1.9808534446966442,
+          "wall_per_round_ratio": 1.0103178445731889,
+          "tokens_per_request_round_ratio": 1.000645791330645,
+          "common_prompt_tokens_per_round_ratio": 0.9930695564516129
+        }
+      },
+      "first_token_mismatch_1based": 114
+    },
+    {
+      "input_band": 32,
+      "case_id": "bfd1bd097583543a8800dd61a70727ef",
+      "windows": {
+        "early": {
+          "throughput_ratio": 1.8800963115718403,
+          "wall_per_round_ratio": 1.0133708300493627,
+          "tokens_per_request_round_ratio": 0.9526173799151504,
+          "common_prompt_tokens_per_round_ratio": 0.9736802767574956
+        },
+        "late": {
+          "throughput_ratio": 1.976668421573665,
+          "wall_per_round_ratio": 1.0117632806985055,
+          "tokens_per_request_round_ratio": 0.9999602635322541,
+          "common_prompt_tokens_per_round_ratio": 0.9989430099579588
+        }
+      },
+      "first_token_mismatch_1based": 116
+    }
+  ]
+}

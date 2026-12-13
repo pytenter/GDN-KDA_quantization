@@ -1,0 +1,67 @@
+{
+  "eligible": false,
+  "independent_prompts": [
+    {
+      "group": "speed8",
+      "role": "holdout",
+      "prompts": 4,
+      "prefixes": 260
+    },
+    {
+      "group": "speed32",
+      "role": "holdout",
+      "prompts": 4,
+      "prefixes": 260
+    }
+  ],
+  "low_cost_budget": [
+    {
+      "group": "speed8",
+      "role": "holdout",
+      "method": "轮前 常规+GDN同环四层",
+      "break_even_ms": 0.030455306008002336,
+      "band_ms": [
+        -0.03890801833913299,
+        0.12395624410600076
+      ],
+      "measured_mean_ms": 0.24035429954528809,
+      "charged_tok_s": 141.01148540145473
+    },
+    {
+      "group": "speed8",
+      "role": "holdout",
+      "method": "轮内 常规+GDN同环四层",
+      "break_even_ms": 0.03532978765481698,
+      "band_ms": [
+        -0.02094426822916995,
+        0.089539202192776
+      ],
+      "measured_mean_ms": 0.24035429954528809,
+      "charged_tok_s": 146.63416463679124
+    },
+    {
+      "group": "speed32",
+      "role": "holdout",
+      "method": "轮前 常规+GDN同环四层",
+      "break_even_ms": -0.04532133038809283,
+      "band_ms": [
+        -0.16422036573258275,
+        0.07002895756383354
+      ],
+      "measured_mean_ms": 0.23101022839546204,
+      "charged_tok_s": 128.3552341206925
+    },
+    {
+      "group": "speed32",
+      "role": "holdout",
+      "method": "轮内 常规+GDN同环四层",
+      "break_even_ms": 0.04390412899706736,
+      "band_ms": [
+        0.000753093749999989,
+        0.0873889876712372
+      ],
+      "measured_mean_ms": 0.23101022839546204,
+      "charged_tok_s": 130.95979547871755
+    }
+  ]
+}

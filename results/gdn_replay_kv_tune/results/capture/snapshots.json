@@ -1,0 +1,74 @@
+{
+  "10240": {
+    "point": 10240,
+    "history": 10293,
+    "output_before_verify": 10116,
+    "layer": 3,
+    "batch": 1,
+    "query_rows": 4,
+    "padding": 0,
+    "page_size": 1,
+    "cache_rows": 82131,
+    "positions": [
+      10293,
+      10294,
+      10295,
+      10296
+    ],
+    "candidate_ids": [
+      220,
+      17,
+      681,
+      56014
+    ],
+    "physical_indices_sha256": "e27d67ebef7c0c07f40fad711d57cfc0de34c3dc9151df28c847e3e8e298f034"
+  },
+  "40960": {
+    "point": 40960,
+    "history": 41014,
+    "output_before_verify": 40837,
+    "layer": 3,
+    "batch": 1,
+    "query_rows": 4,
+    "padding": 0,
+    "page_size": 1,
+    "cache_rows": 82131,
+    "positions": [
+      41014,
+      41015,
+      41016,
+      41017
+    ],
+    "candidate_ids": [
+      220,
+      16,
+      3,
+      8
+    ],
+    "physical_indices_sha256": "4e3d8e2ccfc52f4973cdff39c8870e23a778571dc39c2befff9a07446754b9d2"
+  },
+  "81920": {
+    "point": 81920,
+    "history": 81974,
+    "output_before_verify": 81797,
+    "layer": 3,
+    "batch": 1,
+    "query_rows": 4,
+    "padding": 0,
+    "page_size": 1,
+    "cache_rows": 82131,
+    "positions": [
+      81974,
+      81975,
+      81976,
+      81977
+    ],
+    "candidate_ids": [
+      220,
+      16,
+      14646,
+      11
+    ],
+    "physical_indices_sha256": "415d9faa15edc7c0596bee4ce2b40b5aa2063209689114753e4ba38de6ef158b"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "command": [
+    "artifact/entry.py",
+    "aime30",
+    "1",
+    "results/winner"
+  ],
+  "argv": [
+    "--model-path",
+    "artifact/Qwen3.5-9B",
+    "--language-only",
+    "--tp-size",
+    "1",
+    "--dtype",
+    "bfloat16",
+    "--device",
+    "cuda",
+    "--context-length",
+    "82162",
+    "--max-total-tokens",
+    "82130",
+    "--mem-fraction-static",
+    "0.94",
+    "--sampling-backend",
+    "pytorch",
+    "--attention-backend",
+    "triton",
+    "--linear-attn-backend",
+    "triton",
+    "--linear-attn-verify-backend",
+    "triton",
+    "--cuda-graph-config",
+    "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--mamba-ssm-dtype",
+    "float32",
+    "--max-running-requests",
+    "1",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--random-seed",
+    "1",
+    "--stream-interval",
+    "64",
+    "--decode-log-interval",
+    "1000000",
+    "--log-level",
+    "warning",
+    "--speculative-algorithm",
+    "NEXTN",
+    "--speculative-draft-model-path",
+    "artifact/Qwen3.5-9B",
+    "--speculative-num-steps",
+    "3",
+    "--speculative-eagle-topk",
+    "1",
+    "--speculative-num-draft-tokens",
+    "4",
+    "--speculative-accept-threshold-single",
+    "1.0",
+    "--speculative-accept-threshold-acc",
+    "1.0",
+    "--enable-linear-replayssm-spec",
+    "--linear-replayssm-cache-len",
+    "16"
+  ],
+  "config": "B-Replay",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cuda": "12.8",
+  "torch": "2.9.1+cu128",
+  "sglang": "0.5.19",
+  "triton": "3.5.1",
+  "sglang_source": "artifact/__init__.py",
+  "source_sha256": {
+    "runner.py": "33cbf40ee48187304db6864eb6dd3409d4827c3b75a21400ecbe026ce519d32c",
+    "long_decode.py": "62477cdc6da41aa08ac3ed510605de390f749e4ef1c4c37a4ce02e1021977733",
+    "trace_rounds.py": "d995739c54b48efcc923afd8dda3a63f1e96846fe158331252392a718cc2fc8e"
+  },
+  "checkpoint": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "model_files": {
+    "model.safetensors-00001-of-00004.safetensors": {
+      "bytes": 5276436216,
+      "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+    },
+    "model.safetensors-00002-of-00004.safetensors": {
+      "bytes": 5335161512,
+      "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+    },
+    "model.safetensors-00003-of-00004.safetensors": {
+      "bytes": 5368717440,
+      "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+    },
+    "model.safetensors-00004-of-00004.safetensors": {
+      "bytes": 3325995712,
+      "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+    }
+  },
+  "input": "aime30",
+  "split": "question 30",
+  "revision": "5c3ba4abedf8f060f65b4c2b5627db6aa1f4268761645833c609b5059f16c152",
+  "input_manifest_sha": "7e26f000020d22acbf91b8d531e8b0a546492596fb0931ae655ff0e2e9019ced",
+  "inputs": [
+    {
+      "id": "aime26_30",
+      "prompt_tokens": 178,
+      "historical_prompt_sha256_int64le": "b1d616f3bcc8f64b69770fdd333684321cee6463ff2db2755deaca147187eff4",
+      "input_sha256_uint32le": "b18c637c9a120861ef6f1c73aa8d9fff9f2cf14bdba53f0885cdf6a54e6298e1"
+    }
+  ],
+  "rids": [
+    "replay-long-0"
+  ],
+  "batch": 1,
+  "max_new_tokens": 81920,
+  "ignore_eos": true,
+  "profile": false,
+  "warmup_tokens": 32,
+  "target_fp32": true,
+  "shared_native_mtp": true,
+  "temperature": 0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "seed": 1,
+  "requested_kv_tokens": 82130
+}

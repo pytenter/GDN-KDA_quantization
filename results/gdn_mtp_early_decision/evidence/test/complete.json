@@ -1,0 +1,8 @@
+{
+  "phase": "test",
+  "prompts": 128,
+  "prefixes": 1220,
+  "new_round_timings": 18300,
+  "archive_candidate_differences": 0,
+  "passed": true
+}

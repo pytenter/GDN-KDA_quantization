@@ -1,0 +1,223 @@
+{
+  "windows": [
+    {
+      "horizon": 10240,
+      "extend": {
+        "horizon": 10240,
+        "actual_start": 8257,
+        "actual_end": 10241,
+        "prompt_tokens": 178,
+        "total_context_end": 10419,
+        "history_kv": [
+          8372,
+          10410
+        ],
+        "includes_post_eos": false,
+        "first_eos": 48896,
+        "left_window_expanded": false,
+        "rounds": 555,
+        "seconds": 21.269339317455888,
+        "tokens": 1984,
+        "tok_s": 93.2798132742994,
+        "wall_ms_per_round": 38.323133905325925,
+        "committed_per_round": 3.5747747747747747,
+        "profile_positions": [
+          8195,
+          10237
+        ],
+        "profile_rounds": 572,
+        "scheduler_tokens": 2042,
+        "scheduler_seconds": 21.896668404,
+        "profile_scheduler_tok_s": 93.25619598034262,
+        "scheduler_committed_per_round": 3.56993006993007,
+        "scheduler_wall_ms_per_round": 38.280888818181815,
+        "draft_gpu_ms": 9.445044196985819,
+        "verify_gpu_ms": 28.671355484248874
+      },
+      "grouped": {
+        "horizon": 10240,
+        "actual_start": 8193,
+        "actual_end": 10241,
+        "prompt_tokens": 178,
+        "total_context_end": 10419,
+        "history_kv": [
+          8370,
+          10411
+        ],
+        "includes_post_eos": false,
+        "first_eos": null,
+        "left_window_expanded": false,
+        "rounds": 568,
+        "seconds": 16.325491544790566,
+        "tokens": 2048,
+        "tok_s": 125.44798387118169,
+        "wall_ms_per_round": 28.74206257885663,
+        "committed_per_round": 3.6056338028169015,
+        "profile_positions": [
+          8193,
+          10238
+        ],
+        "profile_rounds": 567,
+        "scheduler_tokens": 2045,
+        "scheduler_seconds": 16.296870445999986,
+        "profile_scheduler_tok_s": 125.48421531459978,
+        "scheduler_committed_per_round": 3.6067019400352733,
+        "scheduler_wall_ms_per_round": 28.74227591887123,
+        "draft_gpu_ms": 9.44596430654038,
+        "verify_gpu_ms": 19.13110487801688
+      },
+      "throughput_ratio": 1.3455858240352252,
+      "verify_ratio": 0.6672549851550234,
+      "commit_ratio": 1.0103004454946996
+    },
+    {
+      "horizon": 40960,
+      "extend": {
+        "horizon": 40960,
+        "actual_start": 39361,
+        "actual_end": 41153,
+        "prompt_tokens": 178,
+        "total_context_end": 41331,
+        "history_kv": [
+          39089,
+          41132
+        ],
+        "includes_post_eos": false,
+        "first_eos": 48896,
+        "left_window_expanded": false,
+        "rounds": 485,
+        "seconds": 36.34380684606731,
+        "tokens": 1792,
+        "tok_s": 49.306887624346615,
+        "wall_ms_per_round": 74.93568421869549,
+        "committed_per_round": 3.6948453608247425,
+        "profile_positions": [
+          38912,
+          40959
+        ],
+        "profile_rounds": 551,
+        "scheduler_tokens": 2047,
+        "scheduler_seconds": 41.09051383,
+        "profile_scheduler_tok_s": 49.8168508787421,
+        "scheduler_committed_per_round": 3.7150635208711433,
+        "scheduler_wall_ms_per_round": 74.5744352631579,
+        "draft_gpu_ms": 13.685212330896062,
+        "verify_gpu_ms": 60.70452644085062
+      },
+      "grouped": {
+        "horizon": 40960,
+        "actual_start": 38913,
+        "actual_end": 40961,
+        "prompt_tokens": 178,
+        "total_context_end": 41139,
+        "history_kv": [
+          39090,
+          41130
+        ],
+        "includes_post_eos": false,
+        "first_eos": null,
+        "left_window_expanded": false,
+        "rounds": 512,
+        "seconds": 17.558368522673845,
+        "tokens": 2048,
+        "tok_s": 116.63953842609769,
+        "wall_ms_per_round": 34.293688520847354,
+        "committed_per_round": 4.0,
+        "profile_positions": [
+          38913,
+          40957
+        ],
+        "profile_rounds": 511,
+        "scheduler_tokens": 2044,
+        "scheduler_seconds": 17.523353332,
+        "profile_scheduler_tok_s": 116.64434091318476,
+        "scheduler_committed_per_round": 4.0,
+        "scheduler_wall_ms_per_round": 34.29227657925636,
+        "draft_gpu_ms": 13.681735436277147,
+        "verify_gpu_ms": 20.42507273903565
+      },
+      "throughput_ratio": 2.3414635581262595,
+      "verify_ratio": 0.33646704680148465,
+      "commit_ratio": 1.0766976062530533
+    },
+    {
+      "horizon": 81920,
+      "extend": {
+        "horizon": 81920,
+        "actual_start": 68097,
+        "actual_end": 81920,
+        "prompt_tokens": 178,
+        "total_context_end": 82098,
+        "history_kv": [
+          80052,
+          82096
+        ],
+        "includes_post_eos": true,
+        "first_eos": 48896,
+        "left_window_expanded": true,
+        "rounds": 3465,
+        "seconds": 401.66664606519043,
+        "tokens": 13823,
+        "tok_s": 34.4141096489165,
+        "wall_ms_per_round": 115.92110997552393,
+        "committed_per_round": 3.989321789321789,
+        "profile_positions": [
+          79875,
+          81920
+        ],
+        "profile_rounds": 512,
+        "scheduler_tokens": 2045,
+        "scheduler_seconds": 62.937870937,
+        "profile_scheduler_tok_s": 32.49236063366393,
+        "scheduler_committed_per_round": 3.994140625,
+        "scheduler_wall_ms_per_round": 122.92552917382812,
+        "draft_gpu_ms": 19.330245002172887,
+        "verify_gpu_ms": 103.38141396641731
+      },
+      "grouped": {
+        "horizon": 81920,
+        "actual_start": 79873,
+        "actual_end": 81920,
+        "prompt_tokens": 178,
+        "total_context_end": 82098,
+        "history_kv": [
+          80050,
+          82094
+        ],
+        "includes_post_eos": false,
+        "first_eos": null,
+        "left_window_expanded": false,
+        "rounds": 512,
+        "seconds": 21.345009453594685,
+        "tokens": 2047,
+        "tok_s": 95.90063684208242,
+        "wall_ms_per_round": 41.68947158905212,
+        "committed_per_round": 3.998046875,
+        "profile_positions": [
+          79873,
+          81920
+        ],
+        "profile_rounds": 512,
+        "scheduler_tokens": 2047,
+        "scheduler_seconds": 21.341963348999997,
+        "profile_scheduler_tok_s": 95.91432458794446,
+        "scheduler_committed_per_round": 3.998046875,
+        "scheduler_wall_ms_per_round": 41.68352216601562,
+        "draft_gpu_ms": 19.33447424415499,
+        "verify_gpu_ms": 22.13634803891182
+      },
+      "throughput_ratio": 2.951903854242335,
+      "verify_ratio": 0.21412309224269896,
+      "commit_ratio": 1.0009779951100244
+    }
+  ],
+  "extend_receipt": "artifact/positions",
+  "grouped_receipt": "results/positions",
+  "first_different_output_token": 471,
+  "extend_sha256": "b35bc655926de34bb90a069273228191c4765577b813a1a382496e9660885aed",
+  "grouped_sha256": "7c49b46053ad9226008f735822275b0c8dea9a474834b8e2a02d4ad146851756",
+  "extend_verify_rounds": 22974,
+  "grouped_verify_rounds": 21327,
+  "device": "RTX4090-device-0",
+  "used_previous_extend_receipt": true
+}

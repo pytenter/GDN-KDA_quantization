@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "inventory": {
+    "qual": {
+      "phase": "qual",
+      "prompts": 2,
+      "prefixes": 6,
+      "new_round_timings": 0,
+      "passed": true,
+      "roles": {
+        "('speed8', 'development')": 1,
+        "('speed32', 'development')": 1
+      }
+    },
+    "archived": {
+      "phase": "archived",
+      "prompts": 40,
+      "prefixes": 2516,
+      "new_round_timings": 0,
+      "passed": true,
+      "roles": {
+        "('speed8', 'development')": 16,
+        "('speed32', 'development')": 16,
+        "('speed8', 'historical')": 4,
+        "('speed32', 'historical')": 4
+      }
+    },
+    "development": {
+      "phase": "development",
+      "prompts": 96,
+      "prefixes": 958,
+      "new_round_timings": 14370,
+      "passed": true,
+      "roles": {
+        "('speed8', 'development')": 48,
+        "('speed32', 'development')": 48
+      }
+    },
+    "test": {
+      "phase": "test",
+      "prompts": 32,
+      "prefixes": 327,
+      "new_round_timings": 4905,
+      "passed": true,
+      "roles": {
+        "('speed8', 'test')": 16,
+        "('speed32', 'test')": 16
+      }
+    }
+  },
+  "total_prompts": 168,
+  "prior_gpu_timings": 37740,
+  "usable_prefixes": 3716,
+  "raw_prefixes": 3801,
+  "physical_flags": [
+    "fp32_recurrence",
+    "bf16_kv",
+    "replay16",
+    "full_history",
+    "splitkv32_verify_and_draft_extend"
+  ],
+  "sealed_files": 1015,
+  "sealed_sha256": "1522c126107af36c882ad02c10701f61dfded188055d41e471495342ad35dac0",
+  "gpu_profile_equivalence": 88,
+  "gpu_profile_checks": 88,
+  "source_checks": {
+    "reader": 20,
+    "expansion": 6,
+    "profile": 4,
+    "cost-model": 5
+  },
+  "online_gate": {
+    "speed8": {
+      "reader": "I",
+      "comparator": "SVIP",
+      "net_gain_pct": -2.2058466989335224,
+      "paired_interval": [
+        -2.88029017528769,
+        -1.54517073725675
+      ],
+      "advance": false
+    },
+    "speed32": {
+      "reader": "I",
+      "comparator": "SVIP",
+      "net_gain_pct": -1.6386801246870752,
+      "paired_interval": [
+        -2.265593988165708,
+        -1.0104521011959935
+      ],
+      "advance": false
+    }
+  }
+}

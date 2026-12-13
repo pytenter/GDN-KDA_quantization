@@ -1,0 +1,252 @@
+{
+  "route": "grouped-32",
+  "windows": [
+    {
+      "point": 10240,
+      "timed_rounds": 542,
+      "profile_rounds": 48,
+      "timed_tokens": 1840,
+      "profile_tokens": 160,
+      "wall_ms_per_round": 27.663934931734318,
+      "profile_wall_ms_per_round": 109.682285,
+      "terminal_rounds_excluded": 0,
+      "tok_s": 122.71695826052368,
+      "wall_ms_per_token": 8.148833007065218,
+      "submitted_per_round": 3.3948339483394836,
+      "profile_submitted_per_round": 3.3333333333333335,
+      "timed_output_bounds": [
+        8194,
+        10239
+      ],
+      "profiled_output_bounds": [
+        9092,
+        9252
+      ],
+      "actual_end_context": [
+        8375,
+        10416
+      ],
+      "profiled_context": [
+        9273,
+        9429
+      ],
+      "gpu_ms_per_round": {
+        "attention_scan": 0.3861735,
+        "attention_merge": 0.061503145833333335,
+        "gdn_flush": 0.401918875,
+        "verify_other": 18.273697875,
+        "draft": 8.462521354357401,
+        "draft_propose": 5.569726685682933,
+        "draft_extend": 2.892794668674469,
+        "verify": 19.1487938563029,
+        "accept": 0.02517600004406025,
+        "commit": 0.033368666733925544,
+        "accept_commit": 0.05854466677798579,
+        "attention": 0.4476766458333334,
+        "graph_and_timer_residual": 0.02550046046956389,
+        "verify_kernel_union": 19.123293395833333,
+        "verify_kernel_overlap": 1.4802973661668753e-16,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.14937362499999998,
+        "draft_extend_attention": 0.0560605625
+      },
+      "gpu_ms_per_token": {
+        "attention_scan": 0.11585205000000001,
+        "attention_merge": 0.01845094375,
+        "gdn_flush": 0.1205756625,
+        "verify_other": 5.4821093625,
+        "draft": 2.5387564063072205,
+        "draft_propose": 1.6709180057048798,
+        "draft_extend": 0.8678384006023407,
+        "verify": 5.744638156890869,
+        "accept": 0.007552800013218075,
+        "commit": 0.010010600020177663,
+        "accept_commit": 0.017563400033395737,
+        "attention": 0.13430299375000002,
+        "graph_and_timer_residual": 0.007650138140869167,
+        "verify_kernel_union": 5.73698801875,
+        "verify_kernel_overlap": 4.4408920985006264e-17,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.0448120875,
+        "draft_extend_attention": 0.01681816875
+      }
+    },
+    {
+      "point": 40960,
+      "timed_rounds": 495,
+      "profile_rounds": 43,
+      "timed_tokens": 1836,
+      "profile_tokens": 158,
+      "wall_ms_per_round": 29.587914757575756,
+      "profile_wall_ms_per_round": 114.24224188372094,
+      "terminal_rounds_excluded": 0,
+      "tok_s": 125.35830725080838,
+      "wall_ms_per_token": 7.977133880718954,
+      "submitted_per_round": 3.709090909090909,
+      "profile_submitted_per_round": 3.6744186046511627,
+      "timed_output_bounds": [
+        38914,
+        40959
+      ],
+      "profiled_output_bounds": [
+        39815,
+        39973
+      ],
+      "actual_end_context": [
+        39095,
+        41136
+      ],
+      "profiled_context": [
+        39996,
+        40150
+      ],
+      "gpu_ms_per_round": {
+        "attention_scan": 1.4629139069767443,
+        "attention_merge": 0.0643473488372093,
+        "gdn_flush": 0.4110073488372093,
+        "verify_other": 18.26427960465116,
+        "draft": 9.280957027923229,
+        "draft_propose": 6.23727627687676,
+        "draft_extend": 3.043680751046469,
+        "verify": 20.22626828038415,
+        "accept": 0.02504855805878029,
+        "commit": 0.033146046535220255,
+        "accept_commit": 0.05819460459400055,
+        "attention": 1.5267819999999999,
+        "graph_and_timer_residual": 0.02470983852368755,
+        "verify_kernel_union": 20.201558441860467,
+        "verify_kernel_overlap": 0.0009897674418605875,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.7489,
+        "draft_extend_attention": 0.19090783720930232
+      },
+      "gpu_ms_per_token": {
+        "attention_scan": 0.39813479746835445,
+        "attention_merge": 0.01751225316455696,
+        "gdn_flush": 0.11185643037974684,
+        "verify_other": 4.970658373417721,
+        "draft": 2.525830077219613,
+        "draft_propose": 1.6974865816816498,
+        "draft_extend": 0.828343495537963,
+        "verify": 5.504617316813409,
+        "accept": 0.006817012636250333,
+        "commit": 0.00902075950009159,
+        "accept_commit": 0.01583777213634192,
+        "attention": 0.4155166202531645,
+        "graph_and_timer_residual": 0.006724829471636485,
+        "verify_kernel_union": 5.4978924873417725,
+        "verify_kernel_overlap": 0.00026936708860762824,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.20381455696202533,
+        "draft_extend_attention": 0.051955930379746836
+      }
+    },
+    {
+      "point": 81920,
+      "timed_rounds": 457,
+      "profile_rounds": 40,
+      "timed_tokens": 1828,
+      "profile_tokens": 160,
+      "wall_ms_per_round": 32.142942124726474,
+      "profile_wall_ms_per_round": 148.80339472500003,
+      "terminal_rounds_excluded": 1,
+      "tok_s": 124.44411542908935,
+      "wall_ms_per_token": 8.035735531181619,
+      "submitted_per_round": 4.0,
+      "profile_submitted_per_round": 4.0,
+      "timed_output_bounds": [
+        79873,
+        81917
+      ],
+      "profiled_output_bounds": [
+        80773,
+        80933
+      ],
+      "actual_end_context": [
+        80054,
+        82094
+      ],
+      "profiled_context": [
+        80954,
+        81110
+      ],
+      "gpu_ms_per_round": {
+        "attention_scan": 2.8959304500000003,
+        "attention_merge": 0.064364525,
+        "gdn_flush": 0.41774172500000006,
+        "verify_other": 18.2635869,
+        "draft": 10.389215165376664,
+        "draft_propose": 7.142999172210693,
+        "draft_extend": 3.2462159931659698,
+        "verify": 21.66542167663574,
+        "accept": 0.025108000030741096,
+        "commit": 0.03330959957093001,
+        "accept_commit": 0.0584175996016711,
+        "attention": 2.9598253750000003,
+        "graph_and_timer_residual": 0.024780476635742142,
+        "verify_kernel_union": 21.640641199999997,
+        "verify_kernel_overlap": 0.0009823999999994727,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 1.5746429499999999,
+        "draft_extend_attention": 0.3711782
+      },
+      "gpu_ms_per_token": {
+        "attention_scan": 0.7239826125000001,
+        "attention_merge": 0.01609113125,
+        "gdn_flush": 0.10443543125000002,
+        "verify_other": 4.565896725,
+        "draft": 2.597303791344166,
+        "draft_propose": 1.7857497930526733,
+        "draft_extend": 0.8115539982914924,
+        "verify": 5.416355419158935,
+        "accept": 0.006277000007685274,
+        "commit": 0.008327399892732502,
+        "accept_commit": 0.014604399900417776,
+        "attention": 0.7399563437500001,
+        "graph_and_timer_residual": 0.0061951191589355355,
+        "verify_kernel_union": 5.410160299999999,
+        "verify_kernel_overlap": 0.00024559999999986817,
+        "outer_event_overlap": 0.0,
+        "draft_propose_attention": 0.39366073749999997,
+        "draft_extend_attention": 0.09279455
+      }
+    }
+  ],
+  "output_tokens": 81920,
+  "output_sha256": "5becf8ab110117c85a4ba469ea859e425d30aa9cc6f6158e463519309207682f",
+  "capture_vs_winner_first_token_fork": 2114,
+  "first_eos": null,
+  "nsight": [
+    "winner-nodes.1.sqlite",
+    "winner-nodes.2.sqlite",
+    "winner-nodes.3.sqlite"
+  ],
+  "separated_profiling_rounds": true,
+  "draft_extend_graph": {
+    "route": "grouped",
+    "actual_graph_replays_including_warmup": 21752,
+    "captures": [
+      [
+        "extend",
+        0,
+        4,
+        16,
+        4,
+        256
+      ],
+      [
+        "grouped",
+        0,
+        4,
+        16,
+        4,
+        256
+      ]
+    ],
+    "history": "full",
+    "splits": 32,
+    "split_partial": "float32",
+    "merge": "float32",
+    "persistent_kv": "bfloat16"
+  }
+}

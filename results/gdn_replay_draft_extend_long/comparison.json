@@ -1,0 +1,53 @@
+{
+  "windows": [
+    {
+      "point": 10240,
+      "old_tok_s": 134.78194985116411,
+      "new_tok_s": 122.71695826052368,
+      "throughput_change_pct": -8.951489130379443,
+      "old_wall_ms_per_round": 28.718702438559323,
+      "new_wall_ms_per_round": 27.663934931734318,
+      "old_submitted_per_round": 3.8707627118644066,
+      "new_submitted_per_round": 3.3948339483394836,
+      "old_draft_extend_gpu_ms": 3.9236893828322246,
+      "new_draft_extend_gpu_ms": 2.892794668674469,
+      "old_draft_extend_attention_ms": 1.0903618780487805,
+      "new_draft_extend_attention_ms": 0.0560605625
+    },
+    {
+      "point": 40960,
+      "old_tok_s": 105.46540829189934,
+      "new_tok_s": 125.35830725080838,
+      "throughput_change_pct": 18.862012939684412,
+      "old_wall_ms_per_round": 34.04145621372549,
+      "new_wall_ms_per_round": 29.587914757575756,
+      "old_submitted_per_round": 3.5901960784313727,
+      "new_submitted_per_round": 3.709090909090909,
+      "old_draft_extend_gpu_ms": 7.494093596935272,
+      "new_draft_extend_gpu_ms": 3.043680751046469,
+      "old_draft_extend_attention_ms": 4.6452542,
+      "new_draft_extend_attention_ms": 0.19090783720930232
+    },
+    {
+      "point": 81920,
+      "old_tok_s": 97.18543963923959,
+      "new_tok_s": 124.44411542908935,
+      "throughput_change_pct": 28.04810668247859,
+      "old_wall_ms_per_round": 41.15842882275711,
+      "new_wall_ms_per_round": 32.142942124726474,
+      "old_submitted_per_round": 4.0,
+      "new_submitted_per_round": 4.0,
+      "old_draft_extend_gpu_ms": 12.253814458847046,
+      "new_draft_extend_gpu_ms": 3.2462159931659698,
+      "old_draft_extend_attention_ms": 9.3822194,
+      "new_draft_extend_attention_ms": 0.3711782
+    }
+  ],
+  "old_40k_to_80k_pct": -7.850885694902976,
+  "new_40k_to_80k_pct": -0.7292630554511015,
+  "old_40k_to_80k_tok_s": -8.279968652659747,
+  "new_40k_to_80k_tok_s": -0.9141918217190295,
+  "output_first_fork": 2114,
+  "old_first_eos": 60062,
+  "new_first_eos": null
+}

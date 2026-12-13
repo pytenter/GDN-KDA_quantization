@@ -1,0 +1,60 @@
+{
+  "winner": "grouped-32",
+  "kernel_primary": "grouped-32",
+  "kernel_runner_up": "grouped-16",
+  "normalized_long_latency": {
+    "extend": 26.298421602127323,
+    "grouped-16": 1.1217367354616927,
+    "grouped-2": 5.694624169421933,
+    "grouped-32": 1.0,
+    "grouped-4": 2.98167975771588,
+    "grouped-8": 1.6710307194838079
+  },
+  "point_winners": {
+    "10240": "grouped-32",
+    "40960": "grouped-32",
+    "81920": "grouped-32"
+  },
+  "short_required": false,
+  "short_used": false,
+  "tie_margin": 0.03,
+  "paired_speedup_over_reference": {
+    "10240": {
+      "extend": {
+        "speedup_median": 19.14583305904128,
+        "minimum": 18.89411778200392,
+        "maximum": 19.409639311491024
+      },
+      "grouped-16": {
+        "speedup_median": 1.0476190641178178,
+        "minimum": 1.0235294198211295,
+        "maximum": 1.072289181974595
+      }
+    },
+    "40960": {
+      "extend": {
+        "speedup_median": 24.44939426913739,
+        "minimum": 24.204818963073784,
+        "maximum": 25.447580421336628
+      },
+      "grouped-16": {
+        "speedup_median": 1.1088709767327782,
+        "minimum": 1.08835338361244,
+        "maximum": 1.126016267857447
+      }
+    },
+    "81920": {
+      "extend": {
+        "speedup_median": 28.38061618796369,
+        "minimum": 28.25411766123813,
+        "maximum": 28.53206668302749
+      },
+      "grouped-16": {
+        "speedup_median": 1.134751770121842,
+        "minimum": 1.1229314864853988,
+        "maximum": 1.2287234309715265
+      }
+    }
+  },
+  "rationale": "minimum geometric mean of median per-layer latency normalized by each long point's minimum"
+}
