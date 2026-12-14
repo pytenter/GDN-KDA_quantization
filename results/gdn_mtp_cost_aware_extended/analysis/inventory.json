@@ -1,0 +1,81 @@
+{
+  "detail-16": {
+    "counts": {
+      "counts": {
+        "interventions": 0,
+        "rounds": 2520,
+        "speed32": 60,
+        "speed8": 60,
+        "strict_speed32": 59,
+        "strict_speed8": 60
+      },
+      "exceptions": {
+        "disagreed": 1
+      },
+      "finished": true
+    },
+    "excluded": 1,
+    "guarded": 0,
+    "strict": 119
+  },
+  "detail-32": {
+    "counts": {
+      "counts": {
+        "interventions": 12,
+        "rounds": 5400,
+        "speed32": 60,
+        "speed8": 60,
+        "strict_speed32": 59,
+        "strict_speed8": 60
+      },
+      "exceptions": {
+        "disagreed": 1,
+        "nonmonotone": 1
+      },
+      "finished": true
+    },
+    "excluded": 1,
+    "guarded": 48,
+    "strict": 119
+  },
+  "scan-16": {
+    "counts": {
+      "counts": {
+        "interventions": 0,
+        "rounds": 60732,
+        "speed32": 1492,
+        "speed8": 1400,
+        "strict_speed32": 1485,
+        "strict_speed8": 1397
+      },
+      "exceptions": {
+        "disagreed": 10,
+        "nonmonotone": 2
+      },
+      "finished": true
+    },
+    "excluded": 10,
+    "guarded": 0,
+    "strict": 2882
+  },
+  "scan-32": {
+    "counts": {
+      "counts": {
+        "interventions": 569,
+        "rounds": 130140,
+        "speed32": 1492,
+        "speed8": 1400,
+        "strict_speed32": 1470,
+        "strict_speed8": 1382
+      },
+      "exceptions": {
+        "disagreed": 40,
+        "nonmonotone": 22
+      },
+      "finished": true
+    },
+    "excluded": 40,
+    "guarded": 840,
+    "strict": 2852
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "calibration": {
+    "speed32": {
+      "independent": 130.11821091079332,
+      "rho": 121.24707990052913,
+      "ridge_max_delta": 1.1379786002407855e-15
+    },
+    "speed8": {
+      "independent": 140.7064800613697,
+      "rho": 125.47760301094003,
+      "ridge_max_delta": 8.881784197001252e-16
+    }
+  },
+  "files": {
+    "actions.json": {
+      "identical": true,
+      "sha_after": "59a97948318c8b769695b1dc6419c6a23c786272fbb3b6410b3732b28ab52011",
+      "sha_before": "59a97948318c8b769695b1dc6419c6a23c786272fbb3b6410b3732b28ab52011"
+    },
+    "offline-policy.json": {
+      "identical": true,
+      "sha_after": "7ae9be74fec059ccfd998386e783161d59891940984b9f3f58c46cd2d9f508b7",
+      "sha_before": "7ae9be74fec059ccfd998386e783161d59891940984b9f3f58c46cd2d9f508b7"
+    }
+  },
+  "pass_v1": true
+}

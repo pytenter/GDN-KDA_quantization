@@ -1,5 +1,7 @@
 # GDN 早期决策实验的部署说明
 
+[成本感知 MTP 扩展](gdn_mtp_cost_aware_extended/README.md)包含深度扫描、交叉回放、控制器代码和 12 月 14 日的阶段结果。
+
 [结果与逐条复算](../../results/release-20261213.md)涵盖三轮研究和 12 月 12 日使用的长解码与固定深度基线。
 
 - [状态特征实验](gdn_state_aware_mtp/README.md)使用固定深度扫描与同前缀回放的运行目录。
