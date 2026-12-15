@@ -1,0 +1,747 @@
+"""Continuous Qwen NEXTN with native fixed, eager, or segmented draft execution."""
+
+from argparse import ArgumentParser
+from collections import defaultdict
+from contextlib import contextmanager
+from functools import wraps
+from hashlib import sha256
+import os
+from pathlib import Path
+from time import perf_counter,perf_counter_ns
+from types import SimpleNamespace
+from statistics import median
+
+from plan import write
+from prepare import CAP,DATASETS,file_hash,ids_hash,read
+
+
+def hibana(q,c,maximum):
+    return max(range(3,maximum+1),key=lambda k:sum(q**j for j in range(k+1))/(1+c*(k-1)))
+
+def methods_for(info,M):
+    methods=list(dict.fromkeys(('fixed3','fixed5','fixed7','fixed'+str(info['best_k']))))
+    methods+=['hibana','svip-opt','dloop']
+    if M>=9:methods+=['dloop-full']
+    return methods+['single','interval','uncertain','utility','v2']
+
+def install():
+    import runner
+    import torch
+    from sglang.srt.managers.scheduler import Scheduler
+    from sglang.srt.model_executor.forward_context import ForwardContext,forward_context
+    from sglang.srt.models.qwen3_5_mtp import Qwen3_5ForCausalLMMTP
+    from sglang.srt.speculative import eagle_worker_v2 as eagle
+    from sglang.srt.speculative.eagle_draft_cuda_graph_runner import EAGLEDraftCudaGraphRunner
+    from sglang.srt.runtime_context import get_spec
+
+    from dispatch3 import Rules,first_visit
+    from segments4 import Captures
+    from features import logits_metrics,vocab_entropy
+    from hibana_feedback import HibanaFeedback
+
+    import attention
+    import paired
+
+    root=Path(os.environ["EARLY_ONLINE_OUT"])
+    config=read(root/"controller.json")
+    mode=os.environ["EARLY_ONLINE_MODE"]
+    maximum=config['cap']
+    assert maximum in (7,15)
+    ring_length=2*(maximum+1)
+    profiling=True
+    trace=mode=="timeline"
+    debug_stages=os.environ.get("EARLY_SYNC_DIAGNOSTIC")=="1"
+    torch.set_float32_matmul_precision("highest")
+    runner.install()
+    control={}
+    import paired_deep
+    paired_deep.install(root,False,depths=tuple(range(1,maximum+1)),ring_length=ring_length,
+                        runtime_factory=lambda apply,branch,extend:control.update(apply=apply,extend=extend,raw=branch))
+    import revised_fork as branch4
+    from collections import Counter
+    iteration=Counter()
+    def set_active(data):
+        nonlocal active
+        active=data
+    native_init=eagle.EAGLEWorkerV2.init_cuda_graphs
+    native_forward=eagle.EAGLEWorkerV2.forward_batch_generation
+    native_verify=eagle.EAGLEWorkerV2.verify
+    native_tail=eagle.EagleDraftWorker._draft_extend_for_decode
+    native_draft=eagle.EagleDraftWorker.draft
+    native_draft_fwd=eagle.EagleDraftWorker.draft_forward
+    native_chain=eagle.EagleDraftWorker._rebuild_topk1_chain_buffers
+    native_draft_capture=EAGLEDraftCudaGraphRunner.capture_one_shape
+    native_draft_execute=EAGLEDraftCudaGraphRunner.execute
+    native_mtp=Qwen3_5ForCausalLMMTP.forward
+    native_status=Scheduler.get_internal_state
+    native_process=Scheduler.process_batch_result
+
+    prototypes={}
+    ext={}
+    capture_owner=None
+    latest_prefill=None
+    segments=None
+    rules=None
+    active=None
+    checked_features=set()
+
+    hibana_feedback=defaultdict(HibanaFeedback)
+    previous={}
+    seeds={}
+    records=defaultdict(list)
+    last_done={}
+    last_depth={}
+    traced_requests=set()
+
+    @contextmanager
+    def trace_range(label):
+        if trace:
+            torch.cuda.nvtx.range_push(label)
+        try:
+            yield
+        finally:
+            if trace:
+                torch.cuda.nvtx.range_pop()
+
+    @wraps(native_draft_capture)
+    def draft_capture(self,*a,**kw):
+        nonlocal capture_owner
+        capture_owner=self
+        try:
+            return native_draft_capture(self,*a,**kw)
+        finally:
+            capture_owner=None
+
+    @wraps(native_draft_fwd)
+    def draft_fwd(self,fb):
+        if capture_owner is not None and torch.cuda.is_current_stream_capturing():
+            prototypes[id(capture_owner)]=fb
+        return native_draft_fwd(self,fb)
+
+    @wraps(native_chain)
+    def native_chain_once(self):
+        if self.topk!=1:
+            return native_chain(self)
+        if not hasattr(self,"_early_native_shapes"):
+            self._early_native_shapes={}
+        k=self.speculative_num_steps
+        if k not in self._early_native_shapes:
+            native_chain(self)
+            self._early_native_shapes[k]=(self._topk1_parents_prealloc,self._topk1_score_indices_prealloc)
+        else:
+            self._topk1_parents_prealloc,self._topk1_score_indices_prealloc=self._early_native_shapes[k]
+
+    @wraps(native_mtp)
+    def mtp(self,ids,pos,fb,*a,**kw):
+        nonlocal latest_prefill
+        out=native_mtp(self,ids,pos,fb,*a,**kw)
+        if torch.cuda.is_current_stream_capturing() and fb.forward_mode.is_draft_extend_v2():
+            ext[attention.WIDTH]=out.next_token_logits
+        elif active is not None and active["prefill"]:
+            latest_prefill=out.next_token_logits
+        return out
+
+    @wraps(native_init)
+    def init(self):
+        nonlocal segments,rules
+        native_init(self)
+        if mode=="native-only":
+            return
+        control["apply"](self,maximum)
+        d=self.draft_worker
+        template=prototypes[id(d.cuda_graph_runner)]
+        segments=Captures(d,d.cuda_graph_runner,template,eagle,lambda:None,keep_hidden=False,
+                          depth=maximum).capture()
+        rules=Rules(config,segments.values,segments._graph)
+        rules.warm()
+        if mode in ('qualify','diagnose','online'):
+            checks=rules.check(config['cpu_checks'])
+            assert checks>0
+            write(root/'action-parity.json',dict(checks=checks,passed=True))
+        # Capture predictor shapes at startup. Full vocabulary statistics stay
+        # in their own graphs so the controlled timing can isolate each cost.
+        control["apply"](self,3)
+        print("EARLY_SEGMENTS_READY",segments.graphs_created,len(segments.graphs),len(segments.parts_graphs),flush=True)
+
+    def ev(label,fn):
+        with trace_range("early/stage/"+label):
+            if not profiling:
+                return fn()
+            a=torch.cuda.Event(enable_timing=True)
+            b=torch.cuda.Event(enable_timing=True)
+            a.record()
+            check=debug_stages and active["key"].startswith("warm-")
+            if check:
+                print("EARLY_STAGE",active["method"],active["key"],label,"enter",flush=True)
+                torch.cuda.synchronize()
+            ret=fn()
+            if check:
+                torch.cuda.synchronize()
+                print("EARLY_STAGE",active["method"],active["key"],label,"exit",flush=True)
+            b.record()
+            active["events"].append((label,a,b))
+            return ret
+
+    def select(worker,k):
+        t=perf_counter_ns()
+        control["apply"](worker,k)
+        active["switch_ns"]+=perf_counter_ns()-t
+
+    def scalar(tensor):
+        t=perf_counter_ns()
+        with trace_range("early/cpu-scalar"):
+            value=int(tensor.item())
+        active["sync_ns"]+=perf_counter_ns()-t
+        return value
+
+    def decision(group,kind,left,m,read_host=True):
+        assert m>left and m<maximum
+        ev("feature",lambda:segments.observe(left,m))
+        if mode=="qualify" and not active["key"].startswith("warm-") and (group,left,m) not in checked_features:
+            native=logits_metrics(segments.logits[left:m])
+            got=segments.values[0,left:m]
+            truth=torch.stack((native[:,0],native[:,1],native[:,0]-native[:,1],
+                native[:,2],native[:,3],native[:,0].clamp_min(1e-30).log()),dim=1)
+            actual=got.index_select(1,got.new_tensor([0,1,2,3,4,6],dtype=torch.long))
+            torch.testing.assert_close(actual,truth,atol=3e-5,rtol=4e-5)
+            assert native[:,-1].long().tolist()==segments.tokens[0,left:m].tolist()
+            active["feature_max_delta"]=float((actual-truth).abs().max())
+            checked_features.add((group,left,m))
+        value=ev("predict",lambda:rules.output(group,kind,m))
+        active["decisions"].append(m)
+        return scalar(value) if read_host else None
+
+    def piece(a,b,keep):
+        if b==a:
+            return
+        ev("draft_segment",lambda:segments.stage(a,b,keep))
+        active["bursts"].append(b-a)
+        active["draft_graph_steps"]+=b-a
+
+    def segmented_chain(fb):
+        group=active["group"]
+        method=active["method"]
+        previous_m=1
+        used=0
+        assert active["seed"] is not None
+        ev("seed",lambda:segments.start(active["seed"]))
+        if mode=='diagnose' and not active['key'].startswith('warm-') and method=='utility':
+            from graph_costs import collect
+            collect(segments,rules,group,active['seed'],root/'costs'/(group+'.json'))
+            segments.start(active['seed'])
+        if method.startswith("force") and method[5:].isdigit():
+            k=int(method[5:])
+            for v in range(1,k):
+                piece(v,v+1,True)
+        else:
+            info=config['groups'][group]
+            m=first_visit(info,method)
+            if (method in config['v3'][group] and '4' in config['predictors'][config['v3'][group][method]['model']]['features']) or (method in ('v2','a1','a2') and info[method]['model']['cost']=='context'):
+                rules.context.copy_(fb.seq_lens.reshape(-1)[0])
+            while True:
+                piece(previous_m,m,True)
+                assert m<maximum
+                answer=decision(group,method,used,m)
+                active["actions"].append(answer)
+                if answer>0:
+                    assert max(config.get("kmin",{}).get(method,1),m)<=answer<=maximum,(method,m,answer)
+                    piece(m,answer,True)
+                    k=answer
+                    break
+                assert -6<=answer<=-1 and m-answer<maximum,(method,m,answer)
+                previous_m,used,m=m,m,m-answer
+        assert sum(active["bursts"])==k-1
+        active["k"]=k
+        d=segments.draft
+        return (d._topk1_parents_prealloc[:1],d._topk1_score_indices_prealloc[:1],
+                segments.tokens[:,:k].contiguous(),None)
+
+    @wraps(native_draft_execute)
+    def draft_execute(self,fb,*a,**kw):
+        if active is None or active["prefill"]:
+            return native_draft_execute(self,fb,*a,**kw)
+        if not active["segments"]:
+            active["draft_graph_steps"]+=self.speculative_num_steps-1
+            return native_draft_execute(self,fb,*a,**kw)
+        assert self is segments.runner
+        implementation=self._replay_graph
+        self._replay_graph=lambda _,frame:segmented_chain(frame)
+        try:
+            return native_draft_execute(self,fb,*a,**kw)
+        finally:
+            self._replay_graph=implementation
+
+    @wraps(native_draft)
+    def draft(self,batch):
+        if active is None or active["prefill"]:
+            return native_draft(self,batch)
+        worker=active["worker"]
+        method=active["method"]
+        if not active["segments"]:
+            active["bursts"]=[active["k"]-1]
+            return ev("draft_graph",lambda:native_draft(self,batch))
+        inp=batch.spec_info
+        fb,can=eagle.prepare_for_draft(inp,worker.req_to_token_pool,batch,self.cuda_graph_runner,self.draft_runner,1,maximum)
+        assert can and self.cuda_graph_runner is segments.runner and not get_spec().speculative_use_rejection_sampling
+        _,_,chain,prob=ev("draft_total",lambda:self.cuda_graph_runner.execute(fb))
+        k=active["k"]
+        assert chain.shape==(1,k)
+        select(worker,k)
+        parent,scores=self._topk1_parents_prealloc[:1],self._topk1_score_indices_prealloc[:1]
+        return eagle.build_eagle_verify_input(batch,inp,parent,scores,chain,prob,target_worker=worker.target_worker,
+              topk=1,num_steps=k,num_draft_tokens=k+1,tree_mask_mode=self.tree_mask_mode,device=self.device)
+
+    @wraps(native_verify)
+    def verify(self,batch,*a,**kw):
+        if active is None or active["prefill"]:
+            return native_verify(self,batch,*a,**kw)
+        info=batch.spec_info
+        width=active["k"]+1
+        assert info.draft_token.numel()==info.draft_token_num==width
+        if profiling:
+            active["candidates"]=info.draft_token.tolist()
+            active["verify_positions"]=info.positions.tolist()
+        result=ev("target_verify",lambda:native_verify(self,batch,*a,**kw))
+        if active.get('collecting'):
+            branch4.inspect(active,info,result,segments)
+        if active["key"].startswith("warm-") or not active["audit"]:
+            return result
+        logits=result.logits_output.next_token_logits
+        assert logits.shape[0]==width
+        top=logits.float().topk(2,dim=-1)
+        active["logit_top2"]=[[(int(i),float(v)) for i,v in zip(ids,values,strict=True)]
+                              for ids,values in zip(top.indices.tolist(),top.values.tolist(),strict=True)]
+        active["logits_sha256"]=sha256(logits.contiguous().view(torch.uint8).cpu().numpy()).hexdigest()
+        return result
+
+    @wraps(native_tail)
+    def tail(self,*a,**kw):
+        if active is None or active["prefill"]:
+            return native_tail(self,*a,**kw)
+        return ev("draft_extend",lambda:native_tail(self,*a,**kw))
+
+    def state_slot(worker,batch):
+        rp=worker.req_to_token_pool
+        slot=int(rp.translate_mamba_indices(rp.get_mamba_indices(batch.req_pool_indices))[0])
+        return rp.mamba_pool,slot
+
+    def read_ring(worker,batch):
+        pool,slot=state_slot(worker,batch)
+        return [int(getattr(pool,"replayssm_"+k)[slot]) for k in ("write_pos","cache_base","is_flush")]
+
+    def state_hash(worker,batch):
+        pool,slot=state_slot(worker,batch)
+        cache=pool.mamba_cache
+        count=int(pool.replayssm_write_pos[slot])
+        base=int(pool.replayssm_cache_base[slot])
+        logical=(torch.arange(count,device=cache.temporal.device)+base)%pool.linear_replayssm_cache_len
+        tensors=[x[:,slot] for x in cache.conv]+[cache.temporal[:,slot]]
+        tensors.extend(getattr(cache,"replayssm_"+k)[:,slot].index_select(2,logical)
+                       for k in ("d","k","g","rawv","rawk","beta"))
+        h=sha256()
+        for t in tensors:
+            h.update(t.contiguous().view(torch.uint8).cpu().numpy())
+        return h.hexdigest()
+
+    def guard_ring(worker,batch):
+        # A preceding shorter width can leave too few slots for width 13.
+        # Merge sooner under the same rule for every W32 timing arm.
+        pool=worker.req_to_token_pool
+        indices=pool.translate_mamba_indices(pool.get_mamba_indices(batch.req_pool_indices)).long()
+        cache=pool.mamba_pool
+        old=cache.replayssm_is_flush[indices]
+        need=cache.replayssm_write_pos[indices]+maximum+1>ring_length
+        cache.replayssm_is_flush[indices]=torch.bitwise_or(old,need.to(old.dtype))
+
+    @wraps(native_forward)
+    def forward(worker,batch,*a,**kw):
+        nonlocal active,latest_prefill
+        if len(batch.reqs)!=1:
+            return native_forward(worker,batch,*a,**kw)
+        req,=batch.reqs
+        cells=req.rid.split(":")
+        if cells[0]!="early" or len(cells)!=5:
+            return native_forward(worker,batch,*a,**kw)
+        _,group,key,method,_=cells
+        split=not (method.startswith("fixed") or method=="hibana")
+        seed_required=split
+        record=active=dict(rid=req.rid,group=group,key=key,method=method,worker=worker,events=[],
+             decisions=[],actions=[],bursts=[],sync_ns=0,switch_ns=0,draft_graph_steps=0,segments=split,
+             prefill=bool(batch.forward_mode.is_extend() or batch.is_extend_in_batch))
+        if record["prefill"]:
+            latest_prefill=None
+            try:
+                out=native_forward(worker,batch,*a,**kw)
+                if seed_required and latest_prefill is not None:
+                    seeds[req.rid]=latest_prefill[-1:]
+                return out
+            finally:
+                active=None
+        start=perf_counter_ns()
+        audited=mode=="qualify" and method.startswith(("fixed","force")) and method[5:].isdigit()
+        record["audit"]=audited and (len(records[req.rid])<2 or method in ("force1","force2","fixed1","fixed2"))
+        request_trace=trace and not key.startswith("warm-")
+        if request_trace and req.rid not in traced_requests:
+            torch.cuda.cudart().cudaProfilerStart()
+            traced_requests.add(req.rid)
+        if request_trace:
+            torch.cuda.nvtx.range_push(f"early/round/{group}/{method}")
+        record["seed"]=seeds.get(req.rid)
+        guard_ring(worker,batch)
+        ring0=read_ring(worker,batch) if profiling else None
+        edge_begin=torch.cuda.Event(enable_timing=True) if profiling else None
+        edge_end=torch.cuda.Event(enable_timing=True) if profiling else None
+        if edge_begin is not None:
+            edge_begin.record()
+        dep=maximum
+        if method.startswith("fixed"):
+            dep=int(method.removeprefix("fixed"))
+        elif method=="hibana":
+            h=hibana_feedback[req.rid]
+            if req.rid in previous:
+                k,accepted=previous.pop(req.rid)
+                n=scalar(accepted[0])
+                h.observe(k,n-1)
+            dep=hibana(h.q,config["groups"][group]["utility"]["hibana_slope"],maximum)
+            record["decisions"].append(0)
+        record["k"]=dep
+        select(worker,dep)
+        if method=='mix4' and not key.startswith('warm-'):
+            idx=iteration[req.rid];iteration[req.rid]+=1
+            record.update(collecting=True,trajectory_round=idx)
+            record["seed"]=record["seed"].clone()
+            if branch4.sample(key,idx):
+                branch4.branch(worker,batch,control,record["seed"],record,native_forward,set_active,idx==0 and len(iteration)==1)
+            record['method']=branch4.policy(key,idx)
+            select(worker,maximum)
+        elif method=='mix4':
+            record['method']='force5'
+        try:
+            out=native_forward(worker,batch,*a,**kw)
+            used=record["k"]
+            assert out.can_run_cuda_graph and out.speculative_num_draft_tokens==used+1
+            graph=worker.target_worker.model_runner.decode_cuda_graph_runner
+            assert graph.raw_num_token==used+1
+            assert sum(record["bursts"])==used-1
+            if method=="hibana":
+                previous[req.rid]=(used,out.accept_lens)
+            if seed_required:
+                i=(out.accept_lens.to(torch.int64)-1).reshape(-1)
+                seeds[req.rid]=ext[used+1].index_select(0,i)
+            if edge_end is not None:
+                edge_end.record()
+                record["edge"]=(edge_begin,edge_end)
+                n=int(out.accept_lens[0])
+                after=read_ring(worker,batch)
+                pos=record["verify_positions"][0]
+                assert record["verify_positions"]==list(range(pos,pos+used+1))
+                emitted=out.next_token_ids.reshape(-1)[:n].tolist()
+                assert emitted[:-1]==record["candidates"][1:n]
+                assert out.new_seq_lens.tolist()==[pos+n]
+                w,base,fold=ring0
+                advance=n if fold else w+n
+                assert fold or w+used+1<=ring_length
+                expect=[advance,(base+w)%ring_length if fold else base,int(advance+2*(used+1)>ring_length)]
+                assert after==expect
+                record.update(ring_before=ring0,ring_after=after,raw_emitted=emitted)
+                if record["audit"]:
+                    record["committed_state_sha256"]=state_hash(worker,batch)
+            record["forward_wall_ns"]=perf_counter_ns()-start
+            record["verify_width"]=used+1
+            record["changed_width"]=last_depth.get(req.rid,used)!=used
+            last_depth[req.rid]=used
+            for k in ("worker","seed","segments","prefill"):
+                del record[k]
+            out.early_record=record
+            return out
+        finally:
+            if request_trace:
+                torch.cuda.nvtx.range_pop()
+            active=None
+
+    @wraps(native_process)
+    def process(self,batch,out):
+        if len(batch.reqs)!=1:
+            return native_process(self,batch,out)
+        req,=batch.reqs
+        rid=req.rid
+        if not rid.startswith("early:"):
+            return native_process(self,batch,out)
+        before=len(req.output_ids_through_stop)
+        result=native_process(self,batch,out)
+        after=len(req.output_ids_through_stop)
+        now=perf_counter_ns()
+        log=getattr(out,"early_record",None)
+        if log is not None and after>before:
+            accepted,=out.num_correct_drafts_per_req_cpu
+            if log.get('collecting'):
+                assert log['pos']==len(req.origin_input_ids)+before-1
+                assert log['raw_emitted'][:after-before]==list(req.output_ids_through_stop[before:after]),(log['raw_emitted'],before,after,list(req.output_ids_through_stop[before:after]))
+                assert log['candidates'][0]==req.output_ids_through_stop[before-1]
+                if 'label' in log:log['label']['prefix_sha']=ids_hash(list(req.origin_input_ids)+list(req.output_ids_through_stop[:before]))
+            log.update(before=before,after=after,accepted=accepted,wall_ns=now-last_done[rid])
+            records[rid].append(log)
+            # The scheduler has already copied this statistic. Reuse it when
+            # the current output has reached the CPU before the next draft.
+            last=previous.get(rid)
+            if log["method"]=="hibana" and last is not None and last[1] is out.accept_lens:
+                previous.pop(rid)
+                hibana_feedback[rid].observe(last[0],accepted)
+        last_done[rid]=now
+        return result
+
+    @wraps(native_status)
+    def status(self,*a,**kw):
+        result=native_status(self,*a,**kw)
+        if profiling and records:
+            torch.cuda.synchronize()
+        for rid,batches in records.items():
+            for log in batches:
+                markers=log.pop("events")
+                if markers:
+                    t0,t1=log.pop("edge")
+                    log["gpu_interval_ms"]=t0.elapsed_time(t1)
+                    log["timeline"]=[dict(stage=k,start_ms=t0.elapsed_time(a),end_ms=t0.elapsed_time(b))
+                                      for k,a,b in markers]
+            write(root/"rounds"/f"{rid}.json",batches)
+            last_done.pop(rid,None)
+            seeds.pop(rid,None)
+            last_depth.pop(rid,None)
+
+            hibana_feedback.pop(rid,None)
+            previous.pop(rid,None)
+            if rid in traced_requests:
+                torch.cuda.cudart().cudaProfilerStop()
+                traced_requests.remove(rid)
+        records.clear()
+        torch.cuda.reset_peak_memory_stats()
+        return result
+
+    EAGLEWorkerV2=eagle.EAGLEWorkerV2
+    EAGLEWorkerV2.init_cuda_graphs=init
+    EAGLEWorkerV2.forward_batch_generation=forward
+    EAGLEWorkerV2.verify=verify
+    eagle.EagleDraftWorker.draft_forward=draft_fwd
+    eagle.EagleDraftWorker.draft=draft
+    eagle.EagleDraftWorker._draft_extend_for_decode=tail
+    eagle.EagleDraftWorker._rebuild_topk1_chain_buffers=native_chain_once
+    EAGLEDraftCudaGraphRunner.capture_one_shape=draft_capture
+    EAGLEDraftCudaGraphRunner.execute=draft_execute
+    Qwen3_5ForCausalLMMTP.forward=mtp
+    Scheduler.process_batch_result=process
+    Scheduler.get_internal_state=status
+
+
+def request(engine,rid,ids,cap):
+    opt=dict(temperature=0,top_k=1,top_p=1.,sampling_seed=1,max_new_tokens=cap,ignore_eos=False,no_stop_trim=True)
+    start=perf_counter()
+    first=None
+    n0=0
+    for packet in engine.generate(input_ids=ids,rid=rid,sampling_params=opt,stream=True):
+        meta=packet["meta_info"]
+        if first is None and meta["completion_tokens"]:
+            first=perf_counter()
+            n0=meta["completion_tokens"]
+    end=perf_counter()
+    out=packet["output_ids"]
+    assert meta["id"]==rid and meta["prompt_tokens"]==len(ids) and meta["completion_tokens"]==len(out)
+    assert first is not None and not meta.get("cached_tokens",0) and not meta.get("num_retractions",0)
+    return dict(ids=out,output_sha256=ids_hash(out),output_tokens=len(out),first_tokens=n0,
+        ttft=first-start,seconds=end-start,decode_seconds=end-first,decode_tokens=len(out)-n0,
+        finish=meta["finish_reason"],verify_count=meta.get("spec_verify_ct"))
+
+
+def case_list(root,suite,panel):
+    if suite in ("qualify","diagnose"):
+        plan=read(root/"revisit.json")
+        eligible=[c for c in plan["prompts"] if c["role"]=="development"]
+        return plan,[min((c for c in eligible if c['group']==g and 100<=c['archived_output_tokens']<=900),
+                         key=lambda c:(c['archived_output_tokens'],c['key'])) for g in DATASETS]
+    plan=read(root/"panel/new-test.json")
+    task=read(root/'panel/tasks.json')[os.environ['TASK']]
+    assert task['device']==int(os.environ['DEVICE'])
+    cases=[c for c in plan['prompts'] if c['key'] in task['keys']]
+    assert len(cases)==len(task['keys'])
+    assert all((c['role']=='dev')==(task['mode']=='dev') for c in cases)
+    if task["mode"]=="pilot":
+        skip={Path(i).stem.split(":")[2] for i in read(root/"ops/replan.json")["preserve"]}
+        cases=[c for c in cases if c["key"] not in skip]
+        assert len(cases)==50
+    return plan,cases
+
+def order_of(cases,methods,repeat):
+    sort=lambda label:sha256(f"early-mtp-online-v1:{repeat}:{label}".encode()).digest()
+    for case in sorted(cases,key=lambda v:sort(v["key"])):
+        for method in sorted(methods,key=lambda m:sort(case["key"]+":"+m)):
+            yield case,method
+
+
+def receipt(engine,case,method,rep,tokens,out,cap):
+    key,g=case["key"],case["group"]
+    rid=f"early:{g}:{key}:{method}:{rep}"
+    fn=out/"requests"/f"{rid}.json"
+    raw=out/"rounds"/f"{rid}.json"
+    if raw.exists() and not fn.exists():
+        raw.rename(raw.with_suffix(".orphan-"+str(perf_counter_ns())))
+    if fn.exists():
+        old=read(fn)
+        assert old["input_sha256"]==case["input_sha256"] and old["method"]==method
+        if method!="ar":
+            assert old["rounds_sha256"]==file_hash(raw)
+        return old
+    ids=tokens[key]["input_ids"]
+    assert ids_hash(ids)==case["input_sha256"]
+    result=request(engine,rid,ids,cap)
+    info=engine.get_server_info()["internal_states"][0]["motivation"]
+    result.update(key=key,group=g,method=method,repeat=rep,input_sha256=case["input_sha256"],rid=rid,
+                  input_tokens=len(ids),torch_allocator=info.get("allocator"))
+    if method!="ar":
+        if not raw.exists():
+            assert result["output_tokens"]==1
+            write(raw,[])
+        rows=read(raw)
+        assert not rows or rows[0]["before"]==1 and rows[-1]["after"]==result["output_tokens"]
+        assert sum(r["after"]-r["before"] for r in rows)==result["output_tokens"]-1
+        assert len(rows)<=result["verify_count"]
+        result["non_emitting_rounds"]=result["verify_count"]-len(rows)
+        assert all(r["verify_width"]==r["k"]+1 for r in rows)
+        result.update(rounds=len(rows),rounds_sha256=file_hash(raw),
+                      proposed=sum(r["k"] for r in rows),accepted=sum(r["accepted"] for r in rows),
+                      draft_steps=sum(r["k"]-1 for r in rows),graph_steps=sum(r["draft_graph_steps"] for r in rows),
+                      decisions=sum(len(r["decisions"]) for r in rows))
+    write(fn,result)
+    print("EARLY_ONLINE",method,rep,key,result["output_tokens"],round(result["seconds"],3),
+          result.get("graph_steps"),result.get("draft_steps"),flush=True)
+    return result
+
+
+def qualify(out,cases,M):
+    check=[]
+    for case in cases:
+        for k in range(1,16):
+            def rows(kind):
+                return read(out/"rounds"/f"early:{case['group']}:{case['key']}:{kind}{k}:0.json")
+            a,b=rows('fixed'),rows('force')
+            assert len(a)==len(b)>=1
+            fields=('ring_before','ring_after','verify_positions','candidates','raw_emitted','logits_sha256','committed_state_sha256')
+            for i,(x,y) in enumerate(zip(a,b,strict=True)):
+                for f in fields:
+                    assert x.get(f)==y.get(f),(case['key'],k,i,f)
+                if i<2:assert all(x.get(f) for f in fields)
+            check.append(dict(key=case['key'],k=k,identical_rounds=len(a),state_hash_checks=2))
+    write(out/'native-vs-segmented.json',dict(passed=True,compared=check))
+
+def cli():
+    import runner
+    import sglang
+    import torch
+    import triton
+    from sglang.srt.server_args import ServerArgs
+
+    p=ArgumentParser(description=__doc__)
+    p.add_argument("out",type=Path)
+    p.add_argument("--suite",choices=("qualify","diagnose","online","ar"),required=True)
+    p.add_argument("--tuning",type=Path)
+    p.add_argument("--panel",choices=("primary","confirmation","all"),default="all")
+    p.add_argument("--repeat",type=int)
+    args=p.parse_args()
+    root=Path(os.environ["MOTIVATION_ROOT"])
+    out=args.out.resolve()
+    for name in ("requests","rounds"):
+        (out/name).mkdir(parents=True,exist_ok=True)
+    plan,cases=case_list(root,args.suite,args.panel)
+    tokens=read(root/("input-tokens.json" if args.suite in ("qualify","diagnose") else "panel/input-tokens.json"))
+    if args.suite in ("online","ar"):
+        assert read(root/"panel/tasks.json")[os.environ["TASK"]]["rep"]==args.repeat
+    assert args.tuning
+    cfg=read(args.tuning)
+    M=cfg["cap"]
+    assert M in (7,15)
+    if (out/"controller.json").exists():assert read(out/"controller.json")==cfg
+    else:write(out/"controller.json",cfg)
+    archive=plan["archived_manifest"]
+    options=SimpleNamespace(config="A" if args.suite=="ar" else "B-Replay",eager=False,batch=1,
+                            port=37842+int(os.environ["DEVICE"]),mem_fraction=.94,phase="speed")
+    ref=archive["argv"]
+    capacity=int(ref[ref.index("--context-length")+1])
+    argv=runner.flags(options,root/"models/Qwen3.5-9B",capacity,capacity+32,4096)
+    if args.suite=="ar":
+        argv+=["--enable-linear-replayssm","--linear-replayssm-cache-len","32"]
+    else:
+        argv[argv.index("--speculative-num-steps")+1]=str(M)
+        argv[argv.index("--speculative-num-draft-tokens")+1]=str(M+1)
+        argv[argv.index("--linear-replayssm-cache-len")+1]=str(2*(M+1))
+    argv += ["--encoder-bootstrap-port",str(38490+int(os.environ["DEVICE"]))]
+    parser=ArgumentParser()
+    ServerArgs.add_cli_args(parser)
+    parsed=ServerArgs.from_cli_args(parser.parse_args(argv))
+    gpu=torch.cuda.get_device_properties(0)
+    assert torch.cuda.device_count()==1 and gpu.name==archive["gpu"]
+    uuid="GPU-"+str(gpu.uuid).removeprefix("GPU-")
+    assert uuid==os.environ["MOTIVATION_GPU"]==os.environ["EXT_GPU_UUID"]
+    cap={"qualify":int(os.environ.get("QUAL_CAP","64")),"diagnose":384}.get(args.suite,CAP)
+    reps=[args.repeat] if args.repeat is not None else ([0] if args.suite in ("qualify","diagnose") else [0,1,2])
+    def methods_in(g):
+        if args.suite=='ar':return ['ar']
+        ms=cfg['methods'][g]
+        if args.suite=='diagnose':return cfg['methods'][g]
+        if args.suite=='qualify':
+            return [m+str(k) for k in range(1,16) for m in ('fixed','force')]
+        return ms
+    methods=sorted(set(m for g in DATASETS for m in methods_in(g)))
+    jobs=[(c,m,rep) for rep in reps for c,m in order_of(cases,methods,rep) if m in methods_in(c["group"])]
+    ring=2*(M+1)
+    manifest=dict(argv=argv,suite=args.suite,methods=list(methods),repeats=reps,cap=cap,panel=args.panel,
+        cases=[dict(key=c["key"],input_sha256=c["input_sha256"],group=c["group"]) for c in cases],
+        gpu=gpu.name,gpu_uuid=uuid,source_gpu=archive["gpu_uuid"],kmax=M,per_group={g:methods_in(g) for g in DATASETS},model=archive["model"],controller=file_hash(out/"controller.json"),
+        sglang=sglang.__version__,torch=torch.__version__,cuda=torch.version.cuda,triton=triton.__version__,
+        code_sha256=file_hash(Path(__file__)),natural_stop=True,seed=1,ring=ring,
+        hibana_feedback_sha256=file_hash(Path(__file__).with_name("hibana_feedback.py")))
+    manifest.update(schedule=os.environ.get('TASK'),dispatch=file_hash(Path(__file__).with_name('dispatch3.py')),policy=file_hash(Path(__file__).with_name('decide3.py')),features=file_hash(Path(__file__).with_name('predict3.py')))
+    if (out/"manifest.json").exists():
+        assert read(out/"manifest.json")==manifest
+    else:
+        write(out/"manifest.json",manifest)
+    os.environ.update(EARLY_ONLINE_OUT=str(out),EARLY_ONLINE_MODE=args.suite,
+                      MOTIVATION_CONFIG="A" if args.suite=="ar" else "B-Replay")
+    if args.suite=="ar":
+        runner.install()
+    else:
+        install()
+    done,thread,device_memory=runner.peak_monitor()
+    e=None
+    try:
+        e=sglang.Engine(server_args=parsed)
+        physical=e.get_server_info()["internal_states"][0]["motivation"]
+        write(out/"physical.json",physical)
+        assert physical["buffers"]["temporal"]["dtype"]=="torch.float32"
+        assert physical["ring_length"]==ring and physical["state_kv_dtype"]=="torch.bfloat16"
+        for g in DATASETS:
+            warm=read(root/"inputs"/f"{g}.json")["warm"][0]
+            for method in methods_in(g):
+                if args.suite=="qualify":
+                    print("EARLY_WARM",g,method,flush=True)
+                request(e,f"early:{g}:warm-{g}:{method}:0",warm["input_ids"],16)
+                e.get_server_info()
+        for c,m,rep in jobs:
+            receipt(e,c,m,rep,tokens,out,cap)
+        if args.suite=='qualify':
+            qualify(out,cases,M)
+    finally:
+        if e is not None:
+            e.shutdown()
+        done.set()
+        thread.join(timeout=4)
+        if device_memory:
+            write(out/"memory.json",dict(peak_mib=max(p[1] for p in device_memory),samples=device_memory))
+    write(out/"complete.json",dict(suite=args.suite,requests=len(jobs),passed=True))
+
+
+if __name__=="__mp_main__":
+    if os.environ["EARLY_ONLINE_MODE"]=="ar":
+        import runner
+        runner.install()
+    else:
+        install()
+elif __name__=="__main__":
+    cli()

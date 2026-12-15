@@ -1,0 +1,48 @@
+"""Separate, real logit component measurements. Keep the served feedback state intact."""
+from time import perf_counter_ns
+from plan import write
+from pathlib import Path
+from features import vocab_entropy
+import torch
+def measure(root,fb,r,k,result):
+    tag=r['method'];group=r['group']
+    f=root/f'breakdown-{group}-{tag}.json'
+    if f.exists() or r['key'].startswith('warm-') or k<2:return
+    saved=[v.clone() for v in (*fb.buffers,fb.hist)]
+    L=result.logits_output.next_token_logits
+    mode=fb.cfg['joint'][group][tag]['feedback']
+    s=fb.seg;rules=fb.rules
+    pos=min(k,14)
+    fns={'draft_stats':lambda:s.observe(pos-1,pos),'controller':lambda:rules.output(group,tag,pos),
+         'controller_readback':lambda:int(rules.output(group,tag,pos).item()),
+         'decision_total':lambda:(s.observe(pos-1,pos),int(rules.output(group,tag,pos).item())),
+         'target_feedback_total':lambda:fb.record(result,k,mode)}
+    def capture(fn):
+        return s._graph(fn).replay
+    # Separate standalone kernels are not additive, especially with Graph replay.
+    if mode=='full':
+        from branch4 import project
+        from history4 import summarize,step
+        y=L.float();logz=y.logsumexp(1);gap=y.amax(1);id=fb.ids[:k]
+        sub=[('target_lse',lambda:y.logsumexp(1)),('target_top2',lambda:y.topk(2,1)),
+            ('target_entropy',lambda:vocab_entropy(y)),('target_light',lambda:(y.topk(2,1),y[:k].gather(1,id[:,None]))),
+            ('target_divergence',lambda:logz[:k]-y[:k].gather(1,id[:,None])[:,0]+s.values[0,:k,6]),
+            ('hidden_projection64',lambda:project(result.logits_output.hidden_states[:1])),
+            ('history_update',lambda:(step(fb.buffers,*summarize(fb.cv,fb.tmpT,fb.tmpP,fb.actual,fb.depth,*fb.counts)),fb.state()))]
+        for label,op in sub:fns[label]=capture(op)
+    from joint4 import predict
+    spec=fb.cfg['joint'][group][tag]['model']
+    params=fb.heads[group,tag]
+    from history4 import current,columns
+    h=torch.cat([current(s.values.index_select(2,fb.xids),pos),fb.hist],1)[:,columns(spec['features'])]
+    fns['head_only']=capture(lambda:predict(h,params,spec['arch']))
+    rows=[]
+    for trial in range(45):
+        for name,fn in fns.items():
+            a,b=torch.cuda.Event(enable_timing=True),torch.cuda.Event(enable_timing=True)
+            torch.cuda.synchronize();a.record();t=perf_counter_ns();fn();b.record();b.synchronize()
+            dt=(perf_counter_ns()-t)*.001
+            if trial>=5:rows.append(dict(name=name,trial=trial-5,wall_us=dt,gpu_us=a.elapsed_time(b)*1000))
+    for buf,val in zip((*fb.buffers,fb.hist),saved):buf.copy_(val)
+    write(f,dict(mode=mode,group=group,method=tag,key=r['key'],width=k+1,rows=rows))
+

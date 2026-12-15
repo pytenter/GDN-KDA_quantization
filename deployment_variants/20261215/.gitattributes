@@ -1,0 +1,4 @@
+# Preserve the bytes used in the public checksums.
+* -text
+*.pdf binary
+*.png binary

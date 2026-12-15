@@ -1,5 +1,7 @@
 # GDN / KDA 实验结果
 
+[Utility-v3 开发与核心首轮](gdn_mtp_utility_v3/README.md) · [V3 首轮逐请求](gdn_mtp_utility_v3/core_r0/requests.csv) · [Utility-v4 正式报告](gdn_mtp_target_feedback_v4/README.md) · [V4 正式逐请求](gdn_mtp_target_feedback_v4/test/requests.csv) · [复算](../deployment_variants/20261215/README.md)
+
 [2026-12-15 自适应 MTP 双卡结果](gdn_mtp_cost_aware_extended/final_20261215/README.md) · [全部策略对比](gdn_mtp_cost_aware_extended/final_20261215/methods.csv) · [详细报告](gdn_mtp_cost_aware_extended/final_20261215/REPORT.md) · [复算与运行代码](../deployment_variants/20261213/gdn_mtp_cost_aware_extended/dual/README.md)
 
 [2026-12-14 成本感知 MTP](gdn_mtp_cost_aware_extended/README.md) · [线上逐请求记录](gdn_mtp_cost_aware_extended/prior/timing.csv) · [扫描与交叉回放的复算脚本](gdn_mtp_cost_aware_extended/verify.py)

@@ -1,0 +1,1 @@
+{"prompts":64,"rounds":15563,"legal_pairs":71407,"full_labels":1276,"timed":727,"groups":{"speed32":840,"speed8":436},"removed":{"width_fork":7,"EOS/cap":19,"timing_fork":9},"L8":394,"L15":203,"source":["pilot1","pilot2"]}

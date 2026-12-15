@@ -1,0 +1,5 @@
+group,sample,prompts,prefixes,ge5,ge8,ge12,ge15
+speed32,strict,32,840,461,339,257,194
+speed32,timed,23,391,187,133,88,59
+speed8,strict,32,436,136,55,26,9
+speed8,timed,27,336,105,42,19,7
