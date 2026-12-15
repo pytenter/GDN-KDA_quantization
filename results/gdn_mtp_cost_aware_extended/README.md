@@ -1,5 +1,7 @@
 # Qwen3.5-9B 自适应 MTP · 2026-12-14
 
+**历史快照** · [12 月 15 日完整结果](final_20261215/README.md)已补齐原版 5,376 条和新题集 9,408 条。以下内容保留 12 月 14 日的检查时点。
+
 截至北京时间 11:01:33，原版控制器的正式在线实验已核验 **4,544 / 5,376** 条请求。深度扫描和交叉回放均已完成。扩展控制器 V2 只收录代码、校准与预留题单，正式在线结果仍待核验。
 
 [运行代码与复跑说明](../../deployment_variants/20261213/gdn_mtp_cost_aware_extended/README.md) · [运行配置和检查记录](manifest.json) · [复算脚本](verify.py) · [SHA-256 清单](SHA256SUMS) · [上一版数据](../gdn_mtp_early_decision/REPORT.md)

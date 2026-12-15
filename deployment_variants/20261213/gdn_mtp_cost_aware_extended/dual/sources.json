@@ -1,0 +1,28 @@
+{
+  "runtime_sha256": {
+    "next/online_extended.py": "2822a31e217ce3f34f4a81a4ea0902ac3f3d8783584392fc28e8f1c4ff10db3f",
+    "next/dualbind.py": "90789d4f371eadb9d53623972a2836fad05ec121875858360493c5cf033c43f9",
+    "next/audit_extended.py": "27377d76826fc2bd74216df27900af9615188c4c989929f1a96b9f6374aba469",
+    "deploy.py": "76f40700178486506b8dab6aee6ebe240c54e941f831f50966e8aa71c505c2ba",
+    "lane.sh": "857642e8b1604e5b1ed62476a72a5ccaa65b68a228a6686e53386e53041dad5b",
+    "post.sh": "b2dfb78364898589e3641074fc3c974d78882334c3a387fc1dfe15d6235e1831",
+    "verify_dual.py": "fa40c446a881fb5a1f39387e8f4b875ed0822f7e6fb3672a616a33823adc02f2",
+    "dual_report.py": "bd3a6bf2e7d10517acdbcdcee5b89df6ae4d0f95fed9a2e0fa541db9432e78a4",
+    "../next/online_extended.py": "cc6331e9144dca4bba92a41815859dcaaa4dd01dd486fa81e286c6e12f5791a0"
+  },
+  "final_audit_sha256": "ac728f5e94594bc6af61a7036672bacbd212515e59aa4e1884c0932852404dce",
+  "public_sha256": {
+    "README.md": "9eb4f6d7204cb3b9fd1b00fe27b90ef156354eb1eddc828abcec851dcd90c822",
+    "deploy.py": "96660d9fe76e8ea0041d5aeb1dcd992ac301b46f31da09ad5cf245484fd94f6e",
+    "dual_report.py": "bd3a6bf2e7d10517acdbcdcee5b89df6ae4d0f95fed9a2e0fa541db9432e78a4",
+    "group-check.patch": "c296948124766d4dee664d53a317309c4657c959e78792812cd58e035d4de150",
+    "lane.sh": "bd1bc421a97d9f70899e7b848e529431cab842c8e134ca8f67a6ee1c10f87f7b",
+    "next/audit_extended.py": "ac728f5e94594bc6af61a7036672bacbd212515e59aa4e1884c0932852404dce",
+    "next/dualbind.py": "90789d4f371eadb9d53623972a2836fad05ec121875858360493c5cf033c43f9",
+    "next/online_extended.py": "2822a31e217ce3f34f4a81a4ea0902ac3f3d8783584392fc28e8f1c4ff10db3f",
+    "post.sh": "d2d0100e2cc9389d2d8385a34a6133e5c13269e0bc08238c35aa98acbf18a9f8",
+    "prepare.sh": "bf92ba2913c4fe69657de615284a01434f34113434679f6a6d3679134beda4c3",
+    "run.sh": "f9e12e1ee5e430bafcaf7011c9ca36977ec3f80b04d233cc0109cca5b244e8eb",
+    "verify_dual.py": "fa40c446a881fb5a1f39387e8f4b875ed0822f7e6fb3672a616a33823adc02f2"
+  }
+}

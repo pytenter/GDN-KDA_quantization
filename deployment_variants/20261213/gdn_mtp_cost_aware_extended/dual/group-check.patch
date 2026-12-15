@@ -1,0 +1,18 @@
+--- a/next/audit_extended.py
++++ b/next/audit_extended.py
+@@ -171,7 +171,14 @@
+             for m,r in [('utility15','utility7'),('v215','v27'),('v215','utility7')]:
+                 f=lambda method:[join[i] for i in sorted(join) if i[0]==g and i[-1]==method]
+                 x,y=f(m),f(r)
+-                assert len(x)==len(y)==384 and all(c['gpu_uuid']==t['gpu_uuid'] for c,t in zip(x,y))
++                prompts=read(d/'panel/new-test.json')['prompts']
++                assert len(prompts)==len({p['key'] for p in prompts})==128
++                expected={(p['key'],rep,p['input_sha256']) for p in prompts if p['group']==g for rep in range(3)}
++                assert len(expected)==64*3
++                identity=lambda row:(row['key'],row['repeat'],row['input_sha256'])
++                assert len(x)==len(y)==len(expected)
++                assert {identity(c) for c in x}=={identity(t) for t in y}==expected
++                assert all(identity(c)==identity(t) and c['gpu_uuid']==t['gpu_uuid'] for c,t in zip(x,y,strict=True))
+                 p=pairing(x,y)
+                 for scope,stat in paired_stat(x,y,p).items():
+                     comp.append(dict(group=g,candidate=m,ref=r,scope=scope,**stat))

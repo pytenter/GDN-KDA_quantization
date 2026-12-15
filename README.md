@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 15 日自适应 MTP 完整结果](results/gdn_mtp_cost_aware_extended/final_20261215/README.md)收录原版 5,376 条及双卡新题集 9,408 条请求。Utility-v2 上限从 7 提到 15 时，8K 和 32K 的吞吐分别提高 1.899% 和 0.297%，两档的 95% 区间均包含零。
+
 [12 月 14 日自适应 MTP 实验](results/gdn_mtp_cost_aware_extended/README.md)收录 4,544 条线上请求、深度 1–15 扫描、交叉回放和复算代码。
 
 [12 月 13 日实验更新](results/release-20261213.md)收录 4090 长解码、MTP 深度与决策时机、State Reader 和 GDN FP32 LiveCodeBench 结果。

@@ -1,5 +1,7 @@
 # Qwen3.5-9B 成本感知 MTP 的深度扩展和交叉回放
 
+[12 月 15 日双卡执行和复算](dual/README.md)使用本目录的模型、扫描和控制器，在新题单上完成 9,408 条独立请求。
+
 [12 月 14 日结果与覆盖范围](../../../results/gdn_mtp_cost_aware_extended/README.md) · [既有在线基线](../gdn_mtp_early_decision/README.md) · [方法对照](RELATED_WORK.md)
 
 ## 代码与数据
@@ -16,7 +18,7 @@
 | [next/utility_models.py](next/utility_models.py) 与 [next/fit_extended.py](next/fit_extended.py) | 继续观察的价值、候选模型、按提示分折验证 |
 | [next/online_extended.py](next/online_extended.py) 与 [next/pipeline.sh](next/pipeline.sh) | 扩展控制器校准、资格核验和后续队列，完成范围以结果清单为准 |
 
-V1 的线上 `utility` 使用原控制器，上限为 7。扩展版保留该算法作为重新拟合的对照，V2 在开发集内比较继续价值估计、成本建模和回归器等候选，分别为上限 7 和 15 选型。正动作指定最终深度，负动作指定下一次观察前再生成几枚。诊断中的临时模型只用于校准。此次没有发布 V2 正式在线成绩。
+V1 的线上 `utility` 使用原控制器，上限为 7。扩展版保留该算法作为重新拟合的对照，V2 在开发集内比较继续价值估计、成本建模和回归器等候选，分别为上限 7 和 15 选型。正动作指定最终深度，负动作指定下一次观察前再生成几枚。诊断中的临时模型只用于校准。[双卡正式在线结果及配对统计](../../../results/gdn_mtp_cost_aware_extended/final_20261215/README.md)已于 12 月 15 日补齐。
 
 ## 公开数据复算
 

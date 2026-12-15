@@ -1,0 +1,11 @@
+{
+  "requests": 9408,
+  "paired_prompt_repeats": 384,
+  "ar_reused": 384,
+  "counts": {
+    "1": 5096,
+    "0": 4312
+  },
+  "frozen": "6348f02c7275116955615b6e1fdf78fd471cc8666fa20cb03288dab5a3811b72",
+  "schedule": "a60b17c1435cdb56531ccbbc01502af818afd13d6ee6f0660e8b838ab3de673a"
+}
