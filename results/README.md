@@ -1,5 +1,7 @@
 # GDN / KDA 实验结果
 
+[12 月 16 日 Utility-v3 三轮最终结果](gdn_mtp_utility_v3/final_20261216/README.md) · [8,064 条逐请求记录](gdn_mtp_utility_v3/final_20261216/requests.csv) · [配对统计](gdn_mtp_utility_v3/final_20261216/paired.csv) · [完整报告与图表](gdn_mtp_utility_v3/final_20261216/report/REPORT.md)
+
 [12 月 16 日 Utility-v3 阶段结果](gdn_mtp_utility_v3/progress_20261216/README.md) · [7,168 条逐请求记录](gdn_mtp_utility_v3/progress_20261216/requests.csv) · [吞吐](gdn_mtp_utility_v3/progress_20261216/performance.csv) · [配对](gdn_mtp_utility_v3/progress_20261216/paired.csv) · [间隔消融](gdn_mtp_utility_v3/progress_20261216/contrast.csv)
 
 [Utility-v3 开发与核心首轮](gdn_mtp_utility_v3/README.md) · [V3 首轮逐请求](gdn_mtp_utility_v3/core_r0/requests.csv) · [Utility-v4 正式报告](gdn_mtp_target_feedback_v4/README.md) · [V4 正式逐请求](gdn_mtp_target_feedback_v4/test/requests.csv) · [复算](../deployment_variants/20261215/README.md)

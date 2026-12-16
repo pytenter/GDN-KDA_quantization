@@ -1,8 +1,8 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
-[Utility-v3 最新阶段结果](results/gdn_mtp_utility_v3/progress_20261216/README.md) · [V3 配对复算](deployment_variants/20261216/gdn_mtp_utility_v3/recompute.py) · [Utility-v4 正式确认](results/gdn_mtp_target_feedback_v4/README.md) · [复算与代码](deployment_variants/20261215/README.md)
+[Utility-v3 三轮最终结果](results/gdn_mtp_utility_v3/final_20261216/README.md) · [V3 代码与复算](deployment_variants/20261216/gdn_mtp_utility_v3/final/README.md) · [Utility-v4 正式确认](results/gdn_mtp_target_feedback_v4/README.md) · [复算与代码](deployment_variants/20261215/README.md)
 
-12 月 16 日的 Utility-v3 快照收录 7,168 条已核验请求。8K、32K 各 96 题的前两轮里，V3 相对同模型强制间隔 1 的吞吐分别变化 −0.234% 和 +3.548%，两档区间均跨零。
+12 月 16 日，Utility-v3 完成 8,064 条正式请求。8K、32K 各 96 题，每题重复三次。V3 解码吞吐分别为 142.787 和 140.366 tok/s，相对使用同一预测器的强制间隔 1 分别变化 −0.219% 和 +3.579%，两档的 95% 置信区间均跨零。
 
 在 Qwen3.5-9B 的 V4 确认题上，历史分歧反馈相对同题 V3 的解码吞吐变化为 8K +0.594%、32K −3.029%，两档区间均跨零。
 

@@ -1,6 +1,8 @@
 # Utility-v3 · 何时再次判断草稿长度
 
-**[12 月 16 日更新，7,168 条已核验请求](progress_20261216/README.md)** · [逐请求记录](progress_20261216/requests.csv) · [间隔消融](progress_20261216/contrast.csv) · [按停止原因分组](progress_20261216/stop_groups.csv)
+**[三轮最终结果，8,064 条已核验请求](final_20261216/README.md)** · [完整报告](final_20261216/report/REPORT.md) · [运行与复算](../../deployment_variants/20261216/gdn_mtp_utility_v3/final/README.md)
+
+**[12 月 16 日阶段快照，7,168 条已核验请求](progress_20261216/README.md)** · [逐请求记录](progress_20261216/requests.csv) · [间隔消融](progress_20261216/contrast.csv) · [按停止原因分组](progress_20261216/stop_groups.csv)
 
 ## 12 月 15 日首轮存档
 

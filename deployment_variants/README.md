@@ -1,5 +1,7 @@
 # 服务器上的调度版本
 
+[2026-12-16 Utility-v3 三轮最终版的运行与复算](20261216/gdn_mtp_utility_v3/final/README.md) · [统计脚本](20261216/gdn_mtp_utility_v3/final/recompute.py) · [最终结果](../results/gdn_mtp_utility_v3/final_20261216/README.md)
+
 [2026-12-16 Utility-v3 阶段分析与复算](20261216/gdn_mtp_utility_v3/recompute.py) · [数据及运行说明](../results/gdn_mtp_utility_v3/progress_20261216/README.md)
 
 [2026-12-15 Utility-v3 与 Utility-v4 的部署、运行和复算](20261215/README.md)
