@@ -1,0 +1,17 @@
+clock,family,group,fold,chosen
+-1,A,speed8,0,H1 S4
+-1,A,speed32,0,F2 S4
+-1,A,speed8,1,F12 S3
+-1,A,speed32,1,F2 S3
+-1,A,speed8,2,H1 S3
+-1,A,speed32,2,F2 S4
+-1,A,speed8,3,F12 S3
+-1,A,speed32,3,F2 S4
+-1,B,speed8,0,F2 D2 b12
+-1,B,speed32,0,F2 D2 b12
+-1,B,speed8,1,F2 D2 b12
+-1,B,speed32,1,F2 D2 b12
+-1,B,speed8,2,F12 D2 b1
+-1,B,speed32,2,F2 D2 b12
+-1,B,speed8,3,F12 D2 b1
+-1,B,speed32,3,F2 D2 b12

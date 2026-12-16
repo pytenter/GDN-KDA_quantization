@@ -1,0 +1,11 @@
+{
+ "checked_summary_rows": 2880,
+ "policy_prefix_entries": 4106880,
+ "decisions": 16403910,
+ "real_prefixes": 2852,
+ "real_prompt_ids": 128,
+ "controller_sha": "match",
+ "raw_clock_entries": 128340,
+ "online_historical_rows": 8064,
+ "new_gpu_runs": 0
+}

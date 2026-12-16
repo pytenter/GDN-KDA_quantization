@@ -1,0 +1,14 @@
+[
+ {
+  "group": "speed8",
+  "prefixes": 32,
+  "all_mask_checks": 3360,
+  "new_action_checks": 1568
+ },
+ {
+  "group": "speed32",
+  "prefixes": 32,
+  "all_mask_checks": 3360,
+  "new_action_checks": 1568
+ }
+]

@@ -1,0 +1,19 @@
+group,method,independent_eligible,fork,natural,stress,repeats,seed,cap,quality
+speed8,fixed5,0,pending,pending,pending,3,1,4096,external grades required
+speed8,lean,0,pending,pending,pending,3,1,4096,external grades required
+speed8,double,0,pending,pending,pending,3,1,4096,external grades required
+speed8,every1,0,pending,pending,pending,3,1,4096,external grades required
+speed8,every2,0,pending,pending,pending,3,1,4096,external grades required
+speed8,v3,0,pending,pending,pending,3,1,4096,external grades required
+speed8,forced,0,pending,pending,pending,3,1,4096,external grades required
+speed8,svip-rule,0,pending,pending,pending,3,1,4096,external grades required
+speed8,svip-tuned,0,pending,pending,pending,3,1,4096,external grades required
+speed32,fixed6,10,pending,pending,pending,3,1,4096,external grades required
+speed32,lean,10,pending,pending,pending,3,1,4096,external grades required
+speed32,double,10,pending,pending,pending,3,1,4096,external grades required
+speed32,every1,10,pending,pending,pending,3,1,4096,external grades required
+speed32,every2,10,pending,pending,pending,3,1,4096,external grades required
+speed32,v3,10,pending,pending,pending,3,1,4096,external grades required
+speed32,forced,10,pending,pending,pending,3,1,4096,external grades required
+speed32,svip-rule,10,pending,pending,pending,3,1,4096,external grades required
+speed32,svip-tuned,10,pending,pending,pending,3,1,4096,external grades required

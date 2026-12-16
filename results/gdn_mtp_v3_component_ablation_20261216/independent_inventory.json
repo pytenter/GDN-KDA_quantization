@@ -1,0 +1,11 @@
+{
+ "speed8": {
+  "prior": 325,
+  "outside": 187
+ },
+ "speed32": {
+  "outside": 177,
+  "prior": 325,
+  "eligible": 10
+ }
+}

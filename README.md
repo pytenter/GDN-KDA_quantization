@@ -1,5 +1,9 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[Utility-v3 组件消融报告](results/gdn_mtp_v3_component_ablation_20261216/REPORT.md) · [结果与逐前缀复算](results/gdn_mtp_v3_component_ablation_20261216/README.md) · [代码](deployment_variants/20261216/gdn_mtp_v3_component_ablation/README.md)
+
+12 月 16 日，使用已有 GPU 计时在 CPU 上回放 2,852 个前缀。单预测器逐枚检查相对冻结 V3 的回放吞吐在 8K 变化 +0.748%，在 32K 变化 −0.010%。独立 GPU 确认待完成。
+
 [12 月 16 日 MTP 实验源码与复现入口](deployment_variants/20261216/README.md)收录 Oracle 与 LOCK 消融、Stop-Value 和目标及草稿隐藏状态探测。
 
 [Utility-v3 三轮最终结果](results/gdn_mtp_utility_v3/final_20261216/README.md) · [V3 代码与复算](deployment_variants/20261216/gdn_mtp_utility_v3/final/README.md) · [Utility-v4 正式确认](results/gdn_mtp_target_feedback_v4/README.md) · [复算与代码](deployment_variants/20261215/README.md)
