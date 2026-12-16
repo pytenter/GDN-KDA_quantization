@@ -1,0 +1,10 @@
+{
+"study":"GDN MTP Stop-Value Study","reference":"301d07f22ce8330359eb36bf5b6c39caee302049","seed":446,
+"primary":"V3 strict both S1,S2; charge on all reachable new calls, split corrections; M5 vs M1,V3,noearly,static x speed8,speed32. Holm across eight paired prompt-cluster tests; two-sided swap and percentile bootstrap 10000. Primary pooled 3 held-out timing rotations (aggregate tokens/seconds within prompt before resampling). Three-clock mean separately. No pooling V4.",
+"fixed":"actions 0,1,2,4; F2 standardised, frozen V3 clock book, train fastest-fixed rho. Ridge penalty 20 on summed loss. Binary logistic sum penalty 5. M6 auxiliary weights 0.1,1,4. M1 choose shared calibration by nested validation throughput, break ties via lower Brier. Frozen anchors held fixed across rotations; re-estimate incremental action costs/rho on train prompts with training clocks.",
+"nesting":"held test f. Generate training stops for each other fold g with base V3 trained outside f,g. Inner validation v uses V3 outside f,v and corresponding train stops outside f,v,g. Refit V3 heads with crossfitted probabilities within allowed subset. Primary and auxiliary panels never pooled. V4 transfer plus separate V4-only history probe.",
+"cost":"additional once-only proxy = one utility host call per eligible stop plus separate terminal forecast at S2 for features requiring it. Fused zero judgement and split-only cases separate. Scan varies common per-call price, holds split and S2 forecast. Price-aware variant selects S1/S2 invocation from inner paired gain before paying. Frozen V3 retains all charges.",
+"prices_us":[0,5,10,25,50,75,100,150,200,300,500],"rhos":[100,110,120,130,140,150,160,170],
+"long":"exclude top quartile of reference output length within panel length; remove one prompt and task at a time. Bins with <30 rows or <8 prompts flagged.",
+"gpu_jobs":0
+}

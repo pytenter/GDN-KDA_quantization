@@ -1,0 +1,29 @@
+{
+  "frozen": "before new counterfactual outputs",
+  "scope": "V3 strict 2852, V4 timed 727 separate. Recover every complete-width fork as sensitivity only, no common L for forks.",
+  "primary": "V3 strict, two lengths x B1..B7 relative to B0. Paired two-sided swaps at prompt granularity, Holm over 14 tests, bootstrap percentile by prompt 10000. Other contrasts descriptive.",
+  "resamples": 10000,
+  "seed": 446,
+  "prices_us": [
+    0,
+    10,
+    25,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    500,
+    1000
+  ],
+  "b7": "Quantile cutoffs fit on training-fold visible features only. Trigger if low top1 or low probability gap or high entropy or low cumulative logp or sharp drop from preceding or earlier mean. 5% tail by depth. No label tuning. Single-step monitor estimated with measured GPU observation cost when no prediction; predictor query includes feature, scalar readback. Sensitivity adds unmeasured monitor transfer.",
+  "a2_a5": "change only final width with original fee and segmentation held fixed as ideal marginal perturbation",
+  "a6": "Pay only original visited checks through first detection",
+  "a7": "Check each draft before original horizon including during fill, estimating each check by measured fee[1] plus split. No check at horizon when no action possible. Also show extra checks on top of unchanged B0.",
+  "a8_a9": "raw clocks, no controller cost",
+  "joint": "A2 + A3 and A2 + A4 on original paths, also first error/check boundaries",
+  "rho": "original train-fold best fixed throughput per context; use global Dinkelbach only for named oracle. Show fold-optimal utility separately.",
+  "b6": "while filling, stop immediately if current best is current m. At a newly reached lock endpoint extend to higher argmax. No duplicate check when no new token.",
+  "precision": "raw T float64, published paths compared with float32 tolerance, original paths retained separately if non-identical."
+}

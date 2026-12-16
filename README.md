@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 16 日 MTP 实验源码与复现入口](deployment_variants/20261216/README.md)收录 Oracle 与 LOCK 消融、Stop-Value 和目标及草稿隐藏状态探测。
+
 [Utility-v3 三轮最终结果](results/gdn_mtp_utility_v3/final_20261216/README.md) · [V3 代码与复算](deployment_variants/20261216/gdn_mtp_utility_v3/final/README.md) · [Utility-v4 正式确认](results/gdn_mtp_target_feedback_v4/README.md) · [复算与代码](deployment_variants/20261215/README.md)
 
 12 月 16 日，Utility-v3 完成 8,064 条正式请求。8K、32K 各 96 题，每题重复三次。V3 解码吞吐分别为 142.787 和 140.366 tok/s，相对使用同一预测器的强制间隔 1 分别变化 −0.219% 和 +3.579%，两档的 95% 置信区间均跨零。
