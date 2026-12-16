@@ -1,8 +1,10 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
-[Utility-v3 核心题首轮](results/gdn_mtp_utility_v3/README.md) · [Utility-v4 正式确认](results/gdn_mtp_target_feedback_v4/README.md) · [复算与代码](deployment_variants/20261215/README.md)
+[Utility-v3 最新阶段结果](results/gdn_mtp_utility_v3/progress_20261216/README.md) · [V3 配对复算](deployment_variants/20261216/gdn_mtp_utility_v3/recompute.py) · [Utility-v4 正式确认](results/gdn_mtp_target_feedback_v4/README.md) · [复算与代码](deployment_variants/20261215/README.md)
 
-在 Qwen3.5-9B 的 V4 确认题上，历史分歧反馈相对同题 V3 的解码吞吐变化为 8K +0.594%、32K −3.029%，两档区间均跨零。V3 更大题单另列首轮 1,792 条，后续重复未纳入。
+12 月 16 日的 Utility-v3 快照收录 7,168 条已核验请求。8K、32K 各 96 题的前两轮里，V3 相对同模型强制间隔 1 的吞吐分别变化 −0.234% 和 +3.548%，两档区间均跨零。
+
+在 Qwen3.5-9B 的 V4 确认题上，历史分歧反馈相对同题 V3 的解码吞吐变化为 8K +0.594%、32K −3.029%，两档区间均跨零。
 
 [12 月 15 日自适应 MTP 完整结果](results/gdn_mtp_cost_aware_extended/final_20261215/README.md)收录原版 5,376 条及双卡新题集 9,408 条请求。Utility-v2 上限从 7 提到 15 时，8K 和 32K 的吞吐分别提高 1.899% 和 0.297%，两档的 95% 区间均包含零。
 
