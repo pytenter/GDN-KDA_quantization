@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 17 日 Utility-v3 多轨迹试点](results/gdn_mtp_v3_multiref_20261216_2140/README.md) · [中文报告](results/gdn_mtp_v3_multiref_20261216_2140/REPORT.md) · [逐请求与配对复算](deployment_variants/20261216/gdn_mtp_v3_multiref_20261216_2140/README.md)
+
 [Utility-v3 组件消融报告](results/gdn_mtp_v3_component_ablation_20261216/REPORT.md) · [结果与逐前缀复算](results/gdn_mtp_v3_component_ablation_20261216/README.md) · [代码](deployment_variants/20261216/gdn_mtp_v3_component_ablation/README.md)
 
 12 月 16 日，使用已有 GPU 计时在 CPU 上回放 2,852 个前缀。单预测器逐枚检查相对冻结 V3 的回放吞吐在 8K 变化 +0.748%，在 32K 变化 −0.010%。独立 GPU 确认待完成。

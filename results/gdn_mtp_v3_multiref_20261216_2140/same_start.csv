@@ -1,0 +1,17 @@
+key,group,same_start,same_k,consumed_equal,full_kv_same,state_same,seed_same,position_same,margin_A,margin_C
+v3-speed32-020,speed32,True,False,True,False,False,False,True,0.5,0.0
+v3-speed32-023,speed32,True,False,True,False,False,False,True,0.0,0.125
+v3-speed32-026,speed32,False,False,False,,,,True,12.875,2.0
+v3-speed32-027,speed32,False,False,False,,,,True,0.625,2.375
+v3-speed32-031,speed32,True,False,True,False,False,False,True,2.625,5.0
+v3-speed32-037,speed32,True,False,True,False,False,False,True,1.625,0.375
+v3-speed32-079,speed32,False,False,False,,,,True,0.375,0.25
+v3-speed32-104,speed32,True,False,True,False,False,False,True,0.125,0.0
+v3-speed8-023,speed8,True,True,True,False,False,False,True,0.125,0.0
+v3-speed8-037,speed8,True,True,True,False,False,False,True,0.125,0.0
+v3-speed8-050,speed8,True,False,True,False,False,False,True,0.0,0.125
+v3-speed8-062,speed8,True,False,True,False,False,False,True,0.375,0.25
+v3-speed8-067,speed8,True,True,True,False,False,False,True,0.25,0.375
+v3-speed8-074,speed8,True,False,True,False,False,False,True,0.0,0.125
+v3-speed8-079,speed8,True,False,True,False,False,False,True,0.125,0.0
+v3-speed8-098,speed8,True,True,True,False,False,False,True,0.125,0.0

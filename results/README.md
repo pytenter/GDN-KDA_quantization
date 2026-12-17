@@ -1,5 +1,7 @@
 # GDN / KDA 实验结果
 
+[12 月 17 日 Utility-v3 多轨迹试点](gdn_mtp_v3_multiref_20261216_2140/README.md) · [中文报告](gdn_mtp_v3_multiref_20261216_2140/REPORT.md) · [逐请求与配对复算](../deployment_variants/20261216/gdn_mtp_v3_multiref_20261216_2140/README.md)
+
 [12 月 16 日 Utility-v3 组件消融](gdn_mtp_v3_component_ablation_20261216/README.md) · [中文报告](gdn_mtp_v3_component_ablation_20261216/REPORT.md) · [CPU 回放候选](gdn_mtp_v3_component_ablation_20261216/11_candidates.csv)
 
 [12 月 16 日 Utility-v3 三轮最终结果](gdn_mtp_utility_v3/final_20261216/README.md) · [8,064 条逐请求记录](gdn_mtp_utility_v3/final_20261216/requests.csv) · [配对统计](gdn_mtp_utility_v3/final_20261216/paired.csv) · [完整报告与图表](gdn_mtp_utility_v3/final_20261216/report/REPORT.md)

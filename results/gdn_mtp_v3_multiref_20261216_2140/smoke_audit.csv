@@ -1,0 +1,13 @@
+key,source,device,len,matches,blocks,full_hash,flush,repeats,rollback
+v3-speed32-079,lean,0,96,True,3,1,2,81,9
+v3-speed32-079,svip-tuned,0,96,True,3,1,2,81,9
+v3-speed32-079,v3,0,96,True,3,1,2,81,9
+v3-speed8-027,lean,0,96,True,3,1,0,81,9
+v3-speed8-027,svip-tuned,0,96,True,3,1,0,81,9
+v3-speed8-027,v3,0,96,True,3,1,0,81,9
+v3-speed32-071,lean,1,96,True,3,1,0,81,9
+v3-speed32-071,svip-tuned,1,96,True,3,1,0,81,9
+v3-speed32-071,v3,1,96,True,3,1,0,81,9
+v3-speed8-074,lean,1,96,True,3,1,0,81,9
+v3-speed8-074,svip-tuned,1,96,True,3,1,1,81,9
+v3-speed8-074,v3,1,96,True,3,1,1,81,9

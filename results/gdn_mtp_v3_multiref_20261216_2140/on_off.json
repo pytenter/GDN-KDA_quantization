@@ -1,0 +1,22 @@
+[
+  {
+    "phase": "main",
+    "count": 96,
+    "mismatches": 0
+  },
+  {
+    "phase": "swap",
+    "count": 12,
+    "mismatches": 0
+  },
+  {
+    "phase": "cost",
+    "count": 32,
+    "mismatches": 0
+  },
+  {
+    "phase": "highref",
+    "count": 192,
+    "mismatches": 0
+  }
+]
