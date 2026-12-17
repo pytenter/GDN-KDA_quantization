@@ -1,0 +1,1 @@
+{"completed_jobs":28,"earliest_log_utc":1797475072,"last_rc_utc":1797506228,"elapsed_h":8.654444444444444,"process_gpu_h":16.273586949242485,"failed_process_hours":0.02666666666666667,"peak_mib":23347,"sealed_bytes":7999832007,"jobs_per_phase":{"qualify":4,"smoke":4,"highref":4,"hi":8,"cost":4,"div":4},"billing":"unknown"}

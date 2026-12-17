@@ -1,0 +1,5 @@
+group,rep,keys,changed,median,by256,by1024,same_start,different_width,A_previous_repeat,S_previous_repeat
+speed32,0,32,32,123.5,30,32,26,17,0,0
+speed32,1,32,32,123.5,30,32,26,17,0,0
+speed8,0,32,32,101.5,27,32,28,19,0,0
+speed8,1,32,32,101.5,27,32,28,19,0,0

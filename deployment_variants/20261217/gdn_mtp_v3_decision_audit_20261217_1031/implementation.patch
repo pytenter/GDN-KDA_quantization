@@ -1,0 +1,268 @@
+--- a/src/fork_live.py
++++ b/src/fork_live.py
+@@ -14,9 +14,10 @@
+     folder=Path(os.environ['ABL_PANEL'])
+     old=read(folder.parent/'old.json')
+     marked={};epoch=os.environ['TASK'];dev=int(os.environ['DEVICE'])
+-    methods=cfg['mr_hi'] if phase=='highref' else cfg['pilot_main']
++    methods=cfg['pilot_main']
+     reps=2 if phase=='highref' else 3
+-    positions=dict(smoke=[8,32,64],main=[8,32,64,128,256,512,1024,2048],swap=[8,32,64,128,256,512,1024,2048],cost=[32,256],highref=[8,64,256,1024])
++    positions=dict(smoke=[8,32,64],main=[8,32,64,128,256,512,1024,2048],swap=[8,32,64,128,256,512,1024,2048],cost=[64,1024],highref=[8,64,256,1024,1536,2048,3072,3840])
++    protocol=os.environ['AUDIT_HASH']
+     def order(label):return sha256(('446|'+label).encode()).digest()
+     issued={};counts={}
+     (root/'cross').mkdir(exist_ok=True)
+@@ -47,13 +48,14 @@
+             tag=ids_hash(list(req.origin_input_ids)+tok)
+             if fn.exists():
+                 saved=read(fn)
++                assert saved['protocol']==protocol and saved['source']==src and saved['plan']==planned and saved['key']==key
+                 assert saved['prefix']==tag and saved['finished'] and saved['config']==cfg['pilot_main']
+             else:
+                 guard(worker,batch)
+                 snap=Snapshot(torch,worker,batch,prefix,attention.LAYERS,control['extend'][4]['layer'],check and (at_div or planned[0]==8),16,32)
+                 anchor=seeds[rid].clone()
+                 frozen=clone(batch);frozen.spec_info=clone(batch.spec_info)
+-                doc=dict(source=src,run=root.parent.parent.name,device=dev,epoch=epoch,plan=planned,origin=src,seed_hash=digest(anchor),prefix_pages=digest(snap.prefix_pages),state=state_hash(worker,batch),key=key,group=g,turn=turn,position=prefix,generated=len(tok),prefix=tag,snapshot=snap.sha256,
++                doc=dict(protocol=protocol,source=src,run=root.parent.parent.name,device=dev,epoch=epoch,plan=planned,origin=src,seed_hash=digest(anchor),prefix_pages=digest(snap.prefix_pages),state=state_hash(worker,batch),key=key,group=g,turn=turn,position=prefix,generated=len(tok),prefix=tag,snapshot=snap.sha256,
+                          prefix_kv=snap.full_sha256,ring0=snap.initial_ring,slot=snap.slot,rows=[],config=cfg['pilot_main'])
+                 def branch(method,variant='online',prior=None,events=False,force=None):
+                     b=clone(frozen);b.spec_info=clone(frozen.spec_info);b.reqs=[copy(req)]
+@@ -87,6 +89,7 @@
+                         assert pos==list(range(prefix,prefix+w)) and cand[0]==tok[-1]
+                         top=logits.argmax(-1).tolist()
+                         assert out==top[:n] and cand[1:n]==out[:-1] and (n==w or top[n-1]!=cand[n])
++                        if at_div:control['audit_logits']=logits.cpu()
+                         best=logits.float().topk(2,dim=-1)
+                         rec.update(top2=best.indices.tolist(),scores=best.values.tolist(),margin=(best.values[:,0]-best.values[:,1]).tolist(),first_reject=n if n<w else 0,bonus=out[-1])
+                         pages=snap.suffix_pages[:n]
+@@ -98,15 +101,24 @@
+                     return rec
+                 if at_div:
+                     primary=branch(src);k=primary['k'];base=primary['cand']
++                    # Small, private diagnostic only. No tensors in public exports.
++                    def sample(name):
++                        saved=dict(temporal=snap.state[len(snap.pool.mamba_cache.conv)][1].cpu(),
++                            pages=snap.prefix_pages.cpu(),seed=anchor.cpu(),logits=control.pop('audit_logits'),
++                            active=[v.cpu() for _,v in snap.state[:len(snap.pool.mamba_cache.conv)+7]],
++                            recent=[buf[snap.prefix_pages[-128:].long()].cpu() for buf in snap.kv_buffers])
++                        torch.save(saved,fn.with_suffix('.'+name+'.pt'))
++                    sample('native')
+                     assert len(tok)==prior['before'] and k==prior['k'] and primary['output'][:len(prior['ref'])]==prior['ref']
+                     twin=branch(src,force=base)
+                     for field in ('output','logits','ring','next_seed','checkpoint','target_kv','draft_kv','page_hash','n','cand'):
+                         assert primary[field]==twin[field],(key,src,field)
+                     doc['rows']=[dict(primary,kind='source'),dict(twin,kind='repeat',repeat_equal=True)]
+-                    for width in sorted({max(1,k-1),min(15,k+1),15}-{k}):
++                    for width in sorted({max(1,k-1),min(15,k+1),15,prior.get('peer',k)}-{k}):
+                         chain=branch('fixed'+str(width))['cand']
+                         chain[:min(k,width)+1]=base[:min(k,width)+1]
+                         other=branch('fixed'+str(width),force=chain)
++                        sample('w'+str(width))
+                         doc['rows'].append(dict(other,kind='width'))
+                     doc['divergence']=prior
+                 elif phase=='smoke':
+@@ -118,6 +130,10 @@
+                         a=branch(method);b=branch(method)
+                         compare(a,b,fields+['logits','candidates','actions'])
+                         doc['rows'].append(dict(a,repeat_equal=True))
++                    refs={r['method']:r for r in doc['rows']}
++                    stop=refs['svip-tuned']['k']
++                    for rule,depth in [('svip-plus',min(15,stop+1)),('svip-min2',max(2,stop)),('svip-min3',max(3,stop))]:
++                        assert refs[rule]['k']==depth and refs[rule]['decisions']==refs['svip-tuned']['decisions']
+                     a=branch('fixed5');chain=a['candidates'][:]
+                     for _ in range(6):
+                         if a['n']==6:break
+@@ -144,7 +160,7 @@
+                         for x in a[1:]:
+                             for name in ['k','n','output','actions','ring','cand']:assert a[0][name]==x[name],(method,name)
+                 else:
+-                    for method in ['lean','double','v3','stride','stats','svip-tuned']:
++                    for method in ['lean','svip-tuned','svip-plus','svip-min2','svip-min3','noadd']:
+                         a=branch(method)
+                         modes=['plain','segment','empty','device','online']
+                         for i in range(4):
+--- a/src/live.py
++++ b/src/live.py
+@@ -6,6 +6,7 @@
+   self.m=m;self.x=buf;self.mode=kind
+   if kind=='topgate' or kind.startswith('svip-'):
+    self.bound=cfg['bounds'][g][kind];return
++  self.tau=cfg['bounds'][g]['C4' if kind.startswith('c4') else 'risk']
+   self.q=cfg['live'][g][kind];self.f=self.q['feature']
+   self.first=bind(self.q['heads'][str(m)],buf.device)
+   self.cost=buf.new_tensor(self.q['total'][str(m)])
+@@ -16,7 +17,9 @@
+  def value(self):
+   m=self.m;s=self.x[:,:m]
+   if self.mode=='topgate':return torch.where(s[0,-1,0]<self.bound,m,-1 if m<14 else 15)
+-  if self.mode.startswith('svip-'):return torch.where(s[0,-1,4]>self.bound,m,-1 if m<14 else 15)
++  if self.mode.startswith('svip-'):
++   target={'svip-plus':m+1,'svip-min2':max(2,m),'svip-min3':max(3,m)}.get(self.mode,m)
++   return torch.where(s[0,-1,4]>self.bound,target,-1 if m<14 else 15)
+   if self.f=='F0':x=s[:,-1:,0]
+   elif self.f=='F1b':x=s[:,:,0]
+   elif self.f=='F2':
+@@ -26,9 +29,13 @@
+    assert self.f=='F12'
+    x=features(s,None,self.f,None)
+   p=survival(apply(self.first,x),'logit')
++  if self.mode=='risk':return torch.where(1-p[0,m-1]>self.tau,m,-1 if m<14 else 15)
++  if self.mode in ('c4','c4no'):
++   k=(p[0]>=self.tau).sum().clamp(m,15)
++   return k if m==14 else torch.where(k<=m+int(self.mode=='c4'),k,-1)
+   vals=1+p.cumsum(1)[:,m-1:]-self.cost
+   best,idx=vals.max(1);k=idx[0]+m
+-  if self.mode=='noadd' and m<14:return torch.where(k==m,k,-1)
++  if self.mode in ('noadd','linno') and m<14:return torch.where(k==m,k,-1)
+   if not self.steps:
+    nxt=next((j for j in self.q['schedule'] if j>m),15)
+    return k if nxt==15 else torch.where(k<=nxt,k,m-nxt)
+--- a/src/online3.py
++++ b/src/online3.py
+@@ -199,7 +199,7 @@
+     def decision(group,kind,left,m,read_host=True):
+         assert m>left and m<maximum
+         replay=control.get('probe',{})
+-        small=kind in ('topgate','lean','late','stride','last','linear','noadd') and replay.get('type')!='generic'
++        small=kind in ('topgate','lean','late','stride','last','linear','noadd','linno','c4','c4no','risk') and replay.get('type')!='generic'
+         svip=kind.startswith('svip-')
+         if replay.get('type')=='segment':
+             value=None
+@@ -576,7 +576,7 @@
+ 
+ 
+ def case_list(root,suite,panel):
+-    if suite in ("qualify","diagnose"):
++    if suite=="diagnose":
+         plan=read(root/"revisit.json")
+         eligible=[c for c in plan["prompts"] if c["role"]=="development"]
+         return plan,[min((c for c in eligible if c['group']==g and 100<=c['archived_output_tokens']<=900),
+@@ -605,6 +605,7 @@
+         raw.rename(raw.with_suffix(".orphan-"+str(perf_counter_ns())))
+     if fn.exists():
+         old=read(fn)
++        assert old['protocol']==os.environ['AUDIT_HASH'] and old['output_sha256']==ids_hash(old['ids'])
+         assert old["input_sha256"]==case["input_sha256"] and old["method"]==method
+         if method!="ar":
+             assert old["rounds_sha256"]==file_hash(raw)
+@@ -617,7 +618,7 @@
+         eos=[i+1 for i,x in enumerate(result['ids']) if x in (248044,248046)]
+         result['first_eos']=eos[0] if eos else None
+     info=engine.get_server_info()["internal_states"][0]["motivation"]
+-    result.update(key=key,group=g,method=method,repeat=rep,input_sha256=case["input_sha256"],rid=rid,
++    result.update(protocol=os.environ['AUDIT_HASH'],key=key,group=g,method=method,repeat=rep,input_sha256=case["input_sha256"],rid=rid,
+                   input_tokens=len(ids),torch_allocator=info.get("allocator"))
+     if method!="ar":
+         if not raw.exists():
+@@ -642,7 +643,7 @@
+ def qualify(out,cases,M):
+     check=[]
+     for case in cases:
+-        for k in (1,2):
++        for k in range(1,16):
+             def rows(kind):
+                 return read(out/"rounds"/f"early:{case['group']}:{case['key']}:{kind}{k}:0.json")
+             a,b=rows('fixed'),rows('force')
+@@ -674,7 +675,11 @@
+     for name in ("requests","rounds"):
+         (out/name).mkdir(parents=True,exist_ok=True)
+     plan,cases=case_list(root,args.suite,args.panel)
+-    tokens=read(root/"input-tokens.json" if args.suite in ("qualify","diagnose") else Path(os.environ["ABL_PANEL"])/"input-tokens.json")
++    taskcfg=read(Path(os.environ['ABL_PANEL'])/'tasks.json')[os.environ['TASK']]
++    task_cfg=taskcfg.get('actual',{})
++    band=taskcfg['band']
++    assert all(c['group']==band for c in cases)
++    tokens=read(root/"input-tokens.json" if args.suite=="diagnose" else Path(os.environ["ABL_PANEL"])/"input-tokens.json")
+     if args.suite in ("online","ar"):
+         assert read(Path(os.environ["ABL_PANEL"])/"tasks.json")[os.environ["TASK"]]["rep"]==args.repeat
+     assert args.tuning
+@@ -711,11 +716,11 @@
+         ms=cfg['methods'][g]
+         if args.suite=='diagnose':return cfg['methods'][g]
+         if args.suite=='qualify':
+-            return list(dict.fromkeys(['fixed1','force1','fixed2','force2']+ms))
+-        if phase=='hi':return cfg['mr_hi']
++            return list(dict.fromkeys(['force'+str(k) for k in range(1,16)]+ms))
++        if phase=='hi':return ms
+         if phase=='gp':return [m for m in cfg['mr_qa'] if m!='ar']
+         if phase=='cost':return ['v3']
+-        if phase=='div':return ['lean','v3']
++        if phase=='div':return ['lean','svip-tuned']
+         return cfg['mr_refs']
+     methods=sorted(set(m for g in DATASETS for m in methods_in(g)))
+     jobs=[(c,m,rep) for rep in reps for c,m in order_of(cases,methods,rep) if m in methods_in(c["group"])]
+@@ -729,13 +734,21 @@
+             for method in mm:jobs.append((c,method,args.repeat))
+         if phase=='smoke':cap=96
+     ring=2*(M+1)
++    if phase=='hi':
++        jobs=[]
++        for c in sorted(cases,key=lambda x:order(str(args.repeat)+phase+x['key'])):
++            actual=set(task_cfg[c['key']].values())
++            assert actual<=set(cfg['methods'][c['group']])
++            for m in sorted(actual,key=lambda m:order(str(args.repeat)+c["key"]+m)):
++                jobs.append((c,m,args.repeat))
++    assert jobs and len(cases)==len({c['key']for c,m,r in jobs})
+     manifest=dict(argv=argv,suite=args.suite,methods=list(methods),repeats=reps,cap=cap,panel=args.panel,
+         cases=[dict(key=c["key"],input_sha256=c["input_sha256"],group=c["group"]) for c in cases],
+         gpu=gpu.name,gpu_uuid=uuid,source_gpu=archive["gpu_uuid"],kmax=M,per_group={g:methods_in(g) for g in DATASETS},model=archive["model"],controller=file_hash(out/"controller.json"),
+         sglang=sglang.__version__,torch=torch.__version__,cuda=torch.version.cuda,triton=triton.__version__,
+         code_sha256=file_hash(Path(__file__)),natural_stop=os.getenv("ABL_MODE")!="stress",seed=1,ring=ring,
+         hibana_feedback_sha256=file_hash(Path(__file__).with_name("hibana_feedback.py")))
+-    manifest.update(schedule=os.environ.get('TASK'),dispatch=file_hash(Path(__file__).with_name('dispatch3.py')),policy=file_hash(Path(__file__).with_name('decide3.py')),features=file_hash(Path(__file__).with_name('predict3.py')))
++    manifest.update(protocol=os.environ['AUDIT_HASH'],executions=[[c['key'],m,r] for c,m,r in jobs],schedule=os.environ.get('TASK'),dispatch=file_hash(Path(__file__).with_name('dispatch3.py')),policy=file_hash(Path(__file__).with_name('decide3.py')),features=file_hash(Path(__file__).with_name('predict3.py')))
+     if (out/"manifest.json").exists():
+         assert read(out/"manifest.json")==manifest
+     else:
+@@ -754,9 +767,9 @@
+         write(out/"physical.json",physical)
+         assert physical["buffers"]["temporal"]["dtype"]=="torch.float32"
+         assert physical["ring_length"]==ring and physical["state_kv_dtype"]=="torch.bfloat16"
+-        for g in DATASETS:
+-            warm=read(root/"inputs"/f"{g}.json")["warm"][0]
+-            for method in (cfg["methods"][g] if phase in ('smoke','main','cost','div','swap','highref') else methods_in(g)):
++        for g in [band]:
++            warm=tokens[cases[0]['key']]
++            for method in (methods_in(g) if phase=='qualify' else cfg['methods'][g]):
+                 if args.suite=="qualify":
+                     print("EARLY_WARM",g,method,flush=True)
+                 request(e,f"early:{g}:warm-{g}:{method}:0",warm["input_ids"],16)
+--- a/src/reference.py
++++ b/src/reference.py
+@@ -2,7 +2,7 @@
+ import numpy as np
+ 
+ def locked(m,k,name):
+-    if name=='noadd' and m<14:return m if k==m else -1
++    if name in ('noadd','linno','c4no') and m<14:return m if k==m else -1
+     jump=2 if name=='stride' else 1
+     return k if k<=m+jump or m+jump>=15 else -jump
+ 
+@@ -19,7 +19,11 @@
+         return (m if p[-1]<bound else (-1 if m<14 else 15)),abs(p[-1]-bound),[],[]
+     if name.startswith('svip-'):
+         bound=c['bounds'][g][name]
+-        return (m if e[-1]>bound else (-1 if m<14 else 15)),abs(e[-1]-bound),[],[]
++        target=m
++        if name=='svip-plus':target=min(15,m+1)
++        elif name=='svip-min2':target=max(2,m)
++        elif name=='svip-min3':target=max(3,m)
++        return (target if e[-1]>bound else (-1 if m<14 else 15)),abs(e[-1]-bound),[],[]
+     legacy=name in ('v3','forced')
+     if legacy:
+         q=c['v3'][g][name];f=c['predictors'][q['model']]
+@@ -32,6 +36,12 @@
+     seq=np.r_[p,e,v,lp,h[:,2]]
+     x={'F0':p[-1:],'F1b':p,'F2':agg,'F1':seq,'F12':np.r_[seq,agg]}[kind]
+     s=np.minimum.accumulate(1/(1+np.exp(-np.clip(norm(head,x),-500,500))))
++    if name in ('c4','c4no'):
++        tau=c['bounds'][g]['C4']
++        return locked(m,max(m,int(np.sum(s>=tau))),name),float(np.min(abs(s-tau))),s,[]
++    if name=='risk':
++        margin=1-s[m-1]-c['bounds'][g]['risk']
++        return (m if margin>0 else (-1 if m<14 else 15)),abs(margin),s,[]
+     val=1+np.cumsum(s)[m-1:]-cost
+     k=m+int(np.argmax(val));best=max(val);gap=best-sorted(val)[-2]
+     opts=[b for b in q['steps'] if m+b<15]

@@ -1,0 +1,13 @@
+group,scope,mode,raw,retained,blocks,single,compatible,consistent_L
+speed32,primary,strict,696,670,192,0,26,14
+speed32,primary,no_single,696,670,192,0,26,14
+speed32,primary,all,696,696,192,0,26,14
+speed32,extended,strict,816,790,192,0,26,14
+speed32,extended,no_single,816,790,192,0,26,14
+speed32,extended,all,816,816,192,0,26,14
+speed8,primary,strict,714,698,192,0,16,10
+speed8,primary,no_single,714,698,192,0,16,10
+speed8,primary,all,714,714,192,0,16,10
+speed8,extended,strict,924,908,192,0,16,10
+speed8,extended,no_single,924,908,192,0,16,10
+speed8,extended,all,924,924,192,0,16,10
