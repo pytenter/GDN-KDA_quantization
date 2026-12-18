@@ -1,0 +1,10 @@
+{
+  "checked": 1825,
+  "rounds": 832,
+  "flush": 90,
+  "paired_initial": 8,
+  "policy": 20,
+  "replay": 20,
+  "rejected-tail": 15,
+  "different-width": 20
+}

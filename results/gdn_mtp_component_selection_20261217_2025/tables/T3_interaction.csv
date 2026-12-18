@@ -1,0 +1,13 @@
+group,base,metric,n,delta
+speed8,lean,ms,174,0.04435774712643675
+speed8,lean,reads,174,0.0
+speed8,lean,sync_ms,174,0.0028170574712642923
+speed8,linear,ms,174,-0.011035936781609168
+speed8,linear,reads,174,0.0
+speed8,linear,sync_ms,174,-0.0009271321839079725
+speed32,lean,ms,162,-0.02633874691357997
+speed32,lean,reads,162,0.0
+speed32,lean,sync_ms,162,-0.002926339506172834
+speed32,linear,ms,162,0.03835710493827131
+speed32,linear,reads,162,0.0
+speed32,linear,sync_ms,162,0.00234824074074068

@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 18 日 Qwen3.5-9B 自适应 MTP 组件选型](results/gdn_mtp_component_selection_20261217_2025/REPORT.md) · [C9-11 重复率与数值分叉审计](results/gdn_mtp_component_selection_20261217_2025/repetition_audit/AUDIT.md) · [逐题配对与复算](results/gdn_mtp_component_selection_20261217_2025/README.md) · [实验代码](deployment_variants/20261217/gdn_mtp_component_selection_20261217_2025/README.md)
+
 [12 月 17 日 Utility-v3 与 SVIP 决策对照](results/gdn_mtp_v3_decision_audit_20261217_1031/REPORT.md) · [逐题配对](results/gdn_mtp_v3_decision_audit_20261217_1031/prompt_pairs.csv) · [脱敏数据复算](results/gdn_mtp_v3_decision_audit_20261217_1031/REPRODUCE.md) · [实验代码](deployment_variants/20261217/gdn_mtp_v3_decision_audit_20261217_1031/README.md)
 
 [12 月 17 日 Utility-v3 多轨迹试点](results/gdn_mtp_v3_multiref_20261216_2140/README.md) · [中文报告](results/gdn_mtp_v3_multiref_20261216_2140/REPORT.md) · [逐请求与配对复算](deployment_variants/20261216/gdn_mtp_v3_multiref_20261216_2140/README.md)

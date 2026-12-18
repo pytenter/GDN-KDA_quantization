@@ -1,0 +1,1 @@
+{"status": "PASS", "coverage": {"speed32": {"requests": 1280, "starts": 490, "branches": 18620, "rounds": 770528}, "speed8": {"requests": 1280, "starts": 571, "branches": 21698, "rounds": 885808}}, "files": 21, "cells": 33878, "hashes": 71}

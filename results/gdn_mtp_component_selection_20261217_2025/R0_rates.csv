@@ -1,0 +1,9 @@
+band,scope,A_over,change,expected
+speed32,prefix,svip-tuned,7.454776858769607,7.455
+speed32,prefix,svip-plus,-0.5939062764991343,-0.594
+speed32,prefix,noadd,1.2089331249645507,1.209
+speed32,natural,svip-plus,1.56496328811917,1.565
+speed8,prefix,svip-tuned,5.586914637417717,5.587
+speed8,prefix,svip-plus,0.4682034449288164,0.468
+speed8,prefix,noadd,3.05340855471139,3.053
+speed8,natural,svip-plus,7.030674936380921,7.031

@@ -1,0 +1,33 @@
+--- a/src/online3.py
++++ b/src/online3.py
+@@ -55,0 +56,19 @@
++    from sglang.srt.models import qwen3_5 as _q
++    def instrument(klass):
++        orig=klass.forward
++        @wraps(orig)
++        def forward(self,*a,**kw):
++            fb=kw.get("forward_batch",a[3] if len(a)>3 else None)
++            if self.layer_id>=32 or fb is None or not fb.forward_mode.is_target_verify():return orig(self,*a,**kw)
++            prev=torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction
++            assert prev
++            torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction=False
++            try:
++                assert not torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction
++                y=orig(self,*a,**kw)
++                if torch.cuda.is_current_stream_capturing():
++                    print("REDUCTION_OFF_VERIFY",self.layer_id,y[0].shape[0],flush=True)
++                return y
++            finally:torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction=prev
++        klass.forward=forward
++    for which in (_q.Qwen3_5LinearDecoderLayer,_q.Qwen3_5AttentionDecoderLayer):instrument(which)
+@@ -736 +755 @@
+-    assert all(c['group']==band for c in cases)
++    assert set(c["group"] for c in cases)=={"speed8","speed32"}
+@@ -791,0 +811,4 @@
++    if phase=='precision':
++        bykey={q['key']:q for q in cases}
++        assert cap==4096
++        jobs=[(bykey[k],method,0) for j,k in enumerate(taskcfg['keys']) for method in ('lean11','svip-plus')[::1 if j%2==0 else -1]]
+@@ -827 +850 @@
+-            for method in (methods_in(g) if phase in ('qualify','ar') else cfg['methods'][g]):
++            for method in (methods_in(g) if phase in ('qualify','ar') else ["lean11","svip-plus"]):

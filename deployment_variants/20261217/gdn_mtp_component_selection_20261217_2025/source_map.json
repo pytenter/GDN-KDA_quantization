@@ -1,0 +1,50 @@
+{
+  "actions.py": {
+    "sha256": "f5e386857137bca05c84dfae33a487f286ce8d3e08dc14b1ff147747bbf33882",
+    "changed_from_private_R0": true
+  },
+  "attention.py": {
+    "sha256": "a28ced67ec3f849e2c4505e16a5e5779b0e74b1970d676969e869a0629a59aff",
+    "changed_from_private_R0": false
+  },
+  "decide3.py": {
+    "sha256": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "changed_from_private_R0": false
+  },
+  "dispatch3.py": {
+    "sha256": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "changed_from_private_R0": true
+  },
+  "fork_live.py": {
+    "sha256": "07a11b474ee3fffaf2e365303f10f0718567634990e00199aec1b91a5e095b32",
+    "changed_from_private_R0": true
+  },
+  "live.py": {
+    "sha256": "fad0ff63543c4dc9b650665d9c2603332e76435ca0f6391130ed7c8340ec014c",
+    "changed_from_private_R0": true
+  },
+  "online3.py": {
+    "sha256": "cb21e34009d9640de8dfe2481dddeb2d9b0a8b323d8de84cc768ce98ee71931c",
+    "changed_from_private_R0": true
+  },
+  "paired_deep.py": {
+    "sha256": "af606e66b332e03df3e823ae159fc173ff7a3c9c27fc8115161967237ac8c4d5",
+    "changed_from_private_R0": false
+  },
+  "paper.py": {
+    "sha256": "0a1318f42887a5a3d28dac9f138004f1dabaa3b33131575e15c60e17e3ca6da9",
+    "changed_from_private_R0": true
+  },
+  "predict3.py": {
+    "sha256": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "changed_from_private_R0": false
+  },
+  "reference.py": {
+    "sha256": "3ade36a7a31178ee1d2980932971dbbbe111b416bd502f341d34e7a2bd834cc6",
+    "changed_from_private_R0": true
+  },
+  "v3_segments.py": {
+    "sha256": "2866a05f4e1dd53a8a2f8b46063d953f4170620cb3150abdd88fef88634852a0",
+    "changed_from_private_R0": false
+  }
+}

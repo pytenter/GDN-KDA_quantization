@@ -1,0 +1,9 @@
+74043400ac0cf1ea5dd9b30ee1fd79ad0db2f22843c0333d8611f1ca20a4d26d  ./kernels/ops/attention/fla/gdn_replayssm_spec_decode.py
+d8616b1648293df806c57e46b1caaecfe31529a01f2e2a78c864cdf1fe7c77ce  ./kernels/ops/attention/verify_mla.py
+e422bf32703fffc99395d1b53b2d97aa50367f585ce98f8c4c04f0a845054db5  ./srt/layers/attention/linear/gdn_backend.py
+7ca99cc84d8548def4ed9397f850a7b1f540806c3922c3357288b723c9e214e1  ./srt/layers/linear.py
+6db175b8af96508370a0c1e483f88e46656523359b5706504e16a1a8f4171308  ./srt/layers/quantization/unquant.py
+51e1902fc211202d198c53940ab28b9d21bc5496bd185d1a90325b541bb9b1f2  ./srt/models/qwen3_5.py
+44b88a9ea16b9edae4097e0754b61e991786bcfc70b030dd5fd7dd4499332b08  ./srt/speculative/eagle_utils.py
+7d5bc17da41ad34230dfd76da34024496983eae5453f8b1c650a9f5f924e4934  ./srt/speculative/eagle_worker_common.py
+0ae9f760cb0ea32404599dbfe3ceeb758b1deca172d09a4507cf46ca23bd3048  ./srt/speculative/spec_utils.py

@@ -1,0 +1,15 @@
+group,metric,value
+speed8,starts,571
+speed8,same input,48085
+speed8,nested input,49556
+speed8,vs_same input,417
+speed8,vs_diff,2
+speed8,vs_nested input,154
+speed8,nested input diff,266
+speed32,starts,490
+speed32,same input,41071
+speed32,nested input,42719
+speed32,vs_same input,362
+speed32,vs_diff,3
+speed32,vs_nested input,128
+speed32,nested input diff,386

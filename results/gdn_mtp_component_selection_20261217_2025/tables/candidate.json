@@ -1,0 +1,74 @@
+{
+  "development_only": true,
+  "independent_test_run": false,
+  "independent_items_opened": 0,
+  "hardware": "2 x RTX 4090, TP1, bs=1",
+  "candidate": "lean11",
+  "best_observed_G": "lean11",
+  "chosen_by_fold": [
+    "lean11",
+    "lean11",
+    "lean11",
+    "lean11"
+  ],
+  "frequency": {
+    "lean11": 4
+  },
+  "alerts": [
+    [
+      "speed8",
+      "quality",
+      "svip-plus",
+      "dup4"
+    ],
+    [
+      "speed8",
+      "quality",
+      "dv",
+      "dup4"
+    ],
+    [
+      "speed8",
+      "quality",
+      "fast",
+      "dup4"
+    ],
+    [
+      "speed8",
+      "quality",
+      "specpp",
+      "dup4"
+    ],
+    [
+      "speed32",
+      "quality",
+      "svip-plus",
+      "dup4"
+    ],
+    [
+      "speed32",
+      "quality",
+      "dv",
+      "dup4"
+    ],
+    [
+      "speed32",
+      "quality",
+      "fast",
+      "dup4"
+    ],
+    [
+      "speed32",
+      "quality",
+      "specpp",
+      "dup4"
+    ]
+  ],
+  "status": "retain_for_follow_up",
+  "scope": "development; all confidence intervals descriptive after selection",
+  "open_questions": [
+    "task quality not measured",
+    "generalisation to sealed split",
+    "sensitivity to termination and long repetitions"
+  ]
+}

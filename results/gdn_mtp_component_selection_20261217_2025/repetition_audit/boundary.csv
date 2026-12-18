@@ -1,0 +1,25 @@
+panel,band,mark,pairs_num,pairs_diff,starts_num,starts_diff
+all,speed8,same,48085,0,571,0
+all,speed32,same,41071,0,490,0
+all,both,same,89156,0,1061,0
+all,speed8,across,17608,266,408,5
+all,speed32,across,17880,386,396,8
+all,both,across,35488,652,804,13
+all,speed8,above,20443,0,392,0
+all,speed32,above,14165,0,322,0
+all,both,above,34608,0,714,0
+all,speed8,below,11505,0,266,0
+all,speed32,below,10674,0,262,0
+all,both,below,22179,0,528,0
+C9-11 vs S+1,speed8,same,417,0,417,0
+C9-11 vs S+1,speed32,same,362,0,362,0
+C9-11 vs S+1,both,same,779,0,779,0
+C9-11 vs S+1,speed8,across,68,2,68,2
+C9-11 vs S+1,speed32,across,71,3,71,3
+C9-11 vs S+1,both,across,139,5,139,5
+C9-11 vs S+1,speed8,above,86,0,86,0
+C9-11 vs S+1,speed32,above,57,0,57,0
+C9-11 vs S+1,both,above,143,0,143,0
+C9-11 vs S+1,speed8,below,0,0,0,0
+C9-11 vs S+1,speed32,below,0,0,0,0
+C9-11 vs S+1,both,below,0,0,0,0

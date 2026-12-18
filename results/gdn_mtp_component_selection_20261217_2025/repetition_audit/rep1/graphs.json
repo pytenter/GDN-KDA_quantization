@@ -1,0 +1,41 @@
+{
+  "target_widths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "draft_extend_widths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "target_split_count": 32,
+  "draft_extend_split_count": 32,
+  "real_and_graph_batch": 1,
+  "adaptive_controller": false,
+  "ring": 32
+}
