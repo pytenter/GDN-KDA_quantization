@@ -1,5 +1,7 @@
 # GDN / KDA 实验结果
 
+[12 月 18 日 Qwen3.5-9B 自适应 MTP 数值一致性复验（P0）](gdn_mtp_p0_20261218_1055/REPORT.md) · [512 条逐题记录](gdn_mtp_p0_20261218_1055/panel_pairs.csv) · [算子消融](gdn_mtp_p0_20261218_1055/diagnostics.md) · [代码与复算](../deployment_variants/20261218/gdn_mtp_p0_20261218_1055/README.md)
+
 [12 月 18 日 Qwen3.5-9B 自适应 MTP 组件选型](gdn_mtp_component_selection_20261217_2025/REPORT.md) · [C9-11 重复率与数值分叉审计](gdn_mtp_component_selection_20261217_2025/repetition_audit/AUDIT.md) · [逐题配对与复算](gdn_mtp_component_selection_20261217_2025/README.md) · [实验代码](../deployment_variants/20261217/gdn_mtp_component_selection_20261217_2025/README.md)
 
 [12 月 17 日 Utility-v3 与 SVIP 决策对照](gdn_mtp_v3_decision_audit_20261217_1031/REPORT.md) · [逐题配对](gdn_mtp_v3_decision_audit_20261217_1031/prompt_pairs.csv) · [脱敏数据复算](gdn_mtp_v3_decision_audit_20261217_1031/REPRODUCE.md) · [实验代码](../deployment_variants/20261217/gdn_mtp_v3_decision_audit_20261217_1031/README.md)

@@ -1,0 +1,14 @@
+[
+ {
+  "run": "orig01",
+  "stage": "diag",
+  "code": "137",
+  "reason": "AR probe read on scheduler stream before GPU had completed writes; rejected by counter guard"
+ },
+ {
+  "run": "red01",
+  "stage": "diag",
+  "code": "137",
+  "reason": "AR probe read on scheduler stream before GPU had completed writes; rejected by counter guard"
+ }
+]

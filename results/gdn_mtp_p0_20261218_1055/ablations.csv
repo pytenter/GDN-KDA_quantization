@@ -1,0 +1,11 @@
+run,card,setting,repeat,suffix,boundary,sweep,flush,ar,ops
+fix01,1,aligned,0/6,0/5,6/18,32/62,—,0/10,1.attn 21.attn 26.attn 4.attn
+fix02,0,aligned2,0/6,0/5,0/18,0/62,0/2,0/10,
+mm01,0,gemm,0/7,0/5,6/18,34/62,—,10/10,3.core
+noattn,0,noattn,0/6,0/5,6/18,34/62,0/2,10/10,3.core
+nogdn01,1,nogdn,0/6,0/5,0/18,0/62,2/2,10/10,0.core
+nohead,0,nohead,0/6,0/5,0/18,0/62,0/2,10/10,
+noproj,1,noproj,0/7,0/4,12/18,58/62,0/2,10/10,0.ba 0.qkvz
+orig01,0,original,0/8,0/4,18/18,58/62,—,10/10,0.ba 0.qkvz 2.attn 3.core
+red01,1,decoder,0/6,0/5,12/18,40/62,—,10/10,0.ba 1.ba 2.ba 3.core
+same1,1,aligned2,0/6,0/5,0/18,0/62,0/2,0/10,

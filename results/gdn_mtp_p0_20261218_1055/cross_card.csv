@@ -1,0 +1,13 @@
+group,method,across_cards,n,same_base_both,match_A1_both
+speed8,A1,32,32,0,32
+speed8,B,32,32,0,32
+speed8,C,32,32,0,32
+speed8,D,32,32,0,32
+speed32,A1,32,32,0,32
+speed32,B,32,32,0,32
+speed32,C,32,32,0,32
+speed32,D,32,32,0,32
+all,A1,64,64,0,64
+all,B,64,64,0,64
+all,C,64,64,0,64
+all,D,64,64,0,64
