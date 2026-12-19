@@ -1,0 +1,265 @@
+{
+  "counts": {
+    "closed": 128,
+    "natural": 128,
+    "opt": 16,
+    "probe": 16
+  },
+  "failed": [
+    {
+      "archive": "0bb71148913141d3377f59bf4993d084758824b9786e3753064c369ff63132fa",
+      "log": "c2a0cda433f757512e6e51c5c0e88259e43ec56887b9cd6966e81cc6b4cd0262",
+      "pass_exists": false,
+      "plan_exists": false,
+      "rc": 1,
+      "tag": "nat01"
+    }
+  ],
+  "files": 288,
+  "jobs": [
+    {
+      "archive": "7829aa2b99f208829a7439ebabab892fb298a193442303cf41ac13de79783e09",
+      "log": "3e5965a768a6dbf03885118f99fee20a4ef31749c0cd0467b69679ab20db2864",
+      "rc": 0,
+      "requests": 16,
+      "tag": "b01"
+    },
+    {
+      "archive": "16b9fb32fa01ff8a5b12c50ca087a0de295c7d3324120c5c501158366bdfba6b",
+      "log": "08d894ed2a58fe456e032eecabe95eb123d9c93ee3e08014f5686872879a83db",
+      "rc": 0,
+      "requests": 128,
+      "tag": "finalo01"
+    },
+    {
+      "archive": "a16c6ec2816819f95c6b481ae9a09cffe991c36de88a07bc216d6db2376b9bfa",
+      "log": "be16b19656db0005e73cfdc63079d542e652a5ffb8cc3114994e13dd8e1d0116",
+      "rc": 0,
+      "requests": 128,
+      "tag": "nat02"
+    },
+    {
+      "archive": "16b9fb32fa01ff8a5b12c50ca087a0de295c7d3324120c5c501158366bdfba6b",
+      "log": "7eda85ffb4f0b1343ca3593e2e320977ba042bce75a11b064f202c1564f241ab",
+      "rc": 0,
+      "requests": 16,
+      "tag": "o01"
+    }
+  ],
+  "totals": {
+    "closed_32K_DF0": {
+      "N": 82522,
+      "ns": 393073329158,
+      "requests": 32,
+      "rounds": 30984
+    },
+    "closed_32K_OF1": {
+      "N": 82522,
+      "ns": 393066412447,
+      "requests": 32,
+      "rounds": 28640
+    },
+    "closed_32K_OF2": {
+      "N": 82522,
+      "ns": 395532728676,
+      "requests": 32,
+      "rounds": 30812
+    },
+    "closed_32K_P2": {
+      "N": 82522,
+      "ns": 397498650101,
+      "requests": 32,
+      "rounds": 30812
+    },
+    "natural_32K_Native2": {
+      "N": 82522,
+      "ns": 406875386163,
+      "requests": 32,
+      "rounds": 30812
+    },
+    "natural_32K_P2": {
+      "N": 82522,
+      "ns": 394736700444,
+      "requests": 32,
+      "rounds": 30812
+    },
+    "natural_8K_Native2": {
+      "N": 90602,
+      "ns": 387587838930,
+      "requests": 32,
+      "rounds": 33994
+    },
+    "natural_8K_P2": {
+      "N": 90602,
+      "ns": 375226176753,
+      "requests": 32,
+      "rounds": 33994
+    },
+    "opt_DF0": {
+      "N": 987,
+      "ns": 4478429459,
+      "rounds": 372
+    },
+    "opt_EF1": {
+      "N": 1071,
+      "ns": 4951394641,
+      "rounds": 372
+    },
+    "opt_EF2": {
+      "N": 1065,
+      "ns": 4946462806,
+      "rounds": 372
+    },
+    "opt_HF1": {
+      "N": 1071,
+      "ns": 4910123606,
+      "rounds": 372
+    },
+    "opt_HF2": {
+      "N": 1065,
+      "ns": 4902905430,
+      "rounds": 372
+    },
+    "opt_MF1": {
+      "N": 1071,
+      "ns": 4811946144,
+      "rounds": 372
+    },
+    "opt_MF2": {
+      "N": 1065,
+      "ns": 4803846818,
+      "rounds": 372
+    },
+    "opt_Native2": {
+      "N": 987,
+      "ns": 4664511345,
+      "rounds": 372
+    },
+    "opt_OF1": {
+      "N": 1071,
+      "ns": 4802995519,
+      "rounds": 372
+    },
+    "opt_OF2": {
+      "N": 1065,
+      "ns": 4792244603,
+      "rounds": 372
+    },
+    "opt_P1": {
+      "N": 732,
+      "ns": 3888406742,
+      "rounds": 372
+    },
+    "opt_P2": {
+      "N": 987,
+      "ns": 4497747962,
+      "rounds": 372
+    },
+    "opt_P3": {
+      "N": 1128,
+      "ns": 5260957853,
+      "rounds": 372
+    },
+    "probe_EF1_A_2": {
+      "N": 987,
+      "ns": 4501709282,
+      "rounds": 372
+    },
+    "probe_EF1_A_3": {
+      "N": 1128,
+      "ns": 5265824410,
+      "rounds": 372
+    },
+    "probe_EF1_B_2": {
+      "N": 987,
+      "ns": 4510587195,
+      "rounds": 372
+    },
+    "probe_EF1_B_3": {
+      "N": 1128,
+      "ns": 5275826620,
+      "rounds": 372
+    },
+    "probe_EF1_C_2": {
+      "N": 987,
+      "ns": 4752119049,
+      "rounds": 372
+    },
+    "probe_EF1_C_3": {
+      "N": 1128,
+      "ns": 5274539749,
+      "rounds": 372
+    },
+    "probe_EF1_D_2": {
+      "N": 987,
+      "ns": 4764545120,
+      "rounds": 372
+    },
+    "probe_EF1_D_3": {
+      "N": 1128,
+      "ns": 5281678728,
+      "rounds": 372
+    },
+    "probe_EF1_E_2": {
+      "N": 585,
+      "ns": 3037841215,
+      "rounds": 237
+    },
+    "probe_EF1_E_3": {
+      "N": 486,
+      "ns": 1924479519,
+      "rounds": 135
+    },
+    "probe_EF2_A_2": {
+      "N": 987,
+      "ns": 4502439543,
+      "rounds": 372
+    },
+    "probe_EF2_A_3": {
+      "N": 1128,
+      "ns": 5265186572,
+      "rounds": 372
+    },
+    "probe_EF2_B_2": {
+      "N": 987,
+      "ns": 4515479583,
+      "rounds": 372
+    },
+    "probe_EF2_B_3": {
+      "N": 1128,
+      "ns": 5281260391,
+      "rounds": 372
+    },
+    "probe_EF2_C_2": {
+      "N": 987,
+      "ns": 4751034952,
+      "rounds": 372
+    },
+    "probe_EF2_C_3": {
+      "N": 1128,
+      "ns": 5271370770,
+      "rounds": 372
+    },
+    "probe_EF2_D_2": {
+      "N": 987,
+      "ns": 4776757151,
+      "rounds": 372
+    },
+    "probe_EF2_D_3": {
+      "N": 1128,
+      "ns": 5284250064,
+      "rounds": 372
+    },
+    "probe_EF2_E_2": {
+      "N": 603,
+      "ns": 3129271808,
+      "rounds": 243
+    },
+    "probe_EF2_E_3": {
+      "N": 462,
+      "ns": 1831780437,
+      "rounds": 129
+    }
+  },
+  "unique_natural": 256
+}

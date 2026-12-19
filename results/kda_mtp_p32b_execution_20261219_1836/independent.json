@@ -1,0 +1,11 @@
+{
+  "checks": 91,
+  "requests": {
+    "closed": 128,
+    "natural": 128,
+    "opt": 16,
+    "probe": 16
+  },
+  "paired_bootstrap_verified": true,
+  "raw_totals_verified": true
+}

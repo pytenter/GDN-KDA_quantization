@@ -1,0 +1,13 @@
+{
+ "name":"KDA P3.2b execution overhead", "parent":"443bdd7a3d7515b6da0c487f5a0897e54575bd86",
+ "model":"Ling-3.0-tiny FP32 KDA ReplaySSM 32, BF16 weights KV full history, native NEXTN, 16-way target and draft extend MLA. Baseline 0.5.19 SGLang engine and CUDA graphs, batch one, TP1.",
+ "generation":"greedy, seed 1, EOS 156895, <=4096, identical exposed 32 IDs. Natural requests use their own prior completed rounds. Validate final tokens after timing against A1.",
+ "A":"Native2 and P2, 32 prompts twice, alternating methods reversed in repeat 2. No controller. Stream first token excluded for decode. All times include real scheduling.",
+ "B":"32K strict 124 starts. EF1 and EF2. Hold action fixed 2 or 3, separate A preset / B GPU prediction / C sync / D forced full / E natural choice, 3 repetitions. Force after read only for D.",
+ "C":"Separate timeline diagnostics. No summing overlapping CPU and CUDA intervals.",
+ "D":"Only optimize after forced contrasts. No refit or threshold change.",
+ "E":"Each 32K strict start, real wall measurements at least three repeats, same-k preset reference. Actual throughput is total delivered / total wall. EF2 primary. EF1 exploratory.",
+ "F":"Only if optimized EF1 or EF2 point estimate exceeds same-path P2, launch all eligible optimizations plus P2 and DF0 on the original 16 x 32K prompts twice in reverse order.",
+ "statistics":"10000 paired bootstrap draws with replacement within entropy and length strata by prompt; preserve starts and repeats. 95% percentile intervals. No independent tests.",
+ "timing":"Replay after common reset to depth 2, before arm() through next seed. Live decision and host read included. Probe, snapshot restoration and correctness checks excluded."
+}

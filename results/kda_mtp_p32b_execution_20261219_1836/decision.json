@@ -1,0 +1,25 @@
+{
+ "metrics": {
+  "OF1": [
+   1071,
+   4802995519,
+   372
+  ],
+  "OF2": [
+   1065,
+   4792244603,
+   372
+  ],
+  "P2": [
+   987,
+   4497747962,
+   372
+  ]
+ },
+ "eligible": [
+  "OF1",
+  "OF2"
+ ],
+ "decision": "strictly positive actual throughput vs P2, no CI gate",
+ "op": "o01"
+}
