@@ -1,0 +1,176 @@
+{
+  "checked_rows": 1152,
+  "checked_replay_rows": 10035,
+  "strict": {
+    "all": {
+      "3": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 1755,
+        "ns": 11161389339,
+        "speed": 157.23848946543768,
+        "held": 157.23848946543768
+      },
+      "fixed": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 1584,
+        "ns": 9795383001,
+        "speed": 161.7088377083664,
+        "held": 161.7088377083664
+      },
+      "prompt": {
+        "choices": 31,
+        "held_choice_changes": 0,
+        "committed": 1701,
+        "ns": 10183243647,
+        "speed": 167.03911434949487,
+        "held": 167.03911434949487
+      },
+      "round": {
+        "choices": 223,
+        "held_choice_changes": 0,
+        "committed": 1860,
+        "ns": 9815497578,
+        "speed": 189.49625174060637,
+        "held": 189.49625174060637
+      }
+    },
+    "8K-low": {
+      "3": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 432,
+        "ns": 2169670747,
+        "speed": 199.10855165343665,
+        "held": 199.10855165343665
+      },
+      "fixed": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 384,
+        "ns": 1855044464,
+        "speed": 207.00312442753395,
+        "held": 207.00312442753395
+      },
+      "prompt": {
+        "choices": 8,
+        "held_choice_changes": 0,
+        "committed": 399,
+        "ns": 1902779875,
+        "speed": 209.69319953523262,
+        "held": 209.69319953523262
+      },
+      "round": {
+        "choices": 53,
+        "held_choice_changes": 0,
+        "committed": 450,
+        "ns": 1878382090,
+        "speed": 239.56787194452008,
+        "held": 239.56787194452008
+      }
+    },
+    "8K-high": {
+      "3": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 507,
+        "ns": 2551781368,
+        "speed": 198.68473308799548,
+        "held": 198.68473308799548
+      },
+      "fixed": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 456,
+        "ns": 2173963063,
+        "speed": 209.75517374740235,
+        "held": 209.75517374740235
+      },
+      "prompt": {
+        "choices": 8,
+        "held_choice_changes": 0,
+        "committed": 510,
+        "ns": 2301644094,
+        "speed": 221.5807393199863,
+        "held": 221.5807393199863
+      },
+      "round": {
+        "choices": 62,
+        "held_choice_changes": 0,
+        "committed": 564,
+        "ns": 2265413941,
+        "speed": 248.96112352475367,
+        "held": 248.96112352475367
+      }
+    },
+    "32K-low": {
+      "3": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 372,
+        "ns": 2937043865,
+        "speed": 126.6579653211955,
+        "held": 126.6579653211955
+      },
+      "fixed": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 336,
+        "ns": 2630452331,
+        "speed": 127.73468503505073,
+        "held": 127.73468503505073
+      },
+      "prompt": {
+        "choices": 7,
+        "held_choice_changes": 0,
+        "committed": 366,
+        "ns": 2769900585,
+        "speed": 132.13470619921185,
+        "held": 132.13470619921185
+      },
+      "round": {
+        "choices": 49,
+        "held_choice_changes": 0,
+        "committed": 387,
+        "ns": 2589484830,
+        "speed": 149.4505762368185,
+        "held": 149.4505762368185
+      }
+    },
+    "32K-high": {
+      "3": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 444,
+        "ns": 3502893359,
+        "speed": 126.75235997671147,
+        "held": 126.75235997671147
+      },
+      "fixed": {
+        "choices": 1,
+        "held_choice_changes": 0,
+        "committed": 408,
+        "ns": 3135923143,
+        "speed": 130.10522943163852,
+        "held": 130.10522943163852
+      },
+      "prompt": {
+        "choices": 8,
+        "held_choice_changes": 0,
+        "committed": 423,
+        "ns": 3205450354,
+        "speed": 131.96273636624852,
+        "held": 131.96273636624852
+      },
+      "round": {
+        "choices": 59,
+        "held_choice_changes": 0,
+        "committed": 459,
+        "ns": 3082216717,
+        "speed": 148.91879518671757,
+        "held": 148.91879518671757
+      }
+    }
+  }
+}

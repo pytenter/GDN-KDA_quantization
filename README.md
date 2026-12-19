@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 19 日 Ling-3.0-tiny KDA 原生 MTP 深度实验（P2.1–P2.5）](results/kda_mtp_p2_20261218_2126/SUMMARY.md) · [完整报告](results/kda_mtp_p2_20261218_2126/REPORT.md) · [固定深度](results/kda_mtp_p2_20261218_2126/T3.csv) · [同前缀上限](results/kda_mtp_p2_20261218_2126/T5.csv) · [代码与复算](deployment_variants/20261218/kda_mtp_p2_20261218_2126/README.md)
+
 [12 月 18 日 Qwen3.5-9B 自适应 MTP 数值一致性复验（P0）](results/gdn_mtp_p0_20261218_1055/REPORT.md) · [512 条逐题记录](results/gdn_mtp_p0_20261218_1055/panel_pairs.csv) · [算子消融](results/gdn_mtp_p0_20261218_1055/diagnostics.md) · [代码与复算](deployment_variants/20261218/gdn_mtp_p0_20261218_1055/README.md)
 
 [12 月 18 日 Qwen3.5-9B 自适应 MTP 组件选型](results/gdn_mtp_component_selection_20261217_2025/REPORT.md) · [C9-11 重复率与数值分叉审计](results/gdn_mtp_component_selection_20261217_2025/repetition_audit/AUDIT.md) · [逐题配对与复算](results/gdn_mtp_component_selection_20261217_2025/README.md) · [实验代码](deployment_variants/20261217/gdn_mtp_component_selection_20261217_2025/README.md)

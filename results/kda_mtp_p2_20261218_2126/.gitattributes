@@ -1,0 +1,2 @@
+# Keep the signed CSV byte streams and their original row delimiters.
+*.csv -text whitespace=cr-at-eol

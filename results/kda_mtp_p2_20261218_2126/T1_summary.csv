@@ -1,0 +1,5 @@
+attempt,comparisons,scores_identical,argmax_vector_identical,delivery_identical,max_abs,independent_max_rel
+b-a02,210,112,185,210,1.5625,1.4674087367438915e-07
+b-i02,210,210,210,210,0.0,1.2803131710370508e-07
+b-i03,210,112,185,210,1.5625,1.4674087367438915e-07
+b-seed01,210,210,210,210,0.0,1.2803131710370508e-07

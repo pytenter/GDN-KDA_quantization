@@ -1,0 +1,9 @@
+{
+  "prompts": 5,
+  "pairs": 10,
+  "dense": 153.60790818350767,
+  "replay": 157.61057915221272,
+  "ratio": 1.0260577141895797,
+  "median": 1.0291839516746903,
+  "scope": "same-arithmetic 128-token warm diagnostic; separate engine blocks"
+}
