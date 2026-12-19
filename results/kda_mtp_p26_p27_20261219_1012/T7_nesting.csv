@@ -1,0 +1,5 @@
+length,anchors,starts,keys,first_four_nested
+8K,oct,127,16,True
+32K,oct,119,15,True
+8K,offset,115,16,True
+32K,offset,108,15,True

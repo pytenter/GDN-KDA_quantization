@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ling · P2.6 / P2.7</title><style>body{margin:4vw auto;max-width:1100px;padding:0 4vw 6vw;font:16px/1.8 system-ui;color:#1a3245}h1{font-size:2em}h2{color:#12695f;margin-top:2em;border-bottom:2px solid #bfd8d4}table{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:.9em;width:100%}th,td{padding:.32em .7em;text-align:right;white-space:nowrap;border-bottom:1px solid #e0e7e5}th{background:#133c4a;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef6f6}div{overflow:auto}img{width:100%}code{background:#ebf0f4;padding:0 .3em}p{overflow-wrap:anywhere}a{color:#12695f}</style><body>
+<h1>Ling-3.0-tiny · 草稿延伸与固定深度复验</h1>
+<p>普通 RTX 4090，TP1，单请求。使用上一轮 KDA 的空闲设备。SGLang 0.5.19、PyTorch 2.9.1+cu128、Triton 3.5.1。沿用 P2 确定性路径、BF16 权重及完整 KV、FP32 状态与逐轮合并。投机验证维持 16 路目标 MLA 和 32 槽 ReplaySSM。</p>
+<h2>1　执行与数值核对</h2>
+<p>本轮只改变提交后 MTP 延伸中的全历史 MLA。原分支在写入一次 KV 后进入确定性 Triton 单阶段统一 attention。新分支对同一前缀和当前块按 32 个历史位置交错分片，FP32 累计与合并，注意力乘值保持 BF16 乘法。草稿提议、主模型验证、提交和停止规则沿用原路径。</p>
+<p>采样来自 8K 与 32K 两档、低熵与高熵四格，每格每折先取顺序最前的一题，在历史 k=3 有效轮次的四分之一、四分之三附近回放。32 份快照均从真实前缀恢复。第 0 折用于选型，其余三折做工程复核。所有题均为曝光开发题。</p>
+<p>两道独立交叉核验样本覆盖 k=1 至 15，含首拒、中拒、全接受和替换拒绝后缀。页大小为 1。每轮物理行数 k+1，实际用于下一轮的行由接受前缀确定。32 槽逐轮合并，不存在跨多轮累积到第 32 槽的物理游标。旧实现没有单独返回 LSE，新路径用 FP32 稠密参考核验 LSE。绝对误差限和相对 L2 限来自旧版校准，见 <a href="protocol.json">预注册文件</a>。</p>
+<div><table>
+<tr><th>阶段</th><th>路数</th><th>比较数</th><th>目标分数相同</th><th>下一枚相同</th><th>草稿分数相同</th><th>最大绝对误差</th><th>最大相对 L2</th></tr>
+<tr><td>check</td><td>16</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>check</td><td>32</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>check</td><td>8</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>cross</td><td>16</td><td>44</td><td>44</td><td>44</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>cross</td><td>32</td><td>44</td><td>44</td><td>44</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>cross</td><td>8</td><td>44</td><td>44</td><td>44</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>fit</td><td>16</td><td>40</td><td>40</td><td>40</td><td>0</td><td>0.004</td><td>0.002</td></tr>
+<tr><td>fit</td><td>32</td><td>40</td><td>40</td><td>40</td><td>0</td><td>0.004</td><td>0.002</td></tr>
+<tr><td>fit</td><td>8</td><td>40</td><td>40</td><td>40</td><td>0</td><td>0.004</td><td>0.002</td></tr>
+</table></div>
+<p>上述计数按分支统计。cross 为宽度和拒绝核验，fit 为选型，check 为其余三折。目标分数逐位比较，同时以全词表 argmax 核查接受及补发。草稿分数存在浮点改变。同起点的候选链检查控制了本轮提案，不能说明自然生成每一轮的草稿串都相同。详见 <a href="actual_graphs.csv">实际回放图</a> 和 <a href="micro_checks.csv">逐分支核验</a>。</p>
+<h2>2　同快照配对计时</h2>
+<p>旧版由 8K 到 32K 的整轮 GPU 时间平均增加 6.219 ms，其中草稿 MLA 增加 4.352 ms，占 69.974%。两档题集不同，分解说明了这批负载的时间去向。</p>
+<div><table>
+<tr><th>输入</th><th>路数，0 为旧版</th><th>每类测次</th><th>MLA</th><th>延伸</th><th>验证</th><th>提案</th><th>整轮 GPU</th><th>无探针整轮</th></tr>
+<tr><td>8K</td><td>0</td><td>336</td><td>1.821</td><td>3.288</td><td>7.610</td><td>2.929</td><td>13.967</td><td>13.957</td></tr>
+<tr><td>32K</td><td>0</td><td>336</td><td>6.173</td><td>7.648</td><td>9.340</td><td>3.042</td><td>20.187</td><td>20.185</td></tr>
+<tr><td>8K</td><td>8</td><td>336</td><td>0.162</td><td>1.697</td><td>7.609</td><td>2.923</td><td>12.371</td><td>12.319</td></tr>
+<tr><td>32K</td><td>8</td><td>336</td><td>0.527</td><td>2.074</td><td>9.340</td><td>3.050</td><td>14.621</td><td>14.556</td></tr>
+<tr><td>8K</td><td>16</td><td>336</td><td>0.090</td><td>1.558</td><td>7.610</td><td>2.922</td><td>12.231</td><td>12.230</td></tr>
+<tr><td>32K</td><td>16</td><td>336</td><td>0.281</td><td>1.758</td><td>9.341</td><td>3.044</td><td>14.300</td><td>14.290</td></tr>
+<tr><td>8K</td><td>32</td><td>336</td><td>0.057</td><td>1.993</td><td>7.610</td><td>2.925</td><td>12.669</td><td>12.213</td></tr>
+<tr><td>32K</td><td>32</td><td>336</td><td>0.166</td><td>2.110</td><td>9.341</td><td>3.045</td><td>14.653</td><td>14.195</td></tr>
+</table></div>
+<p>单位为 ms/轮。每快照、每路径 k=3 各 21 次独立分项和 21 次无探针整轮。表内为算术平均。GPU 分项不能相加代替整轮墙钟。不同图的输出头等耗时也会不同，32 路在带事件图的输出头附近有额外开销。未分离的归一化和投影按合并段记录，见 <a href="T2_components.csv">耗时拆分</a>。</p>
+<p>按第 0 折的延伸配对比选出 16 路。每个快照先取 21 次比值的中位数，再按题和格等权几何平均。8、16、32 路相对旧版分别为 0.384、0.340、0.422。32 路扫描更快，整段延伸与无探针整轮的排序并不完全一致。没有根据后续跑分改选。</p>
+<div><table>
+<tr><th>输入</th><th>指标</th><th>复核题</th><th>新耗时 / 旧耗时</th><th>下限</th><th>上限</th></tr>
+<tr><td>8K</td><td>wall_ns</td><td>6</td><td>0.874</td><td>0.870</td><td>0.878</td></tr>
+<tr><td>8K</td><td>extend_ms</td><td>6</td><td>0.467</td><td>0.458</td><td>0.477</td></tr>
+<tr><td>32K</td><td>wall_ns</td><td>6</td><td>0.707</td><td>0.705</td><td>0.711</td></tr>
+<tr><td>32K</td><td>extend_ms</td><td>6</td><td>0.229</td><td>0.227</td><td>0.230</td></tr>
+</table></div>
+<p>每档复核 6 题。区间按题分层重采样，样本很小。原始记录见 <a href="micro_raw.csv">微测</a>。</p>
+<h2>3　只改变草稿延伸的系统收益</h2>
+<p>512 个正式请求已完成，32 题每题 8 配置各两遍。每一条的输出 token、自然终止或长度上限与同题普通解码对齐。A1 为真实单行解码，O 为原版，B 为 16 路，数字是每轮提议数。正式计时保留真实开销，分项、快照操作和预热独立。</p>
+<div><table>
+<tr><th>输入</th><th>新 / 旧</th><th>纯解码变化 [95% 区间]</th><th>端到端变化 [95% 区间]</th><th>解码胜题</th><th>逐题中位</th><th>原始 p</th><th>校正 p</th></tr>
+<tr><td>8K</td><td>B02/O02</td><td>+16.703% [+15.877%, +17.561%]</td><td>+15.974% [+15.142%, +16.780%]</td><td>16</td><td>+16.184%</td><td>0.000</td><td>0.004</td></tr>
+<tr><td>8K</td><td>B03/O03</td><td>+14.040% [+12.818%, +15.235%]</td><td>+13.454% [+12.268%, +14.597%]</td><td>16</td><td>+13.680%</td><td>0.000</td><td>0.004</td></tr>
+<tr><td>32K</td><td>B02/O02</td><td>+48.042% [+46.560%, +49.542%]</td><td>+35.621% [+31.891%, +38.142%]</td><td>16</td><td>+47.546%</td><td>0.000</td><td>0.004</td></tr>
+<tr><td>32K</td><td>B03/O03</td><td>+40.293% [+39.170%, +41.244%]</td><td>+30.136% [+27.286%, +32.011%]</td><td>16</td><td>+40.573%</td><td>0.000</td><td>0.004</td></tr>
+</table></div>
+<p>预先指定的主要比较是 32K 的 B03 / O03。胜题与逐题中位均在合并同一题的两遍后计算。按本次同题 AR 速度计算的每轮打平成本如下，负数表示已有余量。</p>
+<div><table>
+<tr><th>输入</th><th>配置</th><th>解码需省 ms/轮</th><th>端到端需省 ms/轮</th></tr>
+<tr><td>8K</td><td>O02</td><td>-2.815</td><td>-2.766</td></tr>
+<tr><td>8K</td><td>O03</td><td>-2.833</td><td>-2.778</td></tr>
+<tr><td>8K</td><td>B02</td><td>-4.627</td><td>-4.578</td></tr>
+<tr><td>8K</td><td>B03</td><td>-4.654</td><td>-4.599</td></tr>
+<tr><td>32K</td><td>O02</td><td>0.728</td><td>1.274</td></tr>
+<tr><td>32K</td><td>O03</td><td>0.411</td><td>1.027</td></tr>
+<tr><td>32K</td><td>B02</td><td>-5.378</td><td>-4.833</td></tr>
+<tr><td>32K</td><td>B03</td><td>-5.593</td><td>-4.978</td></tr>
+</table></div>
+<h2>4　固定深度重选与普通解码</h2>
+<p>8K 自然生成事后最快的新固定深度为 k=2，245.762 tok/s，相对 A1 +42.662% [+37.690%, +47.737%]。折外重选后的增益为 +42.662% [+37.690%, +47.737%]。</p>
+<p>32K 自然生成事后最快的新固定深度为 k=2，210.715 tok/s，相对 A1 +42.310% [+39.178%, +45.062%]。折外重选后的增益为 +42.310% [+39.178%, +45.062%]。</p>
+<div><table>
+<tr><th>输入</th><th>配置</th><th>解码 tok/s</th><th>端到端 tok/s</th><th>首包 ms</th><th>ms/轮</th><th>提交/轮</th><th>接受/轮</th><th>接受比例</th><th>首拒比例</th><th>EOS</th><th>触顶</th><th>峰值 GiB</th></tr>
+<tr><td>8K</td><td>A1</td><td>172.269</td><td>167.451</td><td>478.849</td><td>5.805</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>14</td><td>18</td><td>15.719</td></tr>
+<tr><td>8K</td><td>B01</td><td>214.858</td><td>206.589</td><td>532.266</td><td>9.194</td><td>1.975</td><td>0.976</td><td>0.976</td><td>0.024</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>8K</td><td>B02</td><td>245.762</td><td>235.023</td><td>530.664</td><td>10.845</td><td>2.665</td><td>1.666</td><td>0.833</td><td>0.027</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>8K</td><td>B03</td><td>234.092</td><td>224.347</td><td>529.804</td><td>12.968</td><td>3.036</td><td>2.037</td><td>0.679</td><td>0.029</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>8K</td><td>B04</td><td>210.617</td><td>202.663</td><td>532.508</td><td>15.127</td><td>3.186</td><td>2.187</td><td>0.547</td><td>0.030</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>8K</td><td>B05</td><td>188.755</td><td>182.374</td><td>530.287</td><td>17.028</td><td>3.214</td><td>2.215</td><td>0.443</td><td>0.030</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>8K</td><td>O02</td><td>210.587</td><td>202.652</td><td>531.403</td><td>12.655</td><td>2.665</td><td>1.666</td><td>0.833</td><td>0.027</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>8K</td><td>O03</td><td>205.271</td><td>197.742</td><td>530.214</td><td>14.789</td><td>3.036</td><td>2.037</td><td>0.679</td><td>0.029</td><td>14</td><td>18</td><td>19.065</td></tr>
+<tr><td>32K</td><td>A1</td><td>148.068</td><td>121.903</td><td>3746.345</td><td>6.754</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>16</td><td>16</td><td>15.719</td></tr>
+<tr><td>32K</td><td>B01</td><td>178.499</td><td>137.813</td><td>4272.360</td><td>11.011</td><td>1.965</td><td>0.966</td><td>0.966</td><td>0.034</td><td>16</td><td>16</td><td>19.065</td></tr>
+<tr><td>32K</td><td>B02</td><td>210.715</td><td>156.269</td><td>4270.397</td><td>12.710</td><td>2.678</td><td>1.679</td><td>0.839</td><td>0.040</td><td>16</td><td>16</td><td>19.065</td></tr>
+<tr><td>32K</td><td>B03</td><td>203.649</td><td>152.358</td><td>4269.556</td><td>14.901</td><td>3.035</td><td>2.035</td><td>0.678</td><td>0.041</td><td>16</td><td>16</td><td>19.065</td></tr>
+<tr><td>32K</td><td>B04</td><td>188.261</td><td>143.562</td><td>4272.008</td><td>16.983</td><td>3.197</td><td>2.198</td><td>0.550</td><td>0.041</td><td>16</td><td>16</td><td>19.065</td></tr>
+<tr><td>32K</td><td>B05</td><td>170.432</td><td>132.966</td><td>4271.007</td><td>18.997</td><td>3.238</td><td>2.239</td><td>0.448</td><td>0.042</td><td>16</td><td>16</td><td>19.065</td></tr>
+<tr><td>32K</td><td>O02</td><td>142.335</td><td>115.225</td><td>4271.370</td><td>18.812</td><td>2.678</td><td>1.678</td><td>0.839</td><td>0.040</td><td>16</td><td>16</td><td>19.065</td></tr>
+<tr><td>32K</td><td>O03</td><td>145.159</td><td>117.076</td><td>4269.929</td><td>20.917</td><td>3.036</td><td>2.037</td><td>0.679</td><td>0.041</td><td>16</td><td>16</td><td>19.065</td></tr>
+</table></div>
+<img alt="chart" src="natural.svg">
+<p>解码速度为所有可测请求的首包后实际输出总数除以对应时间总和。端到端包含首包与预填充。每轮耗时由总解码时间除以轮数，逐轮 interval_ns 仅反映主机发起调用的时间，不能用作逐轮 GPU 耗时。显存为工作进程 PyTorch 分配高水位。四元组重复率为重复四元组数除以全部四元组数。</p>
+<div><table>
+<tr><th>输入</th><th>选型目标</th><th>折外规则</th><th>折外 tok/s</th><th>相对 A1</th></tr>
+<tr><td>8K</td><td>tok_s</td><td>fixed</td><td>245.762</td><td>+42.662% [+37.690%, +47.737%]</td></tr>
+<tr><td>8K</td><td>tok_s</td><td>start</td><td>245.762</td><td>+42.662% [+37.690%, +47.737%]</td></tr>
+<tr><td>8K</td><td>e2e</td><td>fixed</td><td>235.023</td><td>+40.353% [+35.426%, +45.210%]</td></tr>
+<tr><td>8K</td><td>e2e</td><td>start</td><td>235.023</td><td>+40.353% [+35.426%, +45.210%]</td></tr>
+<tr><td>32K</td><td>tok_s</td><td>fixed</td><td>210.715</td><td>+42.310% [+39.178%, +45.062%]</td></tr>
+<tr><td>32K</td><td>tok_s</td><td>start</td><td>210.715</td><td>+42.310% [+39.178%, +45.062%]</td></tr>
+<tr><td>32K</td><td>e2e</td><td>fixed</td><td>156.269</td><td>+28.191% [+22.925%, +31.639%]</td></tr>
+<tr><td>32K</td><td>e2e</td><td>start</td><td>156.269</td><td>+28.191% [+22.925%, +31.639%]</td></tr>
+</table></div>
+<p>fixed 用其余三折选择该长度最快的新固定深度。start 还允许按输入档回退到普通解码。各按自己的目标选择并合并第四折的实际计数。事后最快存在选择偏差。折内选择见 <a href="T4_folds.csv">选择记录</a>，原始请求见 <a href="natural.csv">自然生成</a>，四格和每遍见 <a href="T4_natural.csv">分组统计</a>。</p>
+<h2>5　新 B03 同前缀实测成本与接受</h2>
+<p>全程八分位是主要分析。每题在实际轮起点上先取八个中点，再去重并排除参考剩余不超过 16 枚或尾轮裁剪的样本。固定偏移是独立的次要分析。两种取样有重叠，不合并成更多独立样本。每个起点完整恢复物理状态，轮换 15 档深度各三次。正式单轮墙钟不包含还原、切图、特征或 GPU 分项。</p>
+<div><table>
+<tr><th>输入</th><th>有效起点</th><th>k</th><th>墙钟 ms</th><th>接受/轮</th><th>提交/轮</th><th>首拒率</th><th>全接收率</th><th>局部 tok/s</th><th>不嵌套</th><th>切图 µs</th></tr>
+<tr><td>8K</td><td>127</td><td>1</td><td>8.651</td><td>0.976</td><td>1.976</td><td>0.024</td><td>0.976</td><td>228.468</td><td>0</td><td>107.231</td></tr>
+<tr><td>8K</td><td>127</td><td>2</td><td>10.316</td><td>1.677</td><td>2.677</td><td>0.024</td><td>0.701</td><td>259.504</td><td>0</td><td>107.002</td></tr>
+<tr><td>8K</td><td>127</td><td>3</td><td>12.408</td><td>2.008</td><td>3.008</td><td>0.024</td><td>0.331</td><td>242.420</td><td>0</td><td>102.353</td></tr>
+<tr><td>8K</td><td>127</td><td>4</td><td>14.398</td><td>2.118</td><td>3.118</td><td>0.024</td><td>0.110</td><td>216.560</td><td>0</td><td>106.990</td></tr>
+<tr><td>8K</td><td>127</td><td>5</td><td>16.305</td><td>2.150</td><td>3.150</td><td>0.024</td><td>0.031</td><td>193.174</td><td>0</td><td>107.657</td></tr>
+<tr><td>8K</td><td>127</td><td>6</td><td>18.170</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.008</td><td>173.774</td><td>0</td><td>106.697</td></tr>
+<tr><td>8K</td><td>127</td><td>7</td><td>20.390</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>154.852</td><td>0</td><td>107.073</td></tr>
+<tr><td>8K</td><td>127</td><td>8</td><td>23.502</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>134.348</td><td>0</td><td>105.837</td></tr>
+<tr><td>8K</td><td>127</td><td>9</td><td>23.769</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>132.838</td><td>0</td><td>108.007</td></tr>
+<tr><td>8K</td><td>127</td><td>10</td><td>25.505</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>123.799</td><td>0</td><td>108.726</td></tr>
+<tr><td>8K</td><td>127</td><td>11</td><td>27.980</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>112.846</td><td>0</td><td>106.932</td></tr>
+<tr><td>8K</td><td>127</td><td>12</td><td>28.629</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>110.289</td><td>0</td><td>108.575</td></tr>
+<tr><td>8K</td><td>127</td><td>13</td><td>30.178</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>104.630</td><td>0</td><td>107.356</td></tr>
+<tr><td>8K</td><td>127</td><td>14</td><td>32.171</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>98.147</td><td>0</td><td>107.316</td></tr>
+<tr><td>8K</td><td>127</td><td>15</td><td>34.273</td><td>2.157</td><td>3.157</td><td>0.024</td><td>0.000</td><td>92.127</td><td>0</td><td>107.961</td></tr>
+<tr><td>32K</td><td>119</td><td>1</td><td>10.324</td><td>0.916</td><td>1.916</td><td>0.084</td><td>0.916</td><td>185.592</td><td>0</td><td>110.121</td></tr>
+<tr><td>32K</td><td>119</td><td>2</td><td>12.098</td><td>1.529</td><td>2.529</td><td>0.084</td><td>0.613</td><td>209.072</td><td>0</td><td>108.121</td></tr>
+<tr><td>32K</td><td>119</td><td>3</td><td>14.272</td><td>1.840</td><td>2.840</td><td>0.084</td><td>0.311</td><td>199.020</td><td>0</td><td>104.025</td></tr>
+<tr><td>32K</td><td>119</td><td>4</td><td>16.333</td><td>1.924</td><td>2.924</td><td>0.084</td><td>0.084</td><td>179.050</td><td>0</td><td>110.786</td></tr>
+<tr><td>32K</td><td>119</td><td>5</td><td>18.290</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.017</td><td>160.806</td><td>0</td><td>109.984</td></tr>
+<tr><td>32K</td><td>119</td><td>6</td><td>20.139</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>146.041</td><td>0</td><td>108.905</td></tr>
+<tr><td>32K</td><td>119</td><td>7</td><td>22.401</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>131.299</td><td>0</td><td>109.491</td></tr>
+<tr><td>32K</td><td>119</td><td>8</td><td>26.781</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>109.824</td><td>0</td><td>111.044</td></tr>
+<tr><td>32K</td><td>119</td><td>9</td><td>27.127</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>108.423</td><td>0</td><td>109.792</td></tr>
+<tr><td>32K</td><td>119</td><td>10</td><td>28.868</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>101.883</td><td>0</td><td>109.404</td></tr>
+<tr><td>32K</td><td>119</td><td>11</td><td>31.371</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>93.755</td><td>0</td><td>110.612</td></tr>
+<tr><td>32K</td><td>119</td><td>12</td><td>32.114</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>91.587</td><td>0</td><td>109.187</td></tr>
+<tr><td>32K</td><td>119</td><td>13</td><td>33.711</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>87.246</td><td>0</td><td>109.713</td></tr>
+<tr><td>32K</td><td>119</td><td>14</td><td>35.770</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>82.225</td><td>0</td><td>110.108</td></tr>
+<tr><td>32K</td><td>119</td><td>15</td><td>37.931</td><td>1.941</td><td>2.941</td><td>0.084</td><td>0.000</td><td>77.541</td><td>0</td><td>109.003</td></tr>
+</table></div>
+<img alt="chart" src="prefix.svg">
+<p>回放的起点分布由 B03 决定。局部速度只能与相同起点上的策略比较。见 <a href="anchor_plan.csv">起点与排除</a>、<a href="strict_branches.csv">严格样本</a>、<a href="labels.csv">逐深度标签</a> 和 <a href="features.csv">特征</a>。</p>
+<h2>6　事后选择的局部上限</h2>
+<div><table>
+<tr><th>输入</th><th>起点</th><th>上限</th><th>选择粒度</th><th>有效起点</th><th>题数</th><th>留一时钟</th><th>同钟选评</th><th>相对固定</th></tr>
+<tr><td>8K</td><td>oct</td><td>4</td><td>fixed</td><td>127</td><td>16</td><td>259.504</td><td>259.504</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>8K</td><td>oct</td><td>4</td><td>prompt</td><td>127</td><td>16</td><td>262.835</td><td>262.835</td><td>+1.284% [+0.236%, +2.495%]</td></tr>
+<tr><td>8K</td><td>oct</td><td>4</td><td>round</td><td>127</td><td>16</td><td>291.886</td><td>291.886</td><td>+12.479% [+9.973%, +14.730%]</td></tr>
+<tr><td>8K</td><td>oct</td><td>15</td><td>fixed</td><td>127</td><td>16</td><td>259.504</td><td>259.504</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>8K</td><td>oct</td><td>15</td><td>prompt</td><td>127</td><td>16</td><td>262.835</td><td>262.835</td><td>+1.284% [+0.236%, +2.495%]</td></tr>
+<tr><td>8K</td><td>oct</td><td>15</td><td>round</td><td>127</td><td>16</td><td>293.581</td><td>293.581</td><td>+13.132% [+10.162%, +15.946%]</td></tr>
+<tr><td>32K</td><td>oct</td><td>4</td><td>fixed</td><td>119</td><td>15</td><td>209.072</td><td>209.072</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>32K</td><td>oct</td><td>4</td><td>prompt</td><td>119</td><td>15</td><td>213.516</td><td>213.516</td><td>+2.125% [+0.178%, +4.681%]</td></tr>
+<tr><td>32K</td><td>oct</td><td>4</td><td>round</td><td>119</td><td>15</td><td>239.471</td><td>239.471</td><td>+14.540% [+12.526%, +16.637%]</td></tr>
+<tr><td>32K</td><td>oct</td><td>15</td><td>fixed</td><td>119</td><td>15</td><td>209.072</td><td>209.072</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>32K</td><td>oct</td><td>15</td><td>prompt</td><td>119</td><td>15</td><td>213.516</td><td>213.516</td><td>+2.125% [+0.178%, +4.681%]</td></tr>
+<tr><td>32K</td><td>oct</td><td>15</td><td>round</td><td>119</td><td>15</td><td>240.123</td><td>240.123</td><td>+14.851% [+12.696%, +17.139%]</td></tr>
+<tr><td>8K</td><td>offset</td><td>4</td><td>fixed</td><td>115</td><td>16</td><td>240.007</td><td>240.007</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>8K</td><td>offset</td><td>4</td><td>prompt</td><td>115</td><td>16</td><td>247.654</td><td>247.654</td><td>+3.186% [+0.715%, +5.992%]</td></tr>
+<tr><td>8K</td><td>offset</td><td>4</td><td>round</td><td>115</td><td>16</td><td>277.048</td><td>277.048</td><td>+15.433% [+12.472%, +18.463%]</td></tr>
+<tr><td>8K</td><td>offset</td><td>15</td><td>fixed</td><td>115</td><td>16</td><td>240.007</td><td>240.007</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>8K</td><td>offset</td><td>15</td><td>prompt</td><td>115</td><td>16</td><td>247.673</td><td>247.673</td><td>+3.194% [+0.715%, +6.008%]</td></tr>
+<tr><td>8K</td><td>offset</td><td>15</td><td>round</td><td>115</td><td>16</td><td>281.353</td><td>281.353</td><td>+17.227% [+12.781%, +22.069%]</td></tr>
+<tr><td>32K</td><td>offset</td><td>4</td><td>fixed</td><td>108</td><td>15</td><td>192.877</td><td>192.877</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>32K</td><td>offset</td><td>4</td><td>prompt</td><td>108</td><td>15</td><td>195.817</td><td>195.829</td><td>+1.524% [+0.000%, +3.711%]</td></tr>
+<tr><td>32K</td><td>offset</td><td>4</td><td>round</td><td>108</td><td>15</td><td>224.536</td><td>224.536</td><td>+16.414% [+14.033%, +18.925%]</td></tr>
+<tr><td>32K</td><td>offset</td><td>15</td><td>fixed</td><td>108</td><td>15</td><td>192.877</td><td>192.877</td><td>+0.000% [+0.000%, +0.000%]</td></tr>
+<tr><td>32K</td><td>offset</td><td>15</td><td>prompt</td><td>108</td><td>15</td><td>195.817</td><td>195.829</td><td>+1.524% [+0.000%, +3.711%]</td></tr>
+<tr><td>32K</td><td>offset</td><td>15</td><td>round</td><td>108</td><td>15</td><td>224.952</td><td>224.952</td><td>+16.630% [+14.129%, +19.206%]</td></tr>
+</table></div>
+<p>oct 是全程八分位，offset 是固定偏移。固定、按题事后选和逐轮事后选均优化总提交 / 总时间。Dinkelbach 优化以独立二分复核，平局取小 k。留一时钟法使用两遍选动作，另一遍评分并轮换。相同前缀可在不同遍反复出现，事后动作需要知道真实接受结果，不能在线直接实现。</p>
+<div><table>
+<tr><th>输入</th><th>浅档最优 k</th><th>深档最优 k</th><th>深 / 浅</th><th>触发补测</th></tr>
+<tr><td>8K</td><td>2</td><td>6</td><td>0.670</td><td>False</td></tr>
+<tr><td>32K</td><td>2</td><td>6</td><td>0.699</td><td>False</td></tr>
+</table></div>
+<h2>7　简单折外规则与额外决策预算</h2>
+<p>每个训练折内按长度选参数。once 在第一枚最大概率上做一次阈值判断，选短或长 k。stop 使用已经产生的第 1 至 3 枚最大概率，首次低于阈值便停止，最多 4 枚。只有短链嵌套时才进行规则推演。两项都不训练预测器。阈值扫描包含 0、0.1 至 0.9、0.95、0.99、0.999、0.9999 和 1。</p>
+<div><table>
+<tr><th>输入</th><th>起点</th><th>策略</th><th>折外 tok/s</th><th>对固定≤4</th><th>对固定≤15</th><th>预算 µs/轮</th><th>对≤4 校正 p</th></tr>
+<tr><td>8K</td><td>oct</td><td>fixed4</td><td>259.504</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>-0.000</td><td>—</td></tr>
+<tr><td>8K</td><td>oct</td><td>fixed15</td><td>259.504</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>-0.000</td><td>—</td></tr>
+<tr><td>8K</td><td>oct</td><td>once</td><td>258.977</td><td>-0.203% [-0.689%, +0.285%]</td><td>-0.203% [-0.689%, +0.285%]</td><td>-20.723</td><td>1.000</td></tr>
+<tr><td>8K</td><td>oct</td><td>stop</td><td>255.205</td><td>-1.656% [-3.492%, -0.029%]</td><td>-1.656% [-3.492%, -0.029%]</td><td>-167.104</td><td>0.857</td></tr>
+<tr><td>32K</td><td>oct</td><td>fixed4</td><td>209.072</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>0.000</td><td>—</td></tr>
+<tr><td>32K</td><td>oct</td><td>fixed15</td><td>209.072</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>0.000</td><td>—</td></tr>
+<tr><td>32K</td><td>oct</td><td>once</td><td>206.950</td><td>-1.015% [-2.470%, +0.000%]</td><td>-1.015% [-2.470%, +0.000%]</td><td>-121.604</td><td>1.000</td></tr>
+<tr><td>32K</td><td>oct</td><td>stop</td><td>205.823</td><td>-1.554% [-4.523%, +1.664%]</td><td>-1.554% [-4.523%, +1.664%]</td><td>-190.358</td><td>1.000</td></tr>
+<tr><td>8K</td><td>offset</td><td>fixed4</td><td>240.007</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>0.000</td><td>—</td></tr>
+<tr><td>8K</td><td>offset</td><td>fixed15</td><td>240.007</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>0.000</td><td>—</td></tr>
+<tr><td>8K</td><td>offset</td><td>once</td><td>239.301</td><td>-0.294% [-2.213%, +1.854%]</td><td>-0.294% [-2.213%, +1.854%]</td><td>-29.083</td><td>1.000</td></tr>
+<tr><td>8K</td><td>offset</td><td>stop</td><td>235.040</td><td>-2.069% [-5.215%, +1.544%]</td><td>-2.069% [-5.215%, +1.544%]</td><td>-215.907</td><td>1.000</td></tr>
+<tr><td>32K</td><td>offset</td><td>fixed4</td><td>192.877</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>0.000</td><td>—</td></tr>
+<tr><td>32K</td><td>offset</td><td>fixed15</td><td>192.877</td><td>+0.000% [+0.000%, +0.000%]</td><td>+0.000% [+0.000%, +0.000%]</td><td>0.000</td><td>—</td></tr>
+<tr><td>32K</td><td>offset</td><td>once</td><td>197.933</td><td>+2.622% [+1.111%, +4.400%]</td><td>+2.622% [+1.111%, +4.400%]</td><td>296.783</td><td>0.051</td></tr>
+<tr><td>32K</td><td>offset</td><td>stop</td><td>196.253</td><td>+1.750% [-0.525%, +4.281%]</td><td>+1.750% [-0.525%, +4.281%]</td><td>210.573</td><td>1.000</td></tr>
+</table></div>
+<p>额外时间预算按达到折外固定≤4的速度反推。负值意味着即使决策零开销也落后。切图是独立同步边界测量，含调度开销。实际特征抽取、回读、判断和额外图启动未并入在线路径，费用敏感性见 <a href="T7_sensitivity.csv">开销表</a>。规则比较不等于在线收益。</p>
+<h2>统计与适用范围</h2>
+<p>以题为独立单位，长度和熵分层，整题各重复和各起点成组配对 bootstrap 10,000 次，种子 20261218。给出百分位 95% 区间，固定折外动作后重采样，不包括重选参数的不确定性。双侧 p 用居中的对数比 bootstrap 尾部比例加一修正，Holm 在两档主表的解码与端到端对照、自然折外对照、两类规则对两类固定深度的对照中分族校正。三位小数的 0.000 表示舍入，原值见 CSV。区间跨越零不能证明等效。每格 8 题，只支持该开发集的判断。</p>
+<p>本轮沿用原生 Ling MTP，未引入 GDN 预测头。现有证据没有证明跨模型特征与训练来源可直接迁移。未读取封存题，未运行 P3。详见 <a href="verification.json">独立核验</a> 与 <a href="execution.json">运行版本</a>。</p>
+<h2>组件建议</h2>
+<p>8K 上，两条简单规则中较高的为 once，相对≤4折外固定 -0.203% [-0.689%, +0.285%]，相对≤15折外固定 -0.203% [-0.689%, +0.285%]，前者允许额外 -20.723 µs/轮。</p>
+<p>32K 上，两条简单规则中较高的为 once，相对≤4折外固定 -1.015% [-2.470%, +0.000%]，相对≤15折外固定 -1.015% [-2.470%, +0.000%]，前者允许额外 -121.604 µs/轮。</p>
+<p>保留已核验的草稿延伸优化，按自然生成的折外结果决定固定深度。逐轮自适应仍需验证可见信号、决策开销和不同题上的稳定性，暂不作为已验证的部署收益。</p></body></html>

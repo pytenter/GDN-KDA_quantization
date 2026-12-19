@@ -1,0 +1,17 @@
+length,metric,held,fixed,start
+8K,tok_s,0,B02,B02
+8K,tok_s,1,B02,B02
+8K,tok_s,2,B02,B02
+8K,tok_s,3,B02,B02
+8K,e2e,0,B02,B02
+8K,e2e,1,B02,B02
+8K,e2e,2,B02,B02
+8K,e2e,3,B02,B02
+32K,tok_s,0,B02,B02
+32K,tok_s,1,B02,B02
+32K,tok_s,2,B02,B02
+32K,tok_s,3,B02,B02
+32K,e2e,0,B02,B02
+32K,e2e,1,B02,B02
+32K,e2e,2,B02,B02
+32K,e2e,3,B02,B02

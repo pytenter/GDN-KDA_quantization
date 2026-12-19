@@ -1,0 +1,322 @@
+{
+  "he-speed32-02": {
+    "group": "speed32",
+    "entropy": "high",
+    "order": "0",
+    "fold": "0",
+    "turns": [
+      317,
+      952
+    ],
+    "source": "c1fccbcaeb7e8c287c0cf22d6a2610849c0cd55a2b8aae2a90168b9177728f41",
+    "starts": [
+      1001,
+      3064
+    ],
+    "N": [
+      4,
+      4
+    ],
+    "n": 4096
+  },
+  "v3-speed32-096": {
+    "group": "speed32",
+    "entropy": "low",
+    "order": "0",
+    "fold": "0",
+    "turns": [
+      1,
+      5
+    ],
+    "source": "f4f2164ffc7639724dce8093729bd7aa2cac98c174c05c5115e0df43a8bf23d7",
+    "starts": [
+      5,
+      14
+    ],
+    "N": [
+      3,
+      2
+    ],
+    "n": 17
+  },
+  "he-speed8-01": {
+    "group": "speed8",
+    "entropy": "high",
+    "order": "0",
+    "fold": "0",
+    "turns": [
+      320,
+      960
+    ],
+    "source": "9daa353f24f40665850e569bd9a5e551b2c44064b40cf3e91fb1d5bbb6cd2844",
+    "starts": [
+      978,
+      3058
+    ],
+    "N": [
+      3,
+      3
+    ],
+    "n": 4096
+  },
+  "v3-speed8-089": {
+    "group": "speed8",
+    "entropy": "low",
+    "order": "0",
+    "fold": "0",
+    "turns": [
+      44,
+      133
+    ],
+    "source": "9601fe7358be0d591c939f7a188ec0a6bda24dbc92b73dff18951bb22ffff8fe",
+    "starts": [
+      124,
+      353
+    ],
+    "N": [
+      4,
+      3
+    ],
+    "n": 473
+  },
+  "he-speed32-10": {
+    "group": "speed32",
+    "entropy": "high",
+    "order": "2",
+    "fold": "1",
+    "turns": [
+      321,
+      963
+    ],
+    "source": "f335c4aea5607b7c1fd68fa11acb8db25764253619d09742db89850721102eb4",
+    "starts": [
+      901,
+      3038
+    ],
+    "N": [
+      3,
+      4
+    ],
+    "n": 4096
+  },
+  "v3-speed32-107": {
+    "group": "speed32",
+    "entropy": "low",
+    "order": "2",
+    "fold": "1",
+    "turns": [
+      347,
+      1043
+    ],
+    "source": "8d9b6dd3091b884c14f882dd097773f4d0e2852c3687d8c43d35fdce5d87d506",
+    "starts": [
+      1025,
+      3099
+    ],
+    "N": [
+      2,
+      2
+    ],
+    "n": 4096
+  },
+  "he-speed8-08": {
+    "group": "speed8",
+    "entropy": "high",
+    "order": "2",
+    "fold": "1",
+    "turns": [
+      302,
+      907
+    ],
+    "source": "612cf9784fa2d32447f8825596f703081342e96d04b1afe4a4834521db6fd843",
+    "starts": [
+      918,
+      3036
+    ],
+    "N": [
+      4,
+      4
+    ],
+    "n": 4096
+  },
+  "v3-speed8-099": {
+    "group": "speed8",
+    "entropy": "low",
+    "order": "2",
+    "fold": "1",
+    "turns": [
+      321,
+      963
+    ],
+    "source": "06517b63ec5b64639be9da0ee1f112e06e368a59fa2772102599b54735aa96ab",
+    "starts": [
+      1019,
+      3071
+    ],
+    "N": [
+      2,
+      4
+    ],
+    "n": 4096
+  },
+  "he-speed32-21": {
+    "group": "speed32",
+    "entropy": "high",
+    "order": "4",
+    "fold": "2",
+    "turns": [
+      345,
+      1035
+    ],
+    "source": "08d3c4da559b580873ddb9aea8f4c2ff6a04cf8fbeacb97d6c3ddbb58910d9a1",
+    "starts": [
+      900,
+      3046
+    ],
+    "N": [
+      2,
+      2
+    ],
+    "n": 4096
+  },
+  "v3-speed32-093": {
+    "group": "speed32",
+    "entropy": "low",
+    "order": "4",
+    "fold": "2",
+    "turns": [
+      96,
+      288
+    ],
+    "source": "6860daf94db5a0e4b1d5bf94d737fdbef483571927a357aa92df9811d9a57892",
+    "starts": [
+      293,
+      871
+    ],
+    "N": [
+      4,
+      2
+    ],
+    "n": 1137
+  },
+  "he-speed8-21": {
+    "group": "speed8",
+    "entropy": "high",
+    "order": "4",
+    "fold": "2",
+    "turns": [
+      371,
+      1113
+    ],
+    "source": "e1acfcc1e53aa16d8489f0fba5f9d596bfba9323fcfd8405eb1eb415bae1455c",
+    "starts": [
+      763,
+      2970
+    ],
+    "N": [
+      1,
+      3
+    ],
+    "n": 4096
+  },
+  "v3-speed8-093": {
+    "group": "speed8",
+    "entropy": "low",
+    "order": "4",
+    "fold": "2",
+    "turns": [
+      333,
+      999
+    ],
+    "source": "f1b8f3d87d80227eb8e7cc76d936ad15c3412e98244fa5062de4e900fba76776",
+    "starts": [
+      997,
+      3080
+    ],
+    "N": [
+      2,
+      4
+    ],
+    "n": 4096
+  },
+  "he-speed32-25": {
+    "group": "speed32",
+    "entropy": "high",
+    "order": "6",
+    "fold": "3",
+    "turns": [
+      320,
+      960
+    ],
+    "source": "980995299999e36c9b86bd894c0fd48e71f967eee204abaa8e1bc94264bb846a",
+    "starts": [
+      963,
+      3048
+    ],
+    "N": [
+      4,
+      3
+    ],
+    "n": 4096
+  },
+  "v3-speed32-103": {
+    "group": "speed32",
+    "entropy": "low",
+    "order": "6",
+    "fold": "3",
+    "turns": [
+      187,
+      561
+    ],
+    "source": "499ab555b66bd2318b3afb796c4dc9b83867ea002fc39191d24cc9d7fe80385a",
+    "starts": [
+      543,
+      1646
+    ],
+    "N": [
+      2,
+      3
+    ],
+    "n": 2183
+  },
+  "he-speed8-31": {
+    "group": "speed8",
+    "entropy": "high",
+    "order": "6",
+    "fold": "3",
+    "turns": [
+      388,
+      1164
+    ],
+    "source": "9285d5020b65715fe2b73ce5607afc55a6fa6aab2f639e93f95103e78edff4fb",
+    "starts": [
+      1001,
+      3077
+    ],
+    "N": [
+      2,
+      3
+    ],
+    "n": 4096
+  },
+  "v3-speed8-087": {
+    "group": "speed8",
+    "entropy": "low",
+    "order": "6",
+    "fold": "3",
+    "turns": [
+      179,
+      537
+    ],
+    "source": "3bc320e71ade4139041820f67baa6d05c7ccb1fbe1b058c7a2c1bd6175960338",
+    "starts": [
+      506,
+      1448
+    ],
+    "N": [
+      3,
+      3
+    ],
+    "n": 1981
+  }
+}

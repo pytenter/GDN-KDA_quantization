@@ -1,0 +1,2076 @@
+--- a/src/branch_export.py
++++ b/src/branch_export.py
+@@ -20,11 +20,16 @@
+   assert [(z['before'],z['L'],z['N']) for z in copy['trace']['rounds']]==[(z['before'],z['L'],z['N']) for z in b['trace']['rounds']]
+   rebuild.append(dict(key=key,launch=rootdir.name,n=b['n'],sha=copy['output_sha'],finish=b['finish']['type'],rows=len(b['trace']['rounds']),receipt=sha(proof)))
+   anchors=[]
+-  for want in [0,32,64,128,256,512,1024,2048]:
+-   actual=next((r['before'] for r in b['trace']['rounds'] if r['before']>=want),None)
+-   reason='unavailable_after_'+b['finish']['type'] if actual is None else 'duplicate' if actual in anchors else 'observed'
+-   plans.append(dict(key=key,requested=want,anchor=actual,remaining=None if actual is None else b['n']-actual,reason=reason))
++  from split_plan import make_anchors
++  mapping=make_anchors([r['before'] for r in b['trace']['rounds']])
++  assert read(rootdir/(key+'.mapping.json'))==mapping
++  where={i:[] for i in set(mapping.values())}
++  for want,actual in mapping.items():
++   kind='oct' if want.startswith('oct') else 'offset'
++   reason='unavailable_after_'+b['finish']['type'] if actual is None else 'duplicate' if kind in where[actual] else 'shared' if actual in anchors else 'observed'
++   plans.append(dict(key=key,kind=kind,requested=want,anchor=actual,remaining=None if actual is None else b['n']-actual,reason=reason))
+    if reason=='observed':anchors.append(actual)
++   where[actual].append(kind)
+   for anchor in anchors:
+    p=rootdir/f'{key}.{anchor}.snapshot.json';z=read(p)
+    assert z['pass_restore'] and z['key']==key and z['anchor']==anchor and z['prefix']==b['input_len']+anchor-1
+@@ -40,7 +45,7 @@
+    check=all(x['aligned'] for x in entries)
+    clipped=any(x['clip'] for x in entries)
+    strict=check and len(y)>16 and not clipped
+-   arow=dict(key=key,anchor=anchor,fold=d['fold'],cell=d['cell'],length=int(d['ling_tokens']),context=z['prefix'],remaining=len(y),signature=b['signature'],snapshot=z['snapshot'],prefix_sha=z['sha'])
++   arow=dict(oct=int("oct" in where[anchor]),offset=int("offset" in where[anchor]),key=key,anchor=anchor,fold=d['fold'],cell=d['cell'],length=int(d['ling_tokens']),context=z['prefix'],remaining=len(y),signature=b['signature'],snapshot=z['snapshot'],prefix_sha=z['sha'])
+    rec=dict(arow,strict=int(strict),aligned=int(check),clipped=int(clipped))
+    frozen.append(dict(rec,receipt=sha(p),pages=z['pages'],seed=z['seed'],has_profile=int(any(x['kind']=='profile' for x in entries))))
+    for x in entries:
+@@ -54,7 +59,7 @@
+     l=x['logical']-1
+     labels.append(dict(rec,k=x['k'],N=x['N'],L=l,first_reject=l+1 if l<x['k'] and l<x['N'] else None,unclipped_N=x['logical'],observed=min(x['k'],x['N']),chain_same=int(x['chain']==feat['chain'][:x['k']]),right_censored=int(l==x['k'] or x['N']<=l),candidate_sha=H(x['chain']),delivered_sha=H(x['raw'][:x['N']])))
+    for r,id_ in zip(feat['features'],feat['chain']):
+-    signals.append(dict(arow,proposal_id=id_,**r))
++    signals.append(dict(rec,argmax_checked=1,**r))
+  write('anchor_plan.csv',plans);write('anchor_map.csv',frozen);write('rebuild.csv',rebuild)
+  write('all_branches.csv',[t for t in trials if t['kind']=='wall'])
+  write('strict_branches.csv',[t for t in trials if t['kind']=='wall' and t['strict']])
+--- a/src/branches.py
++++ b/src/branches.py
+@@ -56,18 +56,19 @@
+    c['ref']=read((Path('raw')/('r1-'+key+'-B03.json') if mode!='pilot' else Path('ops')/__import__('os').environ['REF_PILOT']/('p2:'+key+':3:audit.json')))['ids']
+    c['ar']=read((Path('raw')/('r1-'+key+'-A1.json') if mode!='pilot' else Path('ops')/__import__('os').environ['AR_REF']/('p2:'+key+':0:test.json')))['ids']
+    c['mapping']={}
+- plan=[j for j in [0,32,64,128,256,512,1024,2048] if j<=pos and j not in c['mapped']]
++  if not audit:
++   from split_plan import make_anchors
++   rows=read(Path('raw')/('r1-'+key+'-B03.json'))['trace']['rounds']
++   c['plan']=make_anchors([x['before'] for x in rows])
++   c['planned_starts']=set(c['plan'].values())-{None}
++   c['mapping']=c['plan']
++   put(dest/(key+'.mapping.json'),c['mapping'])
++ plan=[] if audit else [j for j,v in c['plan'].items() if v==pos]
+  if not audit and not plan:return
+- c['mapped'].update(plan)
+  if not audit:
+   assert list(r.output_ids)==c['ref'][:pos]
+-  for j in plan:c['mapping'][str(j)]=pos
+-  put(dest/(key+'.mapping.json'),c['mapping'])
+   future=c['ar'][pos:];near=len(future)<=16
+-  candidates=sorted(set(v for v in [pos]+[int(a) for a in c['mapping'].values() if len(c['ar'])-int(a)>16]))
+-  allstarts=read((Path('raw')/('r1-'+key+'-B03.json') if mode!='pilot' else Path('ops')/__import__('os').environ['REF_PILOT']/('p2:'+key+':3:audit.json')))['trace']['rounds']
+-  starts=sorted(set(next((x['before'] for x in allstarts if x['before']>=j),-1) for j in (0,32,64,128,256,512,1024,2048)))
+-  eligible=[i for i in starts if i>0 and len(c['ar'])-i>16]
++  eligible=[i for i in c['planned_starts'] if len(c['ar'])-i>16]
+   measured=bool(eligible and pos in (min(eligible),max(eligible)))
+  snap=Snapshot(torch,worker,b,prefix,list(range(3,24,4)),0,audit,16,32)
+  base=clone(b);base.spec_info=clone(b.spec_info)
+@@ -92,6 +93,7 @@
+    shown,reason=output_limit(emitted,(64 if mode=='pilot' else 4096)-pos,{156895})
+    row.update(N=len(shown),end=reason,aligned=(shown==future[:len(shown)]),near=near,clip=len(shown)<n)
+   if c['clock']:row['gpu']=collect(c['clock'])
++  if not audit:assert row["aligned"],(key,pos,k,kind)
+   if check:
+    row.update(audit_scores(c,emitted,n,k+1))
+    assert c['positions'].flatten().tolist()==list(range(prefix,prefix+k+1))
+--- /dev/null
++++ b/src/chart.py
+@@ -0,0 +1,31 @@
++"""Small, self-contained offline vector charts, no GUI or internet dependency."""
++from tables import *
++from html import escape
++def page(prefix=False):
++ out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 450" font-family="Arial,sans-serif" font-size="15" fill="#203447"><rect width="1100" height="450" fill="white"/>']
++ def add(x,y,label,opts=''):out.append(f'<text x="{x}" y="{y}" {opts}>{escape(str(label))}</text>')
++ add(35,35,'Ling-3.0-tiny   /   RTX 4090   /   TP1    ·    '+('B03 prefix replay   /   local tokens per second' if prefix else 'Natural EOS   /   decode tokens per second'),'font-size="21" font-weight="bold"')
++ for j,l in enumerate(('8K','32K')):
++  start=35+535*j; add(start,75,l,'font-size="20" font-weight="bold"')
++  if not prefix:
++   r={a['arm']:float(a['tok_s']) for a in load('T4_natural.csv') if a['rep']=='both' and a['length']==l}
++   for i,key in enumerate(['A1','O02','O03','B01','B02','B03','B04','B05']):
++    v=r[key];y=94+40*i;x=start+54;w=340*v/max(r.values());color='#384e65' if i==0 else '#aa643c' if i<3 else '#177e75'
++    add(start,y+18,key);out.append(f'<rect x="{x}" y="{y}" width="{w:.3f}" height="25" rx="3" fill="{color}"/>');add(round(x+w+8),y+18,f'{v:.2f}')
++  else:
++   r=[x for x in load('T5_cost.csv') if x['length']==l]
++   if not r:continue
++   lim=math.ceil(max(float(x['tok_s']) for x in r)/40)*40
++   for y in range(5):
++    y0=364-y*60;add(start,y0+4,round(lim*y/4));out.append(f'<path d="M{start+45} {y0}h425" stroke="#d6e3dc"/>')
++   for i in range(15):add(start+41+30*i,388,i+1)
++   for tag,color,label,dx in [('oct','#177e75','Octiles',90),('offset','#aa643c','Fixed offsets',255)]:
++    points=[]
++    for x in r:
++     if x['anchors']==tag:
++      u=start+45+30*(int(x['k'])-1);v=364-240*float(x['tok_s'])/lim;points.append(f'{u},{v:.3f}')
++      out.append(f'<circle cx="{u}" cy="{v:.3f}" fill="{color}" r="4"/>')
++    out.append(f'<polyline points="{" ".join(points)}" stroke="{color}" fill="none" stroke-width="2"/>');add(start+dx,77,label,f'fill="{color}"')
++   add(start+195,424,'Draft depth k')
++ (root/('prefix.svg' if prefix else 'natural.svg')).write_text(''.join(out)+'</svg>')
++if __name__=='__main__':page();page(True)
+--- /dev/null
++++ b/src/compare_private.py
+@@ -0,0 +1,57 @@
++"""Private re-audit from scratch, not from the existing flat tables."""
++import csv,json,sys,gzip,hashlib,array,os
++from pathlib import Path
++from collections import Counter
++def h(b):return hashlib.sha256(b).hexdigest()
++def read(p):return json.loads(p.read_bytes())
++def check(d):
++ jobs=list(csv.DictReader(open(d/'frozen/online.csv')))
++ assert len(jobs)==512 and len(set(x['job_id'] for x in jobs))==512
++ split=read(d/"frozen/winner.json")["new"];sig=read(d/'frozen/gate.json')['signature']
++ baseline={};trace={}
++ for j in jobs:
++  arm=j['arm'];key=j['key']
++  p=d/'raw'/('r'+j['repeat']+'-'+key+'-'+arm+'.json')
++  assert h(p.read_bytes())==read(p.with_suffix('.sha'))['sha']
++  x=read(p)
++  assert x['job']==j and x['signature']==sig
++  assert x['output_sha']==h(array.array('I',x['ids']).tobytes())
++  if key not in baseline:baseline[key]=(x['ids'],x['finish'],x['input_sha'])
++  assert (x['ids'],x['finish'],x['input_sha'])==baseline[key]
++  if arm=='B03' and j['repeat']=='1':trace[key]=x['trace']['rounds']
++  if j['k']=='0':assert x['n']-1==x['trace']['graph']
++  else:
++   pos=1
++   for v in x['trace']['rounds']:
++    assert v['before']==pos and v['ext_w']==int(j['k'])+1 and v['ext_split']==(0 if j['route']=='old' else split)
++    pos+=v['N']
++   assert pos==x['n']
++ n=b=feats=eligible=0
++ for key,t in trace.items():
++  refs=baseline[key][0]
++  rec=[p for p in (d/'ops').glob('*/'+key+'.validated.json') if read(p)['signature']==sig]
++  p,=rec
++  for filename,digest in read(p)['files'].items():assert h((p.parent/filename).read_bytes())==digest
++  baseline_run=read(p.parent/(read(p)['receipt']+'.json'))
++  assert baseline_run['ids']==refs
++  expected=[(x['before'],x['L'],x['N']) for x in t]
++  assert [(x['before'],x['L'],x['N']) for x in baseline_run['trace']['rounds']]==expected
++  anchors={next((x['before'] for x in t if x['before']>=a),None) for a in [0,32,64,128,256,512,1024,2048]}
++  anchors|={t[((2*j+1)*len(t))//16]['before'] for j in range(8)}
++  anchors.discard(None)
++  for ix in anchors:
++   z=read(p.parent/(key+'.'+str(ix)+'.snapshot.json'))
++   assert z['pass_restore'] and z['anchor']==ix;n+=1
++   entries=z['branches'];u=[r for r in entries if r['kind']=='wall']
++   assert len(u)==len({(x['k'],x['repeat']) for x in u})==45
++   assert entries[0]['score_sha']==entries[-1]['score_sha']
++   for x in entries:
++    emitted=x['raw'][:4096-ix]
++    if 156895 in emitted:emitted=emitted[:emitted.index(156895)+1]
++    assert emitted==refs[ix:ix+len(emitted)] and len(emitted)==x['N']
++    if x['kind']=='features':
++     assert len(x['argmax_equal'])==15 and all(x['argmax_equal']);feats+=15
++    if x['kind']=='wall':b+=1
++   if len(refs)-ix>16 and all(r['N']==r['logical'] for r in entries):eligible+=45
++ return dict(formal=len(jobs),starts=n,wall=b,eligible=eligible,features=feats,keys=len(trace))
++if __name__=='__main__':print(json.dumps(check(Path(sys.argv[1]))))
+--- /dev/null
++++ b/src/cpu_cases.py
+@@ -0,0 +1,34 @@
++"""CPU tiled reference for the candidate partition, prefix pointer, tail and masked rows."""
++import numpy as np,math,json
++from snapshot import output_limit
++from split_plan import make_anchors
++def run():
++ rng=np.random.default_rng(20261218); mx=0;count=0;empty=0
++ for n in (0,1,30,31,32,33,63,64,65,127,255,511,1021,1024,1025,2053):
++  for w in (2,3,4,5,6,8,12,16):
++   pages=rng.permutation(n+w+11)[:n+w];K=rng.normal(size=(n+w+11,24)).astype('f')
++   Q=rng.normal(size=(w,24)).astype('f')
++   a=Q@K[pages].T/np.float32(5)
++   a[np.arange(n+w)[None,:]>n+np.arange(w)[:,None]]=-np.inf
++   z=np.logaddexp.reduce(a.astype(float),axis=1);v=np.exp(a-z[:,None])@K[pages,:16]
++   for S in (8,16,32):
++    ma=np.full((w,S),-1e30,'f');out=np.zeros((w,S,16),'f');den=np.zeros_like(ma);seen=np.zeros(n+w,int)
++    for s in range(S):
++     for t in range(s*32,n+w,32*S):
++      js=np.arange(t,min(t+32,n+w))
++      j=np.array([pages[l] if l<n else pages[n:][l-n] for l in js])
++      seen[js]+=1
++      y=Q@K[j].T/np.float32(5);y[js[None,:]>n+np.arange(w)[:,None]]=-np.inf
++      top=np.maximum(ma[:,s],y.max(1));fac=np.exp(ma[:,s]-top);prob=np.exp(y-top[:,None])
++      out[:,s]=out[:,s]*fac[:,None]+prob@K[j,:16]
++      den[:,s]=den[:,s]*fac+prob.sum(1);ma[:,s]=top
++    empty+=int((den==0).sum())
++    lse=ma+np.log(den.clip(1e-20));res=np.logaddexp.reduce(lse,axis=1)
++    ans=(out/den.clip(1e-20)[:,:,None]*np.exp(lse-res[:,None])[:,:,None]).sum(1)
++    e=max(abs(v-ans).max(),abs(z-res).max());mx=max(mx,e)
++    assert e<1e-5 and (seen==1).all();count+=1
++ assert output_limit([1,156895,2],3,{156895})==([1,156895],'eos')
++ assert output_limit([1,2,156895],2,{156895})==([1,2],'length')
++ assert sum(i is None for i in make_anchors([1]).values())==7
++ print(json.dumps(dict(count=count,empty_head_rows=empty,reference_max=float(mx),clip_eos=True)))
++if __name__=='__main__':run()
+--- /dev/null
++++ b/src/draft_mla.py
+@@ -0,0 +1,57 @@
++"""Draft extend only. Independent of the 16-way target verification kernel."""
++import torch,triton,triton.language as tl
++@triton.jit
++def _p26_postcommit_mla(Q,K,OUT,LSE,IND,PTR,TAIL,S:tl.constexpr,R:tl.constexpr,KV:tl.constexpr,SCALE:tl.constexpr,W:tl.constexpr,SPLITS:tl.constexpr,B:tl.constexpr):
++    split=tl.program_id(0)
++    x=tl.arange(0,16)
++    r=tl.program_id(1)*4+x//4
++    h=tl.program_id(2)*4+x%4
++    d=tl.arange(0,512)
++    p=tl.arange(0,64)
++    start=tl.load(PTR)
++    n=tl.load(PTR+1)-start
++    q=tl.load(Q+(r*S+h*R)[:,None]+d[None,:],r[:,None]<W,other=0.)
++    rope=tl.load(Q+(r*S+h*R)[:,None]+512+p[None,:],r[:,None]<W,other=0.)
++    M=tl.full((16,),-1.e30,tl.float32)
++    Z=tl.full((16,),0.,tl.float32)
++    A=tl.full((16,512),0.,tl.float32)
++    for t in tl.range(split*B,n+W,SPLITS*B):
++        j=t+tl.arange(0,B)
++        hist=tl.load(IND+start+j,j<n,other=0)
++        app=tl.load(TAIL+(j-n),(j>=n)&(j<n+W),other=0)
++        loc=tl.where(j<n,hist.to(tl.int64),app.to(tl.int64))
++        k=tl.load(K+loc[:,None]*KV+d[None,:],j[:,None]<n+W,other=0.)
++        pos=tl.load(K+loc[:,None]*KV+512+p[None,:],j[:,None]<n+W,other=0.)
++        scores=tl.dot(q,tl.trans(k))+tl.dot(rope,tl.trans(pos))
++        scores=tl.where((r[:,None]<W)&(j[None,:]<=n+r[:,None]),scores*SCALE,-float('inf'))
++        mx=tl.maximum(M,tl.max(scores,1))
++        u=tl.exp(M-mx)
++        y=tl.exp(scores-mx[:,None])
++        A=A*u[:,None]+tl.dot(y.to(tl.bfloat16),k)
++        Z=Z*u+tl.sum(y,1)
++        M=mx
++    z=(r*16+h)*SPLITS+split
++    tl.store(OUT+z[:,None]*512+d[None,:],A/tl.maximum(Z,1.e-20)[:,None],r[:,None]<W)
++    tl.store(LSE+z,M+tl.log(tl.maximum(Z,1.e-20)),r<W)
++@triton.jit
++def _p26_reduce(P,L,Y,SPLITS:tl.constexpr):
++    a=tl.program_id(0)
++    d=tl.arange(0,512)
++    s=tl.arange(0,SPLITS)
++    t=tl.load(L+a*SPLITS+s)
++    u=tl.exp(t-tl.max(t,0))
++    v=tl.load(P+(a*SPLITS+s[:,None])*512+d[None,:])
++    tl.store(Y+a*512+d,tl.sum(v*u[:,None],0)/tl.sum(u,0))
++def solve(q,k,v,out,ptr,idx,append,scale,w,s,mark):
++    assert s in (8,16,32) and 2<=w<=16 and k.data_ptr()==v.data_ptr()
++    assert k.stride(0)==v.stride(0) and k.stride(-1)==q.stride(-1)==1
++    assert out.is_contiguous() and q.numel()==w*16*576 and k.dtype==q.dtype==torch.bfloat16
++    q=q.view(w,16,576)
++    p=q.new_empty((w*16,s,512),dtype=torch.float32)
++    l=q.new_empty((w*16,s),dtype=torch.float32)
++    if mark:mark('scan_0')
++    _p26_postcommit_mla[(s,triton.cdiv(w,4),4)](q,k,p,l,idx,ptr,append,q.stride(0),q.stride(1),k.stride(0),scale,w,s,32,num_warps=4,num_stages=1)
++    if mark:mark('scan_1');mark('merge_0')
++    _p26_reduce[(16*w,)](p,l,out,s,num_warps=4)
++    if mark:mark('merge_1')
++    return out,l
+--- a/src/execution.py
++++ b/src/execution.py
+@@ -4,7 +4,16 @@
+ import os,json,time
+ def go(run,inputs,meta,order,args):
+  k=3 if spec else 0
+- if mode in ('audit','inspect'):
++ if mode in ('micro','locate','cross'):
++  take=read('frozen/micro.json')
++  run(order[1],3,'warm',32)
++  for key in args:
++   m=take[key]
++   doc=run(key,3,'micro',min(4096,max(m['starts'])+8) if mode!='cross' else 64)
++   for t in (m['turns'] if mode!='cross' else [0]):
++    assert read(dest/f'{key}.{t}.micro.json')['done']
++   put(dest/f'{key}.valid.json',dict(n=doc['n'],sha=doc['output_sha']))
++ elif mode in ('audit','inspect'):
+   for key in order:run(key,3,'audit',64)
+  elif mode in ('qual','arref','confirm'):
+   for key in order:
+@@ -26,7 +35,9 @@
+    x=run(key,3,'rebuild',4096)
+    a=read(Path('raw')/('r1-'+key+'-B03.json'))
+    assert x['ids']==a['ids'] and x['finish']==a['finish']
+-   assert [(v['before'],v['N']) for v in a['trace']['rounds']]==[(v['before'],v['N']) for v in x['trace']['rounds']]
++   assert [(v['before'],v['L'],v['N'],v['ext_split']) for v in a['trace']['rounds']]==[(v['before'],v['L'],v['N'],v['ext_split']) for v in x['trace']['rounds']]
++   mapping=read(dest/(key+'.mapping.json'))
++   assert len(set(mapping.values())-{None})==len(list(dest.glob(key+'.*.snapshot.json')))
+    from queuecheck import lockid
+    members=list(dest.glob(key+'.*.snapshot.json'))+[dest/(key+'.mapping.json'),dest/(x['rid']+'.json')]
+    assert all(read(f)['pass_restore'] for f in members[:-2])
+@@ -35,15 +46,20 @@
+   from queuecheck import valid,lockid
+   stamp=lockid()
+   assert read('frozen/gate.json')['signature']==stamp
+-  jobs=rows('frozen/online.csv')[int(args[0]):int(args[1])]
+-  assert all(j['block']==block for j in jobs)
++  jobs=rows(os.getenv('P26_PLAN','frozen/online.csv'))[int(args[0]):int(args[1])]
++  assert all(j['block']==block and j['route']==os.environ['P26_ROUTE'] for j in jobs)
+   for i in (list(range(1,16)) if ring else [k]):run(order[1],i,'warm',32)
+   for j in jobs:
+    if valid(j,stamp):continue
+    m=j['method'];key=j['key'];rep=int(j['repeat'])
+    doc=run(key,int(m[1:]) if ring else k,'r'+str(rep),4096)
+    doc.update(signature=stamp,job=j)
+-   d=Path('raw')/f'r{rep}-{key}-{m}.json'
++   d=Path(os.getenv('P26_DATA','raw'))/f"r{rep}-{key}-{j['arm']}.json"
++   ref=read(Path('private/reference')/(key+'.json'))
++   if doc['ids']!=ref['ids'] or doc['finish']!=ref['finish']:
++    from queuecheck import firstdiff
++    put(dest/'DIVERGED.json',dict(job=j,at=firstdiff(doc['ids'],ref['ids']),ref=ref['output_sha'],got=doc['output_sha']))
++    raise RuntimeError('DIVERGED '+str(j))
+    assert not d.exists()
+    put(d,doc)
+    put(d.with_suffix('.sha'),{'sha':h(d.read_bytes()),'dir':dest.name})
+--- /dev/null
++++ b/src/explore.py
+@@ -0,0 +1,20 @@
++from tables import *
++def decide():
++ s=load('strict_branches.csv');panel=paneldata();queue=[];audit=[]
++ for length in ['8K','32K']:
++  data=[x for x in s if x['cell'].startswith(length+'-') and int(x['oct'])]
++  if not data:
++   audit.append(dict(length=length,reason='no strict observation'));continue
++  scores={k:sum(int(x['N']) for x in v)*1e9/sum(int(x['wall_ns']) for x in v) for k,v in by(data,lambda x:int(x['k'])).items()}
++  assert set(scores)==set(range(1,16))
++  lo=max(range(1,6),key=scores.get);hi=max(range(6,16),key=scores.get)
++  trigger=scores[hi]>=0.99*scores[lo]
++  audit.append(dict(length=length,shallow=lo,deep=hi,ratio=scores[hi]/scores[lo],trigger=trigger,scores=scores))
++  if not trigger:continue
++  q=[k for k,v in panel.items() if v['cell'].startswith(length+'-')];assert len(q)==16
++  pre=[(k,0) for k in q]+[(v,k) for j,v in enumerate(q) for k in ([lo,hi] if not j%2 else [hi,lo])]
++  for j,(key,k) in enumerate(pre+pre[::-1]):
++   rep=j//48+1;arm='A1' if not k else f'B{k:02d}'
++   queue.append(dict(seq=len(queue),job_id=f'explore-{key}-{arm}-r{rep}',key=key,fold=panel[key]['fold'],block='B' if k else 'A1',route='new' if k else 'ar',arm=arm,method=arm,k=k,repeat=rep))
++ write('extra_plan.csv',queue);write('trigger.csv',audit)
++ return queue
+--- /dev/null
++++ b/src/extend_route.py
+@@ -0,0 +1,101 @@
++"""Post-commit NEXTN only. The native forward_extend still owns the KV store.
++Instrumented graphs and wall graphs have different keys, even on the same runner."""
++import os
++from dataclasses import replace
++from collections import Counter
++from runner import mode,dest,put
++import torch
++MIX=mode in ('micro','cross')
++TRACE=MIX or mode=='locate'
++DEFAULT=int(os.getenv('P26_SPLITS','0'))
++CAP={};PROBES={};HITS=Counter()
++def install(c,current):
++ from sglang.srt.layers.attention.triton_backend import TritonAttnBackend as T
++ from sglang.srt.speculative.eagle_draft_extend_cuda_graph_runner import EAGLEDraftExtendCudaGraphRunner as G
++ from sglang.srt.models.bailing_moe_nextn import BailingMoeForCausalLMNextN as Net
++ base=G.capture_one_shape; key=G._make_graph_key; play=G._replay_graph
++ qf=T._forward_extend_unified
++ c['variant']=(DEFAULT,'wall')
++ def label():
++  s,t=c.get('make') or c['variant']
++  return f'p26-{s}-{t}'
++ def graphkey(self,*a,**kw):return replace(key(self,*a,**kw),variant_label=label())
++ def capture(self,size,*args,**kw):
++  w=self.captured_req_width
++  assert size==1 and 2<=w<=16
++  routes=[DEFAULT]
++  if MIX and (mode=='cross' or w<=6):routes=[0,8,16,32]
++  for s in routes:
++   for t in (['wall','check','event'] if TRACE and (w<=6 or mode=='cross') else ['wall']):
++    c['make']=(s,t);c['ext_w']=w
++    try:base(self,size,*args,**kw)
++    finally:c.pop('make',None)
++    assert (w,s,t) in CAP,(w,s,t)
++ def replay(self,k,b):
++  a=b.input_ids.numel();v=(a,*c['variant'])
++  assert a==self.captured_req_width and k.variant_label==label() and v in CAP and b.batch_size==1
++  y=play(self,k,b)
++  if current:
++   current.update(ext_w=a,ext_split=v[1],ext_graph=label())
++   HITS[v]+=1
++   if v[2]=='check':c['after']=y.next_token_logits.clone()
++  return y
++ G.capture_one_shape=capture;G._make_graph_key=graphkey;G._replay_graph=replay
++ def mark(n):
++  if 'make' in c and c['make'][1]=='event' and torch.cuda.is_current_stream_capturing():
++   idx=(c['ext_w'],*c['make'])
++   ev=torch.cuda.Event(enable_timing=True,external=True)
++   PROBES.setdefault(idx,{})[n]=ev;ev.record()
++ if TRACE:
++  # Child module timings in separately captured diagnostic variants only.
++  orig=Net.forward
++  def network(self,*args,**kw):
++   if not c.get('make') or c['make'][1]!='event':return orig(self,*args,**kw)
++   layers=[(self.model.decoder,'decoder'),(self.model,'body')]
++   for name,mod in self.model.decoder.named_children():
++    if 'att' in name or name in ('mlp','feed_forward','moe'):layers.append((mod,name))
++   hooks=[]
++   for m,n in layers:
++    hooks+=[m.register_forward_pre_hook(lambda *_,i=n:mark(i+'_0')),m.register_forward_hook(lambda *_,i=n:mark(i+'_1'))]
++   mark('model_0')
++   try:return orig(self,*args,**kw)
++   finally:
++    mark('model_1')
++    for h in hooks:h.remove()
++  Net.forward=network
++  save=T._set_kv_buffer
++  def write(self,*a,**kw):
++   if not self.is_draft_runner or not c.get('make'):return save(self,*a,**kw)
++   mark('write_0');o=save(self,*a,**kw);mark('write_1');return o
++  T._set_kv_buffer=write
++ def dispatch(self,q,o,layer,b,causal,logits_soft_cap,sinks,score_mod=None,aux_tensors=None):
++  def old():return qf(self,q,o,layer,b,causal,logits_soft_cap,sinks,score_mod=score_mod,aux_tensors=aux_tensors)
++  if not self.is_draft_runner or not b.forward_mode.is_draft_extend_v2():return old()
++  if 'make' not in c:
++   assert not current,'eager postcommit fallback'
++   return old()
++  w=c['ext_w'];s,t=c['make'];idx=(w,s,t);m=self.forward_metadata
++  kb,vb=self.token_to_kv_pool.get_kv_buffer(layer.layer_id)
++  ptr,ind,qo=m.kv_indptr,m.kv_indices,m.qo_indptr
++  tail=m.out_cache_loc_full_physical if m.out_cache_loc_full_physical is not None else b.out_cache_loc
++  meta=dict(q=list(q.shape),k=list(kb.shape),v=list(vb.shape),dtype=str(q.dtype),width=w,tail=tail.numel(),scale=float(layer.scaling),layer=layer.layer_id,det=self.enable_deterministic,page=self.page_size,mla=self.use_mla,causal=causal,split=s,workspace=w*16*s*513*4,entry='TritonAttnBackend._forward_extend_unified')
++  assert self.enable_deterministic and self.use_mla and self.page_size==self.dcp_size==self.topk==1 and causal,meta
++  assert layer.k_scale is layer.v_scale is score_mod is aux_tensors is sinks is None and not logits_soft_cap and layer.sliding_window_size in (None,-1),meta
++  assert q.numel()==w*16*576 and tail.numel()==w and q.dtype==kb.dtype==vb.dtype==torch.bfloat16 and layer.layer_id==0,meta
++  cap=torch.cuda.is_current_stream_capturing()
++  if cap:CAP[idx]=meta
++  mark('mla_0')
++  if s==0:out=old()
++  else:
++   from draft_mla import solve
++   out,lse=solve(q,kb,vb,o,ptr,ind,tail,layer.scaling,w,s,mark if t=='event' else None)
++  mark('mla_1')
++  if cap and t=='check':
++   PROBES[idx]=dict(q=q.clone(),out=out.clone(),kb=kb,ptr=ptr[:2],ind=ind,tail=tail,qo=qo[:2],positions=b.positions.clone(),ext=b.extend_seq_lens,scale=float(layer.scaling),lse=lse.clone() if s else None)
++  return out
++ T._forward_extend_unified=dispatch
++def save():
++ put(dest/'draft-route.json',dict(captures={str(k):v for k,v in CAP.items()},hits={str(k):v for k,v in HITS.items()}))
++def events(w,s):
++ e=PROBES[w,s,'event']
++ return {a[:-2]:x.elapsed_time(e[a[:-2]+'_1']) for a,x in e.items() if a.endswith('_0')}
+--- a/src/extract.py
++++ b/src/extract.py
+@@ -10,11 +10,11 @@
+  meta=paneldata()
+  request=[];proof={};diff=[]
+  plan=load('online.csv')
+- assert len(plan)==len({r['job_id'] for r in plan})==1152
++ assert len(plan)==len({r['job_id'] for r in plan})==512
+  assert len(meta)==len({x['ling_sha256'] for x in meta.values()})==32
+  with gzip.GzipFile(str(root/'natural_rounds.jsonl.gz'),'wb',mtime=0) as stream:
+   for j in plan:
+-   key=j['key'];m=j['method'];rep=int(j['repeat'])
++   key=j['key'];m=j['arm'];rep=int(j['repeat'])
+    p=base/'raw'/('r%d-%s-%s.json'%(rep,key,m))
+    if not p.with_suffix('.sha').exists() and not complete:continue
+    record=read(p.with_suffix('.sha'));assert record['sha']==sha(p)
+@@ -29,19 +29,19 @@
+    if not k:assert t['rows']==r==t['graph']==n-1
+    else:
+     for i,v in enumerate(r):
+-     assert v['k']==k and v['rows']==v['w']==k+1 and v['fold']==int(m[0]=='B')
++     assert v['k']==k and v['rows']==v['w']==k+1 and v['fold']==int(m[0]in'BO')
+      assert v['before']==pos and 1<=v['N']<=v['logical']==v['L']+1<=k+1
+      pos+=v['N'];L+=v['L'];folds+=v['fold']
+      clip+=v['logical']-v['N']
+      if i<len(r)-1:assert not clip and pos<n
+     assert pos==n
+-   stream.write((json.dumps(dict(job=j['job_id'],AR_regular_steps=r if not k else None,sequence=r if k else None),separators=(',',':'))+'\n').encode())
++   stream.write((json.dumps(dict(job=j['job_id'],AR_regular_steps=r if not k else None,sequence=[{n:v[n] for n in ('k','w','L','N','logical','before','ext_split','ext_w','fold','draft','extend','interval_ns')} for v in r] if k else None),separators=(',',':'))+'\n').encode())
+    turns=len(r) if k else r
+    proof[rep,key,m]=x['ids']
+-   request.append(dict(job_id=j['job_id'],key=key,fold=meta[key]['fold'],cell=meta[key]['cell'],method=m,repeat=rep,k=k,rows=k+1,n=n,first_n=first,decode_n=n-first,measurable=int(first<n and x['decode_ns']>0),ttft_ns=x['ttft_ns'],decode_ns=x['decode_ns'],total_ns=x['total_ns'],rounds=turns,L=L if k else '',N=n-1,folds=folds,logical_clipped=clip,proposed=k*turns if k else '',peak=t['peak'],reserved=t['reserved'],end=reason,repeat4=grams(x['ids']),n_in=x['input_len'],input_sha=x['input_sha'],output_sha=x['output_sha'],signature=x['signature'],receipt_sha=record['sha'],launch=record['dir']))
+- if complete:assert len(request)==1152 and len(set(x['signature'] for x in request))==1
++   request.append(dict(job_id=j['job_id'],key=key,fold=meta[key]['fold'],cell=meta[key]['cell'],seq=j['seq'],route=j['route'],block=j['block'],arm=m,method=j['method'],repeat=rep,k=k,rows=k+1,n=n,first_n=first,decode_n=n-first,measurable=int(first<n and x['decode_ns']>0),ttft_ns=x['ttft_ns'],decode_ns=x['decode_ns'],total_ns=x['total_ns'],rounds=turns,L=L if k else '',N=n-1,folds=folds,logical_clipped=clip,proposed=k*turns if k else '',peak=t['peak'],reserved=t['reserved'],end=reason,repeat4=grams(x['ids']),n_in=x['input_len'],input_sha=x['input_sha'],output_sha=x['output_sha'],signature=x['signature'],receipt_sha=record['sha'],launch=record['dir']))
++ if complete:assert len(request)==512 and len(set(x['signature'] for x in request))==1
+  for r in request:
+-  rep,key,m=r['repeat'],r['key'],r['method']
++  rep,key,m=r['repeat'],r['key'],r['arm']
+   for tag,ref in [('A0',(rep,key,'A0')),('A1',(rep,key,'A1')),('B03',(rep,key,'B03')),('rep',(3-rep,key,m))]:
+    if ref not in proof:continue
+    a,b=proof[ref],proof[rep,key,m];pos=delta(a,b)
+@@ -49,6 +49,6 @@
+    if pos:diff.append(dict(job=r['job_id'],compared_to=tag,first=pos,reference_length=len(a),observed_length=len(b)))
+  write('natural.csv',request);write('natural_mismatch.csv',diff)
+  if complete:
+-  assert all(r['A1_equal'] and r['rep_equal'] for r in request if r['method'][0]=='B')
++  assert all(r['A1_equal'] and r['rep_equal'] for r in request if r['arm'][0]in'BO')
+  return request
+ if __name__=='__main__':export(Path(sys.argv[1]),'--partial' not in sys.argv)
+--- /dev/null
++++ b/src/finish.sh
+@@ -0,0 +1,13 @@
++#!/usr/bin/env bash
++set -euo pipefail
++umask 077
++cd "$(dirname "$0")/.."
++. private/env
++export CUDA_VISIBLE_DEVICES= RESULTS=results PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1
++t=$1
++test ! -e ops/$t.control
++exec 7>ops/controller.outer
++flock -n 7
++trap 'rc=$?; echo "$rc" >ops/$t.rc; exit "$rc"' EXIT
++"$PY" -uB src/watch.py "ops/$t.rc" >"ops/$t.system.jsonl" 2>&1 &
++"$PY" -uB src/supervise.py "$2" "$3" >"ops/$t.control" 2>&1
+--- a/src/fork_stats.py
++++ b/src/fork_stats.py
+@@ -14,93 +14,97 @@
+    n[i,j,u]=int(v['N']);t[i,j,u]=int(v['wall_ns']);extra[i,j,u]=int(v['switch_ns'])
+  assert (n>0).all() and (t>0).all() and (n==n[:,:,:1]).all()
+  return ids,n,t,extra
+-def bootstrap(n,t,keys,rng,count=10000):
+- # Resample complete questions. Refit the ratio-of-sums actions under each set of weights.
+- key,ix=np.unique(keys,return_inverse=True);b=len(key)
+- freq=rng.multinomial(b,[1/b]*b,size=count)
+- gn=np.zeros((b,15));gt=np.zeros_like(gn)
+- np.add.at(gn,ix,n);np.add.at(gt,ix,t/1.e9)
+- fk=(freq@gn)/(freq@gt)
+- speed=[fk[:,2],fk.max(1)]
+- for N,T,w in [(gn,gt,freq),(n,t/1.e9,freq[:,ix])]:
+-  last=speed[-1].copy()
+-  for _ in range(32):
+-   rows=np.arange(len(N));res=[]
+-   for i in range(0,count,512):
+-    p=np.argmax(N-last[i:i+512,None,None]*T,axis=2)
+-    wi=w[i:i+512]
+-    res.append((wi*N[rows,p]).sum(1)/(wi*T[rows,p]).sum(1))
+-   now=np.concatenate(res)
+-   if np.max(abs(now-last))<1.e-9:break
+-   last=now
+-  speed.append(now)
+- return np.array(speed)
+-def bounds(data,all_data):
+- summary=[];actions=[];distribution=[];rng=np.random.default_rng(20261218)
+- for view,rows in [('strict',data),('including_tails',[v for v in all_data if int(v['aligned'])])]:
+-  for cell,r in group_rows(rows):
+-   if not r:continue
+-   ids,n,t,extra=read_matrix(r);key=[a for a,_ in ids];distinct=sorted(set(key))
+-   main=panel(n,t,key);sw=panel(n,t+extra,key)
+-   freq=bootstrap(n.sum(2).astype(float),t.sum(2).astype(float),key,rng) if view=='strict' and cell!='all' else None
+-   each=[]
+-   for i,(a,z) in enumerate(ids):
+-    p={str(m):int(u[1][i]) for m,u in main.items()}
+-    actions.append(dict(view=view,cell=cell,key=a,anchor=z,**p))
+-   for m,(name,(rho,k,med,held)) in enumerate(main.items()):
+-    j=np.arange(len(k));swapped=sum(len(set(k[np.array(key)==a]))>1 for a in distinct)
+-    groups=by(range(len(j)),lambda i:key[i])
+-    def requests(choices):
+-     return np.array([n[li,choices[li]-1].sum()*1.e9/t[li,choices[li]-1].sum() for li in groups.values()])
+-    indiv=requests(k)/requests(main['fixed'][1])
+-    counter=Counter(k.tolist())
+-    row=dict(view=view,cell=cell,action=name,prompts=len(distinct),snapshots=len(ids),commits=n[j,k-1].sum(),seconds=t[j,k-1].sum()/1e9,tok_s=rho,vs_B03=rho/main[3][0],vs_fixed=rho/main['fixed'][0],vs_prompt=rho/main['prompt'][0],held_tok_s=held,held_vs_fixed=held/main['fixed'][3],median_clock=med,with_switch=sw[name][0],reversals=swapped,median_ratio=np.median(indiv),faster=int((indiv>1).sum()),selected=dict(counter))
+-    if freq is not None:
+-     for index,title in [(0,'B03'),(1,'fixed'),(2,'prompt')]:
+-      row['lo_'+title],row['hi_'+title]=quantile(freq[m]/freq[index])
+-    summary.append(row)
+-    for depth in range(1,16):
+-     distribution.append(dict(cell=cell,view=view,action=name,k=depth,chosen=counter[depth],rate=counter[depth]/len(ids)))
+- write('T5.csv',summary);write('oracle_actions.csv',actions);write('oracle_frequency.csv',distribution)
+-def marginal(data):
+- rows=[];local=[];step=[]
+- for c,g in group_rows(data):
+-  if c=='all':continue
+-  ids,n,t,x=read_matrix(g);length=np.array([a for a,_ in ids]);n=n[:,:,0];t=t.mean(2)/1.e6
+-  for i,(key,anchor) in enumerate(ids):
+-   mask=length!=key
+-   if not np.any(mask):continue
+-   price=(n[mask].sum(0)/t[mask].sum(0)).max()
+-   for m in range(1,15):
+-    dt=t[i,m]-t[i,m-1];dn=n[i,m]-n[i,m-1]
+-    local.append(dict(cell=c,key=key,anchor=anchor,m=m,extra_draft=m+1,N=int(n[i,m-1]),N2=int(n[i,m]),ms=t[i,m-1],ms2=t[i,m],delta_ms=dt,delta_N=dn,price_tok_s=price*1.e3,net_tokens=dn-price*dt))
+-  for i in range(15):
+-   rows.append(dict(cell=c,k=i+1,anchors=len(ids),ms=t[:,i].mean(),ms_per_token=t[:,i].sum()/n[:,i].sum(),committed=n[:,i].mean(),tok_s=1000*n[:,i].sum()/t[:,i].sum()))
+- for (c,m),r in by(local,lambda x:(x['cell'],x['m'])).items():
+-  grouped=by(r,lambda x:x['key']);z=np.array([[len(v),sum(a['net_tokens'] for a in v)] for v in grouped.values()])
+-  w=np.random.default_rng(20261218).multinomial(len(z),np.ones(len(z))/len(z),10000)@z
+-  lo,hi=quantile(w[:,1]/w[:,0])
+-  step.append(dict(cell=c,old=m,added=m+1,prompts=len(z),observations=len(r),extra_ms=np.mean([a['delta_ms'] for a in r]),delta_N=np.mean([a['delta_N'] for a in r]),zero_gain=np.mean([a['delta_N']==0 for a in r]),negative_N=np.mean([a['delta_N']<0 for a in r]),positive_net=np.mean([a['net_tokens']>0 for a in r]),mean_net=np.mean([a['net_tokens'] for a in r]),lo=lo,hi=hi))
+- write('fixed_branches.csv',rows);write('T6_extra.csv',step);write('extra_observations.csv',local)
+-def survival():
+- labels=[x for x in load('labels.csv') if int(x['strict'])];feat=load('features.csv')
+- surv=[];freq=[];bins=[];segment=[]
+- long={xy(x):x for x in labels if int(x['k'])==15}
+- assert all(int(a['observed'])==min(int(a['k']),int(a['N'])) for a in labels)
+- for c,items in group_rows(labels):
+-  for k,group in sorted(by(items,lambda a:int(a['k'])).items()):
+-   L=np.array([int(v['L']) for v in group]);n=len(L)
+-   freq.append(dict(cell=c,k=k,n=n,zero=int((L==0).sum()),complete=int((L==k).sum()),right_censored=int((L==k).sum()),different_chain=sum(1-int(x['chain_same']) for x in group),**{'ge'+str(m):np.mean(L>=m) if k>=m else None for m in (3,5,8,12,15)}))
+-   for m in range(1,k+1):
+-    eligible=int((L>=m-1).sum());passed=int((L>=m).sum())
+-    surv.append(dict(cell=c,k=k,position=m,at_risk=eligible,passed=passed,first_reject=eligible-passed,total=n,survival=passed/n,conditional=passed/eligible if eligible else None))
+- use=[v for v in feat if xy(v) in long and int(v['m'])<=int(long[xy(v)]['L'])+1]
+- for (c,b),items in sorted(by(use,lambda v:(v['cell'],min(9,int(10*float(v['chosen']))))).items()):
+-  bins.append(dict(cell=c,lower=b/10,upper=(b+1)/10,n=len(items),confidence=np.mean([float(x['chosen']) for x in items]),hit=np.mean([int(x['m'])<=int(long[xy(x)]['L']) for x in items])))
+- for c,items in by([x for x in load('oracle_actions.csv') if x['view']=='strict'],lambda x:x['cell']).items():
+-  for a,b in [(1,2),(3,4),(5,7),(8,11),(12,15)]:
+-   count=sum(a<=int(x['round'])<=b for x in items)
+-   segment.append(dict(cell=c,start=a,end=b,n=count,total=len(items),rate=count/len(items)))
+- write('T6_survival.csv',surv);write('T6_chain.csv',freq);write('T6_confidence.csv',bins);write('T6_best_segments.csv',segment)
+-if __name__=='__main__':
+- D=load('strict_branches.csv');bounds(D,load('all_branches.csv'));marginal(D);survival()
++from online_stats import pair,holm
++from oracle import solve
++THRESH=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,.95,.99,.999,.9999,1.]
++def verify_opt(n,t,g,expected):
++ # Independent root of sum max(N - rho*T). Aggregate by request before maximizing.
++ groups=np.unique(g,return_inverse=True)[1];a=np.zeros((groups.max()+1,n.shape[1]));b=np.zeros_like(a)
++ np.add.at(a,groups,n);np.add.at(b,groups,t/1e9)
++ lo=0.;hi=(a/b).max()*1.01
++ for _ in range(55):
++  mid=(lo+hi)/2
++  if np.max(a-mid*b,axis=1).sum()>0:lo=mid
++  else:hi=mid
++ assert math.isclose(lo,expected,rel_tol=1e-9)
++def actionset(p):
++ out={}
++ for threshold in THRESH:
++  for short in range(1,5):
++   for long in range(short+1,5):
++    out['once',threshold,short,long]=np.where(p[:,0]<threshold,short,long)
++  out['stop',threshold,0,4]=1+np.cumprod(p[:,:3]>=threshold,axis=1).sum(1)
++ return out
++def values(n,t,k,refs):
++ a=np.arange(len(k));out=[]
++ for i,q in enumerate(refs):
++  count=float(n[i,k[i]-1]);dt=float(t[i,k[i]-1])
++  out.append(dict(key=q[0],anchor=q[1],cell=q[2],k=int(k[i]),decode_n=count,n=count,total_ns=dt,decode_ns=dt))
++ return out
++def rate(v):return sum(x['n'] for x in v)*1e9/sum(x['total_ns'] for x in v)
++def score(a,b):
++ p=pair(a,b)
++ return {k[7:]:v for k,v in p.items() if k.startswith('decode_')}
++def run():
++ meta=paneldata();strict=load('strict_branches.csv');features=by(load('features.csv'),xy);labels=load('labels.csv')
++ bounds=[];rules=[];choices=[];selections=[];curves=[];validity=[];sensitivity=[]
++ for family in ('oct','offset'):
++  for length in ['8K','32K']:
++   a=[r for r in strict if r[family]=='1' and r['cell'].startswith(length+'-')]
++   if not a:continue
++   ids,n,t,sw=read_matrix(a)
++   keys=np.array([q[0] for q in ids]);fold=np.array([int(meta[x]['fold']) for x in keys])
++   refs=[(k,u,meta[k]['cell']) for k,u in ids]
++   pred=np.asarray([[float(x['max_probability']) for x in sorted(features[i],key=lambda x:int(x['m']))] for i in ids])
++   labs=by([r for r in labels if r['strict']=='1' and r[family]=='1' and r['cell'].startswith(length+'-')],lambda r:int(r['k']))
++   full=n.sum(2);cost=t.sum(2);trials=np.arange(len(ids));nested=all(int(q['chain_same']) for k in range(1,5) for q in labs[k])
++   d=dict(length=length,anchors=family,starts=len(ids),keys=len(set(keys)))
++   for k in range(1,16):
++    fail=sum(int(r['chain_same'])==0 for r in labs[k]);l=[int(r['L']) for r in labs[k]]
++    assert len(l)==len(ids)
++    curves.append(dict(d,k=k,N=full[:,k-1].mean()/3,L=np.mean(l),first_reject=np.mean(np.array(l)==0),accepted_all=np.mean(np.array(l)==k),right_censor=sum(int(r['right_censored']) for r in labs[k]),not_nested=fail,ms=cost[:,k-1].mean()/3e6,tok_s=full[:,k-1].sum()*1e9/cost[:,k-1].sum(),switch_us=sw[:,k-1].mean()/1e3))
++   for width in [4,15]:
++    v={}
++    for kind in ('fixed','prompt','round'):
++     est,ix=solve(full[:,:width],cost[:,:width],kind,keys)
++     groups=keys if kind=='prompt' else (trials if kind=='round' else np.zeros(len(keys)))
++     verify_opt(full[:,:width],cost[:,:width],groups,est)
++     val=[]
++     for i in range(3):
++      rate0,act=solve((full-n[:,:,i])[:,:width],(cost-t[:,:,i])[:,:width],kind,keys)
++      val.extend(values(n[:,:,i],t[:,:,i],act,refs))
++      for j,q in enumerate(refs):choices.append(dict(length=length,family=family,max_k=width,kind=kind,key=q[0],anchor=q[1],test=i+1,k=act[j],ideal=ix[j]))
++     v[kind]=val
++     bounds.append(dict(d,max_k=width,kind=kind,tok_s=rate(val),same_clock=est,**score(val,v['fixed'])))
++   validity.append(dict(d,first_four_nested=nested))
++   if not nested:continue
++   candidates=actionset(pred);oof=defaultdict(list)
++   for f in range(4):
++    train=fold!=f;test=fold==f
++    if not test.any():continue
++    for kind in ['fixed4','fixed15','once','stop']:
++     if kind.startswith('fixed'):options={(kind,0,k,k):np.full(len(ids),k) for k in range(1,int(kind[5:])+1)}
++     else:options={x:q for x,q in candidates.items() if x[0]==kind}
++     def objective(x):
++      v=options[x][train]-1
++      return full[trials[train],v].sum()*1e9/cost[trials[train],v].sum()
++     choice=max(options,key=objective);action=options[choice]
++     val=values(full,cost,action,refs)
++     testobs=[q for q,ok in zip(val,test) if ok]
++     oof[kind]+=testobs
++     selections.append(dict(d,held=f,kind=kind,threshold=choice[1],short=choice[2],long=choice[3],training=objective(choice),test=rate(testobs)))
++   for kind,val in oof.items():
++    # Each action is evaluated on three clocks from the same replay start.
++    rho=rate(oof['fixed4']);saving=(sum(x['n'] for x in val)*1e9/rho-sum(x['total_ns'] for x in val))/(3*len(val))
++    row=dict(d,kind=kind,tok_s=rate(val),budget_us=saving/1000,**score(val,oof['fixed4']),**{'vs15_'+k:v for k,v in score(val,oof['fixed15']).items()})
++    rules.append(row)
++    if kind in ('once','stop'):
++     for us in (0,10,25,50,100,200,500,1000):
++      sensitivity.append(dict(d,kind=kind,fee_us=us,tok_s=sum(x['n'] for x in val)*1e9/(sum(x['total_ns'] for x in val)+3*len(val)*us*1000)))
++ # Multiplicity across all threshold rules, including secondary start families.
++ familytests=[(r[prefix+'p'],i,prefix) for i,r in enumerate(rules) if r['kind'] in ('once','stop') for prefix in ('','vs15_')]
++ prev=0
++ for j,(p,i,prefix) in enumerate(sorted(familytests)):
++  prev=max(prev,min(1.,(len(familytests)-j)*p));rules[i][prefix+'holm']=prev
++ for p,r in [('T5_cost.csv',curves),('T6_bounds.csv',bounds),('T6_actions.csv',choices),('T7_oof.csv',rules),('T7_folds.csv',selections),('T7_nesting.csv',validity),('T7_sensitivity.csv',sensitivity)]:write(p,r)
++if __name__=='__main__':run()
+--- /dev/null
++++ b/src/live_stats.py
+@@ -0,0 +1,35 @@
++"""Read only atomic, signed receipts and use same-prompt comparisons, no extrapolation."""
++from pathlib import Path
++import hashlib,json,sys,csv,os,collections,statistics
++from queuecheck import valid,lockid
++def read(p):return json.loads(Path(p).read_bytes())
++def live():
++ jobs=list(csv.DictReader(open('frozen/online.csv')))
++ sig=read('frozen/gate.json')['signature']
++ assert sig==lockid()
++ m={x['key']:x for x in csv.DictReader(open('results/inputs.csv'))}
++ a={}
++ for j in jobs:
++  p=Path('raw')/('r'+j['repeat']+'-'+j['key']+'-'+j['arm']+'.json')
++  if not valid(j,sig):continue
++  x=read(p)
++  a.setdefault(j['arm'],{})[j['key'],j['repeat']]=x
++ print('verified',sum(map(len,a.values())),{k:len(v) for k,v in a.items()})
++ def rate(rs,metric='decode'):
++  return sum(r['decode_n' if metric=='decode' else 'n'] for r in rs)*1e9/sum(r['decode_ns' if metric=='decode' else 'total_ns'] for r in rs)
++ for l in ('speed8','speed32'):
++  print(l)
++  for arm in sorted(a):
++   v=[y for (q,_),y in a[arm].items() if m[q]['group']==l]
++   if v:print(arm,len(v),round(rate(v),3),sum(r['decode_n'] for r in v),round(rate(v,'total'),3))
++  for arms in [('A1','O02','B02'),('A1','O03','B03'),('A1','B01','B02','B03','B04','B05')]:
++   match=[q for q in set.intersection(*[set(a.get(b,{})) for b in arms]) if m[q[0]]['group']==l]
++   if not match:continue
++   assert all(all(a['A1'][q]['ids']==a[b][q]['ids'] and a['A1'][q]['finish']==a[b][q]['finish'] for b in arms) for q in match)
++   print('matched',list(arms),len(match),len({q[0] for q in match}))
++   for t in ('decode','total'):
++    rates=[rate([a[b][q] for q in match],t) for b in arms]
++    print(t,[round(v,3) for v in rates], 'vsAR',[round(100*(v/rates[0]-1),2) for v in rates[1:]], 'new/old %',round((rates[-1]/rates[1]-1)*100,2) if len(arms)==3 else '')
++   if len(arms)==3:
++    for q in sorted(match)[:5]:print(q,a['A1'][q]['n'],[round(rate([a[b][q]]),2) for b in arms])
++if __name__=='__main__':live()
+--- /dev/null
++++ b/src/make_report.py
+@@ -0,0 +1,110 @@
++"""Render from the exported CSVs. Standard-library offline HTML."""
++from tables import *
++from html import escape
++import re
++def pick(xs,**kw):return next(x for x in xs if all(str(x[k])==str(v) for k,v in kw.items()))
++def num(v):return float(v)
++def f(v):return f'{float(v):.3f}'
++def delta(a):return f'{100*(float(a)-1):+.3f}%'
++def ci(x,p=''):return f"{delta(x[p+'ratio'])} [{delta(x[p+'lo'])}, {delta(x[p+'hi'])}]"
++def md(data,names):
++ v=[]
++ for r in data:
++  x={}
++  for k in names:
++   e=r.get(k)
++   if e in (None,''):x[k]=None
++   elif isinstance(e,str) and re.match(r'^-?\d+\.\d+(e[-+]?\d+)?$',e):x[k]=float(e)
++   else:x[k]=e
++  v.append(x)
++ return table(v,names)
++def page(t,name):
++ (root/(name+'.md')).write_text(t)
++ out=['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ling · P2.6 / P2.7</title><style>body{margin:4vw auto;max-width:1100px;padding:0 4vw 6vw;font:16px/1.8 system-ui;color:#1a3245}h1{font-size:2em}h2{color:#12695f;margin-top:2em;border-bottom:2px solid #bfd8d4}table{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:.9em;width:100%}th,td{padding:.32em .7em;text-align:right;white-space:nowrap;border-bottom:1px solid #e0e7e5}th{background:#133c4a;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef6f6}div{overflow:auto}img{width:100%}code{background:#ebf0f4;padding:0 .3em}p{overflow-wrap:anywhere}a{color:#12695f}</style><body>']
++ grid=False
++ for line in t.splitlines():
++  if grid and not line.startswith('|'):out.append('</table></div>');grid=False
++  if not line.strip():continue
++  if line.startswith('|'):
++   if line.startswith('|---'):continue
++   kind='td' if grid else 'th'
++   if not grid:out.append('<div><table>');grid=True
++   out.append('<tr>'+''.join('<'+kind+'>'+escape(c.strip())+'</'+kind+'>' for c in line.strip('|').split('|'))+'</tr>');continue
++  if line.startswith('!['):out.append('<img alt="chart" src="'+line.split('(')[1].split(')')[0]+'">');continue
++  tag='h1' if line.startswith('# ') else 'h2' if line.startswith('## ') else 'p'
++  s=escape(line.lstrip('# '));s=re.sub(r'`([^`]+)`',r'<code>\1</code>',s);s=re.sub(r'\[([^\]]+)\]\(([A-Za-z0-9_.-]+)\)',r'<a href="\2">\1</a>',s)
++  out.append(f'<{tag}>{s}</{tag}>')
++ if grid:out.append('</table></div>')
++ (root/(name+'.html')).write_text('\n'.join(out)+'</body></html>')
++def early():
++ w=read(root/'winner.json')
++ a=load('T1_checks.csv');m=load('T2_components.csv');q=load('T2_paired.csv');z=pick(load('T2_increments.csv'),stage='all',s=0)
++ lines=['# Ling-3.0-tiny · 草稿延伸与固定深度复验','普通 RTX 4090，TP1，单请求。使用上一轮 KDA 的空闲设备。SGLang 0.5.19、PyTorch 2.9.1+cu128、Triton 3.5.1。沿用 P2 确定性路径、BF16 权重及完整 KV、FP32 状态与逐轮合并。投机验证维持 16 路目标 MLA 和 32 槽 ReplaySSM。', '## 1　执行与数值核对',
++ '本轮只改变提交后 MTP 延伸中的全历史 MLA。原分支在写入一次 KV 后进入确定性 Triton 单阶段统一 attention。新分支对同一前缀和当前块按 32 个历史位置交错分片，FP32 累计与合并，注意力乘值保持 BF16 乘法。草稿提议、主模型验证、提交和停止规则沿用原路径。',
++ '采样来自 8K 与 32K 两档、低熵与高熵四格，每格每折先取顺序最前的一题，在历史 k=3 有效轮次的四分之一、四分之三附近回放。32 份快照均从真实前缀恢复。第 0 折用于选型，其余三折做工程复核。所有题均为曝光开发题。',
++ '两道独立交叉核验样本覆盖 k=1 至 15，含首拒、中拒、全接受和替换拒绝后缀。页大小为 1。每轮物理行数 k+1，实际用于下一轮的行由接受前缀确定。32 槽逐轮合并，不存在跨多轮累积到第 32 槽的物理游标。旧实现没有单独返回 LSE，新路径用 FP32 稠密参考核验 LSE。绝对误差限和相对 L2 限来自旧版校准，见 [预注册文件](protocol.json)。',
++ md([r for r in a if r['stage'] in ('cross','fit','check') and r['s']!='0'],dict(stage='阶段',s='路数',checks='比较数',full_scores='目标分数相同',same_top='下一枚相同',same_logits='草稿分数相同',max_abs='最大绝对误差',max_rel='最大相对 L2')),
++ '上述计数按分支统计。cross 为宽度和拒绝核验，fit 为选型，check 为其余三折。目标分数逐位比较，同时以全词表 argmax 核查接受及补发。草稿分数存在浮点改变。同起点的候选链检查控制了本轮提案，不能说明自然生成每一轮的草稿串都相同。详见 [实际回放图](actual_graphs.csv) 和 [逐分支核验](micro_checks.csv)。',
++ '## 2　同快照配对计时',
++ f"旧版由 8K 到 32K 的整轮 GPU 时间平均增加 {f(z['whole_ms'])} ms，其中草稿 MLA 增加 {f(z['mla_ms'])} ms，占 {100*float(z['mla_share']):.3f}%。两档题集不同，分解说明了这批负载的时间去向。",
++ md([r for r in m if r['stage']=='all'],dict(length='输入',s='路数，0 为旧版',points='每类测次',mla_ms='MLA',extend_ms='延伸',target_ms='验证',proposal_ms='提案',whole_ms='整轮 GPU',wall_ms='无探针整轮')),
++ '单位为 ms/轮。每快照、每路径 k=3 各 21 次独立分项和 21 次无探针整轮。表内为算术平均。GPU 分项不能相加代替整轮墙钟。不同图的输出头等耗时也会不同，32 路在带事件图的输出头附近有额外开销。未分离的归一化和投影按合并段记录，见 [耗时拆分](T2_components.csv)。',
++ f"按第 0 折的延伸配对比选出 {w['decision']} 路。每个快照先取 21 次比值的中位数，再按题和格等权几何平均。8、16、32 路相对旧版分别为 "+'、'.join(f(w['ratio'][str(s)]['extend']) for s in (8,16,32))+'。32 路扫描更快，整段延伸与无探针整轮的排序并不完全一致。没有根据后续跑分改选。',
++ md([r for r in q if r['stage']=='check' and r['s']==str(w['new']) and r['metric'] in ('wall_ns','extend_ms')],dict(length='输入',metric='指标',prompts='复核题',ratio='新耗时 / 旧耗时',lo='下限',hi='上限')),
++ '每档复核 6 题。区间按题分层重采样，样本很小。原始记录见 [微测](micro_raw.csv)。']
++ return lines
++if __name__=='__main__' and '--micro' in sys.argv:page('\n\n'.join(early()),'P26')
++def full():
++ lines=early()
++ a=load('T4_natural.csv');pairs=load('T3_pairs.csv');c=load('T4_oof.csv');b=load('T6_bounds.csv');u=load('T7_oof.csv');t=load('T5_cost.csv');x=load('trigger.csv')
++ win=[];keypairs=[]
++ for length in ('8K','32K'):
++  y=[r for r in a if r['length']==length and r['rep']=='both' and r['arm'].startswith('B')]
++  best=max(y,key=lambda r:num(r['tok_s']));vs=pick(pairs,length=length,arm=best['arm'],ref='A1')
++  win.append(f"{length} 自然生成事后最快的新固定深度为 k={int(best['arm'][1:])}，{f(best['tok_s'])} tok/s，相对 A1 {ci(vs,'decode_')}。折外重选后的增益为 {ci(pick(c,length=length,metric='tok_s',rule='fixed'),'decode_')}。")
++  for arm,ref in [('B02','O02'),('B03','O03')]:
++   r=pick(pairs,length=length,arm=arm,ref=ref)
++   keypairs.append(dict(input=length,contrast=arm+'/'+ref,change=ci(r,'decode_'),e2e=ci(r,'e2e_'),wins=r['decode_win'],median=delta(r['decode_median']),p=r['decode_p'],holm=r['decode_holm']))
++ lines+=['## 3　只改变草稿延伸的系统收益',
++ '512 个正式请求已完成，32 题每题 8 配置各两遍。每一条的输出 token、自然终止或长度上限与同题普通解码对齐。A1 为真实单行解码，O 为原版，B 为 16 路，数字是每轮提议数。正式计时保留真实开销，分项、快照操作和预热独立。',
++ md(keypairs,dict(input='输入',contrast='新 / 旧',change='纯解码变化 [95% 区间]',e2e='端到端变化 [95% 区间]',wins='解码胜题',median='逐题中位',p='原始 p',holm='校正 p')),
++ '预先指定的主要比较是 32K 的 B03 / O03。胜题与逐题中位均在合并同一题的两遍后计算。按本次同题 AR 速度计算的每轮打平成本如下，负数表示已有余量。',
++ md([r for r in load('T3_break_even.csv') if r['length'] in ('8K','32K') and r['rep']=='both'],dict(length='输入',arm='配置',to_A1_ms='解码需省 ms/轮',e2e_to_A1_ms='端到端需省 ms/轮')),
++ '## 4　固定深度重选与普通解码',
++ *win,
++ md([r for r in a if r['length'] in ('8K','32K') and r['rep']=='both'],dict(length='输入',arm='配置',tok_s='解码 tok/s',e2e='端到端 tok/s',ttft_ms='首包 ms',ms_round='ms/轮',N='提交/轮',L='接受/轮',accept='接受比例',first_reject='首拒比例',EOS='EOS',cap='触顶',peak_GiB='峰值 GiB')),
++ '![自然生成](natural.svg)',
++ '解码速度为所有可测请求的首包后实际输出总数除以对应时间总和。端到端包含首包与预填充。每轮耗时由总解码时间除以轮数，逐轮 interval_ns 仅反映主机发起调用的时间，不能用作逐轮 GPU 耗时。显存为工作进程 PyTorch 分配高水位。四元组重复率为重复四元组数除以全部四元组数。',
++ md([dict(length=r['length'],metric=r['metric'],policy=r['rule'],rate=r['rate'],change=ci(r,'decode_' if r['metric']=='tok_s' else 'e2e_')) for r in c],dict(length='输入',metric='选型目标',policy='折外规则',rate='折外 tok/s',change='相对 A1')),
++ 'fixed 用其余三折选择该长度最快的新固定深度。start 还允许按输入档回退到普通解码。各按自己的目标选择并合并第四折的实际计数。事后最快存在选择偏差。折内选择见 [选择记录](T4_folds.csv)，原始请求见 [自然生成](natural.csv)，四格和每遍见 [分组统计](T4_natural.csv)。',
++ '## 5　新 B03 同前缀实测成本与接受',
++ '全程八分位是主要分析。每题在实际轮起点上先取八个中点，再去重并排除参考剩余不超过 16 枚或尾轮裁剪的样本。固定偏移是独立的次要分析。两种取样有重叠，不合并成更多独立样本。每个起点完整恢复物理状态，轮换 15 档深度各三次。正式单轮墙钟不包含还原、切图、特征或 GPU 分项。',
++ md([r for r in t if r['anchors']=='oct'],dict(length='输入',starts='有效起点',k='k',ms='墙钟 ms',L='接受/轮',N='提交/轮',first_reject='首拒率',accepted_all='全接收率',tok_s='局部 tok/s',not_nested='不嵌套',switch_us='切图 µs')),
++ '![固定前缀](prefix.svg)',
++ '回放的起点分布由 B03 决定。局部速度只能与相同起点上的策略比较。见 [起点与排除](anchor_plan.csv)、[严格样本](strict_branches.csv)、[逐深度标签](labels.csv) 和 [特征](features.csv)。',
++ '## 6　事后选择的局部上限',
++ md([dict(r,inc=ci(r)) for r in b],dict(length='输入',anchors='起点',max_k='上限',kind='选择粒度',starts='有效起点',keys='题数',tok_s='留一时钟',same_clock='同钟选评',inc='相对固定')),
++ 'oct 是全程八分位，offset 是固定偏移。固定、按题事后选和逐轮事后选均优化总提交 / 总时间。Dinkelbach 优化以独立二分复核，平局取小 k。留一时钟法使用两遍选动作，另一遍评分并轮换。相同前缀可在不同遍反复出现，事后动作需要知道真实接受结果，不能在线直接实现。',
++ md(x,dict(length='输入',shallow='浅档最优 k',deep='深档最优 k',ratio='深 / 浅',trigger='触发补测')),
++ '## 7　简单折外规则与额外决策预算']
++ if (root/'extra_natural.csv').exists() and load('extra_natural.csv'):
++  extra=load('extra_natural.csv');rows=[]
++  for (l,m),v in sorted(by(extra,lambda r:(paneldata()[r['key']]['group'],r['arm'])).items()):
++   rows.append(dict(l=l,m=m,count=len(v),tok=sum(float(r['decode_n']) for r in v)*1e9/sum(float(r['decode_ns']) for r in v)))
++  lines[-1:-1]=['以下为触发的探索性自然补测，未并入主表。',md(rows,dict(l='档位',m='配置',count='条数',tok='解码 tok/s'))]
++ lines+=['每个训练折内按长度选参数。once 在第一枚最大概率上做一次阈值判断，选短或长 k。stop 使用已经产生的第 1 至 3 枚最大概率，首次低于阈值便停止，最多 4 枚。只有短链嵌套时才进行规则推演。两项都不训练预测器。阈值扫描包含 0、0.1 至 0.9、0.95、0.99、0.999、0.9999 和 1。',
++ md([dict(r,gain=ci(r),gain15=ci(r,'vs15_')) for r in u],dict(length='输入',anchors='起点',kind='策略',tok_s='折外 tok/s',gain='对固定≤4',gain15='对固定≤15',budget_us='预算 µs/轮',holm='对≤4 校正 p')),
++ '额外时间预算按达到折外固定≤4的速度反推。负值意味着即使决策零开销也落后。切图是独立同步边界测量，含调度开销。实际特征抽取、回读、判断和额外图启动未并入在线路径，费用敏感性见 [开销表](T7_sensitivity.csv)。规则比较不等于在线收益。',
++ '## 统计与适用范围',
++ '以题为独立单位，长度和熵分层，整题各重复和各起点成组配对 bootstrap 10,000 次，种子 20261218。给出百分位 95% 区间，固定折外动作后重采样，不包括重选参数的不确定性。双侧 p 用居中的对数比 bootstrap 尾部比例加一修正，Holm 在两档主表的解码与端到端对照、自然折外对照、两类规则对两类固定深度的对照中分族校正。三位小数的 0.000 表示舍入，原值见 CSV。区间跨越零不能证明等效。每格 8 题，只支持该开发集的判断。',
++ '本轮沿用原生 Ling MTP，未引入 GDN 预测头。现有证据没有证明跨模型特征与训练来源可直接迁移。未读取封存题，未运行 P3。详见 [独立核验](verification.json) 与 [运行版本](execution.json)。']
++ advice=[]
++ for length in ('8K','32K'):
++  eligible=[r for r in u if r['kind'] in ('once','stop') and r['length']==length and r['anchors']=='oct']
++  if eligible:
++   r=max(eligible,key=lambda a:num(a['tok_s']))
++   advice.append(f"{length} 上，两条简单规则中较高的为 {r['kind']}，相对≤4折外固定 {ci(r)}，相对≤15折外固定 {ci(r,'vs15_')}，前者允许额外 {f(r['budget_us'])} µs/轮。")
++  else:advice.append(length+' 全程样本未通过短链可推导条件，不给出基于 k=15 置信度的策略结论。')
++ lines+=['## 组件建议',*advice,'保留已核验的草稿延伸优化，按自然生成的折外结果决定固定深度。逐轮自适应仍需验证可见信号、决策开销和不同题上的稳定性，暂不作为已验证的部署收益。']
++ page('\n\n'.join(lines),'REPORT')
++if __name__=='__main__' and '--micro' not in sys.argv:full()
+--- /dev/null
++++ b/src/mechanism.py
+@@ -0,0 +1,29 @@
++"""Compute prompt-balanced component contrasts and the holdout confirmation."""
++from tables import *
++from online_stats import bootstrap
++def run():
++ raw=[r for r in load('micro_raw.csv') if r['stage'] in ('fit','check') and r['k']=='3']
++ out=[]; contrasts=[]
++ for stage in ['fit','check','all']:
++  x=[r for r in raw if stage=='all' or r['stage']==stage]
++  for s in [0,8,16,32]:
++   y=[r for r in x if int(r['s'])==s]
++   def metrics(v):
++    e=[a for a in v if a['kind']=='event'];w=[a for a in v if a['kind']=='wall']
++    assert len(w)==len(e) and len(e)>0
++    cols=['proposal_ms','target_ms','accept_ms','commit_ms','extend_ms','whole_ms','model_ms','body_ms','mlp_ms','write_ms','mla_ms','attention_ms']
++    if s:cols+=['scan_ms','merge_ms']
++    d={k:np.mean([float(a[k]) for a in e]) for k in cols}
++    d.update(wall_ms=np.mean([float(a['wall_ns'])/1e6 for a in w]),points=len(e))
++    d['projection_etc_ms']=d['attention_ms']-d['write_ms']-d['mla_ms']
++    d['head_etc_ms']=d['model_ms']-d['body_ms']
++    return d
++   m={}
++   for l in ['8K','32K']:
++    v=[z for z in y if z['cell'].startswith(l+'-')]
++    m[l]=metrics(v)
++    out.append(dict(stage=stage,s=s,length=l,**m[l]))
++   diff={k:m['32K'][k]-m['8K'][k] for k in m['32K'] if k!='points'}
++   contrasts.append(dict(stage=stage,s=s,**diff,mla_share=diff['mla_ms']/diff['whole_ms']))
++ write('T2_components.csv',out);write('T2_increments.csv',contrasts)
++if __name__=='__main__':run()
+--- /dev/null
++++ b/src/micro.py
+@@ -0,0 +1,75 @@
++"""Real trajectory snapshots. Keep diagnostic copies out of wall graphs."""
++import torch,os
++from time import perf_counter_ns as now
++from copy import copy
++from branches import clone,digest,audit_scores,metrics,independent
++from runner import read,put,mode,dest,ids
++from snapshot import Snapshot
++from telemetry import new_events,collect
++import extend_route as ext
++PLAN=read('frozen/micro.json')
++def check_mla(snap,prefix,w,s):
++ tap=ext.PROBES[w,s,'check']
++ ptr=tap['ptr'].tolist();qo=tap['qo'].tolist()
++ pages=tap['ind'][:prefix].long();tail=tap['tail'].long()
++ pos=tap['positions'].tolist()
++ assert ptr==[0,prefix] and qo==[0,w] and pos==list(range(prefix,prefix+w)),(ptr,qo,prefix,pos)
++ assert torch.equal(pages,snap.prefix_pages.long()) and torch.equal(tail,snap.suffix_pages[:w])
++ slots=torch.cat([pages,tail]);assert slots.unique().numel()==prefix+w
++ q=tap['q'].view(w*16,576).float();h=tap['kb'].index_select(0,slots).view(-1,576).float()
++ with torch.backends.cuda.sdp_kernel(enable_flash=False,enable_math=True,enable_mem_efficient=False):
++  scores=(q@h.T)*tap['scale']
++  scores.masked_fill_(torch.arange(len(h),device=q.device)[None,:]>(prefix+torch.arange(w*16,device=q.device)[:,None]//16),-torch.inf)
++  y=torch.softmax(scores,-1)@h[:,:512]
++ out=tap['out'].view_as(y).float()
++ assert torch.isfinite(out).all() and torch.isfinite(y).all()
++ result=dict(**metrics(y,out),query=digest(tap['q']),slots=digest(slots),kv=digest(h),prefix=prefix,qo=qo,physical=w,scale=tap['scale'])
++ if s:
++  lse=torch.logsumexp(tap['lse'],dim=-1)
++  assert torch.isfinite(lse).all()
++  result['lse_abs']=(lse-scores.logsumexp(-1)).abs().max().item()
++ return result
++def probe(worker,b,args,kw,c,apply,launch,key,turn):
++ m=PLAN[key]
++ if turn not in ([0] if mode=='cross' else m['turns']):return
++ r=b.reqs[0];prefix=int(b.seq_lens[0]);pos=len(r.output_ids)
++ assert prefix==len(r.origin_input_ids)+pos-1
++ if mode!='cross':assert pos==m['starts'][m['turns'].index(turn)]
++ snap=Snapshot(torch,worker,b,prefix,list(range(3,24,4)),0,True,16,32)
++ base=clone(b);base.spec_info=clone(b.spec_info)
++ z=dict(key=key,turn=turn,anchor=pos,prefix=prefix,plan=m,snapshot=snap.sha256,sha=ids(list(r.origin_input_ids)+list(r.output_ids)),rows=[],done=False)
++ def run(k,s,t,rep=-1,force=None):
++  c.update(variant=(s,t),inspect=t=='check',clock=new_events() if t=='event' else None,force=force)
++  apply(worker,k);snap.restore()
++  x=clone(base);x.spec_info=clone(base.spec_info);x.reqs=[copy(r)];x.reqs[0].kv=copy(r.kv)
++  torch.cuda.synchronize();a=now()
++  if c['clock']:c['clock']['whole'][0].record()
++  res=launch(worker,x,*args,**kw)
++  if c['clock']:c['clock']['whole'][1].record()
++  torch.cuda.synchronize();dt=now()-a
++  n=int(res.accept_lens[0]);emitted=res.next_token_ids.flatten()[:n].tolist()
++  assert 1<=n<=k+1 and int(res.new_seq_lens[0])==prefix+n and res.p2['ext_split']==s
++  row=dict(k=k,s=s,kind=t,rep=rep,wall_ns=dt,n=n,emitted=emitted,next_top1=int(res.next_draft_input.topk_index.flatten()[0]))
++  if t=='check':
++   row.update(audit_scores(c,emitted,n,k+1))
++   row.update(mla=check_mla(snap,prefix,k+1,s),state=digest(snap.cache.temporal[:,snap.slot],*[y[:,snap.slot] for y in snap.cache.conv]),next_logits=digest(c['after'][n-1]),target_kv=digest(*[v[snap.suffix_pages[:n]] for v in snap.kv_buffers[:-2]]),draft_kv=digest(snap.kv_buffers[-2][snap.suffix_pages[:n]]),chain=c['proposed'].reshape(-1).tolist(),residual=independent(snap,n))
++   assert row['residual']['rel_l2']<1e-4
++  if t=='event':row.update(gpu=collect(c['clock']),inner=ext.events(k+1,s))
++  if rep>=0:z['rows'].append(row)
++  return row
++ try:
++  first=run(3,0,'check',0)
++  if mode=='locate':
++   for rep in range(4):
++    for t in ('event','wall'):run(3,0,t,rep)
++  else:
++   from paired import study
++   study(run,c,z,first)
++  end=run(3,0,'check',99)
++  assert all(first[n]==end[n] for n in ('score_sha','emitted','state','draft_kv','target_kv','next_logits','mla'))
++  z['peak']=torch.cuda.max_memory_allocated()
++  snap.restore();snap.check();z['done']=True
++ finally:
++  c.update(variant=(0,'wall'),clock=None,inspect=False,force=None)
++  apply(worker,3);snap.restore()
++  put(dest/f'{key}.{turn}.micro.json',z)
+--- /dev/null
++++ b/src/micro_export.py
+@@ -0,0 +1,46 @@
++"""Independent checks on private probe data. No token ids, host or device ids exported."""
++from tables import *
++from select_route import select
++def export(base,cross='cross01',fit='fit01'):
++ op=base/'ops'
++ stages={'locate':read(base/'frozen/protocol.json')['baseline'],'cross':cross,'fit':fit}
++ if (op/'holdout.json').exists():stages['check']=read(op/'holdout.json')
++ times=[];audit=[];evidence=[];manifest=[];plans=load('inputs.csv')
++ panel=paneldata()
++ for stage,tag in stages.items():
++  d=op/tag
++  if not d.exists() or not (d/'exit.rc').exists():continue
++  assert int((d/'exit.rc').read_text())==0
++  graph=read(d/'draft-route.json')
++  for key,n in graph['hits'].items():
++   shape=graph['captures'][key]
++   evidence.append(dict(stage=stage,shape_key=key,count=n,**shape))
++  data=[read(f) for f in sorted(d.glob('*.micro.json'))]
++  if stage=='fit':
++   selection=select(data);winner=read(base/'frozen/winner.json')
++   assert selection['new']==winner['new'] and selection['decision']==winner['decision']
++   for s,x in selection['ratio'].items():
++    for t,val in x.items():assert math.isclose(val,winner['ratio'][str(s)][t],rel_tol=1e-12)
++   jsonfile('winner.json',winner)
++  for z in data:
++   assert z['done']
++   prompt=panel[z['key']]
++   rec=dict(stage=stage,key=z['key'],cell=prompt['cell'],fold=prompt['fold'],anchor=z['anchor'],prefix=z['prefix'],turn=z['turn'],peak=z['peak'],snapshot=z['snapshot'])
++   cases=z['rows'];runrefs={(a['k'],a['rep']):a for a in cases if not a['s'] and a['kind']=='check'}
++   for r in cases:
++    q=dict(rec,k=r['k'],s=r['s'],kind=r['kind'],rep=r['rep'],N=r['n'])
++    if r['kind']=='check':
++     ref=runrefs[r['k'],r['rep']]
++     assert all(ref[n]==r[n] for n in ('score_sha','chain','emitted','state','target_kv','draft_kv','ties','target','n'))
++     assert all(ref['mla'][n]==r['mla'][n] for n in ('query','kv','slots','physical','prefix'))
++     audit.append(dict(q,**{n:r['mla'].get(n) for n in ('query','slots','kv','physical','max_abs','rel_l2','lse_abs','scale')},score_sha=r['score_sha'],state=r['state'],target_kv=r['target_kv'],draft_kv=r['draft_kv'],ties_max=max(r['ties']),identical_target=1,next_top1=int(ref['next_top1']==r['next_top1']),next_logits=int(ref['next_logits']==r['next_logits']),proposed_chain=int(ref['chain']==r['chain']),independent_rel=r['residual']['rel_l2']))
++    elif r['rep']>0:
++     v=dict(q,order=r.get('order'),wall_ns=r['wall_ns'])
++     if r['kind']=='event':
++      v.update({n+'_ms':t['ms'] for n,t in r['gpu'].items()})
++      v.update({n+'_ms':t for n,t in r['inner'].items()})
++     times.append(v)
++  m=read(d/'manifest.json')
++  manifest.append(dict(stage=stage,tag=tag,**{k:m[k] for k in ('gpu','torch','cuda','sglang','triton','python','numeric')},hits=sum(graph['hits'].values()),state=read(d/'state.json'),graph_shapes=len(graph['captures']),receipt=sha(d/'draft-route.json')))
++ write('actual_graphs.csv',evidence);write('micro_checks.csv',audit);write('micro_raw.csv',times);jsonfile('execution.json',manifest)
++if __name__=='__main__':export(Path(sys.argv[1]),*sys.argv[2:])
+--- /dev/null
++++ b/src/micro_stats.py
+@@ -0,0 +1,35 @@
++from tables import *
++from online_stats import bootstrap
++def run():
++ a=load('micro_raw.csv');checks=load('micro_checks.csv');summ=[];st=[];ratios=[]
++ for (stage,s),v in sorted(by(checks,lambda x:(x['stage'],x['s'])).items()):
++  summ.append(dict(stage=stage,s=s,checks=len(v),prompts=len(set(r['key'] for r in v)),k=sorted(set(map(lambda r:int(r['k']),v))),N=sorted(set(int(r['N']) for r in v)),full_scores=sum(int(r['identical_target']) for r in v),same_top=sum(int(r['next_top1']) for r in v),same_logits=sum(int(r['next_logits']) for r in v),chain=sum(int(r['proposed_chain']) for r in v),max_ties=max(int(r['ties_max']) for r in v),max_abs=max(float(r['max_abs']) for r in v),max_rel=max(float(r['rel_l2']) for r in v),max_lse=max([float(r['lse_abs']) for r in v if r['lse_abs']] or [None])))
++ for (stage,l,s,k),v in sorted(by(a,lambda x:(x['stage'],x['cell'].split('-')[0],int(x['s']),int(x['k']))).items()):
++  d=dict(stage=stage,length=l,s=s,k=k,snapshots=len(set(r['snapshot'] for r in v)))
++  ev=[r for r in v if r['kind']=='event'];wall=[float(r['wall_ns'])*1e-6 for r in v if r['kind']=='wall']
++  assert len(ev)==len(wall)
++  d.update(n=len(ev),wall_ms=np.mean(wall),median_wall_ms=np.median(wall))
++  for m in ev[0]:
++   if m.endswith('_ms') and ev[0][m]:d[m]=np.mean([float(r[m]) for r in ev])
++  d['other_extend_ms']=d['extend_ms']-d['mla_ms']-d.get('mlp_ms',0)-d.get('write_ms',0)
++  st.append(d)
++ for stage in ('fit','check'):
++  for l in ('8K','32K'):
++   g=[r for r in a if r['stage']==stage and r['cell'].startswith(l+'-') and int(r['k'])==3]
++   if not g:continue
++   for s in [8,16,32]:
++    for metric in ('wall_ns','mla_ms','extend_ms','whole_ms'):
++     subset=[r for r in g if r['kind']==('wall' if metric=='wall_ns' else 'event')]
++     per=by(subset,lambda r:(r['key'],r['anchor'],r['rep']))
++     pts=defaultdict(list);cells={}
++     for (q,u,r),d in per.items():
++      y={int(i['s']):float(i[metric]) for i in d}
++      assert len(d)==len(y)==4 and len(set(i['N'] for i in d))==1
++      pts[q,u].append(y[s]/y[0]);cells[q]=d[0]['cell']
++     assert all(len(d)==21 for d in pts.values())
++     gq=by(list(pts),lambda t:t[0]);keys=sorted(gq)
++     z=np.array([np.mean([math.log(statistics.median(pts[b])) for b in gq[q]]) for q in keys])
++     w=bootstrap(keys,[cells[q] for q in keys]);lo,hi=quantile(np.exp(w@z/len(z)))
++     ratios.append(dict(stage=stage,length=l,s=s,metric=metric,ratio=np.exp(z.mean()),lo=lo,hi=hi,prompts=len(keys)))
++ write('T1_checks.csv',summ);write('T2_time.csv',st);write('T2_paired.csv',ratios)
++if __name__=='__main__':run()
+--- /dev/null
++++ b/src/observe.py
+@@ -0,0 +1,45 @@
++"""Print current counts and the last short progress marker. CPU only, no mutation."""
++from pathlib import Path
++import csv,sys,json,time,datetime,statistics
++def rd(p):return json.loads(Path(p).read_bytes())
++def main():
++ t=time.time()
++ def wall(x):return datetime.datetime.fromtimestamp(x,datetime.timezone(datetime.timedelta(hours=8))).strftime('%m-%d %H:%M:%S')
++ ds=sorted(Path('ops').glob('*/engine.log'),key=lambda p:p.stat().st_mtime)
++ d=ds[-1].parent
++ rounds=sum(1 for p in Path('raw').glob('*.sha'))
++ forks=list(Path('ops').glob('*/*.validated.json'))
++ print(wall(t),d.name,'micro',len(list(Path('ops').glob('*/*.micro.json'))),'panel',rounds,'fork',len(forks),'extra',len(list(Path('extra').glob('*.sha'))))
++ last=ds[-1].read_bytes()[-500000:].decode(errors='replace').splitlines()
++ print([x[:170] for x in last if x.startswith(('END p2:','BEGIN p2:','P2 CAPTURE','P2 READY','AssertionError','RuntimeError'))][-1:])
++ print('age',round(t-max(i.stat().st_mtime for i in d.iterdir())),'exit',(d/'exit.rc').read_text().strip() if (d/'exit.rc').exists() else 'running')
++ controls=sorted(Path('ops').glob('*.control'),key=lambda p:p.stat().st_mtime)
++ if controls:
++  f=controls[-1];rc=f.with_suffix('.rc')
++  if rc.exists():print('controller',rc.read_text().strip(),f.read_text()[-240:])
++  v=f.with_suffix('.system.jsonl')
++  if v.exists() and v.stat().st_size:print('device',rdline(v)['device'])
++ if not rounds:return
++ jobs=list(csv.DictReader(open('frozen/online.csv')))
++ stats={}
++ for p in Path('raw').glob('*.sha'):
++  r=rd(p.with_suffix('.json'));j=r['job'];k=j['arm'],j['key']
++  stats.setdefault(k,[]).append([r['total_ns']/1e9,r['n'],r['input_len'],r['decode_ns']/1e9,r['decode_n']])
++ if rounds==512:return
++ estimate=0;prev=None
++ for j in jobs[rounds:]:
++  if prev!=j['route']:estimate+=45 if j['route']=='ar' else 91
++  prev=j['route'];arm=j['arm'];key=j['key'];long='speed32' in key
++  if (arm,key) in stats:estimate+=statistics.mean(r[0] for r in stats[arm,key]);continue
++  ref=rd(Path('private/reference')/(key+'.json'))
++  others=[r for (a,q),v in stats.items() if a==arm and long==('speed32' in q) for r in v]
++  if others:
++   rate=sum(x[4] for x in others)/sum(x[3] for x in others)
++   pre=statistics.mean(x[0]-x[3] for x in others)
++  else:
++   rate=ref['decode_n']*1e9/ref['decode_ns']
++   pre=ref['ttft_ns']/1e9
++  estimate+=pre+(ref['n']-1)/rate
++ print('estimated end of natural panel only',wall(t+estimate),'remaining_minutes',round(estimate/60))
++def rdline(p):return json.loads(p.read_text().splitlines()[-1])
++if __name__=='__main__':main()
+--- a/src/online_stats.py
++++ b/src/online_stats.py
+@@ -5,57 +5,82 @@
+  dec=[v for v in g if int(v['measurable'])]
+  def d(a):return sum(float(x[a]) for x in dec)
+  r=s('rounds')
+- return dict(requests=len(g),prompts=len({v['key'] for v in g}),measurable=len(dec),output=s('n'),seconds=s('total_ns')/1.e9,decode_seconds=d('decode_ns')/1.e9,tok_s=d('decode_n')*1.e9/d('decode_ns') if dec else None,e2e=s('n')*1e9/s('total_ns'),ttft_ms=s('ttft_ns')/len(g)/1e6,total_mean_s=s('total_ns')/len(g)/1e9,rounds=int(r),ms_round=s('decode_ns')/1.e6/r if r and s('first_n')==len(g) else None,N=s('N')/r if r else None,L=s('L')/r if s('proposed') else None,accept=s('L')/s('proposed') if s('proposed') else None,EOS=sum(x['end']=='stop' for x in g),cap=sum(x['end']=='length' for x in g),repeat4=s('repeat4')/len(g),peak_GiB=max(float(x['peak']) for x in g)/2**30,A1_agree=int(s('A1_equal')),A0_agree=int(s('A0_equal')),consistent=int(s('rep_equal')),first_max=max(int(x['first_n']) for x in g))
++ return dict(requests=len(g),prompts=len({v['key'] for v in g}),measurable=len(dec),output=s('n'),seconds=s('total_ns')/1.e9,decode_seconds=d('decode_ns')/1.e9,tok_s=d('decode_n')*1.e9/d('decode_ns') if dec else None,e2e=s('n')*1e9/s('total_ns'),ttft_ms=s('ttft_ns')/len(g)/1e6,total_mean_s=s('total_ns')/len(g)/1e9,rounds=int(r),ms_round=s('decode_ns')/1.e6/r if r and s('first_n')==len(g) else None,N=s('N')/r if r else None,L=s('L')/r if s('proposed') else None,accept=s('L')/s('proposed') if s('proposed') else None,EOS=sum(x['end']=='stop' for x in g),cap=sum(x['end']=='length' for x in g),repeat4=s('repeat4')/len(g),peak_GiB=max(float(x['peak']) for x in g)/2**30,A1_agree=int(s('A1_equal')),consistent=int(s('rep_equal')),first_max=max(int(x['first_n']) for x in g))
+ def price(g):return summarize(g)['tok_s']
+-def paired(g,ref,w):
+- x=by(g,lambda r:r['key']);y=by(ref,lambda r:r['key'])
+- keys=sorted(set(x)&set(y))
+- a=np.array([[sum(float(r[k]) for r in v[z]) for k in ('decode_n','decode_ns','n','total_ns') for v in [x,y]] for z in keys])
+- q=w@a
+- def r(v,i):return v[:,i]*v[:,i+3]/(v[:,i+1]*v[:,i+2])
+- p=r(a,0);b=r(q,0);e=r(q,4)
+- return dict(lo=quantile(b)[0],hi=quantile(b)[1],prompt_median=np.median(p),faster=int((p>1).sum()),n_keys=len(keys),e2e_lo=quantile(e)[0],e2e_hi=quantile(e)[1])
++def bootstrap(keys,cells):
++ rng=np.random.default_rng(20261218)
++ w=np.zeros((10000,len(keys)),float)
++ for cell in sorted(set(cells)):
++  i=np.where(np.array(cells)==cell)[0]
++  w[:,i]=rng.multinomial(len(i),np.ones(len(i))/len(i),size=len(w))
++ return w
++def pair(a,b,unit='key',strata='cell'):
++ x=by(a,lambda r:r[unit]);y=by(b,lambda r:r[unit])
++ keys=sorted(x)
++ assert keys==sorted(y)
++ w=bootstrap(keys,[x[k][0][strata] for k in keys])
++ def group(q,i):
++  return [sum(float(t[lab]) for t in q[i] if lab not in ('decode_n','decode_ns') or int(t.get('measurable',1))) for lab in ('decode_n','decode_ns','n','total_ns')]
++ v=np.asarray([group(x,k)+group(y,k) for k in keys],float)
++ res=dict(prompts=len(keys))
++ for metric,i in [('decode',0),('e2e',2)]:
++  def ratio(g):
++   return np.divide(g[...,i]*g[...,i+5],g[...,i+1]*g[...,i+4],where=g[...,i+1]*g[...,i+4]>0,out=np.full(g.shape[:-1],np.nan))
++  sample=ratio(w@v);each=ratio(v)
++  lo,hi=np.nanpercentile(sample,[2.5,97.5])
++  center=float(ratio(v.sum(axis=0)))
++  # Two-sided centered paired bootstrap on log ratio, per prompt cluster.
++  vals=sample[np.isfinite(sample)]
++  p=(1+np.sum(np.abs(np.log(vals/center))>=abs(np.log(center))))/(1+len(vals))
++  res.update({metric+'_'+n:z for n,z in dict(ratio=center,lo=lo,hi=hi,win=int((each>1).sum()),median=float(np.nanmedian(each)),usable=int(np.isfinite(each).sum()),p=p).items()})
++ return res
++def holm(rows):
++ tests=sorted([(float(a[m+'_p']),j,m) for j,a in enumerate(rows) for m in ['decode','e2e']])
++ prev=0
++ for i,(p,j,m) in enumerate(tests):
++  prev=max(prev,min(1.,p*(len(tests)-i)))
++  rows[j][m+'_holm']=prev
++def domains(rows):
++ for name in ('8K','32K'):
++  yield name,[r for r in rows if r['cell'].startswith(name+'-')]
++ yield 'all',rows
++ yield from sorted(by(rows,lambda r:r['cell']).items())
+ def run():
+- data=load('natural.csv');cells=by(data,lambda r:r['cell'])
+- rng=np.random.default_rng(20261218);t=[];ci=[];best=[];hold=[];opt=[];sensitivity=[]
+- for c,g in [*sorted(cells.items()),('all',data)]:
+-  methods=by(g,lambda r:r['method']);v={m:summarize(x) for m,x in methods.items()}
+-  keys=sorted({a['key'] for a in g})
+-  w=np.zeros((10000,len(keys)),np.float64)
+-  for vv in by(keys,lambda key:next(a['cell'] for a in g if a['key']==key)).values():
+-   w[:,[keys.index(z) for z in vv]]=rng.multinomial(len(vv),np.ones(len(vv))/len(vv),size=len(w))
+-  for m in sorted(methods):
+-   row=dict(cell=c,method=m,k=int(m[1:]) if m[0]!='A' else 0,**v[m])
+-   t.append(row)
+-   for ref in ('A1','B03','N3'):
+-    if ref not in methods:continue
+-    a=v[m]['tok_s']/v[ref]['tok_s']
+-    row['vs_'+ref]=a;row['e2e_vs_'+ref]=v[m]['e2e']/v[ref]['e2e']
+-    ci.append(dict(cell=c,method=m,ref=ref,ratio=a,**paired(methods[m],methods[ref],w)))
+-   for cond,sub in [('eos',lambda r:r['end']=='stop'),('cap',lambda r:r['end']=='length'),('rep4_under_50',lambda r:float(r['repeat4'])<.5)]:
+-    subset=[a for a in methods[m] if sub(a)]
+-    if subset:sensitivity.append(dict(cell=c,method=m,condition=cond,**summarize(subset)))
+-  typ=sorted(m for m in methods if m.startswith('B'))
+-  if not typ:continue
+-  win=max(typ,key=lambda m:v[m]['tok_s'])
+-  picks=[];per=[];foldopt=[]
+-  for q in keys:
+-   local={m:[x for x in methods[m] if x['key']==q] for m in typ}
+-   if not all(local.values()):continue
+-   z=max(typ,key=lambda m:price(local[m]))
+-   per.extend(local[z]);opt.append(dict(cell=c,key=q,k=int(z[1:]),speed=price(local[z])))
+-  for f in range(4):
+-   train={m:[x for x in methods[m] if int(x['fold'])!=f] for m in typ}
+-   pick=max(typ,key=lambda m:price(train[m]))
+-   test=[x for x in methods[pick] if int(x['fold'])==f];picks+=test;foldopt.append(pick)
+-   hold.append(dict(cell=c,test_fold=f,selected=pick,train_speed=price(train[pick]),test_speed=price(test)))
+-  info=dict(cell=c,best=win,tok_s=v[win]['tok_s'],vs_B03=v[win]['tok_s']/v['B03']['tok_s'],cv_tok_s=price(picks),cv_choices=foldopt,request_oracle=price(per))
+-  for offset,l in [(-1,'prev'),(1,'next')]:
+-   q='B%02d'%(int(win[1:])+offset)
+-   if q in typ:info[l]=q;info[l+'_gain']=price(methods[win])/price(methods[q])-1
+-  best.append(info)
+- write('T2.csv',(r for r in t if r['method'] in ('A0','A1','N3','B03')))
+- write('T3.csv',t);write('T3_paired.csv',ci);write('T3_best.csv',best);write('T3_cv.csv',hold)
+- write('T3_sensitivity.csv',sensitivity);write('natural_per_request_oracle.csv',opt)
+- write('T3_equal_weight.csv', [dict(method=m,mean_speed=np.mean([r['tok_s'] for r in g]),mean_vs_A1=np.mean([r['vs_A1'] for r in g]),mean_vs_B03=np.mean([r['vs_B03'] for r in g])) for m,g in by([r for r in t if r['cell']!='all'],lambda r:r['method']).items()])
++ import gzip
++ data=load('natural.csv');stats=[];cv=[];pairs=[];picks=[];jit=[];points=[]
++ with gzip.open(root/'natural_rounds.jsonl.gz','rt') as f:
++  counters={}
++  for line in f:
++   d=json.loads(line);r=d['sequence']
++   if r is not None:counters[d['job']]=sum(a['L']==0 for a in r)
++ for r in data:r['first_reject']=counters.get(r['job_id'],0)
++ for length,group in domains(data):
++  for rep in ['both','1','2']:
++   g=by([r for r in group if rep=='both' or rep==r['repeat']],lambda r:r['arm'])
++   z={a:summarize(v) for a,v in sorted(g.items())}
++   for a,s in z.items():
++    stats.append(dict(length=length,rep=rep,arm=a,**s,first_reject=sum(t['first_reject'] for t in g[a])/s['rounds'] if a!='A1' and s['rounds'] else None,proposed=sum(int(t['proposed']) for t in g[a] if t['proposed']),vs_A1=s['tok_s']/z['A1']['tok_s'],e2e_vs_A1=s['e2e']/z['A1']['e2e']))
++   for x,y in [('B02','O02'),('B03','O03')]+[(m,'A1') for m in sorted(g) if m!='A1']:
++    if rep=='both':
++     row=dict(length=length,arm=x,ref=y,**pair(g[x],g[y]))
++     if length in ['8K','32K']:pairs.append(row)
++     else:points.append(row)
++   for x in ('O02','O03','B02','B03'):
++    r=z[x];u=z['A1']
++    jit.append(dict(length=length,rep=rep,arm=x,to_A1_ms=1000*(r['decode_seconds']-r['tok_s']*r['decode_seconds']/u['tok_s'])/r['rounds'],e2e_to_A1_ms=1000*(r['seconds']-r['output']/u['e2e'])/r['rounds']))
++  if length not in ('8K','32K'):continue
++  for metric in ['tok_s','e2e']:
++   policy=[];fallback=[];ar=[]
++   for f in '0123':
++    training={m:summarize(v)[metric] for m,v in by([q for q in group if q['fold']!=f],lambda t:t['arm']).items()}
++    best=max(sorted(a for a in training if a.startswith('B')),key=training.get)
++    choice=best if training[best]>training['A1'] else 'A1'
++    picks.append(dict(length=length,metric=metric,held=f,fixed=best,start=choice))
++    for m,out in [(best,policy),(choice,fallback),('A1',ar)]:
++     out.extend(q for q in group if q['fold']==f and q['arm']==m)
++   for name,selected in [('fixed',policy),('start',fallback)]:
++    cv.append(dict(length=length,metric=metric,rule=name,rate=summarize(selected)[metric],**pair(selected,ar)))
++ holm(pairs);holm(cv)
++ write('T3_pairs.csv',pairs);write('T3_break_even.csv',jit);write('T3_other_pairs.csv',points)
++ write('T4_natural.csv',stats);write('T4_oof.csv',cv);write('T4_folds.csv',picks)
+ if __name__=='__main__':run()
+--- /dev/null
++++ b/src/paired.py
+@@ -0,0 +1,53 @@
++"""Frozen trial logic. All candidates start from the old trajectory, with restored caches."""
++from runner import mode,read
++from split_plan import rot
++import torch,statistics
++LIMIT=read('frozen/protocol.json')['limits']
++S=[0,8,16,32]
++def compare(ref,row):
++ for k in ('score_sha','target','ties','chain','emitted','n','state','target_kv','draft_kv'):
++  assert ref[k]==row[k],(k,row['k'],row['s'])
++ m=row['mla'];b=ref['mla']
++ for k in ('query','slots','kv','prefix','physical','scale'):assert b[k]==m[k],(k,row)
++ for n in ('max_abs','rel_l2'):assert m[n]<=max(LIMIT[n],2*b[n]),(n,m,b)
++ assert m.get('lse_abs',0)<=LIMIT['lse_abs'],m
++ row['next_equal']=int(row['next_top1']==ref['next_top1'])
++def study(run,c,z,first):
++ seed=z['turn']+sum(z['key'].encode())
++ for k in (range(1,16) if mode=='cross' else range(1,6)):
++  baseline=run(k,0,'check',1)
++  chain=c['proposed'].clone()
++  # On restored branches the proposal kernels and starting seed must match.
++  for s in S[1:]:
++   row=run(k,s,'check',1)
++   compare(baseline,row)
++  if mode=='cross':
++   if k!=15:continue
++   greedy=chain.flatten().clone()
++   for j in range(1,k+1):
++    greedy[j]=baseline['target'][j-1]
++    baseline=run(k,0,'check',10+j,greedy)
++   assert baseline['n']==16
++   for s in S[1:]:compare(baseline,run(k,s,'check',25,greedy))
++   for j in [1,7,15]:
++    bad=greedy.clone();bad[j]=(bad[j]+1)%150000
++    ref=run(k,0,'check',25+j,bad);assert ref['n']==j
++    changed=bad.clone();changed[j+1:]=(bad[j+1:]+17)%150000
++    after=run(k,0,'check',45+j,changed)
++    for s in S[1:]:
++     a=run(k,s,'check',25+j,bad);compare(ref,a)
++     b=run(k,s,'check',45+j,changed);compare(after,b)
++     for name in ('n','state','emitted','target_kv','draft_kv','next_logits'):
++      assert a[name]==b[name],(name,s,j)
++   continue
++  # Native verified proposal has just been checked equal for all split counts.
++  # Recompute it on each replay. No injection, synchronizing callbacks or copies.
++  for rep in range(-2,22 if k==3 else 4):
++   if rep==0:continue
++   for t in (['wall','event'] if rep%2 else ['event','wall']):
++    order=rot(S,seed+rep)
++    if rep%8>=4:order=order[::-1]
++    for i,s in enumerate(order):
++     x=run(k,s,t,rep)
++     assert (x['emitted'],x['n'],x['next_top1'])==(baseline['emitted'],baseline['n'],next(a['next_top1'] for a in z['rows'] if a['k']==k and a['s']==s and a['kind']=='check' and a['rep']==1))
++     x.update(timed=rep>0,order=i)
+--- /dev/null
++++ b/src/prereg.py
+@@ -0,0 +1,20 @@
++"""Freeze the old-kernel calibration BEFORE the first candidate launch."""
++from runner import read,put,h
++from pathlib import Path
++import sys,statistics,math
++def calibrate(tag):
++ d=Path('ops')/tag
++ assert (d/'exit.rc').read_text().strip()=='0'
++ z=[read(p) for p in sorted(d.glob('*.micro.json'))]
++ assert len(z)==8 and all(r['done'] and r['plan']['fold']=='0' for r in z)
++ x=[r['rows'][0]['mla'] for r in z]
++ for r in z:
++  print(r['key'],r['turn'],r['prefix'],r['rows'][0]['n'],{a:round(statistics.median(t['inner'][a] for t in r['rows'] if t['kind']=='event' and t['rep']>0),4) for a in ['mla','model']})
++ # Allow one additional independent BF16 rounding contribution per arm.
++ # Absolute floor accounts for a last-bit BF16 change at tiny activations.
++ limits={n:max(f,2*max(r[n] for r in x)) for n,f in [('rel_l2',0.004),('max_abs',0.0001)]}
++ limits['lse_abs']=0.00025
++ print('old vs float32',max(r['rel_l2'] for r in x),max(r['max_abs'] for r in x),'limits',limits)
++ assert not Path('frozen/protocol.json').exists()
++ put('frozen/protocol.json',dict(ref='ead4813f242b34080ccc6c12b7b7e7493914d5c2',revision='fa4e669bee2a4393c56aa8ed05a7c667897f9590',queue_sha=h(Path('frozen/online.csv').read_bytes()),anchors_sha=h(Path('frozen/micro.json').read_bytes()),baseline=tag,prior=[h(p.read_bytes()) for p in sorted(d.glob('*.micro.json'))],old_errors=x,limits=limits,rule='per snapshot require error <= max(tolerance,2x own old reference error) and LSE absolute <= 0.00025; exact forced target scores, acceptance, state and delivered stream',shots=21,repetitions=2,select_on=[0],holdout_dev=[1,2,3],ratio='per-shot extension_ms candidate/old; snapshot median then geometric means by prompt, cell and across four cells. within 1% use paired wall then fewer splits',depths=list(range(1,16)),splits=[0,8,16,32],target_splits=16,ring=32,ar='aligned',backend='triton',graphs=True,history='full',tp=1,batch=1,cap=4096,eos=156895,seed=1,bootstrap_seed=20261218,bootstrap=10000,primary='speed32 B03/O03 decode'))
++if __name__=='__main__':calibrate(sys.argv[1])
+--- a/src/provenance.py
++++ b/src/provenance.py
+@@ -1,50 +1,20 @@
+-"""Produce a public-safe load manifest and retain private file paths only in the mirror."""
+-from tables import *
+-from collections import defaultdict
+-def run(mirror,src):
+- hardware=[]
+- sources={};buffers=[];versions={};graphs=[];exits=[]
+- for d in sorted((mirror/'ops').glob('*/manifest.json')):
+-  p=d.parent;m=read(d);tag=p.name
+-  if not (p/'exit.rc').exists():continue
+-  rc=int((p/'exit.rc').read_text());exe=dict(launch=tag,mode=m['mode'],block=m['block'],numeric=m.get('numeric','original'),begin=m['start'],exit=rc,requests=len(list(p.glob('p2:*.json'))),log_sha=sha(p/'engine.log'))
+-  if (p/'source.tgz').exists():exe['source_tar_sha']=sha(p/'source.tgz')
+-  exits.append(exe)
+-  k='-'.join((exe['block'],exe['numeric']))
+-  if (p/'state.json').is_file():
+-   state=read(p/'state.json')
+-   for name,v in state['buffers'].items():
+-    buffers.append(dict(launch=tag,block=m['block'],name=name,**v,fold=state['fold_on_commit'],cache_len=state['cache_len']))
+-  if (p/'graphs.json').exists():
+-   g=read(p/'graphs.json')
+-   for depth,ident in g['states'].items():
+-    w=int(depth)+1;graphs.append(dict(launch=tag,k=depth,w=w,id=ident,split=g['splits'],kda=g['kda_captures'].get(str(w)),mla=sum(x[0]==w for x in g['grouped']),free=int(g['mem'][0])))
+-  if rc:continue
+-  if (p/'loaded.json').exists():
+-   x=read(p/'loaded.json')
+-   for module,rec in x.pop('sources').items():
+-    sources[module,rec['sha256']]=dict(module=module,path=module.replace('.','/')+'.py',sha256=rec['sha256'],last_seen=tag)
+-   hardware.append(dict(launch=tag,**x))
+-  argv=[x if not x.startswith('/') else ('$DRAFT' if 'draft' in x else '$TARGET') for x in m['argv']]
+-  versions[k]=dict({a:m[a] for a in ['torch','sglang','triton','cuda','python','gpu','uuid']},argv=argv)
+- write('loaded.csv',sources.values());write('runtime_models.csv',hardware);write('T7_graphs.csv',graphs)
+- write('T7_buffers.csv',buffers);write('T7_attempts.csv',exits)
+- samples=[]
+- if (mirror/'ops/gpu.log').exists():
+-  for line in (mirror/'ops/gpu.log').read_text().splitlines():
+-   fields=[v.strip() for v in line.split(',')]
+-   if len(fields)!=7:continue
+-   samples.append(dict(zip(['epoch','uuid','power_W','temp_C','clock_MHz','used_MiB','util_pct'],fields)))
+- write('device.csv',samples)
+- meta=load('reuse_map.csv');seen={x['source'] for x in meta}
+- for r in meta:
+-  name=Path(r['source']).name
+-  related={'numeric.py':'numeric.py','paired_deep.py':'snapshot.py','kda_target_grouped_verify.py':'grouped.py','measure.py':'runner.py','scan_analysis.py':'oracle.py','online3.py':'worker.py','replay.py':'branches.py','run_direct.py':'runner.py'}.get(name)
+-  r['loaded_path']=related if related else 'reference only'
+-  r['loaded_sha256']=sha(src/related) if related else ''
+- for (module,dig),val in sorted(sources.items()):
+-  if module.startswith('sglang.') and any(t in module for t in ('replayssm','triton_backend','kda_backend','kda_triton','bailing_moe','eagle_worker','verify_mla','mem_cache.memory_pool','spec_utils','adaptive_runtime_state','kernels.ops.moe.router')) and val['path'] not in seen:
+-   meta.append(dict(source=val['path'],functions=module,source_sha256=dig,reuse='原环境模块',loaded_path=val['path'],loaded_sha256=dig,reason='只读原版运行时，进程内适配',test='T1,T7'))
+- write('reuse_map.csv',meta)
+- jsonfile('manifest.json',dict(run='kda_mtp_p2_20261218_2126',local_head='661aa79a7c4fa2cb0111a2b64b2b7d6b6106e00a',reference='005f0129d32460c924d3735fe065180c101d36bb',sglang_commit='0bcd822377da7b5718e674eaf9c870d349424dd1',target='inclusionAI/Ling-3.0-tiny',draft='inclusionAI/Ling-3.0-tiny-base model.layers.24',mtp_sha='43bda2b471817329b0d701e5e0c67996779b04cee377ac55205922b0cf960de6',protocol=read(root/'protocol.json'),variants=versions,bootstrap_seed=20261218,bootstrap_samples=10000,code={p.name:sha(p) for p in sorted(src.iterdir()) if p.suffix in ('.py','.sh')},formally_received=sum(1 for p in (mirror/'raw').glob('*.sha'))))
+-if __name__=='__main__':run(Path(sys.argv[1]),Path(__file__).parent)
++"""Write a detached source map plus unified diffs relative to the P2 publication."""
++from pathlib import Path
++from hashlib import sha256
++import sys,os,difflib,json
++here=Path(__file__).resolve().parent
++old=Path(sys.argv[1]);out=here.parent
++base='deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/'
++def dig(x):return sha256(x.read_bytes()).hexdigest() if x.exists() else None
++files=[]
++why={'runner':'复用真实模型入口，区分新旧草稿路径，换用独立端口。','execution':'按配置和运行块校验任务，绑定参考输出与回放起点。','worker':'复用 15 档 Graph 和 KDA 提交，增加草稿路由与回放凭据。','branches':'重建新 B03，合并固定偏移与全程八分位。','extract':'按 arm 去重并导出无文本逐轮记录。','queuecheck':'绑定本轮签名和图命中。','split_plan':'生成 512 条队列与两套回放起点。','branch_export':'复核新轨迹、特征及严格样本。','supervise':'单卡推进、资格隔离、恢复、补测。','extend_route':'仅接管草稿提交后延伸并隔离诊断图。','draft_mla':'由 numeric_mla 派生的 8、16、32 路草稿全历史实现。','micro':'同状态恢复、实机事件及全词表核对。','paired':'配对计时及拒绝后缀负对照。','prereg':'基于旧版实测冻结误差限。','select_route':'仅第零折按预先固定规则选型。','online_stats':'按题聚类的自然生成比较与交叉验证。','fork_stats':'按题折外规则、独立时钟和二分复核。','observe':'轻量只读进度与剩余时间估计。','watch':'记录显存、设备负载和退出码。','finish':'单例控制、后台监控与真实退出码。','explore':'按实测决定是否追加深度。'}
++with (out/'overlay.patch').open('w') as f:
++ for p in sorted(here.iterdir()):
++  if p.suffix not in ('.sh','.py'):continue
++  q=old/p.name
++  flag='add' if not q.exists() else 'same' if dig(p)==dig(q) else 'change'
++  files.append({'file':p.name,'base':base+p.name if q.exists() else None,'base_sha':dig(q),'sha':dig(p),'status':flag,'comment':'沿用原 P2 文件。' if flag=='same' else why.get(p.stem,'本轮独立核验、统计或报告。')})
++  if flag=='same':continue
++  src=q.read_text().splitlines(True) if q.exists() else []
++  f.writelines(difflib.unified_diff(src,p.read_text().splitlines(True),'a/src/'+p.name if q.exists() else '/dev/null','b/src/'+p.name))
++(out/'source_map.json').write_text(json.dumps(dict(base='ead4813f242b34080ccc6c12b7b7e7493914d5c2',reference='deployment_variants/20261212/gdn_replay_draft_extend_split',files=files),ensure_ascii=False,indent=2)+'\n')
+--- /dev/null
++++ b/src/qualification_export.py
+@@ -0,0 +1,26 @@
++"""Private, self-contained recomputation of the P2.7 gate."""
++from tables import *
++def export(base):
++ gate=read(base/'frozen/gate.json');ref=base/'ops'/gate['tags']['ar'];out=[];deps=[];methods={}
++ for name,tag in gate['tags'].items():
++  p=base/'ops'/tag
++  assert int((p/'exit.rc').read_text())==0
++  doc=read(p/'manifest.json')
++  state=read(p/'state.json')
++  records=read(p/'loaded.json')
++  live={k:x['sha256'] for k,x in records['sources'].items() if k.startswith('sglang.')}
++  methods[name]=live
++  deps.append(dict(adapter=name,imports=len(live),sha256=hashlib.sha256(json.dumps(live,sort_keys=True).encode()).hexdigest(),state=state['buffers']['temporal']['dtype'],layers=state['buffers']['temporal']['shape'][0],weights=records['dtype'],activated_splits=doc['splits'],ring=state['cache_len'] if name!='ar' else None,commit_fold=state['fold_on_commit'],tag=tag,backend=doc['sglang'],compute=doc['gpu'],source=sha(p/'source.sha')))
++  for f in sorted(p.glob('p2:*.json')):
++   r=read(f);_,key,k,label=r['rid'].split(':')
++   a=read(ref/f"p2:{key}:0:{'long' if label=='long' else 'test'}.json")
++   assert all(r[t]==a[t] for t in ('ids','finish','output_sha','n','input_sha'))
++   v=r['trace']['rounds']
++   if name!='ar':
++    assert all(i['ext_w']==i['w']==i['k']+1 and i['ext_split']==doc['splits'] and i['fold']==i['extend']==1 for i in v)
++   else:assert v==r['n']-1==r['trace']['graph']
++   out.append(dict(key=key,adapter=name,k=k,case=label,n=r['n'],finish=r['finish']['type'],rounds=v if name=='ar' else len(v),equal=1,signature=gate['signature'],input_sha=r['input_sha'],output_sha=r['output_sha'],receipt=sha(f)))
++ assert len(out)==178 and methods['old']==methods['new']
++ write('qualifications.csv',out);write('versions.csv',deps)
++ jsonfile('runtime_fingerprint.json',methods['new'])
++if __name__=='__main__':export(Path(sys.argv[1]))
+--- a/src/queuecheck.py
++++ b/src/queuecheck.py
+@@ -3,11 +3,11 @@
+ def H(b):return hashlib.sha256(b).hexdigest()
+ def load(p):return json.loads(p.read_bytes())
+ def lockid():
+- items=[Path('frozen')/n for n in ('online.csv','panel.csv','protocol.json')]+[Path('results/inputs.csv'),Path('results/assets.json')]+[Path('src')/n for n in ('runner.py','worker.py','grouped.py','execution.py','evidence.py','single.sh','queuecheck.py')]
++ items=[Path('frozen')/n for n in ('online.csv','panel.csv','protocol.json','winner.json','micro.json','runtime.json')]+[Path('results/inputs.csv'),Path('results/assets.json')]+[Path('src')/n for n in ('runner.py','worker.py','grouped.py','execution.py','evidence.py','single.sh','queuecheck.py','branches.py','snapshot.py','telemetry.py','extend_route.py','draft_mla.py','split_plan.py','micro.py','paired.py')]
+  items+=sorted(Path('src').glob('numeric*.py'))
+  return H(json.dumps([(str(p),H(p.read_bytes())) for p in items]).encode())
+ def valid(j,s):
+- d=Path('raw')/('r'+j['repeat']+'-'+j['key']+'-'+j['method']+'.json')
++ d=Path(os.getenv('P26_DATA','raw'))/('r'+j['repeat']+'-'+j['key']+'-'+j['arm']+'.json')
+  if not d.exists() or not d.with_suffix('.sha').exists():return False
+  a=load(d);assert load(d.with_suffix('.sha'))['sha']==H(d.read_bytes())
+  assert a['signature']==s and j==a['job'] and a['cap']==4096
+@@ -22,10 +22,16 @@
+  if m[0]=='A':assert t['rows']==t['graph']==t['rounds']==a['n']-1
+  else:
+   total=1;k=int(m[1:])
++  split=load(Path('frozen/winner.json'))['new'] if j['route']=='new' else 0
+   for v in t['rounds']:
++   assert v['ext_split']==split and v['ext_w']==k+1 and v['ext_graph']==f'p26-{split}-wall' and v['interval_ns']>0
++   assert v['extend']==1 and v['draft']==int(k>1)
+    assert v['before']==total and v['k']==k and v['w']==v['rows']==k+1 and v['fold']==int(m[0]=='B')
+    assert 0<v['N']<=v['logical']==v['L']+1<=k+1
+    total+=v['N']
+    if total<a['n']:assert v['N']==v['logical']
+   assert total==a['n']
+  return True
++
++def firstdiff(a,b):
++ return next((i+1 for i,(x,y) in enumerate(zip(a,b)) if x!=y),min(len(a),len(b))+1 if len(a)!=len(b) else None)
+--- /dev/null
++++ b/src/receipts.py
+@@ -0,0 +1,33 @@
++"""Publish only execution counts, anonymised telemetry and stable dependency IDs."""
++from tables import *
++def aggregate(d,proof):
++ p=read(proof);q=read(d/'ops/all-complete.json')
++ assert p['formal']==q['formal']==512 and p['keys']==q['fork']==32
++ assert p['wall']==len(load('all_branches.csv')) and len(load('strict_branches.csv'))==p['eligible']
++ assert p['features']==len(load('features.csv'))
++ assert q['extra']==len(load('extra_plan.csv'))
++ if q['extra']:
++  z=load('extra_natural.csv');assert len(z)==q['extra']
++  for x in z:
++   f=d/'extra'/("r"+x['repeat']+"-"+x['key']+"-"+x['arm']+".json")
++   a=read(f);assert sha(f)==read(f.with_suffix('.sha'))['sha'] and a['signature']==q['signature']
++   ref=read(d/'raw'/("r1-"+x['key']+"-A1.json"))
++   assert a['ids']==ref['ids'] and a['finish']==ref['finish'] and a['input_sha']==ref['input_sha']
++   assert all(str(a[k])==x[k] for k in ('input_sha','output_sha','decode_n','n','decode_ns','total_ns'))
++ runs=[];fail=[]
++ for f in sorted((d/'ops').glob('*/engine.log')):
++  x=f.parent;doc=read(x/'manifest.json') if (x/'manifest.json').exists() else {}
++  rc=(x/'exit.rc').read_text().strip() if (x/'exit.rc').exists() else 'unknown'
++  r=dict(tag=x.name,mode=doc.get('mode'),route=doc.get('route'),block=doc.get('block'),split=doc.get('splits'),exit=rc,source_sha=sha(x/'source.sha') if (x/'source.sha').exists() else None,log_sha=sha(f),captured=sha(x/'draft-route.json') if (x/'draft-route.json').exists() else None)
++  runs.append(r)
++  if rc!='0':fail.append(r)
++ write('runs.csv',runs);jsonfile('failures.json',fail)
++ records=[]
++ for f in (d/'ops').glob('*.system.jsonl'):
++  for line in f.read_text().splitlines():
++   a=json.loads(line);sample=a.pop('device','').split(',')
++   if len(sample)==6:
++    records.append(dict(a,**dict(zip(['used_MiB','free_MiB','util_pct','temperature_C','SM_MHz','power_W'],[float(s) for s in sample]))))
++ write('monitor.csv',records)
++ jsonfile('private_verification.json',dict(p,extra=q['extra'],signature=q['signature']))
++if __name__=='__main__':aggregate(Path(sys.argv[1]),Path(sys.argv[2]))
+--- a/src/runner.py
++++ b/src/runner.py
+@@ -114,9 +114,9 @@
+  assets=read('results/assets.json');inputs=read('private/inputs.json')
+  meta=rows('results/inputs.csv');assert len(meta)==len(inputs)==32
+  for r in meta:assert ids(inputs[r['key']])==r['ling_sha256']
+- opts=flags(assets,35241)
++ opts=flags(assets,39761)
+  p=argparse.ArgumentParser();ServerArgs.add_cli_args(p);cfg=ServerArgs.from_cli_args(p.parse_args(opts))
+- manifest=dict(numeric=os.getenv("P2_NUMERIC"),argv=opts,torch=torch.__version__,sglang=sglang.__version__,triton=triton.__version__,cuda=torch.version.cuda,python=platform.python_version(),gpu=gpu.name,uuid=str(gpu.uuid),mode=mode,block=block,loaded=sglang.__file__,start=time.time())
++ manifest=dict(route=os.getenv('P26_ROUTE'),splits=int(os.getenv('P26_SPLITS',0)),numeric=os.getenv("P2_NUMERIC"),argv=opts,torch=torch.__version__,sglang=sglang.__version__,triton=triton.__version__,cuda=torch.version.cuda,python=platform.python_version(),gpu=gpu.name,uuid=str(gpu.uuid),mode=mode,block=block,loaded=sglang.__file__,start=time.time())
+  put(dest/'manifest.json',manifest);print('P2 engine',block,mode,flush=True)
+  engine=sglang.Engine(server_args=cfg)
+  try:
+--- /dev/null
++++ b/src/seal.py
+@@ -0,0 +1,30 @@
++"""Build and verify only a standalone redacted publication tree."""
++from pathlib import Path
++from hashlib import sha256
++import zipfile,sys,os,re
++def seal(p,write=False):
++ files=sorted(f for f in p.rglob('*') if f.is_file() and f.name!='SHA256SUMS')
++ lines=[]
++ for f in files:
++  name=str(f.relative_to(p))
++  assert not f.is_symlink() and not name.startswith(('/', 'private','raw/','ops/')) and '__pycache__' not in name and not f.name.startswith('.'),name
++  data=f.read_bytes()
++  if f.suffix!='.gz':
++   assert not re.search(rb'/data0[1-9]/|/U[s]ers/|GPU-[a-f0-9]{8}-|\.gpuhome\.cc|-----BEGIN [A-Z ]*PRIVATE KEY-----',data),name
++  lines.append(sha256(data).hexdigest()+'  '+name+'\n')
++ sums=p/'SHA256SUMS'
++ if write:sums.write_text(''.join(lines))
++ assert sums.read_text()==''.join(lines)
++ print('SHA256 verification',len(files))
++if __name__=='__main__':
++ cmd,path=sys.argv[1:3];p=Path(path)
++ seal(p,cmd=='zip')
++ if cmd=='zip':
++  dest=Path(sys.argv[3])
++  with zipfile.ZipFile(dest,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++   for f in sorted(p.rglob('*')):
++    if f.is_file():z.write(f,str(f.relative_to(p)))
++  with zipfile.ZipFile(dest) as z:
++   assert z.testzip() is None
++   z.extractall(sys.argv[4])
++  seal(Path(sys.argv[4]))
+--- /dev/null
++++ b/src/select_route.py
+@@ -0,0 +1,32 @@
++"""One predeclared decision. Only fold zero can influence the frozen route."""
++from pathlib import Path
++import statistics as st,math,hashlib
++from runner import read,put,h
++S=[0,8,16,32]
++def ratio(rows,s,phase):
++ def val(r):return r['wall_ns'] if phase=='wall' else r['gpu']['extend']['ms']
++ kind='wall' if phase=='wall' else 'event'
++ t={(r['rep'],r['s']):val(r) for r in rows if r['k']==3 and r['kind']==kind and r.get('timed')}
++ assert len(t)==84 and min(t.values())>0
++ return st.median(t[i,s]/t[i,0] for i in range(1,22))
++def select(data):
++ assert len(data)==8 and len({(z['plan']['group'],z['plan']['entropy']) for z in data})==4 and all(z['plan']['fold']=='0' and z['done'] for z in data)
++ g={}
++ for s in S:
++  a={}
++  for phase in ['extend','wall']:
++   per={}
++   for z in data:per.setdefault(z['key'],[]).append(ratio(z['rows'],s,phase))
++   assert len(per)==4 and all(len(x)==2 for x in per.values())
++   a[phase]=st.geometric_mean(st.geometric_mean(x) for x in per.values())
++  g[s]=a
++ def choice(opts):
++  best=min(g[s]['extend'] for s in opts)
++  return min((s for s in opts if g[s]['extend']<=1.01*best),key=lambda s:(g[s]['wall'],s))
++ return dict(decision=choice(S),new=choice(S[1:]),ratio=g,rule='geomean-median / <=1% wall / splits',selection_fold=0)
++def freeze(data):
++ out=select(data)
++ out.update(sources={p.name:h(p.read_bytes()) for p in sorted(Path('src').glob('*.py')) if p.name in ('draft_mla.py','extend_route.py','worker.py','numeric.py','numeric_mla.py','grouped.py','micro.py','paired.py','runner.py')},protocol=h(Path('frozen/protocol.json').read_bytes()),graph=dict(widths=list(range(2,17)),tp=1,bs=1,target_splits=16,deterministic=True,cache_len=32,mode='wall'))
++ assert not Path('frozen/winner.json').exists()
++ put('frozen/winner.json',out)
++ print(out,flush=True)
+--- /dev/null
++++ b/src/split_plan.py
+@@ -0,0 +1,57 @@
++"""Order and anchor selection fixed before any timing on Ling."""
++import csv,json,sys,math,hashlib
++from pathlib import Path
++from collections import Counter
++ORDER=['ar old new','new ar old','old new ar','ar new old']
++ARMS={'ar':['A1'],'old':['O02','O03'],'new':['B01','B02','B03','B04','B05']}
++OFF=[0,32,64,128,256,512,1024,2048]
++def rows(p):return list(csv.DictReader(open(p)))
++def rot(x,n):i=n%len(x);return x[i:]+x[:i]
++def panel(p):
++ a=rows(p); assert len(set(x['key'] for x in a))==len(a)==32
++ assert Counter((x['fold'],x['group'],x['entropy']) for x in a)==Counter({(str(i),g,e):2 for i in range(4) for g in ['speed8','speed32'] for e in ['low','high']})
++ return sorted(a,key=lambda x:(int(x['order']),x['group'],x['entropy']))
++def plan(a):
++ pre=[]
++ for f,order in enumerate(ORDER):
++  qs=[x for x in a if int(x['fold'])==f]
++  for j,route in enumerate(order.split()):
++   for i,q in enumerate(rot(qs,2*j)):
++    for arm in rot(ARMS[route],8*f+i):
++     k=0 if arm=='A1' else int(arm[1:])
++     pre.append(dict(key=q['key'],fold=f,block='B' if k else 'A1',route=route,arm=arm,method=f'B{k:02d}' if k else 'A1',k=k))
++ out=[]
++ for i,x in enumerate(pre+pre[::-1]):
++  rep=1+i//256
++  out.append(dict(seq=i,job_id='p27-{key}-{arm}-r'.format(**x)+str(rep),**x,repeat=rep))
++ assert len(set(x['job_id'] for x in out))==512 and set(Counter(x['arm'] for x in out).values())=={64}
++ return out
++def make_anchors(starts):
++ assert starts==sorted(set(starts)) and len(starts)>0
++ return {**{'offset'+str(v):next((s for s in starts if s>=v),None) for v in OFF},**{'oct'+str(j):starts[(2*j+1)*len(starts)//16] for j in range(8)}}
++def select(a,old):
++ z={}
++ for r in a:
++  if any(all(r[n]==v[n] for n in ['group','entropy','fold']) for v in z.values()):continue
++  key=r['key'];p=old/(f'r1-{key}-B03.json')
++  doc=json.loads(p.read_bytes());rounds=doc['trace']['rounds']
++  turns=sorted(set((len(rounds)*u)//4 for u in (1,3)))
++  z[key]={**{k:r[k] for k in ('group','entropy','order','fold')},'turns':turns,'source':hashlib.sha256(p.read_bytes()).hexdigest(),'starts':[rounds[i]['before'] for i in turns],'N':[rounds[i]['N'] for i in turns],'n':doc['n']}
++ assert len(z)==16
++ return z
++if __name__=='__main__':
++ a=panel('frozen/panel.csv');q=plan(a)
++ assert len(set(make_anchors([1,2,4]).values()))==4
++ assert all(x['key']==y['key'] and x['arm']==y['arm'] for x,y in zip(q,q[::-1]))
++ if sys.argv[1]=='plan':
++  with open('frozen/online.csv','x') as f:
++   w=csv.DictWriter(f,fieldnames=q[0]);w.writeheader();w.writerows(q)
++  m=select(a,Path(sys.argv[2]))
++  Path('frozen/micro.json').write_text(json.dumps(m,indent=2))
++  print('preselection',len(m),Counter(n for x in m.values() for n in x['N']))
++ elif sys.argv[1]=='check':
++  by={r['job_id']:r for r in rows(sys.argv[2])}
++  assert len(by)==len(rows(sys.argv[2]))==512
++  for x in q:
++   for n,v in x.items():assert by[x['job_id']][n]==str(v)
++ print('plan OK',len(q))
+--- a/src/supervise.py
++++ b/src/supervise.py
+@@ -26,84 +26,160 @@
+    for i,z in enumerate(y['trace']['rounds']):
+     assert z['fold']==1 and int(ks[i%len(ks)])==z['k'] and z['rows']==z['w']==z['k']+1
+  assert n==86
+-def check_audit(audit):
+- f=Path('ops')/audit
+- assert (f/'exit.rc').read_text().strip()=='0'
+- z=[read(p) for p in f.glob('*.snapshot.json')]
+- assert len({q['key'] for q in z})==5
+- for q in z:
+-  assert q['pass_restore'] and q['history_aligned'] and q['ar_match']
+-  assert q['ar_n'] and q['ar_scores']['neq']==0
+-  if q['turn']==0:
+-   assert q['all']['logical']==16
+-   assert all(all(x['invariance'].values()) for x in q['branches'] if 'invariance'in x)
+-  tests=[x for x in q['branches'] if 'delta' in x]
+-  assert len(tests)==15
+-  for v in tests:
+-   assert v['delta']['neq']==0 and v['argmax_match'] and v['independent']['rel_l2']<1e-4
+-   if 'same_post' in v:assert v['same_post']['state']
+-def gate(audit,tags):
+- check_audit(audit);specqual(tags['B'],tags['A1'])
+- for b,d in tags.items():
+-  f=Path('ops')/d
+-  assert (f/'exit.rc').read_text().strip()=='0'
+-  assert read(f/'manifest.json')['block']==b
+-  assert read(f/'manifest.json')['mode']=='qual'
+-  assert len(list(f.glob('p2:*.json')))==(86 if b=='B' else 6)
+-  for line in (f/'source.sha').read_text().splitlines():
+-   dig,name=line.split()
+-   if name.split('/')[-1] in ('runner.py','worker.py','numeric.py','numeric_mla.py','grouped.py','evidence.py','execution.py','single.sh','queuecheck.py'):assert h(Path(name).read_bytes())==dig,name
+-  if b=='N3T':
+-   for p in f.glob('p2:*.json'):
+-    key=p.name.split(':')[1];x=read(p)
+-    y=read(Path('ops')/tags['A1']/p.name.replace(':3:',':0:'))
+-    assert x['ids']==y['ids'] and x['finish']==y['finish']
+- put('frozen/gate.json',dict(audit=audit,qual=tags,signature=lockid(),issued=time.time()))
+-def formal():
++def ended(tag):
++ p=Path('ops')/tag
++ assert (p/'exit.rc').read_text().strip()=='0'
++ return p
++def trials(tag,keys,cross=False):
++ p=ended(tag)
++ plan=read('frozen/micro.json'); data=[]
++ for key in keys:
++  assert (p/(key+'.valid.json')).is_file()
++  doc=read(p/('p2:'+key+':3:micro.json'))
++  ref=read(Path('private/reference')/(key+'.json'))
++  assert doc['ids']==ref['ids'][:doc['n']]
++  for turn in ([0] if cross else plan[key]['turns']):
++   z=read(p/(key+'.'+str(turn)+'.micro.json'))
++   assert z['done'] and z['plan']==plan[key]
++   data.append(z)
++   checks=[x for x in z['rows'] if x['kind']=='check' and x['rep']==1]
++   assert len(checks)==(60 if cross else 20)
++   for y in checks:assert y['residual']['rel_l2']<1e-4
++   if not cross:
++    from select_route import ratio
++    for s in [0,8,16,32]:
++     assert ratio(z['rows'],s,'wall')>0 and ratio(z['rows'],s,'extend')>0
++ return data
++def source(tag):
++ f=ended(tag)
++ for line in (f/'source.sha').read_text().splitlines():
++  digest,path=line.split()
++  if Path(path).name in ('worker.py','runner.py','numeric.py','numeric_mla.py','single.sh','extend_route.py','draft_mla.py','execution.py','grouped.py','branches.py','telemetry.py','snapshot.py','queuecheck.py','paired.py','micro.py'):
++   assert h(Path(path).read_bytes())==digest,path
++ m=read(f/'manifest.json')
++ assert m['numeric']=='aligned' and m['gpu']=='NVIDIA GeForce RTX 4090' and m['uuid'].replace('GPU-','')==os.environ['P2_GPU_UUID'].replace('GPU-','')
++ a=read(f/'loaded.json'); assert 'bfloat16' in a['dtype']
++ deps={n:v['sha256'] for n,v in a['sources'].items() if n.startswith('sglang.')}
++ state=read(f/'state.json')
++ assert state['buffers']['temporal']['dtype']=='torch.float32'
++ spec=m['block']=='B'
++ if spec:
++  g=read(f/'graphs.json')
++  assert state['cache_len']==32 and state['fold_on_commit'] and g['splits']==16 and len(g['grouped'])==90
++  proof=read(f/'draft-route.json')
++  assert proof['hits'] and all(n>0 for n in proof['hits'].values())
++  if m['mode'] in ('formal','qual','fork'):
++   assert all(f", {m['splits']}, 'wall')" in name for name in proof['hits'])
++ return dict(versions={k:m[k] for k in ('torch','cuda','python','triton','sglang','gpu')},private_gpu=h(m['uuid'].encode()),args=h(json.dumps(m['argv']).encode()),deps=deps)
++def launch(block,mode,route,args=()):
++ os.environ['P26_ROUTE']=route
++ os.environ['P26_SPLITS']=str(read('frozen/winner.json')['new'] if route=='new' else 0)
++ return run(block,mode,args)
++def certify(mode,tag,route):
++ m=source(tag);base=read('frozen/runtime.json')[route]
++ assert m['versions']==base['versions'] and m['private_gpu']==base['private_gpu'] and m['args']==base['args']
++ assert all(m['deps'].get(n)==v for n,v in base['deps'].items())
++def mark(n,value=None):
++ p=Path('ops')/(n+'.json')
++ if value is not None:put(p,value)
++ return read(p) if p.exists() else None
++def qualification():
++ if Path('frozen/gate.json').exists():
++  assert lockid()==read('frozen/gate.json')['signature']
++  return
++ record=mark('qualifications') or {}
++ for route in ['ar','old','new']:
++  if route not in record:
++   tag=launch('A1' if route=='ar' else 'B','qual',route)
++   record[route]=tag;mark('qualifications',record)
++  if route!='ar':specqual(record[route],record['ar'])
++ stamps={r:source(t) for r,t in record.items()}
++ assert stamps['old']==stamps['new']
++ if not Path('frozen/runtime.json').exists():put('frozen/runtime.json',stamps)
++ assert read('frozen/runtime.json')==stamps
++ put('frozen/gate.json',dict(tags=record,signature=lockid(),issued=time.time()))
++def runplan(extra=False):
+  sig=lockid();assert read('frozen/gate.json')['signature']==sig
+- jobs=rows('frozen/online.csv')
+- assert len(jobs)==1152 and read('frozen/protocol.json')['queue_sha']==h(Path('frozen/online.csv').read_bytes())
+- for b,seq in itertools.groupby(jobs,key=lambda j:j['block']):
+-  batch=list(seq)
+-  for j in batch:
+-   if valid(j,sig):continue
+-   d=Path('raw')/('r'+j['repeat']+'-'+j['key']+'-'+j['method']+'.json')
+-   if d.exists():raise RuntimeError('incomplete SHA receipt, preserve '+str(d))
+-  if not all(valid(j,sig) for j in batch):
+-   run(b,'formal',[batch[0]['seq'],int(batch[-1]['seq'])+1]);time.sleep(3)
+-  for j in batch:
+-   assert valid(j,sig)
+-   if b not in ('B','A1'):continue
+-   prefix=Path('raw')/('r'+j['repeat']+'-'+j['key'])
+-   a=Path(str(prefix)+'-A1.json')
+-   if a.exists():
+-    ref=read(a)
+-    for f in prefix.parent.glob(prefix.name+'-B*.json'):
+-     y=read(f)
+-     if ref['ids']!=y['ids'] or ref['finish']!=y['finish']:
+-      pos=next((i for i,(u,v) in enumerate(zip(ref['ids'],y['ids'])) if u!=v),min(ref['n'],y['n']))
+-      put('ops/divergence-'+f.name,dict(pos=pos+1,a1=ref['ids'][pos:pos+1],b=y['ids'][pos:pos+1]))
+-      raise RuntimeError(('divergence',f,pos+1))
+- put('ops/formal-complete.json',dict(signature=sig,requests=1152))
++ plan=Path(os.getenv('P26_PLAN','frozen/online.csv'))
++ jobs=rows(plan);out=Path(os.getenv('P26_DATA','raw'));out.mkdir(exist_ok=True)
++ if not extra:assert len(jobs)==512 and h(plan.read_bytes())==read('frozen/protocol.json')['queue_sha']
++ i=0
++ for (block,route),part in itertools.groupby(jobs,key=lambda r:(r['block'],r['route'])):
++  part=list(part);end=i+len(part)
++  for j in part:
++   d=out/('r'+j['repeat']+'-'+j['key']+'-'+j['arm']+'.json')
++   if d.exists() and not d.with_suffix('.sha').exists():
++    d.rename('ops/orphan-'+str(time.time_ns())+'-'+d.name)
++  if any(not valid(j,sig) for j in part):
++   t=launch(block,'formal',route,[i,end]);certify('formal',t,route)
++  assert all(valid(j,sig) for j in part)
++  i=end;print('SEALED',i,len(jobs),route,flush=True)
++ for key,part in itertools.groupby(sorted(jobs,key=lambda r:r['key']),key=lambda r:r['key']):
++  docs=[read(out/('r'+j['repeat']+'-'+key+'-'+j['arm']+'.json')) for j in part]
++  assert len(docs)==(6 if extra else 16)
++  assert all(x['ids']==docs[0]['ids'] and x['finish']==docs[0]['finish'] for x in docs)
++ mark('extra-complete' if extra else 'formal-complete',dict(signature=sig,requests=i))
+ def forks():
+- assert read('ops/formal-complete.json')['signature']==lockid()
+- plan=rows('frozen/panel.csv');pending=[]
+- for r in plan:
+-  ok=False
+-  for p in Path('ops').glob('*/'+r['key']+'.validated.json'):
+-   if read(p).get('signature')==lockid() and read(p).get('key')==r['key']:
+-    assert all(h((p.parent/n).read_bytes())==s for n,s in read(p)['files'].items());ok=True
+-  if not ok:pending.append(r['key'])
+- if pending:run('B','fork',pending)
++ sig=lockid();assert read('ops/formal-complete.json')['signature']==sig
++ def pending():
++  for r in rows('frozen/panel.csv'):
++   proof=[p for p in Path('ops').glob('*/'+r['key']+'.validated.json') if read(p)['signature']==sig]
++   if not proof:yield r['key']; continue
++   assert len(proof)==1
++   p,=proof
++   assert all(h((p.parent/n).read_bytes())==v for n,v in read(p)['files'].items())
++ missing=list(pending())
++ if missing:
++  tag=launch('B','fork','new',missing)
++  certify('fork',tag,'new')
++ assert not list(pending())
++ mark('fork-complete',dict(signature=sig,keys=32))
++def export():
++ import extract,branch_export
++ for f in ('online.csv','panel.csv','micro.json','protocol.json','winner.json'):
++  p=Path('frozen')/f
++  (Path('results')/f).write_bytes(p.read_bytes())
++ extract.export(Path('.'))
++ branch_export.export(Path('.'))
++def extra():
++ from explore import decide
++ x=decide()
++ p=Path('extra');p.mkdir(exist_ok=True)
++ if x:
++  os.environ.update(P26_PLAN='results/extra_plan.csv',P26_DATA='extra')
++  runplan(True)
++  docs=[]
++  for j in x:
++   y=read(p/('r'+str(j['repeat'])+'-'+j['key']+'-'+j['arm']+'.json'))
++   docs.append(dict(j,**{k:y[k] for k in ('n','input_sha','output_sha','decode_n','ttft_ns','decode_ns','total_ns')},end=y['finish']['type']))
++  from tables import write
++  write('extra_natural.csv',docs)
++ mark('all-complete',dict(formal=512,extra=len(x),fork=32,ts=time.time(),signature=lockid()))
+ def main():
+- fd=open('ops/supervisor.lock','w');fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+- if sys.argv[1]=='complete':
+-  cfg=read(sys.argv[2]);tags=cfg['tags']
+-  check_audit(cfg['audit'])
+-  for b in cfg['order']:
+-   if b not in tags:
+-    tags[b]=run(b,'qual',[]);put(sys.argv[2],cfg);time.sleep(3)
+-  gate(cfg['audit'],tags)
+- if sys.argv[1] in ('complete','formal','all'):formal()
+- if sys.argv[1] in ('complete','fork','all'):forks()
+-if __name__=='__main__':main()
++ from select_route import freeze
++ cross,fit=sys.argv[1:3]
++ plan=read('frozen/micro.json')
++ trials(cross,['v3-speed32-096','he-speed8-01'],True)
++ source(cross);source(fit)
++ f=trials(fit,[n for n,x in plan.items() if x['fold']=='0'])
++ if not Path('frozen/winner.json').exists():freeze(f)
++ winner=read('frozen/winner.json')
++ assert all(h((Path('src')/n).read_bytes())==sig for n,sig in winner['sources'].items())
++ print('FROZEN',winner['decision'],winner['new'],flush=True)
++ keys=[k for k,x in plan.items() if x['fold']!='0']
++ tag=mark('holdout')
++ if not tag:
++  tag=launch('B','micro','mix',keys)
++  mark('holdout',tag)
++ source(tag)
++ trials(tag,keys)
++ qualification()
++ runplan()
++ forks()
++ export()
++ extra()
++if __name__=='__main__':
++ os.environ['RESULTS']='results'
++ with open('ops/controller.lock','a') as lock:
++  fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++  main()
+--- /dev/null
++++ b/src/test_statistics.py
+@@ -0,0 +1,41 @@
++"""Pure CPU deterministic schema tests, in a throwaway tempdir only."""
++import os,tempfile,csv,sys,random,shutil
++from pathlib import Path
++import numpy as np
++d=tempfile.TemporaryDirectory();p=Path(d.name)
++os.environ['RESULTS']=str(p)
++from tables import *
++from split_plan import plan,panel
++from oracle import solve
++from fork_stats import run
++from explore import decide
++from online_stats import pair,bootstrap
++shutil.copy(Path(sys.argv[1])/'inputs.csv',p)
++meta=paneldata()
++q=plan(panel(Path(sys.argv[1])/'panel.csv'));assert len(q)==512
++features=[];trials=[];labs=[]
++for k,m in meta.items():
++ for ix in (1,20):
++  for i in range(1,16):
++   rec=dict(key=k,cell=m['cell'],fold=m['fold'],anchor=ix,k=i,oct=1,offset=int(ix==1),strict=1,N=min(i,ix%4)+1,L=min(i,ix%4))
++   labs.append(dict(rec,chain_same=1,right_censored=int(i==1)))
++   features.append(dict(rec,m=i,max_probability=.3*i/15))
++   for j in range(3):trials.append(dict(rec,wall_ns=100000+i*3000+j*250,switch_ns=9300,repeat=j+1))
++write('strict_branches.csv',trials);write('features.csv',features);write('labels.csv',labs)
++run();assert len(load('T6_bounds.csv'))==24
++assert not decide()
++for a in trials:
++ a['wall_ns']=100000+10000*(a['k']!=8)
++write('strict_branches.csv',trials)
++assert len(decide())==192
++print('CPU schema tests OK')
++import online_stats, gzip
++r=[]
++with gzip.open(p/'natural_rounds.jsonl.gz','wt') as f:
++ for x in q:
++  v=x.copy();v.update(cell=meta[x['key']]['cell'],peak=1000,N=100,decode_n=100,decode_ns=100000000+x['seq'],total_ns=200000000+x['seq'],ttft_ns=100000000,n=101,first_n=1,L=2,proposed=3,rounds=40,measurable=1,end='stop',repeat4=0,A1_equal=1,rep_equal=1)
++  r.append({k:str(d) for k,d in v.items()});f.write(json.dumps(dict(job=x['job_id'],sequence=[dict(L=2)]))+'\n')
++write('natural.csv',r)
++online_stats.run()
++assert len(load('T4_natural.csv'))==168 and len(load('T3_pairs.csv'))==18
++print('CPU natural panel checks OK')
+--- /dev/null
++++ b/src/verify.py
+@@ -0,0 +1,83 @@
++"""Independent public checks. Every compared artifact is derived from paired, redacted evidence."""
++import sys,os,json,csv,gzip,math,hashlib,statistics,collections
++from pathlib import Path
++p=Path(os.environ.get('RESULTS','.'))
++def rows(x):return list(csv.DictReader((p/x).open()))
++def read(x):return json.loads((p/x).read_bytes())
++def same(a,b):assert math.isclose(float(a),float(b),rel_tol=1e-9,abs_tol=1e-9),(a,b)
++def group(xs,fields):
++ d=collections.defaultdict(list)
++ for x in xs:d[tuple(x[k] for k in fields.split())].append(x)
++ return d
++def micro():
++ w=read('winner.json');d=rows('micro_raw.csv')
++ assert len({(r['key'],r['turn']) for r in d if r['stage'] in ('fit','check')})==32
++ assert len({r['key'] for r in d if r['stage']=='fit'})==4
++ assert len({r['key'] for r in d if r['stage']=='check'})==12
++ by=group([r for r in d if r['stage'] in ('fit','check') and r['k']=='3'],'stage key turn kind')
++ assert len(by)==64
++ scores=collections.defaultdict(dict)
++ for (stage,key,turn,kind),v in by.items():
++  assert len(v)==84 and len({r['N'] for r in v})==1
++  for i in range(1,22):
++   vs=[r for r in v if int(r['rep'])==i]
++   assert {r['order'] for r in vs}==set('0123')
++  for s in ['0','8','16','32']:
++   field='wall_ns' if kind=='wall' else 'extend_ms'
++   times={(r['rep'],r['s']):float(r[field]) for r in v}
++   if stage=='fit':
++    scores[s].setdefault(kind,[]).append(statistics.median(times[str(i),s]/times[str(i),'0'] for i in range(1,22)))
++ for s,x in scores.items():
++  same(statistics.geometric_mean(x['event']),w['ratio'][s]['extend']);same(statistics.geometric_mean(x['wall']),w['ratio'][s]['wall'])
++ best=min(t['extend'] for t in w['ratio'].values())
++ assert w['decision']==min((q['wall'],int(s)) for s,q in w['ratio'].items() if q['extend']<=best*1.01)[1]
++ for r in rows('micro_checks.csv'):
++  assert int(r['identical_target'])==1 and float(r['independent_rel'])<1e-4
++  assert int(r['physical'])==int(r['k'])+1 and (not r['lse_abs'] or float(r['lse_abs'])<=read('protocol.json')['limits']['lse_abs'])
++ return len(d)
++def check():
++ m=micro();n=rows('natural.csv');jobs=rows('online.csv')
++ assert len(set(x['job_id'] for x in n))==len(n)==len(jobs)==512
++ assert len(set(x['signature'] for x in n))==1
++ meta={r['key']:r for r in rows('inputs.csv')}
++ assert len(meta)==32
++ for key in meta:
++  v=[x for x in n if x['key']==key]
++  assert len(v)==16 and len(set((x['n'],x['output_sha'],x['end']) for x in v))==1
++  assert all(x['input_sha']==meta[key]['ling_sha256'] for x in v)
++ split=read('winner.json')['new']
++ with gzip.open(p/'natural_rounds.jsonl.gz','rt') as f:
++  for a,b in zip(jobs,n):
++   assert all(a[k]==b[k] for k in a),a
++   assert int(b['decode_n'])+int(b['first_n'])==int(b['n'])<=4096
++   assert int(b['ttft_ns'])+int(b['decode_ns'])==int(b['total_ns'])
++   z=json.loads(next(f));assert z['job']==b['job_id']
++   if b['arm']=='A1':assert int(b['rounds'])==int(b['n'])-1==z['AR_regular_steps'];continue
++   r=z['sequence'];u=1
++   for x in r:
++    assert x['k']==int(b['k']) and x['w']==x['ext_w']==x['k']+1
++    assert 0<x['N']<=x['L']+1==x['logical']<=x['w'] and x['before']==u
++    assert x['ext_split']==(split if b['route']=='new' else 0) and x['extend']==x['fold']==1
++    u+=x['N']
++   assert u==int(b['n']) and len(r)==int(b['rounds']) and sum(x['L'] for x in r)==int(b['L'])
++  assert not f.readline()
++ for x in rows('T4_natural.csv'):
++  v=[r for r in n if r['arm']==x['arm'] and x['rep'] in ('both',r['repeat']) and x['length'] in ('all',r['cell'],r['cell'].split('-')[0])]
++  s=lambda l:sum(int(r[l]) for r in v if l not in ('decode_n','decode_ns') or int(r['measurable']))
++  same(s('decode_n')*1e9/s('decode_ns'),x['tok_s']);same(s('n')*1e9/s('total_ns'),x['e2e'])
++ assert len(rows('rebuild.csv'))==32
++ branches=rows('all_branches.csv');strict=rows('strict_branches.csv')
++ assert [r for r in branches if r['strict']=='1']==strict
++ for key,v in group(branches,'key anchor').items():
++  assert len(v)==len(set((r['k'],r['repeat']) for r in v))==45
++  assert all(int(r['aligned']) and int(r['wall_ns'])>0 for r in v)
++  assert all(int(r['strict'])==(int(r['remaining'])>16 and not int(r['clipped'])) for r in v)
++ assert len(rows('labels.csv'))==len(rows('features.csv'))==len(branches)//3
++ for a in rows('T5_cost.csv'):
++  v=[x for x in strict if x['k']==a['k'] and x[a['anchors']]=='1' and x['cell'].startswith(a['length']+'-')]
++  same(sum(int(x['N']) for x in v)*1e9/sum(int(x['wall_ns']) for x in v),a['tok_s'])
++ jobs=rows('extra_plan.csv')
++ if jobs:
++  assert len(jobs)==len(rows('extra_natural.csv')) and len(jobs) in (96,192)
++ return dict(micro=m,primary=512,starts=len(branches)//45,wall=len(branches),eligible=len(strict),labels=len(rows('labels.csv')),extra=len(jobs))
++if __name__=='__main__':print(json.dumps(check(),sort_keys=True))
+--- /dev/null
++++ b/src/watch.py
+@@ -0,0 +1,16 @@
++"""Single read-only monitor. No automatic GPU reclamation."""
++import time,subprocess,os,json,datetime,sys
++from pathlib import Path
++from runner import read
++def sample():
++ dirs=[p for p in Path('ops').iterdir() if p.is_dir() and (p/'engine.log').is_file()]
++ p=max(dirs,key=lambda p:(p/'engine.log').stat().st_mtime)
++ def count(path,m):return len(list(Path(path).glob(m)))
++ dev=subprocess.run(['nvidia-smi','-i',os.environ['P2_GPU_UUID'],'--query-gpu=memory.used,memory.free,utilization.gpu,temperature.gpu,clocks.sm,power.draw','--format=csv,noheader,nounits'],text=True,capture_output=True)
++ status=dict(now=time.time(),name=p.name,mtime=max(f.stat().st_mtime for f in p.iterdir()),exit=int((p/'exit.rc').read_text()) if (p/'exit.rc').exists() else None,device=dev.stdout.strip(),formal=count('raw','*.sha'),extra=count('extra','*.sha'),micro=count('ops','*/*.micro.json'),reconstructed=count('ops','*/*.validated.json'),snapshots=count('ops','*/*.snapshot.json'),final=Path('ops/all-complete.json').exists())
++ print(json.dumps(status),flush=True)
++ return status
++while True:
++ v=sample()
++ if v['final'] or '--once' in sys.argv or (len(sys.argv)>1 and Path(sys.argv[1]).exists()):break
++ time.sleep(30)
+--- a/src/worker.py
++++ b/src/worker.py
+@@ -23,6 +23,11 @@
+  reserve=eagle_utils.get_alloc_reserve_per_decode
+  if ring:eagle_utils.get_alloc_reserve_per_decode=lambda:max(32,reserve())
+  states={};records=defaultdict(list);current={};captured=Counter();control={};maximum=15 if ring else 3
++ import extend_route
++ extend_route.install(control,current)
++ if mode in ('locate','micro','cross'):
++  from telemetry import instrument
++  instrument(control)
+  if mode in ('fork','pilot'):
+   from telemetry import instrument,collect_draft
+   instrument(control);collect_draft(control)
+@@ -78,6 +83,7 @@
+    assert control['draft_logits'].shape[0]==control['idx']==14
+    grouped.METRICS[16]=previous
+    control['capture_features']=False
++  extend_route.save()
+   print('P2 READY',sorted(states),flush=True)
+  Worker.init_cuda_graphs=graphinit
+  def observe(cls):
+@@ -122,6 +128,7 @@
+    g=worker.target_worker.model_runner.decode_cuda_graph_runner
+    assert result.can_run_cuda_graph and g.raw_num_token==k+1 and int(result.speculative_num_draft_tokens)==k+1
+    assert current['draft']==int(k>1) and current['extend']==1 and current['fold']==int(ring),current
++   assert current['ext_w']==k+1
+    result.p2=dict(current,graph=id(g),rows=g.raw_num_token)
+    return result
+   finally:current.clear()
+@@ -134,11 +141,16 @@
+    finally:control['prefilling']=False
+   i=len(records[rid])
+   k=int(label) if label.isdigit() else int(label.split('-')[i%len(label.split('-'))])
++  if mode in ('locate','micro','cross') and tag=='micro':
++   from micro import probe
++   probe(worker,b,a,kw,control,apply,launch,key,i)
+   if mode in ('fork','pilot','audit','inspect','confirm'):
+    from branches import trial
+    trial(worker,b,a,kw,control,apply,launch,key,i,tag)
+   apply(worker,k)
++  ts=perf_counter_ns()
+   out=launch(worker,b,*a,**kw)
++  out.p2['interval_ns']=perf_counter_ns()-ts
+   if mode in ('fork','pilot') and tag=='rebuild':
+    control['start_score']=control['extend_scores'].index_select(0,(out.accept_lens-1).long()).clone().reshape(-1)
+   return out
+@@ -157,6 +169,7 @@
+   out=status(s,*a,**kw)
+   for rid,v in records.items():
+    put(dest/('trace-'+rid+'.json'),dict(rounds=v,peak=torch.cuda.max_memory_allocated(),reserved=torch.cuda.max_memory_reserved()))
++  extend_route.save()
+   records.clear()
+   return out
+  Scheduler.get_internal_state=flush

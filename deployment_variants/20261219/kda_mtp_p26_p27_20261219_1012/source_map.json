@@ -1,0 +1,382 @@
+{
+  "base": "ead4813f242b34080ccc6c12b7b7e7493914d5c2",
+  "reference": "deployment_variants/20261212/gdn_replay_draft_extend_split",
+  "files": [
+    {
+      "file": "branch_export.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/branch_export.py",
+      "base_sha": "6f8334ecf9554b12454fc40bbeb3d7d5e8db32e8470eb0bc5bbebdd806dc6026",
+      "sha": "e3295ae14484684a11c75c4036ba12844a41e1f5fae86632461ec8f331d474cc",
+      "status": "change",
+      "comment": "复核新轨迹、特征及严格样本。"
+    },
+    {
+      "file": "branches.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/branches.py",
+      "base_sha": "ec1493d6725aaa3deb8b7d7a921f30e72c300fbd03c0d904ccec17625f2206bb",
+      "sha": "f4efe56524060c89082337cbdd557c958a7febe7c73251059534414999f7608c",
+      "status": "change",
+      "comment": "重建新 B03，合并固定偏移与全程八分位。"
+    },
+    {
+      "file": "chart.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "bee7852bdc5ecb57767cd81278107bf8e8036a4482e0cfd68a8f8c8b35e9a21a",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "compare_private.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "911e776f676bca28a25d76b7f0cbd9bb3c066cdfe2b86b9450f6f894eb85dacc",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "cost.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/cost.py",
+      "base_sha": "9869e5e019c0b633a1e0e78ec443697cdb2604b134409a4f3a45b8e5dbcbcc5f",
+      "sha": "9869e5e019c0b633a1e0e78ec443697cdb2604b134409a4f3a45b8e5dbcbcc5f",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "cpu_cases.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "0251ea18850dc9df0ce825f9f83f0dbb823266b9a2a399de3fb6c67958a7a6b7",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "draft_mla.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "b637762c411caf5695e7012466415b7c1c46a2e488ba50ed872bca54880ae157",
+      "status": "add",
+      "comment": "由 numeric_mla 派生的 8、16、32 路草稿全历史实现。"
+    },
+    {
+      "file": "evidence.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/evidence.py",
+      "base_sha": "438e2cd626919920cf55593850bf74f009044a13c1ade214dbcf2a6370a04b89",
+      "sha": "438e2cd626919920cf55593850bf74f009044a13c1ade214dbcf2a6370a04b89",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "execution.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/execution.py",
+      "base_sha": "549b0e55f9ef1fc376064af7bfe4161b21bd33ea362d78a2eccdce99cff1fbbe",
+      "sha": "292a78e843066df8136c3ccfb5aad12c99d53ac044e4934939f40ecfadfacc6a",
+      "status": "change",
+      "comment": "按配置和运行块校验任务，绑定参考输出与回放起点。"
+    },
+    {
+      "file": "explore.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "facfc3e4a874eb6ad532d79dbbe3ce4fac0676affa4edf61bcc9883cd759bb7c",
+      "status": "add",
+      "comment": "按实测决定是否追加深度。"
+    },
+    {
+      "file": "extend_route.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "27dabbb85068c368b1483d53530be376ec0baa43bd41919be4db9c5fa5f4b732",
+      "status": "add",
+      "comment": "仅接管草稿提交后延伸并隔离诊断图。"
+    },
+    {
+      "file": "extract.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/extract.py",
+      "base_sha": "d915dba7ccfa8dd088f770027d0e0e69b8ae3e0fd1d617549dfe6441a601d28e",
+      "sha": "da40978ed9f8f354a1f9933423e1ca18db2a8b92f58d098510368db135fb6dd2",
+      "status": "change",
+      "comment": "按 arm 去重并导出无文本逐轮记录。"
+    },
+    {
+      "file": "finish.sh",
+      "base": null,
+      "base_sha": null,
+      "sha": "7a6fb686ab3f3bee4d15e7806a2ad2c16f1a77f3bdcf888a86a78f2650ef3f40",
+      "status": "add",
+      "comment": "单例控制、后台监控与真实退出码。"
+    },
+    {
+      "file": "fork_stats.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/fork_stats.py",
+      "base_sha": "045c3d477bbd39db6f01e3be5a185ebfc02eea4bd3ad27e800e2685e48f807ed",
+      "sha": "028147aadc7a8994f6f3afb64981163e5bdb5316817c7826c9e9359cbed14924",
+      "status": "change",
+      "comment": "按题折外规则、独立时钟和二分复核。"
+    },
+    {
+      "file": "grouped.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/grouped.py",
+      "base_sha": "e5debef9d8da81cb05386d7867cad46019586e8291b6099f7d2c1e9e440daf91",
+      "sha": "e5debef9d8da81cb05386d7867cad46019586e8291b6099f7d2c1e9e440daf91",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "inputs.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/inputs.py",
+      "base_sha": "ad0a8e7f99460426b0efe81d92c4c5bb609cfa41392940a4dd507c5069b2068d",
+      "sha": "ad0a8e7f99460426b0efe81d92c4c5bb609cfa41392940a4dd507c5069b2068d",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "layers.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/layers.py",
+      "base_sha": "c4f4927557d3446cb952316533eaf47b3b25c69165a971031636e92563738ff8",
+      "sha": "c4f4927557d3446cb952316533eaf47b3b25c69165a971031636e92563738ff8",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "live_stats.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "433efa19ec62afa03dc209a5d11270dee1152d138c0fd9eb956e30321a80193a",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "make_report.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "dac09afa9fec71c0c2ee668b1a4605e1d6c4ba3b428a7da5c967c17c0825381e",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "mechanism.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "c393fdc22c96af1d1c751484653a441e40251beddbcdc58365297a182bbdd7c1",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "micro.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "bc6db08e8345dd80ae7c3c08bf1e929870b363301b156b2167aab559280a37c6",
+      "status": "add",
+      "comment": "同状态恢复、实机事件及全词表核对。"
+    },
+    {
+      "file": "micro_export.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "fb345dc8613cde59420214601db362309533d728bc95029f04aae73651dd8d98",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "micro_stats.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "8758a2e0547e4d91bb1fa921a0665f181e1867b165f9f56b5443dbd5f1ade6a7",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "numeric.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/numeric.py",
+      "base_sha": "1f29d4ed290e3a68873f048ec58331c76118e6e4d06fb9623ab23222d1dfb50c",
+      "sha": "1f29d4ed290e3a68873f048ec58331c76118e6e4d06fb9623ab23222d1dfb50c",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "numeric_mla.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/numeric_mla.py",
+      "base_sha": "e63b7c890df83eaed2f40c9fb34dcd9d8c8eb8cbd3832d6fcb1cc48874a0456c",
+      "sha": "e63b7c890df83eaed2f40c9fb34dcd9d8c8eb8cbd3832d6fcb1cc48874a0456c",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "observe.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "7b22f80b48e019fbe1b3a4789ce552ec34ad30bc928a46e6eb052ea897f48799",
+      "status": "add",
+      "comment": "轻量只读进度与剩余时间估计。"
+    },
+    {
+      "file": "online_stats.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/online_stats.py",
+      "base_sha": "023bc0764f61f7a43f508030689d7f38ee21c1fe5a1a060958542ac51bb358f6",
+      "sha": "72daf390a62724742ae514660a3b7cb87b9fb4daad62fe0e0da4f970288f6a42",
+      "status": "change",
+      "comment": "按题聚类的自然生成比较与交叉验证。"
+    },
+    {
+      "file": "oracle.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/oracle.py",
+      "base_sha": "5af6398ed360d6680b291b7fa1e9d4cee01f6854999cd967cad0c756350b0ea7",
+      "sha": "5af6398ed360d6680b291b7fa1e9d4cee01f6854999cd967cad0c756350b0ea7",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "paired.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "5e0235b865725b0f0b30c8a6272e3df46fc03b251f822b77e68b5ef415a4aa4c",
+      "status": "add",
+      "comment": "配对计时及拒绝后缀负对照。"
+    },
+    {
+      "file": "prereg.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "60a310a70a6c3556fd3a61215110703b9ae825e3cbb7095f1521a8f3bf7a626a",
+      "status": "add",
+      "comment": "基于旧版实测冻结误差限。"
+    },
+    {
+      "file": "provenance.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/provenance.py",
+      "base_sha": "5b325322404191e6c24efc6734403f68465cf3221be08f9be7bbd4b2925075b1",
+      "sha": "a030e600d4955705af84df26b4695b4463b7825bb006e6e1001df51312a30d70",
+      "status": "change",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "qualification_export.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "2a1ec450b868031063c117fdd1d8b091480da9e8c083c04560621a9a677ed4ca",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "queuecheck.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/queuecheck.py",
+      "base_sha": "5a3e7dea9c45908eb6b573363c10c2ecb06c64e2c38f6933c00cb1969a73df97",
+      "sha": "412f5e374e3b77b4a4e7fd86c786748c28a5018f6bc485cb42b46a093bb5f793",
+      "status": "change",
+      "comment": "绑定本轮签名和图命中。"
+    },
+    {
+      "file": "receipts.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "4db86c3261bc398af1b3481badde009751d3fd52fc8464d9d4e5d2fef23b9a0c",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "runner.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/runner.py",
+      "base_sha": "a3e7d9bdf8549838ee9d6d89b066be9a52f938757f39eff42abcc58ab05f84c6",
+      "sha": "7bcd47083d212b42de5602e91cacb333ad8b13544d8dfc669c9d2d603e1b1d9b",
+      "status": "change",
+      "comment": "复用真实模型入口，区分新旧草稿路径，换用独立端口。"
+    },
+    {
+      "file": "seal.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "0b868b1814461b8a3cd6f6b03c960e458bbf20f14c3f3bc9b37f2ced69c0a1f8",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "select_route.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "7c243961326714036d448c57bdf89dcaa562cc84b3aeddbf76cd1f185ad162b8",
+      "status": "add",
+      "comment": "仅第零折按预先固定规则选型。"
+    },
+    {
+      "file": "single.sh",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/single.sh",
+      "base_sha": "7956614b7f8287b009d0a92708f4ffbf36efcdb59d038ad12925255ef7dfdb27",
+      "sha": "7956614b7f8287b009d0a92708f4ffbf36efcdb59d038ad12925255ef7dfdb27",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "snapshot.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/snapshot.py",
+      "base_sha": "5a70784ecda8a3fa46a52a8b73ccb679a7016d55b3d572318f3f6838b7adad3b",
+      "sha": "5a70784ecda8a3fa46a52a8b73ccb679a7016d55b3d572318f3f6838b7adad3b",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "split_plan.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "43af227054148eb0ec8cebf0f4414264a77254c26da27226b307c380521b8718",
+      "status": "add",
+      "comment": "生成 512 条队列与两套回放起点。"
+    },
+    {
+      "file": "supervise.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/supervise.py",
+      "base_sha": "ba0da6f2b63df81bd90b4b8c57bdb8e9bbdd5d90b70539744c8de764eca51b9a",
+      "sha": "09b5881b4105058c15a672b72dcd6934fda4d4a66a5b6a2219b2bbdcccacc921",
+      "status": "change",
+      "comment": "单卡推进、资格隔离、恢复、补测。"
+    },
+    {
+      "file": "tables.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/tables.py",
+      "base_sha": "cd092075a5aef4f30cf158a4161f298cc4aae2f2ecb2f00b1f3fd9e5f93d3349",
+      "sha": "cd092075a5aef4f30cf158a4161f298cc4aae2f2ecb2f00b1f3fd9e5f93d3349",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "telemetry.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/telemetry.py",
+      "base_sha": "7ba04fad574445754dfd10ce9459ab1b1c032e7c3d4119c86288345ef57bb5cf",
+      "sha": "7ba04fad574445754dfd10ce9459ab1b1c032e7c3d4119c86288345ef57bb5cf",
+      "status": "same",
+      "comment": "沿用原 P2 文件。"
+    },
+    {
+      "file": "test_statistics.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "8fb10ae29c6ee5361306bb76c197fb4781524b1791cef0e83279247056dee0dc",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "verify.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "e20e338bf5706642ff2d4fe8bce1fb64435001a67a61760ae0e7d0ab751092e1",
+      "status": "add",
+      "comment": "本轮独立核验、统计或报告。"
+    },
+    {
+      "file": "watch.py",
+      "base": null,
+      "base_sha": null,
+      "sha": "087d51694410346a30b9cc23123be45896207f8bfefdfff9beacc361730cd23d",
+      "status": "add",
+      "comment": "记录显存、设备负载和退出码。"
+    },
+    {
+      "file": "worker.py",
+      "base": "deployment_variants/20261218/kda_mtp_p2_20261218_2126/src/worker.py",
+      "base_sha": "9bede00c3981d21dc00b945403ef35be8155180578f792abca33a8a3b9b0b450",
+      "sha": "daa60cb92960cc0082536d948e742fe5a7f7facf5c55602c9d00b11940d847fd",
+      "status": "change",
+      "comment": "复用 15 档 Graph 和 KDA 提交，增加草稿路由与回放凭据。"
+    }
+  ]
+}

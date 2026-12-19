@@ -1,0 +1,422 @@
+[
+  {
+    "stage": "locate",
+    "tag": "loc01",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "sglang": "0.5.19",
+    "triton": "3.5.1",
+    "python": "3.11.16",
+    "numeric": "aligned",
+    "hits": 2153,
+    "state": {
+      "model": "BailingMoeV3ForCausalLM",
+      "buffers": {
+        "temporal": {
+          "shape": [
+            18,
+            2,
+            16,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 37748736
+        },
+        "replayssm_d": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_k": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_g": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 9437184
+        },
+        "replayssm_rawv": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_rawk": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_beta": {
+          "shape": [
+            18,
+            2,
+            16,
+            32
+          ],
+          "dtype": "torch.float32",
+          "bytes": 73728
+        }
+      },
+      "conv": [
+        [
+          18,
+          2,
+          3,
+          6144
+        ]
+      ],
+      "fold_on_commit": true,
+      "cache_len": 32
+    },
+    "graph_shapes": 25,
+    "receipt": "fb0df4d566132e209989539642044554c28df6925e897e742ff0e874c7b92c0d"
+  },
+  {
+    "stage": "cross",
+    "tag": "cross01",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "sglang": "0.5.19",
+    "triton": "3.5.1",
+    "python": "3.11.16",
+    "numeric": "aligned",
+    "hits": 250,
+    "state": {
+      "model": "BailingMoeV3ForCausalLM",
+      "buffers": {
+        "temporal": {
+          "shape": [
+            18,
+            2,
+            16,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 37748736
+        },
+        "replayssm_d": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_k": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_g": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 9437184
+        },
+        "replayssm_rawv": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_rawk": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_beta": {
+          "shape": [
+            18,
+            2,
+            16,
+            32
+          ],
+          "dtype": "torch.float32",
+          "bytes": 73728
+        }
+      },
+      "conv": [
+        [
+          18,
+          2,
+          3,
+          6144
+        ]
+      ],
+      "fold_on_commit": true,
+      "cache_len": 32
+    },
+    "graph_shapes": 180,
+    "receipt": "160b31dd734716f36d5d2d114a76467337271ee0f1a72b34299821fae9ca2de8"
+  },
+  {
+    "stage": "fit",
+    "tag": "fit01",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "sglang": "0.5.19",
+    "triton": "3.5.1",
+    "python": "3.11.16",
+    "numeric": "aligned",
+    "hits": 5001,
+    "state": {
+      "model": "BailingMoeV3ForCausalLM",
+      "buffers": {
+        "temporal": {
+          "shape": [
+            18,
+            2,
+            16,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 37748736
+        },
+        "replayssm_d": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_k": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_g": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 9437184
+        },
+        "replayssm_rawv": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_rawk": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_beta": {
+          "shape": [
+            18,
+            2,
+            16,
+            32
+          ],
+          "dtype": "torch.float32",
+          "bytes": 73728
+        }
+      },
+      "conv": [
+        [
+          18,
+          2,
+          3,
+          6144
+        ]
+      ],
+      "fold_on_commit": true,
+      "cache_len": 32
+    },
+    "graph_shapes": 70,
+    "receipt": "cbb6eb99b9bb530b36672f106c4510ee46ed8332e84567f0c302382d0a1bc5e6"
+  },
+  {
+    "stage": "check",
+    "tag": "auto-1219-102825-B-micro",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "sglang": "0.5.19",
+    "triton": "3.5.1",
+    "python": "3.11.16",
+    "numeric": "aligned",
+    "hits": 19368,
+    "state": {
+      "model": "BailingMoeV3ForCausalLM",
+      "buffers": {
+        "temporal": {
+          "shape": [
+            18,
+            2,
+            16,
+            128,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 37748736
+        },
+        "replayssm_d": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_k": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_g": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.float32",
+          "bytes": 9437184
+        },
+        "replayssm_rawv": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_rawk": {
+          "shape": [
+            18,
+            2,
+            16,
+            32,
+            128
+          ],
+          "dtype": "torch.bfloat16",
+          "bytes": 4718592
+        },
+        "replayssm_beta": {
+          "shape": [
+            18,
+            2,
+            16,
+            32
+          ],
+          "dtype": "torch.float32",
+          "bytes": 73728
+        }
+      },
+      "conv": [
+        [
+          18,
+          2,
+          3,
+          6144
+        ]
+      ],
+      "fold_on_commit": true,
+      "cache_len": 32
+    },
+    "graph_shapes": 70,
+    "receipt": "b45503bff1a7a4a1651b33dbc973f602478f525e35c56a60ae4a3d2aac61e394"
+  }
+]

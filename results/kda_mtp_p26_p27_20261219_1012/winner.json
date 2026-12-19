@@ -1,0 +1,61 @@
+{
+  "decision": 16,
+  "new": 16,
+  "ratio": {
+    "0": {
+      "extend": 1.0,
+      "wall": 1.0
+    },
+    "8": {
+      "extend": 0.38425128216516513,
+      "wall": 0.8014400580734448
+    },
+    "16": {
+      "extend": 0.33999121845570845,
+      "wall": 0.7914668885247609
+    },
+    "32": {
+      "extend": 0.4215922674570176,
+      "wall": 0.788554111847955
+    }
+  },
+  "rule": "geomean-median / <=1% wall / splits",
+  "selection_fold": 0,
+  "sources": {
+    "draft_mla.py": "b637762c411caf5695e7012466415b7c1c46a2e488ba50ed872bca54880ae157",
+    "extend_route.py": "27dabbb85068c368b1483d53530be376ec0baa43bd41919be4db9c5fa5f4b732",
+    "grouped.py": "e5debef9d8da81cb05386d7867cad46019586e8291b6099f7d2c1e9e440daf91",
+    "micro.py": "bc6db08e8345dd80ae7c3c08bf1e929870b363301b156b2167aab559280a37c6",
+    "numeric.py": "1f29d4ed290e3a68873f048ec58331c76118e6e4d06fb9623ab23222d1dfb50c",
+    "numeric_mla.py": "e63b7c890df83eaed2f40c9fb34dcd9d8c8eb8cbd3832d6fcb1cc48874a0456c",
+    "paired.py": "5e0235b865725b0f0b30c8a6272e3df46fc03b251f822b77e68b5ef415a4aa4c",
+    "runner.py": "7bcd47083d212b42de5602e91cacb333ad8b13544d8dfc669c9d2d603e1b1d9b",
+    "worker.py": "daa60cb92960cc0082536d948e742fe5a7f7facf5c55602c9d00b11940d847fd"
+  },
+  "protocol": "91d2e453e0abd80a9527f85fc244f7610f07e8ba167f948887291ce9d5cbce92",
+  "graph": {
+    "widths": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "tp": 1,
+    "bs": 1,
+    "target_splits": 16,
+    "deterministic": true,
+    "cache_len": 32,
+    "mode": "wall"
+  }
+}

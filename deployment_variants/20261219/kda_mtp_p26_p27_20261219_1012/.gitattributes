@@ -1,0 +1,2 @@
+# Preserve the byte hashes of archived artifacts on every checkout.
+* -text

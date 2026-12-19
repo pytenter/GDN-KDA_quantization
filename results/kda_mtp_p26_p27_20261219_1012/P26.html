@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ling · P2.6 / P2.7</title><style>body{margin:4vw auto;max-width:1100px;padding:0 4vw 6vw;font:16px/1.8 system-ui;color:#1a3245}h1{font-size:2em}h2{color:#12695f;margin-top:2em;border-bottom:2px solid #bfd8d4}table{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:.9em;width:100%}th,td{padding:.32em .7em;text-align:right;white-space:nowrap;border-bottom:1px solid #e0e7e5}th{background:#133c4a;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef6f6}div{overflow:auto}img{width:100%}code{background:#ebf0f4;padding:0 .3em}p{overflow-wrap:anywhere}a{color:#12695f}</style><body>
+<h1>Ling-3.0-tiny · 草稿延伸与固定深度复验</h1>
+<p>普通 RTX 4090，TP1，单请求。使用上一轮 KDA 的空闲设备。SGLang 0.5.19、PyTorch 2.9.1+cu128、Triton 3.5.1。沿用 P2 确定性路径、BF16 权重及完整 KV、FP32 状态与逐轮合并。投机验证维持 16 路目标 MLA 和 32 槽 ReplaySSM。</p>
+<h2>1　执行与数值核对</h2>
+<p>本轮只改变提交后 MTP 延伸中的全历史 MLA。原分支在写入一次 KV 后进入确定性 Triton 单阶段统一 attention。新分支对同一前缀和当前块按 32 个历史位置交错分片，FP32 累计与合并，注意力乘值保持 BF16 乘法。草稿提议、主模型验证、提交和停止规则沿用原路径。</p>
+<p>采样来自 8K 与 32K 两档、低熵与高熵四格，每格每折先取顺序最前的一题，在历史 k=3 有效轮次的四分之一、四分之三附近回放。32 份快照均从真实前缀恢复。第 0 折用于选型，其余三折做工程复核。所有题均为曝光开发题。</p>
+<p>两道独立交叉核验样本覆盖 k=1 至 15，含首拒、中拒、全接受和替换拒绝后缀。页大小为 1。每轮物理行数 k+1，实际用于下一轮的行由接受前缀确定。32 槽逐轮合并，不存在跨多轮累积到第 32 槽的物理游标。旧实现没有单独返回 LSE，新路径用 FP32 稠密参考核验 LSE。绝对误差限和相对 L2 限来自旧版校准，见 <a href="protocol.json">预注册文件</a>。</p>
+<div><table>
+<tr><th>阶段</th><th>路数</th><th>比较数</th><th>目标分数相同</th><th>下一枚相同</th><th>草稿分数相同</th><th>最大绝对误差</th><th>最大相对 L2</th></tr>
+<tr><td>check</td><td>16</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>check</td><td>32</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>check</td><td>8</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>cross</td><td>16</td><td>44</td><td>44</td><td>44</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>cross</td><td>32</td><td>44</td><td>44</td><td>44</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>cross</td><td>8</td><td>44</td><td>44</td><td>44</td><td>0</td><td>0.005</td><td>0.002</td></tr>
+<tr><td>fit</td><td>16</td><td>40</td><td>40</td><td>40</td><td>0</td><td>0.004</td><td>0.002</td></tr>
+<tr><td>fit</td><td>32</td><td>40</td><td>40</td><td>40</td><td>0</td><td>0.004</td><td>0.002</td></tr>
+<tr><td>fit</td><td>8</td><td>40</td><td>40</td><td>40</td><td>0</td><td>0.004</td><td>0.002</td></tr>
+</table></div>
+<p>上述计数按分支统计。cross 为宽度和拒绝核验，fit 为选型，check 为其余三折。目标分数逐位比较，同时以全词表 argmax 核查接受及补发。草稿分数存在浮点改变。同起点的候选链检查控制了本轮提案，不能说明自然生成每一轮的草稿串都相同。详见 <a href="actual_graphs.csv">实际回放图</a> 和 <a href="micro_checks.csv">逐分支核验</a>。</p>
+<h2>2　同快照配对计时</h2>
+<p>旧版由 8K 到 32K 的整轮 GPU 时间平均增加 6.219 ms，其中草稿 MLA 增加 4.352 ms，占 69.974%。两档题集不同，分解说明了这批负载的时间去向。</p>
+<div><table>
+<tr><th>输入</th><th>路数，0 为旧版</th><th>每类测次</th><th>MLA</th><th>延伸</th><th>验证</th><th>提案</th><th>整轮 GPU</th><th>无探针整轮</th></tr>
+<tr><td>8K</td><td>0</td><td>336</td><td>1.821</td><td>3.288</td><td>7.610</td><td>2.929</td><td>13.967</td><td>13.957</td></tr>
+<tr><td>32K</td><td>0</td><td>336</td><td>6.173</td><td>7.648</td><td>9.340</td><td>3.042</td><td>20.187</td><td>20.185</td></tr>
+<tr><td>8K</td><td>8</td><td>336</td><td>0.162</td><td>1.697</td><td>7.609</td><td>2.923</td><td>12.371</td><td>12.319</td></tr>
+<tr><td>32K</td><td>8</td><td>336</td><td>0.527</td><td>2.074</td><td>9.340</td><td>3.050</td><td>14.621</td><td>14.556</td></tr>
+<tr><td>8K</td><td>16</td><td>336</td><td>0.090</td><td>1.558</td><td>7.610</td><td>2.922</td><td>12.231</td><td>12.230</td></tr>
+<tr><td>32K</td><td>16</td><td>336</td><td>0.281</td><td>1.758</td><td>9.341</td><td>3.044</td><td>14.300</td><td>14.290</td></tr>
+<tr><td>8K</td><td>32</td><td>336</td><td>0.057</td><td>1.993</td><td>7.610</td><td>2.925</td><td>12.669</td><td>12.213</td></tr>
+<tr><td>32K</td><td>32</td><td>336</td><td>0.166</td><td>2.110</td><td>9.341</td><td>3.045</td><td>14.653</td><td>14.195</td></tr>
+</table></div>
+<p>单位为 ms/轮。每快照、每路径 k=3 各 21 次独立分项和 21 次无探针整轮。表内为算术平均。GPU 分项不能相加代替整轮墙钟。不同图的输出头等耗时也会不同，32 路在带事件图的输出头附近有额外开销。未分离的归一化和投影按合并段记录，见 <a href="T2_components.csv">耗时拆分</a>。</p>
+<p>按第 0 折的延伸配对比选出 16 路。每个快照先取 21 次比值的中位数，再按题和格等权几何平均。8、16、32 路相对旧版分别为 0.384、0.340、0.422。32 路扫描更快，整段延伸与无探针整轮的排序并不完全一致。没有根据后续跑分改选。</p>
+<div><table>
+<tr><th>输入</th><th>指标</th><th>复核题</th><th>新耗时 / 旧耗时</th><th>下限</th><th>上限</th></tr>
+<tr><td>8K</td><td>wall_ns</td><td>6</td><td>0.874</td><td>0.870</td><td>0.878</td></tr>
+<tr><td>8K</td><td>extend_ms</td><td>6</td><td>0.467</td><td>0.458</td><td>0.477</td></tr>
+<tr><td>32K</td><td>wall_ns</td><td>6</td><td>0.707</td><td>0.705</td><td>0.711</td></tr>
+<tr><td>32K</td><td>extend_ms</td><td>6</td><td>0.229</td><td>0.227</td><td>0.230</td></tr>
+</table></div>
+<p>每档复核 6 题。区间按题分层重采样，样本很小。原始记录见 <a href="micro_raw.csv">微测</a>。</p></body></html>

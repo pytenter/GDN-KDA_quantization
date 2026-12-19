@@ -1,0 +1,4 @@
+adapter,imports,sha256,state,layers,weights,activated_splits,ring,commit_fold,tag,backend,compute,source
+ar,1339,f342f08a0cb53f5b7c4120135673cf45aa7fa928ed6dfb75785553087c38cf9f,torch.float32,18,torch.bfloat16,0,,False,auto-1219-103649-A1-qual,0.5.19,NVIDIA GeForce RTX 4090,c8e400f98e10a2f9d4e79ddf00fb947245444e12d38c654b38372fe20ee40bdf
+old,1373,c64bee7387204efa8f5182fa9bd575662166faadd9d8c01a377c9a484b814a7a,torch.float32,18,torch.bfloat16,0,32,True,auto-1219-103814-B-qual,0.5.19,NVIDIA GeForce RTX 4090,c8e400f98e10a2f9d4e79ddf00fb947245444e12d38c654b38372fe20ee40bdf
+new,1373,c64bee7387204efa8f5182fa9bd575662166faadd9d8c01a377c9a484b814a7a,torch.float32,18,torch.bfloat16,16,32,True,auto-1219-104546-B-qual,0.5.19,NVIDIA GeForce RTX 4090,c8e400f98e10a2f9d4e79ddf00fb947245444e12d38c654b38372fe20ee40bdf

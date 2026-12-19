@@ -1,0 +1,30 @@
+{
+  "zip_sha256": "0fe0837e7bb238ebe68dc6e83a05289347e64c6193eb0368bc521ea6effcec1f",
+  "results_files": 58,
+  "byte_differences": {
+    "T2_paired.csv hi": {
+      "n": 2,
+      "max_abs": 1.1102230246251565e-16
+    },
+    "T2_paired.csv lo": {
+      "n": 1,
+      "max_abs": 1.1102230246251565e-16
+    },
+    "T4_natural.csv repeat4": {
+      "n": 60,
+      "max_abs": 2.220446049250313e-16
+    }
+  },
+  "local_python": "3.12.15",
+  "local_numpy": "1.26.4",
+  "verification": {
+    "eligible": 20745,
+    "extra": 0,
+    "labels": 7050,
+    "micro": 8496,
+    "primary": 512,
+    "starts": 470,
+    "wall": 21150
+  },
+  "report_identical": true
+}
