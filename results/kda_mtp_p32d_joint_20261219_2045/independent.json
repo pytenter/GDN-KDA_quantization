@@ -1,0 +1,14 @@
+{
+  "replay": {
+    "verified": 68,
+    "requests": 16,
+    "measurements": 2232,
+    "distinct_prompts": 16
+  },
+  "32K": {
+    "verified": 62,
+    "requests": 128,
+    "measurements": 128,
+    "distinct_prompts": 16
+  }
+}

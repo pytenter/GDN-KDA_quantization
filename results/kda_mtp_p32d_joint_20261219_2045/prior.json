@@ -1,0 +1,41 @@
+{
+ "parent": "032219bde3e1821b3f745ff4a383ceefd4823f65",
+ "strict": 124,
+ "expected": {
+  "3": 45,
+  "2": 72,
+  "1": 7
+ },
+ "online": {
+  "DF0": {
+   "N": 82522,
+   "ns": 393073329158,
+   "rounds": 30984,
+   "requests": 32,
+   "tps": 209.9404713537036
+  },
+  "OF1": {
+   "N": 82522,
+   "ns": 393066412447,
+   "rounds": 28640,
+   "requests": 32,
+   "tps": 209.94416563416505
+  },
+  "P2": {
+   "N": 82522,
+   "ns": 397498650101,
+   "rounds": 30812,
+   "requests": 32,
+   "tps": 207.60322073806307
+  }
+ },
+ "sources": {
+  "closed_requests.csv": "4431814185163331f793dc1ee6c0e96ff444be8f5df7d2eddbfaad27891336fa",
+  "closed_rounds.jsonl.gz": "f6b9de4f19706242ddd6a4a5107b1be60356fd23bf2f6a1303277088173c66b9",
+  "replay_prefix.csv": "131b907ad2b00501d25367a932af87fdcd9365801b051c19c9663e8301b5785f",
+  "short.json": "4d87fb87b533ec2fee1488fcc4a4d916f03fbbb0edb07f7265a7c0ef54d009a6",
+  "inputs.csv": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5",
+  "anchors.json": "7e0e33d15611adef1d0d215bcdc7dc6150d927584604101e8f29e9cd73ee7cbb",
+  "finalo01.sha": "a75a5b0d108e54ee437495a45ae37329ad0c949535c2fc32ab32347bd484e623"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "name":"KDA P3.2d",
+ "reference":"032219bde3e1821b3f745ff4a383ceefd4823f65",
+ "parent":"kda_mtp_p32b_execution_20261219_1836",
+ "frozen":"kda_mtp_p32a_short_chain_20261219_1743",
+ "methods":["P2","DF0","OF1","Joint"],
+ "replay_only_controls":["P1","P3"],
+ "replay":{"anchors":"P3.2a fixed-3 trajectory","band":"32K","strict":"remaining > 4","repeats":3,"expected":124,"unit":"one restored round including controller, target and draft extension","order":"prefix seeded permutation then rotate 2 slots with alternating reversal"},
+ "online":{"seed":1,"greedy":true,"tp":1,"batch":1,"max_new_tokens":4096,"eos":156895,"order":"rotate starting method, reverse requests and methods on repeat 2","repeats":2,"n":16,"primary":"pooled tokens after the first nonempty packet / pooled decode time","bands":["32K","8K only after Joint strictly beats each of P2 DF0 OF1 at 32K and all checks pass"]},
+ "bootstrap":{"draws":10000,"seed":321219,"unit":"prompt within length and entropy stratum","two_sided":true,"ci":0.95,"joint_family":3,"sensitivity":"leave each prompt out, per fold, repetition and entropy"},
+ "runtime":{"gpu":"RTX 4090","model":"Ling-3.0-tiny","engine":"SGLang 0.5.19 project build","dtype":"BF16","kv":"full BF16","KDA":"FP32 ReplaySSM 32","splits":16,"NEXTN_topk":1,"graphs":true}
+}

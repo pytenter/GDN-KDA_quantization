@@ -1,0 +1,45 @@
+{
+ "phase": "replay",
+ "job": "replay01",
+ "n": 16,
+ "measurements": 2232,
+ "cpu_checks": 1963,
+ "max_error": 7.582469108147194e-08,
+ "max_l2": 1.2803131710370508e-07,
+ "same_physical": 0,
+ "strict": 124,
+ "metrics": {
+  "OF1": {
+   "N": 1071,
+   "ns": 4814181989,
+   "rounds": 372
+  },
+  "P1": {
+   "N": 732,
+   "ns": 3905490352,
+   "rounds": 372
+  },
+  "Joint": {
+   "N": 1071,
+   "ns": 4793373087,
+   "rounds": 372
+  },
+  "DF0": {
+   "N": 987,
+   "ns": 4489225256,
+   "rounds": 372
+  },
+  "P3": {
+   "N": 1128,
+   "ns": 5271465795,
+   "rounds": 372
+  },
+  "P2": {
+   "N": 987,
+   "ns": 4506284745,
+   "rounds": 372
+  }
+ },
+ "actions": {},
+ "activate_8K": null
+}

@@ -1,0 +1,9 @@
+{
+ "physical_matches": 0,
+ "physical_total": 126,
+ "effective_checks": 828,
+ "smoke": 72,
+ "cpu_decisions": 2006,
+ "requests": 16,
+ "measurements": 2232
+}

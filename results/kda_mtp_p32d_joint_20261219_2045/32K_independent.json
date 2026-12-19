@@ -1,0 +1,57 @@
+{
+  "failures": [],
+  "jobs": [
+    {
+      "archive": "75432023c9c9ace127fe729fb4be820460f47ff2a22829f82e231204bbc73033",
+      "exit": 0,
+      "job": "online01",
+      "log": "bb8f30890ff884cfdb99becc55a5a7ce447d1d2f071faa1c8458343c76f80f93",
+      "owner": 0
+    }
+  ],
+  "phase": "32K",
+  "requests": 128,
+  "timings": 128,
+  "totals": {
+    "DF0": {
+      "N": 82522,
+      "accepted": 51552,
+      "all_tokens": 82554,
+      "checks": 30984,
+      "ns": 394092878798,
+      "requests": 32,
+      "rounds": 30984,
+      "total": 531214016604
+    },
+    "Joint": {
+      "N": 82522,
+      "accepted": 53716,
+      "all_tokens": 82554,
+      "checks": 55906,
+      "ns": 394144995954,
+      "requests": 32,
+      "rounds": 28816,
+      "total": 531255975958
+    },
+    "OF1": {
+      "N": 82522,
+      "accepted": 53892,
+      "all_tokens": 82554,
+      "checks": 28640,
+      "ns": 393531217991,
+      "requests": 32,
+      "rounds": 28640,
+      "total": 530692751871
+    },
+    "P2": {
+      "N": 82522,
+      "accepted": 51724,
+      "all_tokens": 82554,
+      "checks": 0,
+      "ns": 394997006749,
+      "requests": 32,
+      "rounds": 30812,
+      "total": 532101480580
+    }
+  }
+}

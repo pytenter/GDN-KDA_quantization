@@ -1,5 +1,7 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+[12 月 19 日 Ling-3.0-tiny 首枚早停与第三枚追加的 2×2 消融（KDA P3.2d）](results/kda_mtp_p32d_joint_20261219_2045/README.md) · [中文报告](results/kda_mtp_p32d_joint_20261219_2045/REPORT.md) · [五张实验表](results/kda_mtp_p32d_joint_20261219_2045/TABLES.md) · [同前缀回放](results/kda_mtp_p32d_joint_20261219_2045/T1_replay.csv) · [32K 自然生成](results/kda_mtp_p32d_joint_20261219_2045/T2_32K.csv) · [配对区间](results/kda_mtp_p32d_joint_20261219_2045/T5_32K.csv) · [代码与复算](deployment_variants/20261219/kda_mtp_p32d_joint_20261219_2045/README.md)
+
 [12 月 19 日 Ling-3.0-tiny 自适应 MTP 执行优化与闭环验证（KDA P3.2b–P3.2c）](results/kda_mtp_p32b_execution_20261219_1836/README.md) · [中文报告](results/kda_mtp_p32b_execution_20261219_1836/REPORT.md) · [九张实验表](results/kda_mtp_p32b_execution_20261219_1836/TABLES.md) · [同前缀复测](results/kda_mtp_p32b_execution_20261219_1836/T7_replay.csv) · [32K 自然生成](results/kda_mtp_p32b_execution_20261219_1836/T8_online.csv) · [历史反馈复核](results/kda_mtp_p32b_execution_20261219_1836/history_feedback.csv) · [代码与复算](deployment_variants/20261219/kda_mtp_p32b_execution_20261219_1836/README.md)
 
 [12 月 19 日 Ling-3.0-tiny 短链自适应 MTP（KDA P3.2a）](results/kda_mtp_p32a_short_chain_20261219_1743/README.md) · [中文报告](results/kda_mtp_p32a_short_chain_20261219_1743/REPORT.md) · [九张实验表](results/kda_mtp_p32a_short_chain_20261219_1743/TABLES.md) · [同前缀配对吞吐](results/kda_mtp_p32a_short_chain_20261219_1743/T7_pairs.csv) · [控制器实测开销](results/kda_mtp_p32a_short_chain_20261219_1743/T8_overhead.csv) · [代码与复算](deployment_variants/20261219/kda_mtp_p32a_short_chain_20261219_1743/README.md)

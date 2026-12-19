@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 482" role="img" aria-labelledby="title desc">
+<title id="title">Joint 对三组策略的相对吞吐变化</title>
+<desc id="desc">回放中的优势在自然生成时大幅收窄。所有校正区间均覆盖零。</desc>
+<rect width="1000" height="482" rx="16" fill="#f8fafc"/>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif">
+<text x="28" y="37" font-size="23" fill="#1a293e" font-weight="700" text-anchor="start">组合策略相对三个对照的解码吞吐变化</text>
+<text x="28" y="65" font-size="15" fill="#425a73" font-weight="400" text-anchor="start">同一张 RTX 4090 · Ling-3.0-tiny · 32K · 16 题 · 题级配对重采样 10,000 次</text>
+<text x="28" y="102" font-size="16" fill="#1a293e" font-weight="600" text-anchor="start">Joint 对照组</text>
+<text x="955" y="102" font-size="16" fill="#1a293e" font-weight="600" text-anchor="end">相对增益</text>
+<line x1="282.00" y1="120" x2="282.00" y2="405" stroke="#dce3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="282.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">-2%</text>
+<line x1="372.00" y1="120" x2="372.00" y2="405" stroke="#dce3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="372.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">-1%</text>
+<line x1="462.00" y1="120" x2="462.00" y2="405" stroke="#43596f" stroke-width="2" stroke-linecap="round"/>
+<text x="462.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">0%</text>
+<line x1="552.00" y1="120" x2="552.00" y2="405" stroke="#dce3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="552.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">1%</text>
+<line x1="642.00" y1="120" x2="642.00" y2="405" stroke="#dce3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="642.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">2%</text>
+<line x1="732.00" y1="120" x2="732.00" y2="405" stroke="#dce3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="732.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">3%</text>
+<line x1="822.00" y1="120" x2="822.00" y2="405" stroke="#dce3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="822.0" y="104" font-size="14" fill="#43596f" font-weight="400" text-anchor="middle">4%</text>
+<text x="28" y="137" font-size="17" fill="#315aab" font-weight="700" text-anchor="start">同前缀回放</text>
+<text x="54" y="170" font-size="16" fill="#1a293e" font-weight="400" text-anchor="start">P2</text>
+<line x1="440.07" y1="165" x2="835.43" y2="165" stroke="#315aab" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="477.79" y1="165" x2="801.39" y2="165" stroke="#315aab" stroke-width="6" stroke-linecap="round"/>
+<circle cx="643.05" cy="165" r="7" fill="#315aab" stroke="white" stroke-width="2"/>
+<text x="955" y="170" font-size="16" fill="#315aab" font-weight="600" text-anchor="end">+2.012%</text>
+<text x="54" y="207" font-size="16" fill="#1a293e" font-weight="400" text-anchor="start">DF0</text>
+<line x1="409.62" y1="202" x2="807.07" y2="202" stroke="#315aab" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="442.78" y1="202" x2="773.89" y2="202" stroke="#315aab" stroke-width="6" stroke-linecap="round"/>
+<circle cx="608.29" cy="202" r="7" fill="#315aab" stroke="white" stroke-width="2"/>
+<text x="955" y="207" font-size="16" fill="#315aab" font-weight="600" text-anchor="end">+1.625%</text>
+<text x="54" y="244" font-size="16" fill="#1a293e" font-weight="400" text-anchor="start">OF1</text>
+<line x1="448.61" y1="239" x2="567.30" y2="239" stroke="#315aab" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="456.81" y1="239" x2="553.48" y2="239" stroke="#315aab" stroke-width="6" stroke-linecap="round"/>
+<circle cx="501.07" cy="239" r="7" fill="#315aab" stroke="white" stroke-width="2"/>
+<text x="955" y="244" font-size="16" fill="#315aab" font-weight="600" text-anchor="end">+0.434%</text>
+<text x="28" y="282" font-size="17" fill="#007d70" font-weight="700" text-anchor="start">自然生成</text>
+<text x="54" y="315" font-size="16" fill="#1a293e" font-weight="400" text-anchor="start">P2</text>
+<line x1="297.15" y1="310" x2="699.08" y2="310" stroke="#007d70" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="328.49" y1="310" x2="653.40" y2="310" stroke="#007d70" stroke-width="6" stroke-linecap="round"/>
+<circle cx="481.46" cy="310" r="7" fill="#007d70" stroke="white" stroke-width="2"/>
+<text x="955" y="315" font-size="16" fill="#007d70" font-weight="600" text-anchor="end">+0.216%</text>
+<text x="54" y="352" font-size="16" fill="#1a293e" font-weight="400" text-anchor="start">DF0</text>
+<line x1="318.02" y1="347" x2="618.79" y2="347" stroke="#007d70" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="343.13" y1="347" x2="585.78" y2="347" stroke="#007d70" stroke-width="6" stroke-linecap="round"/>
+<circle cx="460.81" cy="347" r="7" fill="#007d70" stroke="white" stroke-width="2"/>
+<text x="955" y="352" font-size="16" fill="#007d70" font-weight="600" text-anchor="end">-0.013%</text>
+<text x="54" y="389" font-size="16" fill="#1a293e" font-weight="400" text-anchor="start">OF1</text>
+<line x1="363.22" y1="384" x2="533.39" y2="384" stroke="#007d70" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="379.96" y1="384" x2="517.49" y2="384" stroke="#007d70" stroke-width="6" stroke-linecap="round"/>
+<circle cx="447.98" cy="384" r="7" fill="#007d70" stroke="white" stroke-width="2"/>
+<text x="955" y="389" font-size="16" fill="#007d70" font-weight="600" text-anchor="end">-0.156%</text>
+<line x1="28.00" y1="418" x2="970.00" y2="418" stroke="#d8e0eb" stroke-width="1" stroke-linecap="round"/>
+<text x="28" y="445" font-size="15" fill="#1a293e" font-weight="400" text-anchor="start">点为总吞吐增益，粗线为 95% 区间，细线延伸到 Bonferroni 校正区间（98.333%）。</text>
+<text x="28" y="468" font-size="14" fill="#425a73" font-weight="400" text-anchor="start">零线左侧表示 Joint 较慢。两种口径的校正区间均覆盖零。</text>
+</g></svg>
