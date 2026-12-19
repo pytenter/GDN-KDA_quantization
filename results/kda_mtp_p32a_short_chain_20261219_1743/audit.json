@@ -1,0 +1,14 @@
+{
+  "prompts": 32,
+  "rounds": 28520,
+  "prefixes": 254,
+  "strict": 252,
+  "max_kda_rel_L2": 1.2803131710370508e-07,
+  "fixed_timings": 2286,
+  "native_timings": 762,
+  "profiles": 1016,
+  "passed": true,
+  "keys": 32,
+  "comparisons": 42,
+  "paired_timings": 10584
+}

@@ -1,0 +1,187 @@
+{
+ "prefix_sha": "7d589559041310b529b9397f4cbb67a64e91a3e58e9094e41d8cd43feb0671bf",
+ "branches": [
+  {
+   "kind": "qualification",
+   "policy": "DF0",
+   "value": 0.5176417827606201,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "DF2",
+   "value": 0.2855154275894165,
+   "actions": [
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   "k": 1
+  },
+  {
+   "kind": "qualification",
+   "policy": "DF3",
+   "value": 0.26365789771080017,
+   "actions": [
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   "k": 1
+  },
+  {
+   "kind": "qualification",
+   "policy": "DH",
+   "value": 0.26468876004219055,
+   "actions": [
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   "k": 1
+  },
+  {
+   "kind": "qualification",
+   "policy": "DM",
+   "value": 0.24252158403396606,
+   "actions": [
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   "k": 1
+  },
+  {
+   "kind": "qualification",
+   "policy": "DG",
+   "value": 0.286435067653656,
+   "actions": [
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   "k": 1
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF0",
+   "value": 0.2665131390094757,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF1",
+   "value": 0.19641169905662537,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF2",
+   "value": 0.14005844295024872,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF3",
+   "value": 0.15204422175884247,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EH",
+   "value": 0.1553935557603836,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EM",
+   "value": 0.16466853022575378,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EG",
+   "value": 0.14334340393543243,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "OLD",
+   "value": null,
+   "actions": [
+    [
+     1,
+     2,
+     2
+    ]
+   ],
+   "k": 2
+  }
+ ]
+}

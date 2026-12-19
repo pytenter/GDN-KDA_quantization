@@ -1,0 +1,104 @@
+[
+ {
+  "phase": "branch",
+  "smoke": [
+   {
+    "key": "v3-speed32-098",
+    "position": 1,
+    "prefix_sha": "7d589559041310b529b9397f4cbb67a64e91a3e58e9094e41d8cd43feb0671bf",
+    "full_kv_equal": true,
+    "full_kv_sha": "28492843a8c5fef39d43da87a0cce4da7f0e8b51a278680c4a24b197ae5c1580",
+    "physical_digest_equal": false,
+    "checked_branches": 28,
+    "fields": [
+     "state",
+     "conv",
+     "target_kv",
+     "draft_kv",
+     "next_seed",
+     "score_sha",
+     "chain",
+     "raw_hash",
+     "k",
+     "n",
+     "N",
+     "L"
+    ]
+   },
+   {
+    "key": "v3-speed32-098",
+    "position": 10,
+    "prefix_sha": "75eb3c819c8501444211877357ffebb1776f11d8d6631f9afb3c52e96386615d",
+    "full_kv_equal": null,
+    "full_kv_sha": null,
+    "physical_digest_equal": false,
+    "checked_branches": 28,
+    "fields": [
+     "state",
+     "conv",
+     "target_kv",
+     "draft_kv",
+     "next_seed",
+     "score_sha",
+     "chain",
+     "raw_hash",
+     "k",
+     "n",
+     "N",
+     "L"
+    ]
+   },
+   {
+    "key": "v3-speed8-089",
+    "position": 1,
+    "prefix_sha": "0b410d4baf15d587248fdaaa8a850d5dcd9daf095fcf9c9ee7ef82d77b9e2523",
+    "full_kv_equal": true,
+    "full_kv_sha": "a85241643334310fe6651e5c68d43a984271b5a791506a5285c0e8f02ad08936",
+    "physical_digest_equal": false,
+    "checked_branches": 28,
+    "fields": [
+     "state",
+     "conv",
+     "target_kv",
+     "draft_kv",
+     "next_seed",
+     "score_sha",
+     "chain",
+     "raw_hash",
+     "k",
+     "n",
+     "N",
+     "L"
+    ]
+   },
+   {
+    "key": "v3-speed8-089",
+    "position": 8,
+    "prefix_sha": "7e149d860830f321dca12c0d4953e0bb7c8221ef7290cafe2df0bf0b14c68f06",
+    "full_kv_equal": null,
+    "full_kv_sha": null,
+    "physical_digest_equal": false,
+    "checked_branches": 28,
+    "fields": [
+     "state",
+     "conv",
+     "target_kv",
+     "draft_kv",
+     "next_seed",
+     "score_sha",
+     "chain",
+     "raw_hash",
+     "k",
+     "n",
+     "N",
+     "L"
+    ]
+   }
+  ],
+  "counts": {
+   "starts": 254,
+   "same_snapshot_digest": 0,
+   "branches": 28448
+  }
+ }
+]

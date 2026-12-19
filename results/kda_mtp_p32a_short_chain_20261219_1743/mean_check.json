@@ -1,0 +1,41 @@
+{
+ "columns": [
+  "mean",
+  "sum",
+  "explicit_average"
+ ],
+ "input": [
+  0.25,
+  0.75
+ ],
+ "stride": 8,
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "torch": "2.9.1+cu128",
+ "source_sha": "9a9fdb89d84f8c392ae9a46f46c0a846b332e78f4ae77c24f240f8db55e6a6e4",
+ "before": {
+  "installed": false,
+  "eager": [
+   0.5,
+   1.0,
+   0.5
+  ],
+  "graph": [
+   0.5,
+   1.0,
+   0.5
+  ]
+ },
+ "after": {
+  "installed": true,
+  "eager": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "graph": [
+   1.0,
+   1.0,
+   0.5
+  ]
+ }
+}

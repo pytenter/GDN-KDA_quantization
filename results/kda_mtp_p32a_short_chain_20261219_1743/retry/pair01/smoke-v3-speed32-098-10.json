@@ -1,0 +1,187 @@
+{
+ "prefix_sha": "75eb3c819c8501444211877357ffebb1776f11d8d6631f9afb3c52e96386615d",
+ "branches": [
+  {
+   "kind": "qualification",
+   "policy": "DF0",
+   "value": 0.7425011396408081,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "DF2",
+   "value": 0.5551584959030151,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "DF3",
+   "value": 0.5449696183204651,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "DH",
+   "value": 0.549694299697876,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "DM",
+   "value": 0.5523809194564819,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "DG",
+   "value": 0.5468301177024841,
+   "actions": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF0",
+   "value": 0.4806559681892395,
+   "actions": [
+    [
+     2,
+     1,
+     3
+    ]
+   ],
+   "k": 3
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF1",
+   "value": 0.8374861478805542,
+   "actions": [
+    [
+     2,
+     1,
+     3
+    ]
+   ],
+   "k": 3
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF2",
+   "value": 0.4298098385334015,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EF3",
+   "value": 0.7454782724380493,
+   "actions": [
+    [
+     2,
+     1,
+     3
+    ]
+   ],
+   "k": 3
+  },
+  {
+   "kind": "qualification",
+   "policy": "EH",
+   "value": 0.623474657535553,
+   "actions": [
+    [
+     2,
+     1,
+     3
+    ]
+   ],
+   "k": 3
+  },
+  {
+   "kind": "qualification",
+   "policy": "EM",
+   "value": 0.02136978879570961,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "EG",
+   "value": 0.3074949383735657,
+   "actions": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "k": 2
+  },
+  {
+   "kind": "qualification",
+   "policy": "OLD",
+   "value": null,
+   "actions": [
+    [
+     1,
+     2,
+     2
+    ]
+   ],
+   "k": 2
+  }
+ ]
+}

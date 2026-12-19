@@ -1,0 +1,14 @@
+{
+ "name":"KDA P3.2a short-chain pilot", "parent":"4883acdb35f1fa6cf7ba6083a1861d585773993d",
+ "hardware":"same single RTX 4090, TP1 B1 SGLang 0.5.19, aligned P3.1",
+ "task":"Ling-3.0-tiny, BF16 weights and KV, FP32 ReplaySSM 32, target and extend full MLA 16, greedy EOS 156895, seed 1 max 4096",
+ "population":"32 prior exposed prompts, original 4 folds, no extra training prompts, no holdout",
+ "trajectory":"Segmented k=3; proper prefix starts nearest eight output-progress midpoints per prompt, deduplicated. Project P2.7 positions; verify from actual trace.",
+ "censor":"Use observed labels only; do not train on terminal rounds. Primary cost and matched branches require >4 remaining, valid nested drafts, exact AR outputs, no clipping.",
+ "measurement":"3 rotated orders per prefix k=1/2/3 by preset; native2 separately; synced walls without events. GPU subintervals and host switching independent; do not sum.",
+ "fit":"OOF by prompt, standardization on training only, L2 logistic. F0 p_m, F1 cumulative confidence, F2 adds past verification, F3 adds uncertainty. First-position F1 aliases F0. F2 primary. No threshold tuning.",
+ "price":"train prompts per length, rho=sumN2/sumT2, marginal mean time differences, thresholds rho*deltas, shared fee paid once via paired live/preset.",
+ "combination":"Only if primary F2 net lift positive for both independent decisions in the same band with at least 3/4 positive folds each. Otherwise skip combination. No tuning by held-out folds.",
+ "bootstrap":"10000 prompt-paired samples within length and entropy, retain all repetitions. Seed 321219.",
+ "scope":"matched replay. No closed-loop adaptive deployment claim. No hidden features because public hooks only establish alignment for logits, not prefill and extended MTP LM-head input rows."
+}

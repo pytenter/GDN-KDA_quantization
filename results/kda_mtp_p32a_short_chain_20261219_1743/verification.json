@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job": "pair02",
+   "sources": "107314ddebf29f53c9560d60f206eaf1122ad9b604415a249ddda9fc255d39fa",
+   "rc": 0,
+   "graph_widths": 15,
+   "smoke": 4,
+   "hits": {
+    "(3, 16, 'wall')": 24253,
+    "(2, 16, 'wall')": 928,
+    "(4, 16, 'wall')": 32059
+   },
+   "verified_sources": 1377,
+   "frozen_argv_match": true
+  },
+  {
+   "job": "scan01",
+   "sources": "fc8fff33b4b8dae1fdf3b552278378cac9c2678a15e4d42bd2dcdb5cee592496",
+   "rc": 0,
+   "graph_widths": 15,
+   "smoke": 4,
+   "hits": {
+    "(3, 16, 'wall')": 2569,
+    "(2, 16, 'wall')": 1536,
+    "(4, 16, 'wall')": 30091
+   },
+   "verified_sources": 1377,
+   "frozen_argv_match": true
+  }
+ ],
+ "failures": [
+  {
+   "job": "pair01",
+   "exit": 1,
+   "sha": "a0d30e9d5ed9038d5e5cf58e7921a60ea0fc532ed2a61358aad4e4c831a3afe6"
+  }
+ ],
+ "phases": {
+  "branch": 32,
+  "scan": 32
+ },
+ "validated_requests": 64,
+ "device_sha256": "b3ada21d0389315a8cae8e7da7487a2c5e63989669926faa44125fb0ddc76414",
+ "original_argv_equal": true,
+ "weights_sha256": "ea0a2ed4b9a79863c165ee72335d29f1ca46ca31d4959b4b841205b10a3d283e",
+ "parent": "b79aedcba7dd8efce923de1af77bdc770301f5b8042877b8917d95bac7748481",
+ "config": {
+  "layers": 18,
+  "dtype": "torch.float32",
+  "slots": 32,
+  "tp": 1,
+  "batch": 1,
+  "target": 16,
+  "extend": 16
+ },
+ "compared_raw_against_A1": true
+}

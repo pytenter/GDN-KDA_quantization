@@ -1,5 +1,7 @@
 # GDN / KDA 实验结果
 
+[12 月 19 日 Ling-3.0-tiny 短链自适应 MTP（KDA P3.2a）](kda_mtp_p32a_short_chain_20261219_1743/README.md) · [中文报告](kda_mtp_p32a_short_chain_20261219_1743/REPORT.md) · [九张实验表](kda_mtp_p32a_short_chain_20261219_1743/TABLES.md) · [同前缀配对吞吐](kda_mtp_p32a_short_chain_20261219_1743/T7_pairs.csv) · [控制器实测开销](kda_mtp_p32a_short_chain_20261219_1743/T8_overhead.csv) · [代码与复算](../deployment_variants/20261219/kda_mtp_p32a_short_chain_20261219_1743/README.md)
+
 [12 月 19 日 Ling-3.0-tiny 自适应 MTP（KDA P3.0–P3.1）](kda_mtp_p3_adaptive_pilot_20261219_1424/README.md) · [中文报告](kda_mtp_p3_adaptive_pilot_20261219_1424/REPORT.md) · [解码吞吐](kda_mtp_p3_adaptive_pilot_20261219_1424/T1_throughput.csv) · [配对区间](kda_mtp_p3_adaptive_pilot_20261219_1424/T6_pairs.csv) · [384 条逐请求记录](kda_mtp_p3_adaptive_pilot_20261219_1424/requests.csv) · [代码与复算](../deployment_variants/20261219/kda_mtp_p3_adaptive_pilot_20261219_1424/README.md)
 
 [12 月 19 日 Qwen3.5-9B 自适应 MTP 跨熵对照（GDN P1）](gdn_mtp_p1_20261218_1557/README.md) · [中文报告](gdn_mtp_p1_20261218_1557/REPORT.md) · [七张实验表](gdn_mtp_p1_20261218_1557/tables/TABLES.md) · [7,168 条逐请求记录](gdn_mtp_p1_20261218_1557/tables/cases.csv) · [复算方法](gdn_mtp_p1_20261218_1557/tools/README.md)
