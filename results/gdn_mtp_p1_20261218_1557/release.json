@@ -1,0 +1,8 @@
+{
+  "run": "gdn_mtp_p1_20261218_1557",
+  "original_package_sha256": "7c2f547b273259db5eb637003b67e317fd1f36b00c60f6b22c570455e7f7ad93",
+  "original_sums_sha256": "06995e18776df1c53ab00fe40867a2e151f09340f9e4a79dd5e20cd2478429e8",
+  "controller_sha256": "7b76280854ff40dc79b73f808e75dc39a5cc0bf692f85f025c5e54fe1b09f650",
+  "reference_p0": "005f0129d32460c924d3735fe065180c101d36bb",
+  "public_payload": "summary, tables, sanitized receipts, per-round statistics and CPU analysis"
+}

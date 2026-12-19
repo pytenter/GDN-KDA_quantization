@@ -1,0 +1,7 @@
+﻿cell,panel,questions,min_input,max_input,requests,exact_a1,a1_comparisons,cross_equal,cross,a0_matched_device,a0_diff
+Low 8K,main,32,8445,9153,1600,1536,1536,800,800,64,50
+Low 8K,supp,64,8382,9266,384,256,256,192,192,128,102
+Low 32K,main,32,31463,36560,1600,1536,1536,800,800,64,56
+Low 32K,supp,64,33665,36554,384,256,256,192,192,128,110
+High 8K,main,32,7740,8861,1600,1536,1536,800,800,64,64
+High 32K,main,32,32432,35811,1600,1536,1536,800,800,64,64
