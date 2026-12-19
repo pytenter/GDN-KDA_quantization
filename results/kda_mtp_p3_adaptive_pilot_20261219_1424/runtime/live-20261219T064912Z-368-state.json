@@ -1,0 +1,1 @@
+{"model": "BailingMoeV3ForCausalLM", "buffers": {"temporal": {"shape": [18, 2, 16, 128, 128], "dtype": "torch.float32", "bytes": 37748736}}, "conv": [[18, 2, 3, 6144]], "fold_on_commit": false, "cache_len": 16}

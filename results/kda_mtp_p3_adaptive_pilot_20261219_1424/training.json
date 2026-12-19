@@ -1,0 +1,45 @@
+{
+ "F1b": "draft max softmax at positions 1..m",
+ "action_checks": 260,
+ "excluded": 9,
+ "extra": 7039,
+ "extra_positive": [
+  6573.0,
+  4303.0,
+  2068.0,
+  781.0,
+  289.0,
+  94.0,
+  31.0,
+  8.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "extra_prompts": 128,
+ "extra_sha": "8710238d6b6d1d4fbd0a57c6f615268c1488db0d5b95820e21f7cfca8d9da8c8",
+ "future": {
+  "AUROC": 0.971641360574005,
+  "BCE": 0.06140537127039284,
+  "Brier": 0.011145026673400012,
+  "n": 48405,
+  "positive": 792
+ },
+ "keys": 31,
+ "label": "unconditional P(L>=j), j=1..15; cumulative minimum",
+ "model_sha256": "7c9c48ea190be2762e4eeffe19f734f93c86cdf0b38c380f10c9c251dd7b6980",
+ "optimizer": "GDN AdamW 31 epochs, batch 192, lr .017, decay .12",
+ "seed": 446,
+ "source": {
+  "features.csv": "e6b77032c16bd163e4f51909928c9423d59ed82fecb4d408037f87623f379c3a",
+  "labels.csv": "7042f1784fc7b8c8ad6f56d536f20f5caf47a46f0dade1a21f356350b9d842ea",
+  "strict_branches.csv": "91ceb63791524c600f54b4c3ae41bff19a87495a6db02d2bd0eb7bba871dac32"
+ },
+ "strict": 461,
+ "torch": "2.9.1+cu128",
+ "unit": "seconds + tokens/s"
+}

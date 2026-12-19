@@ -1,0 +1,3 @@
+# Preserve archived file bytes on checkout.
+* -text
+*.csv whitespace=cr-at-eol

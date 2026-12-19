@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "keys": 32,
+  "requests": 384,
+  "spec_rounds": 324742,
+  "methods": 6,
+  "arms_equal_vs_A1": 384,
+  "heldout_access": false,
+  "bootstrap": 10000,
+  "tables": 6
+}
