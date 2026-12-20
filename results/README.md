@@ -1,5 +1,18 @@
 # GDN / KDA 实验结果
 
+## 12 月 20 日 · Ling-3.0-tiny 草稿质量与递归训练
+
+| 实验 | 本次归档 |
+|---|---|
+| [递归训练消融](kda_fastmtp_ablation_20261220_1848/README.md) | 34 次训练，492/738 条真实引擎同前缀记录 |
+| [四步递归训练](kda_fastmtp_20261220_1633/README.md) | 738 条同前缀记录，894/960 条自然生成速度记录 |
+| [四种草稿头](kda_draft_quality_20261220_1429/README.md) | 984 条候选链与分层配对区间 |
+| [七方法对照](kda_mtp_baselines_20261220_1117/README.md) | 已暂停，1,243 条封存记录，168 组完整配对 |
+| [P3.3a 第三枚追加](kda_mtp_p33a_overnight_20261219_2258/README.md) | 124 个起点的离线决策复核，缺完整 GPU 记录 |
+
+[复算命令和检查范围](../deployment_variants/20261220/README.md)
+<!-- end-ling-20261220 -->
+
 [12 月 19 日 Ling-3.0-tiny 首枚早停与第三枚追加的 2×2 消融（KDA P3.2d）](kda_mtp_p32d_joint_20261219_2045/README.md) · [中文报告](kda_mtp_p32d_joint_20261219_2045/REPORT.md) · [五张实验表](kda_mtp_p32d_joint_20261219_2045/TABLES.md) · [同前缀回放](kda_mtp_p32d_joint_20261219_2045/T1_replay.csv) · [32K 自然生成](kda_mtp_p32d_joint_20261219_2045/T2_32K.csv) · [配对区间](kda_mtp_p32d_joint_20261219_2045/T5_32K.csv) · [代码与复算](../deployment_variants/20261219/kda_mtp_p32d_joint_20261219_2045/README.md)
 
 [12 月 19 日 Ling-3.0-tiny 自适应 MTP 执行优化与闭环验证（KDA P3.2b–P3.2c）](kda_mtp_p32b_execution_20261219_1836/README.md) · [中文报告](kda_mtp_p32b_execution_20261219_1836/REPORT.md) · [九张实验表](kda_mtp_p32b_execution_20261219_1836/TABLES.md) · [同前缀复测](kda_mtp_p32b_execution_20261219_1836/T7_replay.csv) · [32K 自然生成](kda_mtp_p32b_execution_20261219_1836/T8_online.csv) · [历史反馈复核](kda_mtp_p32b_execution_20261219_1836/history_feedback.csv) · [代码与复算](../deployment_variants/20261219/kda_mtp_p32b_execution_20261219_1836/README.md)

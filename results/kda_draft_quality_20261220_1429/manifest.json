@@ -1,0 +1,1505 @@
+{
+  "heads": {
+    "A": {
+      "sha": "43bda2b471817329b0d701e5e0c67996779b04cee377ac55205922b0cf960de6",
+      "count": 403,
+      "identical": 403,
+      "source": "inclusionAI/Ling-3.0-tiny-base",
+      "revision": "bab7297fa02713af237e378bf21107718b8e0e1a"
+    },
+    "B": {
+      "files": {
+        "config.json": [
+          "d23a6b80c3f637ca0b733c78993ec99fdb8c7ea8",
+          "a34a15f2707e6480f3142d992b82632147aa61c7551971b1520626a7f6e71a84"
+        ],
+        "model-00001-of-00002.safetensors": [
+          "9154f5503d12c4b0be7a0ba085734c72007abf93",
+          "35e0be93a66088cc1928c3f02cc796a98180ab50bca140bf6a258427e3313ffa"
+        ],
+        "model-00002-of-00002.safetensors": [
+          "66ec39f5d3df3b11ba62d947c50f1ac5af6ebe0d",
+          "e3b9c4583e5bd1a4701f2b3cb958f2134c7a0fea7c40b6661dd74314380e827a"
+        ],
+        "model.safetensors.index.json": [
+          "9bddff03fe928c2347b5a9dc7c7f80afc09f3f58",
+          "afb90cbd151641d8bf64973ff6f8a87e8626769ec9cf9e89192d6138323244ac"
+        ]
+      },
+      "hf_revision": "2c07d29ee370592bd804a0a865db5503d8a4bfa2",
+      "input_header_sha256": {
+        "model-00001-of-00002.safetensors": "e715097927c415d9d3a234f4f3ea20a28d6878e80390ed38b8b8437203725ee7",
+        "model-00002-of-00002.safetensors": "5b4be6b10bd4089c3bf901b3d94fa824b221e6eed03acf891dd1bc19759ed368"
+      },
+      "mtp_tensor_count": 403,
+      "range_sha256": [
+        "a8986856825675577bca90a18eb82c1f1e9d90ba4a9507a8465c67a2c9abbaa0",
+        "228adf583f1091ca9f19b723ae9f033669a86d583970f1727ab0f43e28110e7f",
+        "67aade16e9cd16bdc4a9c3832e703aba03da40e5dabb0f975ba8c6a40e624a44",
+        "4b33c2060505e3dcb758f25f11da70d56749bbb054157f180bcb3bf862f668dd",
+        "3cc7a93b0e382a119bea9f7255cb6d34dca7fd7bf7469c909bfa09ca6a5c89cd",
+        "aec9116358db3ec8fcd774be626d5772373560b1e0b5cb6d708ff1153fea686f",
+        "f689e30bfd1d730e6122bef55c1956b69da80d6be85c63b4a8571fa69b63ed1f",
+        "cf89513597256997692277a41ad9cf9602e91e2c1da8ecb467542ccf3cd2c253",
+        "7cd9770acd20d0ad2e4c75e3cd62182c97c3c2abf9bd4474eae4a6994a218e5e",
+        "908578c6c6a86dd4ab2af43c5863fcf847d7dc4d6fc39bc16427fad9726ca459",
+        "16f5be086ecad7fb224d01d7705338b4974c345f14884c1d1cf67d32c3ebb3a1",
+        "8eb057ec733ae58a44b78678b1024a5d47268e792f6fd2250f4e981042505330",
+        "f0bd1d697b854649922c003b3454f5bda209c80f638c0c9d594fafdb273411df",
+        "0f113a43de09f58466a1ac36b239d371dd2af9a9db5a28f44876aaf1c601820c",
+        "908265dcf8a952d1ae804d9920cbe942b6be6b4094de06d20d1060ab720f9aaa",
+        "114202a30f83a2a4facd4c157d8fa8664414dec8be358b61b4ff7c19366ccc3c",
+        "be28df27ba1eddf8004c1765189233aaf4dd66130a1119d6206c9b6a11ca5855",
+        "7fd34ffdd2a2893c0a69b2173fba62852af630d74ae37d354cad835b8423fa86",
+        "42de2af11f8804a749903afdab54492a0c1801732c514471099db02d02d28c4c",
+        "c2fbd4e842abad69b0d866a6c089e7799b415c96a7f92fd4f898107409a19bb5",
+        "1723ca8c7b753236d866c86924ee18cdf60e83408b0ac59aadf7d2554dce180f",
+        "9c81da2f04c73c3e858f4ca65001947568f89954dd711b95e65fdbfe44a804e1",
+        "44970cc5d4506ce4f7bd95fab285df69944ae4e43d91b316c081576a0f51443f",
+        "1c6ee7eec45a67c7b6c035a8e6427140328847ad19b72fa579c795412c3b3c1f",
+        "7d363c5b1791924e88f0925f4567ad2e3a2c29587d8a7bee59670edf0c19eb97",
+        "70fdd2a3bce27ae78189782fab125a370432cd5a061cbea45a3fe0438560838d",
+        "c5cb2ee4893ae46386cf4ce7025f61efb825c2eb8c0534c729accc59360df339",
+        "d48c3c924e88e4e2d3aabe9d93fe823131cc6226fdb943e63fca6fe54a11fe65",
+        "274a7573040b0f43e0ae42c453c094b5bd983f07f1da387bf967845c1ca9ad83",
+        "b70f8076c4bcc346a91bbf0034b089d3638b549dd67fea3454f66e2508d4ed55",
+        "a06cb4e2495c3d61cc9b929397c3a179ae00639b98e9c62d37040cf39ba89b2e",
+        "ef6df0ba9156146cdba8c3f6c6060fec31a46a7d1bf87665d5b6210e20e81b05",
+        "0cb286e1e5a60cbbacb125edd001833924ea6668cbb13afef0817ad9cc22cf25",
+        "9f241a3c6116b6d46c24f4a3324a12de48a37ccfd54719f0ea0a587bcdc1329d",
+        "f5fa4b78281dfa265c1d984babcc082013fd0fe99be35b2fd86177280fb0886d",
+        "02070c011da7b7cb9b9915fd5b12d382fed3cf9c02b732bd01866e4bbc4203e5",
+        "ed22d964c1aefb6feb5c7edad124bbbc676555190da5c064250f947a306de115",
+        "03de8d3e97a919a03c539e0e26746b9d99dc08577063af78e877f937fcf32ad2",
+        "af7c2fed552dd7dabf9d6aef333e069464dcf04c0b88374c180d55fc40a7f01b",
+        "fb3bebdc59203cde7ec1f6d0dbcb189e0de303a6b37135124b417d9b5e602ad0",
+        "c3735035d293047fe6638fe56991ab50cbc594909c9d9139390a567c64cf3c24",
+        "2ec32cce3b8cc2a1680060ab1dd2e0471609566e9b25b3c8f86ac99c922e6065"
+      ],
+      "sidecar_sha256": "18ae85d878ed8c6b65656e41a1c5027548a2b1d8c803b1abd7d15bc4eceabdf3",
+      "source": "inclusionAI/Ling-3.0-tiny-base-midtrain",
+      "target_config_sha256": "9750d847957913f665a13c0b5a6537199e33c6f3ec970d9fcb55a0e5076d4012",
+      "tensor_bytes": 633209856,
+      "sha": "18ae85d878ed8c6b65656e41a1c5027548a2b1d8c803b1abd7d15bc4eceabdf3",
+      "count": 403,
+      "identical": 0,
+      "reuse": null,
+      "revision": "2c07d29ee370592bd804a0a865db5503d8a4bfa2"
+    },
+    "C": {
+      "files": {
+        "config.json": [
+          "9e7cfcb716876ff1536271c6b88d6192a68f7f29",
+          "17567f36e243f70e272738b194674536fa2193de78641ab9d543bb306c7fd685"
+        ],
+        "model-00001-of-00002.safetensors": [
+          "f50b151adf920f1201cb9e8ef4e5f9e95aa0baa5",
+          "c548dfe37ae5139c953cb6585c47898cce7be3518049cc6a71248bdb2f87749b"
+        ],
+        "model-00002-of-00002.safetensors": [
+          "5f626050eb938e0edf0e1ff00db990a0b98ea405",
+          "2dff2c61e97c62de12b1cacc3b37984466054cf7cc1e857c8b32d1de253a604b"
+        ],
+        "model.safetensors.index.json": [
+          "23fcc8158a9f37e76fb80bfc2a4b1dee61bc3076",
+          "ca75593dcccfddb1e0007987f72aa0b2d749e5bd809fa2ca6f43ba63b2d9f68b"
+        ]
+      },
+      "hf_revision": "5ffd60dad2cd5df60fb916ab431682c563290797",
+      "input_header_sha256": {
+        "model-00001-of-00002.safetensors": "9a64833e757e190becdfd75a1bffeccce174477985a4cf6db6d5fbce5644386f",
+        "model-00002-of-00002.safetensors": "192e7d2be7afb89998aeba661c9db6cfe6480f27fd5432fa6ea0beb9e719c692"
+      },
+      "mtp_tensor_count": 403,
+      "range_sha256": [
+        "ca21d7c16abfdec893a85fc97c6eb83ae8b60540eacc93cb80cf98bcbdd176f0",
+        "88600ac7ce1bedc90ebd9d354d46e99dd27b91ec0de6a97099a91131e21228cd",
+        "a9b950ddb60251ac1b40098f0325c8919174042a9abf1d04c872a763197f9c2d",
+        "14259530e714f58c7ba1cd7a2353afffdc4e6877f61a0c4fd2a76f1cb1052887",
+        "bf87da20695d03be9434b2c1329362245056d4f61c6c2fda24b91affda5c6291",
+        "6c82f2b135c5ff65e09460bcf6ddb2136cab457f7de7ba6f62b55c3d8353d4e8",
+        "3d001cdc632c5e125b2d3b8baa8f6b24f3bc4c4778a9956977775c05198a1d96",
+        "f4f1aecf268a471afc96df2c5816c9ffdc59422246b3ebebaf672f22cba2fabc",
+        "4e4beb3f17861b7368ce23242a0fff8e0f0d5e0b70fb6992ec857ac8e468a311",
+        "88dab65be68f136fb4ef17afefed026a07be6080af1d6bcb87d447cc1dd7c095",
+        "06e07f8cd92a974d26c6730488a901fa2d696dd2767f7810bd92be7e3142e465",
+        "7b9e3724134e53e6f3e550f39243b9f634e56ac12f6be848dead576472addb07",
+        "fe6b5084b1dbc42fd554e9869610484e2c633104ed1990d79296c39a82f27f9f",
+        "571ef6e98f86df6d1d662822b7f5fab4eb1d6b998dd06dca616c97e63415b7eb",
+        "cb5b66d81ccdd4248186eaff1233edbdd12403a1f537e0b0b8a4fac9fc9d5dcc",
+        "d18d2cfe31c8605d2188a8b71c05444792992bda9f110ab009e6b1e4bd5b5c7b",
+        "4a8ca3c1d940c779a9a825e2566705540b44f73aae4b6a1839457a5e69af806f",
+        "e0fab9c09d2717ab24ac9630161ffb0b358d82bba94d3286c563b331b1ed1f8d",
+        "6b65a75b08b509da357179948bdcfa95a27d8b839a3a865d3c31db764a98599c",
+        "34a4cd9a768111d761f27f6b9ce48e1954e3e6c4d93ab1440a309dddc9999516",
+        "033ed50f3ce153184073013fe721b383f07b65651123b1b0043bf600bec8fd7b",
+        "de724854f13685f126c1568f5b818a94024e87d7559b282506e17c0827297b06",
+        "0b48ae365acbd6f3ed08225bf1b3d6180a2d0992da76c2fb7c5bb6c73fe501bc",
+        "28ce8ff700061c100d0799049e8ef13056802e669997425f78ff98b4f35319f4",
+        "3f8164ed447afb77c34fe0f474b65ba86d66342f087c05752b9860200f0c1392",
+        "8e3ac1c79ad53aa1ebba1f16284d88a8ac7dbb405faaa6dfc4d44f1c2f16f281",
+        "ac9113408843cf71ee9b17286252ffac09b2ec61100ae2ddc7a1851dd2cbd273",
+        "2cb0df92b6255ba6bcf90716976461b759632014d2bdd036cdad9b4283fafbed",
+        "c840391a4fe1e8a2d141db980241f7f91373d2411c37e2f081e0dc931376e928",
+        "41b0105519699fb3f4ef722e4b03f94e22cd4a34d83fa4484a387fc56d390c0d",
+        "ab09207a57cb4ad95c09350181da411136e7d3644fb8a42d124f4c11c10edf82",
+        "6e3e949005a662aa55e3a4296b7654d5500d88b439755e749f6a1ceaf6ad3d82",
+        "f98d56d69851b2e02605518aed1f9700584d7478284888a7417d64eda3ba05b0",
+        "62c12534c1a0397bf02880f677872f8189efe5e2c4aab61462a3ae520bb996df",
+        "5c12d471035a735e9445058e3d01b697ae5c6fbd0479cc8e99443f5933a582ee",
+        "d84f45fafc7e0489edc6e87199dd6069a9ca9ee841893b358d597f6fa616639d",
+        "e411690808c14cc5cc172f5bebeaecd6e09d59d9c41fe6dadcba8cfa7c48bc8d",
+        "f77ec1b0c5c28d8da0f51ab9c0667afdcab2aaa870d75d80742657fd38f68d96",
+        "c2cfd4c0a24a62d050d35a86112fc4cc13b3f6fe927db9e1f250b159870505e0",
+        "bb61da6bd4b9af67ecd86dea8f77def85602db665cd09552216227bcfbafa020",
+        "da8770ccc18e23d10ea1b1f1b64106eb63c196283403a75d754260d9ae01effd",
+        "16e97027ecaa7e11e13cd79b64748ea2867d146e70c12b89d0bf5f9a03f8d41f"
+      ],
+      "sidecar_sha256": "ae0959d897884d747a9e03a84c525bf42254bac2637db37e469d1ca9f0dce1da",
+      "source": "inclusionAI/Ling-3.0-tiny-base-30T",
+      "target_config_sha256": "9750d847957913f665a13c0b5a6537199e33c6f3ec970d9fcb55a0e5076d4012",
+      "tensor_bytes": 633209856,
+      "sha": "ae0959d897884d747a9e03a84c525bf42254bac2637db37e469d1ca9f0dce1da",
+      "count": 403,
+      "identical": 0,
+      "reuse": null,
+      "revision": "5ffd60dad2cd5df60fb916ab431682c563290797"
+    },
+    "D": {
+      "sha": "c0820dfec7492fd6543dc170be8db2de076bc88524cf7d3dce1de37fe3173dca",
+      "revision": "b66e47ee6a91f13ee5c884d07fb50580a22a1efb",
+      "source": "inclusionAI/Ling-3.0-tiny-UBTree",
+      "count": 58,
+      "excluded": [
+        "ubtree_selector.depth_conditioner.correction_log_scale",
+        "ubtree_selector.depth_conditioner.unary_log_scale",
+        "ubtree_selector.hidden_projection.weight",
+        "ubtree_selector.tied_token_factorizer.predecessor_mlp.input_projection.weight",
+        "ubtree_selector.tied_token_factorizer.predecessor_mlp.output_projection.weight",
+        "ubtree_selector.tied_token_factorizer.successor_mlp.input_projection.weight",
+        "ubtree_selector.tied_token_factorizer.successor_mlp.output_projection.weight"
+      ]
+    }
+  },
+  "base": "inclusionAI/Ling-3.0-tiny",
+  "environment": {
+    "ar1": {
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "uuid": "redacted-device",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "python": "3.11.16",
+      "hashes": {
+        "source.tgz": "16b326a46fd251a4dafd19e2874dd0b13c393cb50485e7feb33e8a7865020068",
+        "source.sha": "a98d70bd919ce465b7cf93f5018b3b734916d0f14fcd9311bea2c410e8fac54c",
+        "manifest.json": "99ebc1f6b590b67f3184788296bc9f99d258f5b211e0f92e071d78b760ec73e6"
+      },
+      "route": "ar",
+      "splits": 0,
+      "block": "A1",
+      "sglang": "0.5.19",
+      "triton": "3.5.1",
+      "numeric": "aligned",
+      "argv": [
+        "--model-path",
+        "+f+",
+        "--dtype",
+        "bfloat16",
+        "--tp-size",
+        "1",
+        "--device",
+        "cuda",
+        "--context-length",
+        "43821",
+        "--max-total-tokens",
+        "48429",
+        "--mem-fraction-static",
+        "0.88",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-overlap-schedule",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "1",
+        "--host",
+        "<redacted>",
+        "--port",
+        "<redacted>",
+        "--random-seed",
+        "1",
+        "--decode-log-interval",
+        "10000000",
+        "--trust-remote-code",
+        "--moe-runner-backend",
+        "triton",
+        "--enable-deterministic-inference",
+        "--json-model-override-args",
+        "{\"max_position_embeddings\": 262144, \"rope_scaling\": {\"rope_type\": \"yarn\", \"factor\": 2.0, \"original_max_position_embeddings\": 131072}}"
+      ],
+      "state": {
+        "model": "BailingMoeV3ForCausalLM",
+        "buffers": {
+          "temporal": {
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 37748736
+          }
+        },
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": false,
+        "cache_len": 16
+      },
+      "runtime_hash": "0b5f81ec6f8b7d916e633a1f265c0170caf279f1394e4d9a15cd39402ed96375"
+    },
+    "A-v1": {
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "uuid": "redacted-device",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "python": "3.11.16",
+      "hashes": {
+        "source.tgz": "8a05ca36f58f5d18a9c409bff31fe057d7b524a6d55209633278f6ab926479bb",
+        "source.sha": "895d1edd2751f85acf6a2e573c2aa1db528c4b9c42b3b6e88d6c8de5b9c3b6da",
+        "manifest.json": "84ad9314ab4ff5bedb7a789a419a96a4b34237e7efdaad4da16f162fb3db60b2"
+      },
+      "route": "new",
+      "splits": 16,
+      "block": "B",
+      "sglang": "0.5.19",
+      "triton": "3.5.1",
+      "numeric": "aligned",
+      "argv": [
+        "--model-path",
+        "+f+",
+        "--dtype",
+        "bfloat16",
+        "--tp-size",
+        "1",
+        "--device",
+        "cuda",
+        "--context-length",
+        "43821",
+        "--max-total-tokens",
+        "48429",
+        "--mem-fraction-static",
+        "0.88",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-overlap-schedule",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "1",
+        "--host",
+        "<redacted>",
+        "--port",
+        "<redacted>",
+        "--random-seed",
+        "1",
+        "--decode-log-interval",
+        "10000000",
+        "--trust-remote-code",
+        "--moe-runner-backend",
+        "triton",
+        "--enable-deterministic-inference",
+        "--json-model-override-args",
+        "{\"max_position_embeddings\": 262144, \"rope_scaling\": {\"rope_type\": \"yarn\", \"factor\": 2.0, \"original_max_position_embeddings\": 131072}}",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "+f+",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-steps",
+        "15",
+        "--speculative-num-draft-tokens",
+        "16",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "32"
+      ],
+      "state": {
+        "model": "BailingMoeV3ForCausalLM",
+        "buffers": {
+          "temporal": {
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 37748736
+          },
+          "replayssm_d": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_k": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_g": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 9437184
+          },
+          "replayssm_rawv": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_rawk": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_beta": {
+            "shape": [
+              18,
+              2,
+              16,
+              32
+            ],
+            "dtype": "torch.float32",
+            "bytes": 73728
+          }
+        },
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": true,
+        "cache_len": 32
+      },
+      "runtime_hash": "54715b50b36e4b2df5e4bf06cf1f0fde8ecd0c796d1a20c66737b3f0d3ab3979",
+      "translated": [
+        "model.decoder.attention.g_proj.weight",
+        "model.decoder.attention.kv_a_layernorm.weight",
+        "model.decoder.attention.kv_a_proj_with_mqa.weight",
+        "model.decoder.attention.kv_b_proj.weight",
+        "model.decoder.attention.o_proj.weight",
+        "model.decoder.attention.q_a_layernorm.weight",
+        "model.decoder.attention.q_a_proj.weight",
+        "model.decoder.attention.q_b_proj.weight",
+        "model.decoder.input_layernorm.weight",
+        "model.decoder.mlp.experts.w13_weight",
+        "model.decoder.mlp.experts.w2_weight",
+        "model.decoder.mlp.gate.expert_bias",
+        "model.decoder.mlp.gate.weight",
+        "model.decoder.post_attention_layernorm.weight",
+        "model.eh_proj.weight",
+        "model.enorm.weight",
+        "model.final_layernorm.weight",
+        "model.hnorm.weight"
+      ],
+      "sidecar_loaded": 403,
+      "translated_unique": 18,
+      "sidecar_receipt": "eb1e51bb4afe797a1175a9b80593bf94907cbc7da75e0b81128fa6be74831cb9",
+      "graph_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "kda_captures": {
+        "16": 18,
+        "2": 18,
+        "3": 18,
+        "4": 18,
+        "5": 18,
+        "6": 18,
+        "7": 18,
+        "8": 18,
+        "9": 18,
+        "10": 18,
+        "11": 18,
+        "12": 18,
+        "13": 18,
+        "14": 18,
+        "15": 18
+      }
+    },
+    "D-v1": {
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "uuid": "redacted-device",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "python": "3.11.16",
+      "hashes": {
+        "source.tgz": "8a05ca36f58f5d18a9c409bff31fe057d7b524a6d55209633278f6ab926479bb",
+        "source.sha": "895d1edd2751f85acf6a2e573c2aa1db528c4b9c42b3b6e88d6c8de5b9c3b6da",
+        "manifest.json": "4af0db43670505842410367653ed871eb60fa563248c2a4e1c13076a99dbf50c"
+      },
+      "attention": "sdpa",
+      "rotary_dtype": "torch.float32",
+      "transformers": "5.12.1",
+      "arch": [
+        8,
+        9
+      ],
+      "embedding": "6823b9a5b271c5463b5848927b6b0dc68d1e0046096029881ea14b44a915c892",
+      "head": "cf414422b1acd2c8a9e4b026dd31da07ed3038338303c6d07ad9dd9be5fe0886",
+      "official": "b66e47ee6a91f13ee5c884d07fb50580a22a1efb",
+      "loaded": [
+        "fc.weight",
+        "hidden_norm.weight",
+        "layers.0.input_layernorm.weight",
+        "layers.0.mlp.down_proj.weight",
+        "layers.0.mlp.gate_proj.weight",
+        "layers.0.mlp.up_proj.weight",
+        "layers.0.post_attention_layernorm.weight",
+        "layers.0.self_attn.k_norm.weight",
+        "layers.0.self_attn.k_proj.weight",
+        "layers.0.self_attn.o_proj.weight",
+        "layers.0.self_attn.q_norm.weight",
+        "layers.0.self_attn.q_proj.weight",
+        "layers.0.self_attn.v_proj.weight",
+        "layers.1.input_layernorm.weight",
+        "layers.1.mlp.down_proj.weight",
+        "layers.1.mlp.gate_proj.weight",
+        "layers.1.mlp.up_proj.weight",
+        "layers.1.post_attention_layernorm.weight",
+        "layers.1.self_attn.k_norm.weight",
+        "layers.1.self_attn.k_proj.weight",
+        "layers.1.self_attn.o_proj.weight",
+        "layers.1.self_attn.q_norm.weight",
+        "layers.1.self_attn.q_proj.weight",
+        "layers.1.self_attn.v_proj.weight",
+        "layers.2.input_layernorm.weight",
+        "layers.2.mlp.down_proj.weight",
+        "layers.2.mlp.gate_proj.weight",
+        "layers.2.mlp.up_proj.weight",
+        "layers.2.post_attention_layernorm.weight",
+        "layers.2.self_attn.k_norm.weight",
+        "layers.2.self_attn.k_proj.weight",
+        "layers.2.self_attn.o_proj.weight",
+        "layers.2.self_attn.q_norm.weight",
+        "layers.2.self_attn.q_proj.weight",
+        "layers.2.self_attn.v_proj.weight",
+        "layers.3.input_layernorm.weight",
+        "layers.3.mlp.down_proj.weight",
+        "layers.3.mlp.gate_proj.weight",
+        "layers.3.mlp.up_proj.weight",
+        "layers.3.post_attention_layernorm.weight",
+        "layers.3.self_attn.k_norm.weight",
+        "layers.3.self_attn.k_proj.weight",
+        "layers.3.self_attn.o_proj.weight",
+        "layers.3.self_attn.q_norm.weight",
+        "layers.3.self_attn.q_proj.weight",
+        "layers.3.self_attn.v_proj.weight",
+        "layers.4.input_layernorm.weight",
+        "layers.4.mlp.down_proj.weight",
+        "layers.4.mlp.gate_proj.weight",
+        "layers.4.mlp.up_proj.weight",
+        "layers.4.post_attention_layernorm.weight",
+        "layers.4.self_attn.k_norm.weight",
+        "layers.4.self_attn.k_proj.weight",
+        "layers.4.self_attn.o_proj.weight",
+        "layers.4.self_attn.q_norm.weight",
+        "layers.4.self_attn.q_proj.weight",
+        "layers.4.self_attn.v_proj.weight",
+        "norm.weight"
+      ],
+      "selector_excluded": [
+        "ubtree_selector.depth_conditioner.correction_log_scale",
+        "ubtree_selector.depth_conditioner.unary_log_scale",
+        "ubtree_selector.hidden_projection.weight",
+        "ubtree_selector.tied_token_factorizer.predecessor_mlp.input_projection.weight",
+        "ubtree_selector.tied_token_factorizer.predecessor_mlp.output_projection.weight",
+        "ubtree_selector.tied_token_factorizer.successor_mlp.input_projection.weight",
+        "ubtree_selector.tied_token_factorizer.successor_mlp.output_projection.weight"
+      ],
+      "smoke": {
+        "checks": [
+          {
+            "key": "v3-speed8-096",
+            "anchor": 7,
+            "positions": 9163,
+            "full": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              },
+              "layers": [
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "incremental": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              },
+              "layers": [
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "dummy_future_changed": true,
+            "candidate_hashes": [
+              "efa303ff3d45bdf710ab63a1d24881d735c26d0c6d402d25eeae7bd16f42d8a2",
+              "efa303ff3d45bdf710ab63a1d24881d735c26d0c6d402d25eeae7bd16f42d8a2"
+            ]
+          },
+          {
+            "key": "v3-speed8-096",
+            "anchor": 29,
+            "positions": 9185,
+            "full": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              },
+              "layers": [
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "incremental": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 1583732,
+                "max_abs": 0.5,
+                "rel_l2": 0.006176522932946682
+              },
+              "layers": [
+                {
+                  "neq": 17259,
+                  "max_abs": 2.0,
+                  "rel_l2": 0.0026968810707330704
+                },
+                {
+                  "neq": 18801,
+                  "max_abs": 2.0,
+                  "rel_l2": 0.0042499336414039135
+                },
+                {
+                  "neq": 19707,
+                  "max_abs": 4.0,
+                  "rel_l2": 0.006596988532692194
+                },
+                {
+                  "neq": 19460,
+                  "max_abs": 6.0,
+                  "rel_l2": 0.008533895947039127
+                },
+                {
+                  "neq": 20111,
+                  "max_abs": 16.0,
+                  "rel_l2": 0.013459556736052036
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "dummy_future_changed": true,
+            "candidate_hashes": [
+              "cb60f59ead109588b1ca9079c11676b75af2d55900855f9efc8087246c7cfa0a",
+              "cb60f59ead109588b1ca9079c11676b75af2d55900855f9efc8087246c7cfa0a"
+            ]
+          },
+          {
+            "key": "v3-speed32-110",
+            "anchor": 6,
+            "positions": 36882,
+            "full": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              },
+              "layers": [
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "incremental": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              },
+              "layers": [
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "dummy_future_changed": true,
+            "candidate_hashes": [
+              "2ab22855466291f299d16fc3c84ae3425df3fde382e7ce62c4c19af8eacbf0de",
+              "2ab22855466291f299d16fc3c84ae3425df3fde382e7ce62c4c19af8eacbf0de"
+            ]
+          },
+          {
+            "key": "v3-speed32-110",
+            "anchor": 17,
+            "positions": 36893,
+            "full": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              },
+              "layers": [
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                },
+                {
+                  "neq": 0,
+                  "max_abs": 0.0,
+                  "rel_l2": 0.0
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "incremental": {
+              "first": null,
+              "top1": 15,
+              "logits": {
+                "neq": 1218761,
+                "max_abs": 0.125,
+                "rel_l2": 0.0040050651878118515
+              },
+              "layers": [
+                {
+                  "neq": 16071,
+                  "max_abs": 1.0,
+                  "rel_l2": 0.0021307100541889668
+                },
+                {
+                  "neq": 17596,
+                  "max_abs": 2.0,
+                  "rel_l2": 0.0030781126115471125
+                },
+                {
+                  "neq": 17962,
+                  "max_abs": 4.0,
+                  "rel_l2": 0.004402588587254286
+                },
+                {
+                  "neq": 18499,
+                  "max_abs": 4.0,
+                  "rel_l2": 0.004528857301920652
+                },
+                {
+                  "neq": 17954,
+                  "max_abs": 4.0,
+                  "rel_l2": 0.0056917062029242516
+                }
+              ],
+              "block": {
+                "neq": 0,
+                "max_abs": 0.0,
+                "rel_l2": 0.0
+              }
+            },
+            "dummy_future_changed": true,
+            "candidate_hashes": [
+              "f057db8b09927d22dca22bb8d74e7bdbf00439a52643c9f112ed85162eaba7bf",
+              "f057db8b09927d22dca22bb8d74e7bdbf00439a52643c9f112ed85162eaba7bf"
+            ]
+          }
+        ],
+        "incremental": false
+      }
+    },
+    "B-v1": {
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "uuid": "redacted-device",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "python": "3.11.16",
+      "hashes": {
+        "source.tgz": "8a05ca36f58f5d18a9c409bff31fe057d7b524a6d55209633278f6ab926479bb",
+        "source.sha": "895d1edd2751f85acf6a2e573c2aa1db528c4b9c42b3b6e88d6c8de5b9c3b6da",
+        "manifest.json": "c7113ddbfe1b153f1fb10cf33396a22dc03429c039ab392ea92dae7bfe3c7ae4"
+      },
+      "route": "new",
+      "splits": 16,
+      "block": "B",
+      "sglang": "0.5.19",
+      "triton": "3.5.1",
+      "numeric": "aligned",
+      "argv": [
+        "--model-path",
+        "+f+",
+        "--dtype",
+        "bfloat16",
+        "--tp-size",
+        "1",
+        "--device",
+        "cuda",
+        "--context-length",
+        "43821",
+        "--max-total-tokens",
+        "48429",
+        "--mem-fraction-static",
+        "0.88",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-overlap-schedule",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "1",
+        "--host",
+        "<redacted>",
+        "--port",
+        "<redacted>",
+        "--random-seed",
+        "1",
+        "--decode-log-interval",
+        "10000000",
+        "--trust-remote-code",
+        "--moe-runner-backend",
+        "triton",
+        "--enable-deterministic-inference",
+        "--json-model-override-args",
+        "{\"max_position_embeddings\": 262144, \"rope_scaling\": {\"rope_type\": \"yarn\", \"factor\": 2.0, \"original_max_position_embeddings\": 131072}}",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "+f+",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-steps",
+        "15",
+        "--speculative-num-draft-tokens",
+        "16",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "32"
+      ],
+      "state": {
+        "model": "BailingMoeV3ForCausalLM",
+        "buffers": {
+          "temporal": {
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 37748736
+          },
+          "replayssm_d": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_k": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_g": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 9437184
+          },
+          "replayssm_rawv": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_rawk": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_beta": {
+            "shape": [
+              18,
+              2,
+              16,
+              32
+            ],
+            "dtype": "torch.float32",
+            "bytes": 73728
+          }
+        },
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": true,
+        "cache_len": 32
+      },
+      "runtime_hash": "54715b50b36e4b2df5e4bf06cf1f0fde8ecd0c796d1a20c66737b3f0d3ab3979",
+      "translated": [
+        "model.decoder.attention.g_proj.weight",
+        "model.decoder.attention.kv_a_layernorm.weight",
+        "model.decoder.attention.kv_a_proj_with_mqa.weight",
+        "model.decoder.attention.kv_b_proj.weight",
+        "model.decoder.attention.o_proj.weight",
+        "model.decoder.attention.q_a_layernorm.weight",
+        "model.decoder.attention.q_a_proj.weight",
+        "model.decoder.attention.q_b_proj.weight",
+        "model.decoder.input_layernorm.weight",
+        "model.decoder.mlp.experts.w13_weight",
+        "model.decoder.mlp.experts.w2_weight",
+        "model.decoder.mlp.gate.expert_bias",
+        "model.decoder.mlp.gate.weight",
+        "model.decoder.post_attention_layernorm.weight",
+        "model.eh_proj.weight",
+        "model.enorm.weight",
+        "model.final_layernorm.weight",
+        "model.hnorm.weight"
+      ],
+      "sidecar_loaded": 403,
+      "translated_unique": 18,
+      "sidecar_receipt": "d0248477b5bd511e5c392b9ed24aa7284c703787012b46dc95a7ecc2128421fd",
+      "graph_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "kda_captures": {
+        "16": 18,
+        "2": 18,
+        "3": 18,
+        "4": 18,
+        "5": 18,
+        "6": 18,
+        "7": 18,
+        "8": 18,
+        "9": 18,
+        "10": 18,
+        "11": 18,
+        "12": 18,
+        "13": 18,
+        "14": 18,
+        "15": 18
+      }
+    },
+    "C-v1": {
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "uuid": "redacted-device",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "python": "3.11.16",
+      "hashes": {
+        "source.tgz": "8a05ca36f58f5d18a9c409bff31fe057d7b524a6d55209633278f6ab926479bb",
+        "source.sha": "895d1edd2751f85acf6a2e573c2aa1db528c4b9c42b3b6e88d6c8de5b9c3b6da",
+        "manifest.json": "2129cef32ac8c558dd23ba2696548936def5f27364a22470424d0a15c3947cf5"
+      },
+      "route": "new",
+      "splits": 16,
+      "block": "B",
+      "sglang": "0.5.19",
+      "triton": "3.5.1",
+      "numeric": "aligned",
+      "argv": [
+        "--model-path",
+        "+f+",
+        "--dtype",
+        "bfloat16",
+        "--tp-size",
+        "1",
+        "--device",
+        "cuda",
+        "--context-length",
+        "43821",
+        "--max-total-tokens",
+        "48429",
+        "--mem-fraction-static",
+        "0.88",
+        "--sampling-backend",
+        "pytorch",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--cuda-graph-config",
+        "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+        "--disable-overlap-schedule",
+        "--disable-radix-cache",
+        "--mamba-radix-cache-strategy",
+        "no_buffer",
+        "--mamba-ssm-dtype",
+        "float32",
+        "--max-running-requests",
+        "1",
+        "--chunked-prefill-size",
+        "4096",
+        "--max-prefill-tokens",
+        "4096",
+        "--stream-interval",
+        "1",
+        "--host",
+        "<redacted>",
+        "--port",
+        "<redacted>",
+        "--random-seed",
+        "1",
+        "--decode-log-interval",
+        "10000000",
+        "--trust-remote-code",
+        "--moe-runner-backend",
+        "triton",
+        "--enable-deterministic-inference",
+        "--json-model-override-args",
+        "{\"max_position_embeddings\": 262144, \"rope_scaling\": {\"rope_type\": \"yarn\", \"factor\": 2.0, \"original_max_position_embeddings\": 131072}}",
+        "--speculative-algorithm",
+        "NEXTN",
+        "--speculative-draft-model-path",
+        "+f+",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-steps",
+        "15",
+        "--speculative-num-draft-tokens",
+        "16",
+        "--speculative-accept-threshold-single",
+        "1.0",
+        "--speculative-accept-threshold-acc",
+        "1.0",
+        "--enable-linear-replayssm-spec",
+        "--linear-replayssm-cache-len",
+        "32"
+      ],
+      "state": {
+        "model": "BailingMoeV3ForCausalLM",
+        "buffers": {
+          "temporal": {
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 37748736
+          },
+          "replayssm_d": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_k": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_g": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.float32",
+            "bytes": 9437184
+          },
+          "replayssm_rawv": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_rawk": {
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "bytes": 4718592
+          },
+          "replayssm_beta": {
+            "shape": [
+              18,
+              2,
+              16,
+              32
+            ],
+            "dtype": "torch.float32",
+            "bytes": 73728
+          }
+        },
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": true,
+        "cache_len": 32
+      },
+      "runtime_hash": "54715b50b36e4b2df5e4bf06cf1f0fde8ecd0c796d1a20c66737b3f0d3ab3979",
+      "translated": [
+        "model.decoder.attention.g_proj.weight",
+        "model.decoder.attention.kv_a_layernorm.weight",
+        "model.decoder.attention.kv_a_proj_with_mqa.weight",
+        "model.decoder.attention.kv_b_proj.weight",
+        "model.decoder.attention.o_proj.weight",
+        "model.decoder.attention.q_a_layernorm.weight",
+        "model.decoder.attention.q_a_proj.weight",
+        "model.decoder.attention.q_b_proj.weight",
+        "model.decoder.input_layernorm.weight",
+        "model.decoder.mlp.experts.w13_weight",
+        "model.decoder.mlp.experts.w2_weight",
+        "model.decoder.mlp.gate.expert_bias",
+        "model.decoder.mlp.gate.weight",
+        "model.decoder.post_attention_layernorm.weight",
+        "model.eh_proj.weight",
+        "model.enorm.weight",
+        "model.final_layernorm.weight",
+        "model.hnorm.weight"
+      ],
+      "sidecar_loaded": 403,
+      "translated_unique": 18,
+      "sidecar_receipt": "9466d343d3958cd650e64ea4bc8fa648d0e66b0514abde4ccbe84c57293e71fa",
+      "graph_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "kda_captures": {
+        "16": 18,
+        "2": 18,
+        "3": 18,
+        "4": 18,
+        "5": 18,
+        "6": 18,
+        "7": 18,
+        "8": 18,
+        "9": 18,
+        "10": 18,
+        "11": 18,
+        "12": 18,
+        "13": 18,
+        "14": 18,
+        "15": 18
+      }
+    }
+  },
+  "protocol": {
+    "dataset": "fa4e669bee2a4393c56aa8ed05a7c667897f9590",
+    "max_new_tokens": 4096,
+    "thinking": false,
+    "ignore_eos": false,
+    "top_k": 1,
+    "temperature": 0,
+    "seed": 1,
+    "ring": 32,
+    "TP": 1,
+    "batch": 1,
+    "k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "anchors": [
+      0,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "bootstrap_seed": 20261218,
+    "bootstrap": 10000,
+    "source": "attachment only, reconstructed four folds",
+    "panel_sha": "21edf0b933d98aa97bc5cf0e7d3f30a63716f3cbce9630d049ef606ae4548970",
+    "queue_sha": "f5731eb1d86c571723a6cc50f9c40a5bad9962f5b28bc3138db1d654f7fa57d1"
+  },
+  "target_manifest_sha": "e453cca726fa10c3defb3b2c985f7f89e40cb835c48efe9828889049028a93df",
+  "exposed_input_sha": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5",
+  "panel_sha": "87461c16aba4fcd5be3ad546575214b5d5622b6d50c509d0218b7c86fd0b9e7b",
+  "reference": "5568401d3f48999aed9abccf35287e763782b391",
+  "ubtree": "ac8e77187d63d4996e2994f2eaec4ba6acedf00a"
+}

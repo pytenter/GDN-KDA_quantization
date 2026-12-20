@@ -1,0 +1,8 @@
+{
+  "predictors": 24,
+  "folds": 144,
+  "predictions": 339525,
+  "checks": 125,
+  "eligible": 13581,
+  "anchors": 124
+}

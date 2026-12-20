@@ -1,0 +1,1 @@
+{"eligible": {"dev": 64, "train": 512}, "signature": "6a5e860eff58c0eb0ffda357c446b46f8237f087b47ea517620b90907fdc2ec4", "topics": {"dev/code": 8, "train/en": 258, "train/math": 65, "train/zh": 87, "dev/math": 9, "train/code": 83, "train/extended": 19, "dev/zh": 8, "dev/en": 38, "dev/extended": 1}, "prompt_tokens": [26, 2203], "generated": 129938, "short_excluded": 3}

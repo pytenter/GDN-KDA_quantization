@@ -1,0 +1,1 @@
+{"train_docs": 512, "dev_docs": 64, "stop": {"train/length": 397, "train/stop": 115, "dev/length": 52, "dev/stop": 12}, "generated": 129938, "windows": 8126, "labels": 32504, "unique_labels": 28569}
