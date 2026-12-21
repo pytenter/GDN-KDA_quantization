@@ -1,0 +1,18 @@
+{
+  "screen": {
+    "pairs": 8,
+    "matched_actions": 8,
+    "matched_paths": 8,
+    "D_rounds": 1486,
+    "S1_rounds": 1486,
+    "D_multiple_reads": 0
+  },
+  "confirm": {
+    "pairs": 16,
+    "matched_actions": 16,
+    "matched_paths": 16,
+    "D_rounds": 4978,
+    "S1_rounds": 4978,
+    "D_multiple_reads": 0
+  }
+}

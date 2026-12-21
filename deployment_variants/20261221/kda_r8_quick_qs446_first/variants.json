@@ -1,0 +1,310 @@
+{
+  "D": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "parent",
+    "m": 0,
+    "weight": 1.0
+  },
+  "D0": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "parent",
+    "m": 0,
+    "weight": 1.0
+  },
+  "Feed0": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "online",
+    "m": 0,
+    "weight": 1.0
+  },
+  "Feed5": {
+    "alpha": 1.0,
+    "epsilon": 0.05,
+    "kind": "online",
+    "m": 0,
+    "weight": 1.0
+  },
+  "Native3": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "parent",
+    "m": 0,
+    "weight": 1.0
+  },
+  "Probe2": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "probe",
+    "m": 2,
+    "weight": 1.0
+  },
+  "Probe3": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "probe",
+    "m": 3,
+    "weight": 1.0
+  },
+  "S1a100": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 1,
+    "weight": 1.0
+  },
+  "S1a60": {
+    "alpha": 0.6,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 1,
+    "weight": 1.0
+  },
+  "S1a70": {
+    "alpha": 0.7,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 1,
+    "weight": 1.0
+  },
+  "S1a80": {
+    "alpha": 0.8,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 1,
+    "weight": 1.0
+  },
+  "S1a90": {
+    "alpha": 0.9,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 1,
+    "weight": 1.0
+  },
+  "S2a100": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.0
+  },
+  "S2a60": {
+    "alpha": 0.6,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.0
+  },
+  "S2a70": {
+    "alpha": 0.7,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.0
+  },
+  "S2a80": {
+    "alpha": 0.8,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.0
+  },
+  "S2a90": {
+    "alpha": 0.9,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.0
+  },
+  "S2w12": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.2
+  },
+  "S2w15": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 1.5
+  },
+  "S2w20": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 2,
+    "weight": 2.0
+  },
+  "S3a100": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.0
+  },
+  "S3a60": {
+    "alpha": 0.6,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.0
+  },
+  "S3a70": {
+    "alpha": 0.7,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.0
+  },
+  "S3a80": {
+    "alpha": 0.8,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.0
+  },
+  "S3a90": {
+    "alpha": 0.9,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.0
+  },
+  "S3w12": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.2
+  },
+  "S3w15": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 1.5
+  },
+  "S3w20": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "S",
+    "m": 3,
+    "weight": 2.0
+  },
+  "Segmented3": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "parent",
+    "m": 0,
+    "weight": 1.0
+  },
+  "Strict1a100": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 1,
+    "weight": 1.0
+  },
+  "Strict1a60": {
+    "alpha": 0.6,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 1,
+    "weight": 1.0
+  },
+  "Strict1a70": {
+    "alpha": 0.7,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 1,
+    "weight": 1.0
+  },
+  "Strict1a80": {
+    "alpha": 0.8,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 1,
+    "weight": 1.0
+  },
+  "Strict1a90": {
+    "alpha": 0.9,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 1,
+    "weight": 1.0
+  },
+  "Strict2a100": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 2,
+    "weight": 1.0
+  },
+  "Strict2a60": {
+    "alpha": 0.6,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 2,
+    "weight": 1.0
+  },
+  "Strict2a70": {
+    "alpha": 0.7,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 2,
+    "weight": 1.0
+  },
+  "Strict2a80": {
+    "alpha": 0.8,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 2,
+    "weight": 1.0
+  },
+  "Strict2a90": {
+    "alpha": 0.9,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 2,
+    "weight": 1.0
+  },
+  "Strict3a100": {
+    "alpha": 1.0,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 3,
+    "weight": 1.0
+  },
+  "Strict3a60": {
+    "alpha": 0.6,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 3,
+    "weight": 1.0
+  },
+  "Strict3a70": {
+    "alpha": 0.7,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 3,
+    "weight": 1.0
+  },
+  "Strict3a80": {
+    "alpha": 0.8,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 3,
+    "weight": 1.0
+  },
+  "Strict3a90": {
+    "alpha": 0.9,
+    "epsilon": 0.0,
+    "kind": "Strict",
+    "m": 3,
+    "weight": 1.0
+  }
+}

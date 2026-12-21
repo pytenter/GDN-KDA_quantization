@@ -36,3 +36,9 @@ python3 -B deployment_variants/20261221/verify_release.py --out "$RUN"
 [九组全深度决策与自然生成](kda_r8_p43_p44_20261221_1515/) · [判断费用与单次决策诊断](kda_r8_diagnostics_20261221_1715/)
 
 这两个目录对应同一个冻结版本。运行 `shasum -a 256 -c R8_P43_SOURCES.sha256` 可在本目录核验两套源码。上面的 P4.1 和 P4.2 报告只用于核对历史基线。
+
+## R8 的 44 组选深快测与换题复核
+
+[运行代码与公开复算](kda_r8_quick_qs446_first/) · [中文报告](../../results/kda_r8_quick_qs446_first/REPORT.md) · [44 组速度表](../../results/kda_r8_quick_qs446_first/screen/SPEED.md) · [复核结果](../../results/kda_r8_quick_qs446_first/confirm/summary.md)
+
+两阶段共 400 条自然生成请求。换题后两个入围方案均未稳定超过 Native3。此批数据单独保存，与 P4.1–P4.4 的数字分开统计。

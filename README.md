@@ -4,6 +4,7 @@
 
 | 实验 | 公开数据与覆盖范围 |
 |---|---|
+| [R8 选深快测与换题复核](results/kda_r8_quick_qs446_first/REPORT.md) | [44 组初筛](results/kda_r8_quick_qs446_first/screen/SPEED.md)共 352 次请求，[换题复核](results/kda_r8_quick_qs446_first/confirm/summary.md)共 48 次。相对原生固定 3 枚，S1a100 的综合解码收益从 +1.878% 变为 −0.002%，D 从 +1.531% 变为 −0.194%。[代码与复算](deployment_variants/20261221/kda_r8_quick_qs446_first/) |
 | [R8 全深度决策 P4.3–P4.4](deployment_variants/20261221/kda_r8_p43_p44_20261221_1515/) | 本次发布九组实验代码与[判断费用诊断](deployment_variants/20261221/kda_r8_diagnostics_20261221_1715/)，不含本轮结果。 |
 | [R8 自适应选深 P4.1–P4.2](results/kda_r8_p41_p42_20261221_0949/REPORT.md) | 246 个同前缀起点，864 次自然生成。自适应 C3 相对原生固定 3 枚的解码吞吐在主卡下降 1.345%，在复核卡下降 1.131%。[配对区间](results/kda_r8_p41_p42_20261221_0949/T8.csv) · [代码与复算](deployment_variants/20261221/README.md) |
 | [递归训练消融](results/kda_fastmtp_ablation_20261220_1848/REPORT.md) | 34 次训练，738 条同前缀记录，1,440 条自然生成计时。[四折结果](results/kda_fastmtp_ablation_20261220_1848/crossfit.csv) |

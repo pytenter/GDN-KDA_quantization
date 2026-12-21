@@ -1,0 +1,3 @@
+card,phase,engine,torch,cuda,triton,graphs,decision_graphs,passed,elapsed_s,warm_start_s
+A,screen,0.5.19,2.9.1+cu128,12.8,3.5.1,15,44,1,1403.774971485138,513.4246010780334
+B,screen,0.5.19,2.9.1+cu128,12.8,3.5.1,15,44,1,1484.9929149150848,513.0979659557343
