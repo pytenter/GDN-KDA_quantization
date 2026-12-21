@@ -1,0 +1,30 @@
+  assert smoke
+  device43.bind(on,key,'D')
+  z.update(ticks=[],profile=[])
+  for m in range(1,14):
+   for b0 in (1,2):
+    if m+b0>=15:continue
+    for suffix in (0,1):
+     k=m+b0+suffix
+     paths=[list(range(1,m+1)),list(range(1,m+1))+[m+b0]]
+     ref=execute(str(k),audit=True)
+     if k==3:z['k3_ref']={key0:ref[key0] for key0 in ('state','conv','target_kv','draft_kv','next_seed','valid_ring','chain','score_sha','raw_hash')}
+     for side in [0,1]:
+      v=execute('Q',k,audit=True,observe=paths[side])
+      same(ref,v,True)
+      audit=execute('Q',k,audit=True,observe=paths[side],meter=(m,b0,k,side))
+      same(ref,audit,True)
+      assert v['actions']==audit['actions']
+     for use_meter in (False,True):
+      for rep in range(3):
+       order=[0,1] if (pos+m+b0+rep+suffix)%2==0 else [1,0]
+       pair=dict(m=m,b=b0,k=k,suffix=suffix,rep=rep+1,order=order[0],n=ref['n'],chain=ref['chain'])
+       for side in order:
+        x=execute('Q',k,observe=paths[side],meter=(m,b0,k,side) if use_meter else None)
+        same(ref,x)
+        name='on' if side else 'off'
+        pair[name]=x['wall_ns']
+        if use_meter:pair[name+'_probe']=x['probe7']
+       z['profile' if use_meter else 'ticks'].append(pair)
+  assert len(z['ticks'])==len(z['profile'])==150
+

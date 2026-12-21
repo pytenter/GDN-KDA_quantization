@@ -30,3 +30,9 @@ python3 -B deployment_variants/20261221/verify_release.py --out "$RUN"
 ```
 
 将 RUN 设为新的私有目录，保留原先的 SOURCE_RUN、FZ、AZ 及模型依赖。进入新目录后按[原实验说明](kda_r8_p41_p42_20261221_0949/README.md)执行预检与运行。公开的 reference.json 只保留基线提交、任务协议摘要和输入文件摘要。
+
+## 后续实验代码
+
+[九组全深度决策与自然生成](kda_r8_p43_p44_20261221_1515/) · [判断费用与单次决策诊断](kda_r8_diagnostics_20261221_1715/)
+
+这两个目录对应同一个冻结版本。运行 `shasum -a 256 -c R8_P43_SOURCES.sha256` 可在本目录核验两套源码。上面的 P4.1 和 P4.2 报告只用于核对历史基线。
