@@ -1,0 +1,7 @@
+﻿group,method,control,k_change_pct,N_change_pct,wall_ms_change_pct,verified_change_pct,decode_tps_change_pct,end_tps_change_pct,additional_ms
+speed8,M1,Fixed,32.509,21.446,13.866,-17.659,6.657,5.561,2.344
+speed8,M2,Fixed,42.541,23.720,17.540,-19.173,5.258,4.405,2.964
+speed8,M2,M1,7.570,1.873,3.227,-1.838,-1.312,-1.095,0.621
+speed32,M1,Fixed,53.808,24.540,16.595,-19.705,6.814,4.542,2.666
+speed32,M2,Fixed,74.628,29.200,22.640,-22.601,5.349,3.564,3.637
+speed32,M2,M1,13.536,3.742,5.185,-3.607,-1.372,-0.935,0.971

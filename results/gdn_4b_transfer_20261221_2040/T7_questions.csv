@@ -1,0 +1,9 @@
+﻿key,group,fixed_depth,m2_vs_fixed_pct,m1_vs_fixed_pct,m2_vs_m1_pct,omit_M2_fixed_pct,omit_M1_fixed_pct,omit_M2_M1_pct
+he-speed32-00,high_speed32,1,6.185,7.087,-0.843,5.132,6.679,-1.450
+he-speed32-01,high_speed32,1,0.692,1.655,-0.947,6.350,7.901,-1.438
+he-speed8-06,high_speed8,2,-0.602,-0.106,-0.496,7.486,9.288,-1.649
+he-speed8-26,high_speed8,2,9.289,22.064,-10.466,5.221,6.443,-1.148
+v3-speed32-086,low_speed32,5,8.197,12.149,-3.524,5.045,6.264,-1.147
+v3-speed32-097,low_speed32,5,8.491,9.800,-1.192,4.792,6.249,-1.371
+v3-speed8-093,low_speed8,5,18.030,21.402,-2.778,3.591,4.793,-1.147
+v3-speed8-106,low_speed8,5,4.244,4.542,-0.285,5.542,7.241,-1.584

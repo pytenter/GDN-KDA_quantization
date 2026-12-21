@@ -1,0 +1,5 @@
+﻿group,method,n,same_as_fixed,delivered,ideal_fixed_clock_tps,vs_best_fixed_gross_pct,segmented_online_tps,vs_best_fixed_online_pct,changed
+speed8,M1,16,16,57,182.434,6.704,180.120,5.351,1
+speed8,M2,16,16,57,180.377,5.501,177.609,3.882,1
+speed32,M1,16,16,42,132.092,6.729,130.648,5.562,5
+speed32,M2,16,16,44,133.273,7.683,131.755,6.457,5

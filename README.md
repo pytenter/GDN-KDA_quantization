@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 21 日 · Qwen3.5-4B 自适应 MTP 迁移
+
+[中文报告](results/gdn_4b_transfer_20261221_2040/REPORT.md) · [双卡吞吐](results/gdn_4b_transfer_20261221_2040/T5_adaptive.csv) · [逐题配对](results/gdn_4b_transfer_20261221_2040/T7_paired.csv) · [代码与复算](deployment_variants/20261221/gdn_4b_transfer_20261221_2040/)
+
+双 RTX 4090 共完成 192 次自然生成，168 次投机输出与同卡普通解码逐 token 一致。8 道换题复核中，相对初筛冻结的分组最佳固定深度，直接迁移 9B 的 C5-11 提升 **6.735%**，按 4B 成本重新定价后提升 **5.303%**。两项均为开发集综合解码吞吐增益。
+
 ## 12 月 21 日 · Ling-3.0-tiny 原生 MTP 训练与评估
 
 | 实验 | 公开数据与覆盖范围 |

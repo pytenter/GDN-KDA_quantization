@@ -1,4 +1,12 @@
-# Ling-3.0-tiny 的 R8 草稿深度实验 · KDA P4.1 与 P4.2
+# 12 月 21 日 · GDN 与 KDA 自适应投机解码
+
+## 12 月 21 日 · Qwen3.5-4B 自适应 MTP 迁移
+
+[中文报告](../../results/gdn_4b_transfer_20261221_2040/REPORT.md) · [双卡吞吐](../../results/gdn_4b_transfer_20261221_2040/T5_adaptive.csv) · [逐题配对](../../results/gdn_4b_transfer_20261221_2040/T7_paired.csv) · [代码与复算](gdn_4b_transfer_20261221_2040/)
+
+双 RTX 4090 共完成 192 次自然生成，168 次投机输出与同卡普通解码逐 token 一致。8 道换题复核中，相对初筛冻结的分组最佳固定深度，直接迁移 9B 的 C5-11 提升 **6.735%**，按 4B 成本重新定价后提升 **5.303%**。两项均为开发集综合解码吞吐增益。
+
+## Ling-3.0-tiny 的 R8 草稿深度实验 · KDA P4.1 与 P4.2
 
 [中文报告](../../results/kda_r8_p41_p42_20261221_0949/REPORT.md) · [实验代码](kda_r8_p41_p42_20261221_0949/) · [运行配置](../../results/kda_r8_p41_p42_20261221_0949/manifest.json) · [核验记录](../../results/kda_r8_p41_p42_20261221_0949/verification.json)
 

@@ -1,0 +1,83 @@
+{
+  "MTP": {
+    "matched_tensors": 15,
+    "unique_checksums": 1,
+    "verified_spec_engines": 10
+  },
+  "P2": {
+    "accept_match": 32,
+    "anchors": 32,
+    "chain_match": 32,
+    "full_kv_hash": 8,
+    "profile": 480,
+    "timed": 1440
+  },
+  "attempts": {
+    "excluded": [
+      "qual1ar0",
+      "qual1ar1",
+      "qual2spec0",
+      "qual2spec1",
+      "qual3spec0",
+      "qual3spec1"
+    ],
+    "failed": [
+      "qual1ar0",
+      "qual1ar1",
+      "qual2spec0",
+      "qual2spec1",
+      "qual3spec1"
+    ],
+    "included": 16
+  },
+  "confirm": {
+    "ar": 16,
+    "capped": 56,
+    "eos": 8,
+    "matched": 48,
+    "requests": 64,
+    "rounds": 14292,
+    "width_checks": 14292
+  },
+  "controller": {
+    "changed_k": 6,
+    "diagnostics": 64,
+    "trials": 768
+  },
+  "cross_gpu": {
+    "pairs": 32,
+    "same": 32
+  },
+  "natural": {
+    "ar": 24,
+    "comparisons": 168,
+    "distinct_confirmation_questions": 8,
+    "requests": 192
+  },
+  "same_frozen_heads": true,
+  "screen": {
+    "ar": 8,
+    "capped": 128,
+    "eos": 0,
+    "matched": 120,
+    "requests": 128,
+    "rounds": 22306,
+    "width_checks": 22306
+  },
+  "short": {
+    "ar": 2,
+    "capped": 12,
+    "eos": 0,
+    "matched": 10,
+    "requests": 12,
+    "rounds": 392,
+    "width_checks": 392
+  },
+  "split_kv": {
+    "cases": 28,
+    "maximum_relative_L2": 0.002261004177853465,
+    "new_nonfinite": 0,
+    "old_nonfinite_rows": 14
+  },
+  "unique_development": 16
+}

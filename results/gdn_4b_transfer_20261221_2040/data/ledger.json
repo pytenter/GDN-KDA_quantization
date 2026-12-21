@@ -1,0 +1,354 @@
+[
+  {
+    "job": "confirmAR0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "confirmAR0",
+      "ar",
+      "1024",
+      "two.json"
+    ],
+    "duration_s": 166.49867844581604,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "confirmAR1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "confirmAR1",
+      "ar",
+      "1024",
+      "two.json"
+    ],
+    "duration_s": 166.91808915138245,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "confirmSpec0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "confirmSpec0",
+      "q4natural",
+      "1024",
+      "two.json"
+    ],
+    "duration_s": 299.89293694496155,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "confirmSpec1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "confirmSpec1",
+      "q4natural",
+      "1024",
+      "two.json"
+    ],
+    "duration_s": 298.85104417800903,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p1ar0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "p1ar0",
+      "ar",
+      "512",
+      "config.json"
+    ],
+    "duration_s": 100.31475186347961,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p1ar1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "p1ar1",
+      "ar",
+      "512",
+      "config.json"
+    ],
+    "duration_s": 99.12357425689697,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p1n0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "p1n0",
+      "q4screen",
+      "512",
+      "config.json"
+    ],
+    "duration_s": 511.8192889690399,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p1n1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "p1n1",
+      "q4screen",
+      "512",
+      "config.json"
+    ],
+    "duration_s": 559.6879222393036,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p2fork0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "p2fork0",
+      "q4fork",
+      "512",
+      "config.json"
+    ],
+    "duration_s": 215.52903199195862,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p2fork1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "p2fork1",
+      "q4fork",
+      "512",
+      "config.json"
+    ],
+    "duration_s": 215.0095603466034,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p3cost0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "p3cost0",
+      "q4cost",
+      "512",
+      "two.json"
+    ],
+    "duration_s": 191.82207107543945,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "p3cost1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "p3cost1",
+      "q4cost",
+      "512",
+      "two.json"
+    ],
+    "duration_s": 193.52831149101257,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "qual1ar0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "qual1ar0",
+      "ar",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 21.124885082244873,
+    "exit_code": 1,
+    "included": false,
+    "result": "missing fold file"
+  },
+  {
+    "job": "qual1ar1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "qual1ar1",
+      "ar",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 21.153398036956787,
+    "exit_code": 1,
+    "included": false,
+    "result": "missing fold file"
+  },
+  {
+    "job": "qual2ar0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "qual2ar0",
+      "ar",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 145.19597387313843,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "qual2ar1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "qual2ar1",
+      "ar",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 148.49588704109192,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "qual2spec0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "qual2spec0",
+      "p1check",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 85.82266855239868,
+    "exit_code": 137,
+    "included": false,
+    "result": "read draft KV allocation too early"
+  },
+  {
+    "job": "qual2spec1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "qual2spec1",
+      "p1check",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 84.29860281944275,
+    "exit_code": 137,
+    "included": false,
+    "result": "read draft KV allocation too early"
+  },
+  {
+    "job": "qual3spec0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "qual3spec0",
+      "p1check",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 240.2986764907837,
+    "exit_code": 0,
+    "included": false,
+    "result": "superseded by corrected paired qualification"
+  },
+  {
+    "job": "qual3spec1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "qual3spec1",
+      "p1check",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 231.61701846122742,
+    "exit_code": 137,
+    "included": false,
+    "result": "nonfinite logits before empty-shard fix"
+  },
+  {
+    "job": "qual4spec0",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "0",
+      "qual4spec0",
+      "p1check",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 152.45934200286865,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  },
+  {
+    "job": "qual4spec1",
+    "argv": [
+      "bash",
+      "execute.sh",
+      "1",
+      "qual4spec1",
+      "p1check",
+      "96",
+      "config.json"
+    ],
+    "duration_s": 170.91157364845276,
+    "exit_code": 0,
+    "included": true,
+    "result": "included"
+  }
+]
