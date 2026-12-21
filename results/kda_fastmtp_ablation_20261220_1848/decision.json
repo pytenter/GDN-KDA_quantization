@@ -1,0 +1,44 @@
+{
+  "development_only": true,
+  "depths": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "complete_grid": true,
+  "bootstrap": 10000,
+  "point_leader": {
+    "tag": "R8_b08_lr2e-05",
+    "R": 8,
+    "beta": 0.8,
+    "lr": 2e-05,
+    "seed": 446,
+    "sha": "662eb90fd74764784f0a84e5d3873b9dc71ccb8c3e4578af94bc0722188da3e5",
+    "gain_8K_pct": 1.7261190344319388,
+    "gain_32K_pct": 2.0235988223875623,
+    "joint_pct": 1.8747503463312887,
+    "lo97_5_pct": 0.2502365753822165,
+    "hi97_5_pct": 3.1668013057672475,
+    "e2e_joint_pct": 1.5455522655302811
+  },
+  "recommendation": {
+    "tag": "R8_b08_lr2e-05",
+    "R": 8,
+    "beta": 0.8,
+    "lr": 2e-05,
+    "seed": 446,
+    "sha": "662eb90fd74764784f0a84e5d3873b9dc71ccb8c3e4578af94bc0722188da3e5",
+    "gain_8K_pct": 1.7261190344319388,
+    "gain_32K_pct": 2.0235988223875623,
+    "joint_pct": 1.8747503463312887,
+    "lo97_5_pct": 0.2502365753822165,
+    "hi97_5_pct": 3.1668013057672475,
+    "e2e_joint_pct": 1.5455522655302811
+  },
+  "evidence_over_incumbent": true,
+  "caveat": "Three trained weights on exposed questions. Not evidence of a global optimum or of a difference between challengers.",
+  "measurement_sha": "466749e8f7b30244a13d7ebbb973ba16938cac36b2a05c020d360ef2b62d8662",
+  "models_sha": "f97c498f622c35716bb2b50c5dbecf82d801e682ad75b0200c2fb3742276409f"
+}

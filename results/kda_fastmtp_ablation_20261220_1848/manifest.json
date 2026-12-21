@@ -2,7 +2,7 @@
   "base": "43bda2b471817329b0d701e5e0c67996779b04cee377ac55205922b0cf960de6",
   "eval_windows": 4,
   "features": "cddc9eaba6eafd37178a97ba8b7b137c420b0575e70702dd41d1b52bf5972a56",
-  "gpu": "redacted-device",
+  "gpu": "GPU-1",
   "grid": [
     {
       "beta": 0.6,

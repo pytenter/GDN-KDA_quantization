@@ -1,0 +1,54 @@
+{
+  "reference": "5568401d3f48999aed9abccf35287e763782b391",
+  "input_sha256": {
+    "inputs.csv": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5",
+    "short.json": "4d87fb87b533ec2fee1488fcc4a4d916f03fbbb0edb07f7265a7c0ef54d009a6",
+    "replay_branches.jsonl.gz": "4eb4479dd42009a00035493e4ac9713475308591b0f6da8392210c82953828ad"
+  },
+  "files": {
+    "natural.csv": "ce3a214e62c28d3f3cbd88d305dec8a7210637640fa91f9bc97b0abad7886dde",
+    "replay.csv": "69bca208c13a35e93f7ff39d94be1f32102e6a58fd5cb6935ca164e3313b9ece",
+    "KDA_P32e_schedule.csv": "061ba880bab3cc69685871f012fe3d99922b6eb26f337426434dd7ddde124b70"
+  },
+  "trainable_policies": 24,
+  "outer_folds": 4,
+  "strict": 124,
+  "full_natural": 1024,
+  "full_replay": 13392,
+  "aa_if_missing": 256,
+  "passes": [
+    [
+      "LC",
+      1
+    ],
+    [
+      "LC",
+      2
+    ],
+    [
+      "LD",
+      1
+    ],
+    [
+      "MC",
+      1
+    ],
+    [
+      "MD",
+      1
+    ],
+    [
+      "MD",
+      2
+    ],
+    [
+      "MC",
+      2
+    ],
+    [
+      "LD",
+      2
+    ]
+  ],
+  "note": "Schedules, not completed runs. No stage is performance-gated."
+}

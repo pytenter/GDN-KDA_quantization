@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np
 from xml.etree.ElementTree import parse
 src=Path(__file__).resolve().parent
+public=src.parents[2]/'results/kda_mtp_p26_p27_20261219_1012'
+anchor_data=src/'fixed' if (src/'fixed/natural.csv').is_file() else public
 def records(path):return list(csv.DictReader(path.open()))
 def eq(x,y):
  assert math.isclose(float(x),float(y),abs_tol=1e-11,rel_tol=1e-11),(x,y)
@@ -16,12 +18,12 @@ def check(folder):
  assert len(trials)==372 and all(r['actual']==r['fixed'] and r['kv_restore']=='True' for r in trials)
  assert len(coverage)==157 and len(set((x['q'],x['key']) for x in coverage))==157
  assert all((x['key']=='v3-speed32-096')==(int(x['valid'])==0) for x in coverage)
- hist={x['key']:x for x in records(src.parents[2]/'results/kda_mtp_p26_p27_20261219_1012/natural.csv') if x['arm']=='A1' and x['repeat']=='1'}
+ hist={x['key']:x for x in records(anchor_data/'natural.csv') if x['arm']=='A1' and x['repeat']=='1'}
  assert len(hist)==32
  for x in coverage:
   y=hist[x['key']]
   for a,b in [('input_sha','input_sha'),('a1_sha','output_sha'),('end','end'),('n_in','n_in'),('n_out','n')]:assert x[a]==y[b]
- expected={(x['key'],int(x['anchor']),x['prefix_sha']):x for x in records(src.parents[2]/'results/kda_mtp_p26_p27_20261219_1012/labels.csv') if x['k']=='15' and x['oct']=='1' and x['strict']=='1'}
+ expected={(x['key'],int(x['anchor']),x['prefix_sha']):x for x in records(anchor_data/'labels.csv') if x['k']=='15' and x['oct']=='1' and x['strict']=='1'}
  by=collections.defaultdict(dict)
  for row in data:
   tag=(row['key'],int(row['anchor']),row['prefix_sha'])

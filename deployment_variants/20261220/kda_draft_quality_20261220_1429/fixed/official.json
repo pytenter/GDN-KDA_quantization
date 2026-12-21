@@ -1,0 +1,25 @@
+{
+ "target": "inclusionAI/Ling-3.0-tiny",
+ "architecture": "Ling3UBTreeModel",
+ "hf_repo": "inclusionAI/Ling-3.0-tiny-UBTree",
+ "revision": "b66e47ee6a91f13ee5c884d07fb50580a22a1efb",
+ "release_state": "public",
+ "directory": "Ling-3.0-tiny-UBTree",
+ "checkpoint": {
+  "weights": "raw",
+  "stored_parameters": 183127326,
+  "dtype": "bfloat16",
+  "block_size": 16
+ },
+ "serving_profile": "configs/serving/ling3-tiny.json",
+ "files": {
+  "config.json": {
+   "size_bytes": 2359,
+   "sha256": "f646b678e93ef88fb92179977c884ab7c88487e2770804f01486cf2f9eaa35e9"
+  },
+  "model.safetensors": {
+   "size_bytes": 366261868,
+   "sha256": "c0820dfec7492fd6543dc170be8db2de076bc88524cf7d3dce1de37fe3173dca"
+  }
+ }
+}

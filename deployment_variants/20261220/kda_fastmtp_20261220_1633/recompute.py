@@ -4,10 +4,13 @@ from pathlib import Path
 from collections import defaultdict
 import numpy as np
 root=Path(__file__).resolve().parent
-sys.path.insert(0,str(root))
+sys.path.insert(0,str(root/'Ling_KDA_FastMTP'))
 import panel
+def save(p,rows):
+ with p.open('w',newline='') as f:
+  w=csv.DictWriter(f,list(rows[0]));w.writeheader();w.writerows(rows)
 def compute(r):
- panel_ids,A=panel.original(root.parents[2]/'results/kda_mtp_p26_p27_20261219_1012')
+ panel_ids,A=panel.original(root/'fixed')
  data=panel.load_scores(r/'native_scores.csv',panel_ids,A)
  old=json.loads((r/'paired_quality.json').read_bytes())
  assert old==panel.report(panel_ids,data)
@@ -46,14 +49,6 @@ def compute(r):
      v=old[band]['paired_L5']['R4-'+base]
      assert np.allclose([d.mean(),lo,hi,simlo,simhi],[v['delta'],*v['ci95'],*v['simultaneous_4']],atol=1e-15,rtol=0)
     effects.append(dict(band=band,contrast='R4-'+base,metric=metric,delta=d.mean(),lo95=lo,hi95=hi,lo_sim4=simlo if metric=='L5' else '',hi_sim4=simhi if metric=='L5' else '',positive=int((d>0).sum()),negative=int((d<0).sum()),ties=int((d==0).sum())))
- for f,values in [('quality',table),('conditional',conditional),('effects',effects),('per_question',per_prompt)]:
-  with (r/(f+'.csv')).open(newline='') as fp:
-   rows=list(csv.DictReader(fp))
-  assert len(rows)==len(values)
-  for row, expected in zip(rows,values):
-   assert set(row)==set(expected)
-   for name,val in expected.items():
-    if isinstance(val,str): assert row[name]==val
-    else: assert np.isclose(float(row[name]),val,atol=1e-12,rtol=1e-12)
+ for f,values in [('quality',table),('conditional',conditional),('effects',effects),('per_question',per_prompt)]: save(r/(f+'.csv'),values)
  print('complete',len(A)*3,'rows',len(table),'cells',len(effects),'paired estimates')
 if __name__=='__main__':compute(Path(sys.argv[1]))

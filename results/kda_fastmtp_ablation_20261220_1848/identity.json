@@ -1,0 +1,8 @@
+{
+  "models": "f97c498f622c35716bb2b50c5dbecf82d801e682ad75b0200c2fb3742276409f",
+  "adapter": "17dfcf25030da1f57ed6360b6069690270d9b74d20f186c5acabaa10944c3fa7",
+  "runner": "1b711ddb670effb795bc123d99ad2e35d2417f22a96a6dc73ba6edbb7c1a217d",
+  "engine": "8676d6d7a0ddecb92ec8cf8d3b63015e898339bac29b4752b8cc40b573034f8b",
+  "scorer": "cef627d5fcccda81bcda3f8fbcadd54aa96e3850ec3d62ad9f2bd051bb30cc60",
+  "gpu": "GPU-1"
+}

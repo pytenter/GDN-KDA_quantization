@@ -15,3 +15,5 @@
 截至 12 月 20 日北京时间 00:08，历史进度记录显示同前缀回放 3,348/13,392，自然生成 128/1,024。未取回完整逐请求 GPU 收据，故这里不发布最终 GPU 排名或重复测量结论。
 
 [公开复算](../../deployment_variants/20261220/README.md) · [本目录校验和](CHECKSUMS.sha256)
+
+[部署源码与依赖](../../deployment_variants/20261219/kda_mtp_p33a_overnight_20261219_2258/README.md)

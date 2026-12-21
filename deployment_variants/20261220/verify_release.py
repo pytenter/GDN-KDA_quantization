@@ -122,7 +122,7 @@ def speed(ref, write):
         seen.add(idx)
         counts[arm, rep] += 1
     reps = [i for i in (1, 2, 3) if all(counts[a, i] == 160 for a in ARMS)]
-    assert len(reps) >= 2
+    assert len(seen) == 960 and reps == [1, 2, 3]
     assert len({r['sha'] for r in speed_rows}) == len(speed_rows)
     raw, summary = [], []
     for band, arm, k in itertools.product(BANDS, ARMS, range(1, 6)):
@@ -162,7 +162,8 @@ def ablation(ref, write):
         if arm == 'old_R4':
             assert all(r[n] == old[key][n] for n in ('candidate_sha', 'L15'))
         heads[arm][key] = r
-    assert len(heads['old_R4']) == len(old) == 246
+    assert len(native) == 738 and len(old) == 246
+    assert all(set(g) == set(old) for g in heads.values())
     for r in rows(SWEEP / 'short_chain.csv'):
         score = int(heads[r['arm']][r['key'], r['anchor']]['L15'])
         assert int(r['L_equal']) == (int(r['accepted']) == min(score, int(r['k'])))
@@ -193,12 +194,18 @@ def main():
     dimensions()
     paused(args.write)
     for root in (DRAFT, FAST, SWEEP):
-        script = 'verify_quality.py' if root == DRAFT else 'recompute.py'
-        subprocess.run([sys.executable, '-B', HERE / root.name / script, root], check=True)
+        script = {DRAFT: 'verify_quality.py', FAST: 'verify_tables.py', SWEEP: 'recompute.py'}[root]
+        cmd = [sys.executable, '-B', HERE / root.name / script, root]
+        if root == SWEEP:
+            cmd.extend(['--reference', PREV / 'natural.csv'])
+        subprocess.run(cmd, check=True)
     ref = {r['key']: r for r in rows(PREV / 'natural.csv') if r['arm'] == 'A1' and r['repeat'] == '1'}
     assert len(ref) == 32
     speed(ref, args.write)
     ablation(ref, args.write)
+    subprocess.run([sys.executable, '-B', HERE / SWEEP.name / 'check_final_pair.py',
+                    FAST, SWEEP, '--reference', PREV / 'natural.csv'], check=True)
+    subprocess.run([sys.executable, '-B', HERE / 'prepare_inputs.py'], check=True)
     if not args.write:
         for root in (OFF, BASE, DRAFT, FAST, SWEEP):
             for line in (root / 'CHECKSUMS.sha256').read_text().splitlines():

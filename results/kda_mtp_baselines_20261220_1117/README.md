@@ -19,3 +19,5 @@
 closed=0 的 51 条与仅有 A 的 16 条都未计入表格。decode_n 不含首包，时间字段使用纳秒。batch 字段表示运行批次。服务为单请求 TP1。
 
 [公开复算](../../deployment_variants/20261220/README.md) · [本目录校验和](CHECKSUMS.sha256)
+
+[部署源码与依赖](../../deployment_variants/20261220/kda_mtp_baselines_20261220_1117/README.md)

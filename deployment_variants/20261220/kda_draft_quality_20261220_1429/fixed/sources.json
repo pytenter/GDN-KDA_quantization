@@ -1,0 +1,60 @@
+{
+ "B": {
+  "repo": "inclusionAI/Ling-3.0-tiny-base-midtrain",
+  "hf": "2c07d29ee370592bd804a0a865db5503d8a4bfa2",
+  "files": {
+   "config.json": [
+    "d23a6b80c3f637ca0b733c78993ec99fdb8c7ea8",
+    "a34a15f2707e6480f3142d992b82632147aa61c7551971b1520626a7f6e71a84"
+   ],
+   "model-00001-of-00002.safetensors": [
+    "9154f5503d12c4b0be7a0ba085734c72007abf93",
+    "35e0be93a66088cc1928c3f02cc796a98180ab50bca140bf6a258427e3313ffa"
+   ],
+   "model-00002-of-00002.safetensors": [
+    "66ec39f5d3df3b11ba62d947c50f1ac5af6ebe0d",
+    "e3b9c4583e5bd1a4701f2b3cb958f2134c7a0fea7c40b6661dd74314380e827a"
+   ],
+   "model.safetensors.index.json": [
+    "9bddff03fe928c2347b5a9dc7c7f80afc09f3f58",
+    "afb90cbd151641d8bf64973ff6f8a87e8626769ec9cf9e89192d6138323244ac"
+   ]
+  }
+ },
+ "C": {
+  "repo": "inclusionAI/Ling-3.0-tiny-base-30T",
+  "hf": "5ffd60dad2cd5df60fb916ab431682c563290797",
+  "files": {
+   "config.json": [
+    "9e7cfcb716876ff1536271c6b88d6192a68f7f29",
+    "17567f36e243f70e272738b194674536fa2193de78641ab9d543bb306c7fd685"
+   ],
+   "model-00001-of-00002.safetensors": [
+    "f50b151adf920f1201cb9e8ef4e5f9e95aa0baa5",
+    "c548dfe37ae5139c953cb6585c47898cce7be3518049cc6a71248bdb2f87749b"
+   ],
+   "model-00002-of-00002.safetensors": [
+    "5f626050eb938e0edf0e1ff00db990a0b98ea405",
+    "2dff2c61e97c62de12b1cacc3b37984466054cf7cc1e857c8b32d1de253a604b"
+   ],
+   "model.safetensors.index.json": [
+    "23fcc8158a9f37e76fb80bfc2a4b1dee61bc3076",
+    "ca75593dcccfddb1e0007987f72aa0b2d749e5bd809fa2ca6f43ba63b2d9f68b"
+   ]
+  }
+ },
+ "D": {
+  "repo": "inclusionAI/Ling-3.0-tiny-UBTree",
+  "hf": "b66e47ee6a91f13ee5c884d07fb50580a22a1efb",
+  "files": {
+   "config.json": [
+    "ebde0e0e01f42775a6155013b236b45920f95bc4",
+    "f646b678e93ef88fb92179977c884ab7c88487e2770804f01486cf2f9eaa35e9"
+   ],
+   "model.safetensors": [
+    "ebde0e0e01f42775a6155013b236b45920f95bc4",
+    "c0820dfec7492fd6543dc170be8db2de076bc88524cf7d3dce1de37fe3173dca"
+   ]
+  }
+ }
+}

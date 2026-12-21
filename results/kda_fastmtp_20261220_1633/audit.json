@@ -140,7 +140,7 @@
         "model.hnorm.weight"
       ],
       "triton": "3.5.1",
-      "uuid": "redacted-device"
+      "uuid": "GPU-0"
     },
     {
       "arm": "S1",
@@ -265,7 +265,7 @@
         "model.hnorm.weight"
       ],
       "triton": "3.5.1",
-      "uuid": "redacted-device"
+      "uuid": "GPU-0"
     },
     {
       "arm": "R4",
@@ -390,7 +390,7 @@
         "model.hnorm.weight"
       ],
       "triton": "3.5.1",
-      "uuid": "redacted-device"
+      "uuid": "GPU-0"
     }
   ]
 }

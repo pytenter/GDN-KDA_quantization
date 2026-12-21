@@ -1,16 +1,16 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
-## 12 月 20 日 · Ling-3.0-tiny 草稿质量与递归训练
+## 12 月 21 日 · Ling-3.0-tiny 原生 MTP 训练与评估
 
-| 实验 | 本次归档 |
+| 实验 | 公开数据与覆盖范围 |
 |---|---|
-| [递归训练消融](results/kda_fastmtp_ablation_20261220_1848/README.md) | 34 次训练，492/738 条真实引擎同前缀记录 |
-| [四步递归训练](results/kda_fastmtp_20261220_1633/README.md) | 738 条同前缀记录，894/960 条自然生成速度记录 |
+| [递归训练消融](results/kda_fastmtp_ablation_20261220_1848/REPORT.md) | 34 次训练，738 条同前缀记录，1,440 条自然生成计时。[四折结果](results/kda_fastmtp_ablation_20261220_1848/crossfit.csv) |
+| [四步递归训练](results/kda_fastmtp_20261220_1633/REPORT.md) | 738 条同前缀记录，960 条自然生成计时，492 个离线回放起点。[速度表](results/kda_fastmtp_20261220_1633/speed_summary.csv) |
 | [四种草稿头](results/kda_draft_quality_20261220_1429/README.md) | 984 条候选链与分层配对区间 |
 | [七方法对照](results/kda_mtp_baselines_20261220_1117/README.md) | 已暂停，1,243 条封存记录，168 组完整配对 |
 | [P3.3a 第三枚追加](results/kda_mtp_p33a_overnight_20261219_2258/README.md) | 124 个起点的离线决策复核，缺完整 GPU 记录 |
 
-[复算命令和检查范围](deployment_variants/20261220/README.md)
+[训练、评测代码和 CPU 复算](deployment_variants/20261220/README.md)
 <!-- end-ling-20261220 -->
 
 [12 月 19 日 Ling-3.0-tiny 首枚早停与第三枚追加的 2×2 消融（KDA P3.2d）](results/kda_mtp_p32d_joint_20261219_2045/README.md) · [中文报告](results/kda_mtp_p32d_joint_20261219_2045/REPORT.md) · [五张实验表](results/kda_mtp_p32d_joint_20261219_2045/TABLES.md) · [同前缀回放](results/kda_mtp_p32d_joint_20261219_2045/T1_replay.csv) · [32K 自然生成](results/kda_mtp_p32d_joint_20261219_2045/T2_32K.csv) · [配对区间](results/kda_mtp_p32d_joint_20261219_2045/T5_32K.csv) · [代码与复算](deployment_variants/20261219/kda_mtp_p32d_joint_20261219_2045/README.md)

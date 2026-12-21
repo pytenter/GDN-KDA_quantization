@@ -1,0 +1,162 @@
+{
+  "kda_draft_quality_20261220_1429/fixed/T5_cost.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/T5_cost.csv",
+    "sha": "5be0255f9b004dde700668bbba66c7c42173554099c49f57c26d08e212f2222e"
+  },
+  "kda_draft_quality_20261220_1429/fixed/anchor_map.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/anchor_map.csv",
+    "sha": "80ed4a9e7e149df43719c79492e65062acda7b977f24e8fdf9387354342867d4"
+  },
+  "kda_draft_quality_20261220_1429/fixed/assets.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/assets.json",
+    "sha": "01038ff0e0c36d80c27e7e5bffd8cf03504266836850dcdfe87fddbf6cc48fa6"
+  },
+  "kda_draft_quality_20261220_1429/fixed/inputs.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/inputs.csv",
+    "sha": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5"
+  },
+  "kda_draft_quality_20261220_1429/fixed/labels.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/labels.csv",
+    "sha": "7042f1784fc7b8c8ad6f56d536f20f5caf47a46f0dade1a21f356350b9d842ea"
+  },
+  "kda_draft_quality_20261220_1429/fixed/manifest.json": {
+    "path": "results/kda_mtp_p2_20261218_2126/manifest.json",
+    "sha": "845ecea3247260fde70bd96c533dd7d3740ec852bcd5ce2c8b738de0b8eaca41"
+  },
+  "kda_draft_quality_20261220_1429/fixed/natural.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/natural.csv",
+    "sha": "af67b0fd1a84e73787f521845fcdd1c214ad13586f8aae73c7b75dd9e7471ebc"
+  },
+  "kda_draft_quality_20261220_1429/fixed/protocol.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/protocol.json",
+    "sha": "91d2e453e0abd80a9527f85fc244f7610f07e8ba167f948887291ce9d5cbce92"
+  },
+  "kda_draft_quality_20261220_1429/fixed/weights.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/weights.csv",
+    "sha": "e453cca726fa10c3defb3b2c985f7f89e40cb835c48efe9828889049028a93df"
+  },
+  "kda_fastmtp_20261220_1633/fixed/T5_cost.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/T5_cost.csv",
+    "sha": "5be0255f9b004dde700668bbba66c7c42173554099c49f57c26d08e212f2222e"
+  },
+  "kda_fastmtp_20261220_1633/fixed/anchor_map.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/anchor_map.csv",
+    "sha": "80ed4a9e7e149df43719c79492e65062acda7b977f24e8fdf9387354342867d4"
+  },
+  "kda_fastmtp_20261220_1633/fixed/assets.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/assets.json",
+    "sha": "01038ff0e0c36d80c27e7e5bffd8cf03504266836850dcdfe87fddbf6cc48fa6"
+  },
+  "kda_fastmtp_20261220_1633/fixed/inputs.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/inputs.csv",
+    "sha": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5"
+  },
+  "kda_fastmtp_20261220_1633/fixed/labels.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/labels.csv",
+    "sha": "7042f1784fc7b8c8ad6f56d536f20f5caf47a46f0dade1a21f356350b9d842ea"
+  },
+  "kda_fastmtp_20261220_1633/fixed/manifest.json": {
+    "path": "results/kda_mtp_p2_20261218_2126/manifest.json",
+    "sha": "845ecea3247260fde70bd96c533dd7d3740ec852bcd5ce2c8b738de0b8eaca41"
+  },
+  "kda_fastmtp_20261220_1633/fixed/natural.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/natural.csv",
+    "sha": "af67b0fd1a84e73787f521845fcdd1c214ad13586f8aae73c7b75dd9e7471ebc"
+  },
+  "kda_fastmtp_20261220_1633/fixed/panel.csv": {
+    "path": "deployment_variants/20261220/kda_draft_quality_20261220_1429/fixed/panel.csv",
+    "sha": "87461c16aba4fcd5be3ad546575214b5d5622b6d50c509d0218b7c86fd0b9e7b"
+  },
+  "kda_fastmtp_20261220_1633/fixed/protocol.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/protocol.json",
+    "sha": "91d2e453e0abd80a9527f85fc244f7610f07e8ba167f948887291ce9d5cbce92"
+  },
+  "kda_fastmtp_20261220_1633/fixed/weights.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/weights.csv",
+    "sha": "e453cca726fa10c3defb3b2c985f7f89e40cb835c48efe9828889049028a93df"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/T4_natural.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/T4_natural.csv",
+    "sha": "0c5574709e8b3b1019cc91d8324ad62c2e832dc22c2a3a817ad1ee4081a9ecd1"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/T4_oof.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/T4_oof.csv",
+    "sha": "2692961f7b2f75718bd49a47b1efea71228f8dc3cfe3378e9e916aa08c652bb5"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/T5_cost.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/T5_cost.csv",
+    "sha": "5be0255f9b004dde700668bbba66c7c42173554099c49f57c26d08e212f2222e"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/anchor_map.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/anchor_map.csv",
+    "sha": "80ed4a9e7e149df43719c79492e65062acda7b977f24e8fdf9387354342867d4"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/assets.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/assets.json",
+    "sha": "01038ff0e0c36d80c27e7e5bffd8cf03504266836850dcdfe87fddbf6cc48fa6"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/inputs.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/inputs.csv",
+    "sha": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/labels.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/labels.csv",
+    "sha": "7042f1784fc7b8c8ad6f56d536f20f5caf47a46f0dade1a21f356350b9d842ea"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/manifest.json": {
+    "path": "results/kda_mtp_p2_20261218_2126/manifest.json",
+    "sha": "845ecea3247260fde70bd96c533dd7d3740ec852bcd5ce2c8b738de0b8eaca41"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/natural.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/natural.csv",
+    "sha": "af67b0fd1a84e73787f521845fcdd1c214ad13586f8aae73c7b75dd9e7471ebc"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/panel.csv": {
+    "path": "deployment_variants/20261220/kda_draft_quality_20261220_1429/fixed/panel.csv",
+    "sha": "87461c16aba4fcd5be3ad546575214b5d5622b6d50c509d0218b7c86fd0b9e7b"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/protocol.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/protocol.json",
+    "sha": "91d2e453e0abd80a9527f85fc244f7610f07e8ba167f948887291ce9d5cbce92"
+  },
+  "kda_fastmtp_ablation_20261220_1848/fixed/weights.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/weights.csv",
+    "sha": "e453cca726fa10c3defb3b2c985f7f89e40cb835c48efe9828889049028a93df"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/a1.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/natural.csv",
+    "sha": "af67b0fd1a84e73787f521845fcdd1c214ad13586f8aae73c7b75dd9e7471ebc"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/assets.json": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/assets.json",
+    "sha": "01038ff0e0c36d80c27e7e5bffd8cf03504266836850dcdfe87fddbf6cc48fa6"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/extra_inputs.csv": {
+    "path": "results/kda_mtp_p3_adaptive_pilot_20261219_1424/extra_inputs.csv",
+    "sha": "1ebc3dd7d12891c2e4e82b3c77e52e571c855aa0aff65d40ee2385516785c2cc"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/extra_receipts.csv": {
+    "path": "results/kda_mtp_p3_adaptive_pilot_20261219_1424/extra_receipts.csv",
+    "sha": "43854f113f0b51c69caf9dab01f74f1c513121d01205f1d4ccc482d991a62f29"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/first_bounds.csv": {
+    "path": "results/kda_mtp_p3_adaptive_pilot_20261219_1424/first_bounds.csv",
+    "sha": "339d93b5cb9edd739f736b6a761178fb7f52eb3115d16e04c0a9c159fbeba177"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/inputs.csv": {
+    "path": "results/kda_mtp_p26_p27_20261219_1012/inputs.csv",
+    "sha": "dc6cfb6c857ae3bef9f114e14f26d4d5b0c3adc4a82e0ee21546adaff28de2f5"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/models.json": {
+    "path": "results/kda_mtp_p32a_short_chain_20261219_1743/models.json",
+    "sha": "7c9c48ea190be2762e4eeffe19f734f93c86cdf0b38c380f10c9c251dd7b6980"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/protocol.json": {
+    "path": "results/kda_mtp_p3_adaptive_pilot_20261219_1424/protocol.json",
+    "sha": "a8b59dbe55c6687fd973a8561da32492fbec51f8ea5bd2ec18579cf509a12422"
+  },
+  "kda_mtp_baselines_20261220_1117/fixed/training.csv": {
+    "path": "results/gdn_mtp_component_selection_20261217_2025/training.csv",
+    "sha": "e8e611483dca4649ad1664b93d468dd410f67f1489fd100e6daa74ddab9315e3"
+  }
+}

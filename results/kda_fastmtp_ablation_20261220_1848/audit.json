@@ -1,0 +1,396 @@
+{
+  "coverage": {
+    "R4_b06_lr1e-05": {
+      "outputs_A1_equal": 31,
+      "restores": 246
+    },
+    "R8_b08_lr2e-05": {
+      "outputs_A1_equal": 31,
+      "restores": 246
+    },
+    "old_R4": {
+      "outputs_A1_equal": 31,
+      "restores": 246
+    }
+  },
+  "early_accepted_same": 279,
+  "early_exact": 279,
+  "early_n": 279,
+  "environment": [
+    {
+      "arm": "old_R4",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "kernel_source_sha": "58ac563d74533c813a87022752e207b2c8591a37c0ab88591d4ade20000a9de3",
+      "loaded": 403,
+      "numeric": "aligned",
+      "python": "3.11.16",
+      "sglang": "0.5.19",
+      "splits": 16,
+      "state": {
+        "buffers": {
+          "replayssm_beta": {
+            "bytes": 73728,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              32
+            ]
+          },
+          "replayssm_d": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_g": {
+            "bytes": 9437184,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_k": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_rawk": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_rawv": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "temporal": {
+            "bytes": 37748736,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ]
+          }
+        },
+        "cache_len": 32,
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": true,
+        "model": "BailingMoeV3ForCausalLM"
+      },
+      "torch": "2.9.1+cu128",
+      "translated": [
+        "model.decoder.attention.g_proj.weight",
+        "model.decoder.attention.kv_a_layernorm.weight",
+        "model.decoder.attention.kv_a_proj_with_mqa.weight",
+        "model.decoder.attention.kv_b_proj.weight",
+        "model.decoder.attention.o_proj.weight",
+        "model.decoder.attention.q_a_layernorm.weight",
+        "model.decoder.attention.q_a_proj.weight",
+        "model.decoder.attention.q_b_proj.weight",
+        "model.decoder.input_layernorm.weight",
+        "model.decoder.mlp.experts.w13_weight",
+        "model.decoder.mlp.experts.w2_weight",
+        "model.decoder.mlp.gate.expert_bias",
+        "model.decoder.mlp.gate.weight",
+        "model.decoder.post_attention_layernorm.weight",
+        "model.eh_proj.weight",
+        "model.enorm.weight",
+        "model.final_layernorm.weight",
+        "model.hnorm.weight"
+      ],
+      "triton": "3.5.1",
+      "uuid": "GPU-1"
+    },
+    {
+      "arm": "R8_b08_lr2e-05",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "kernel_source_sha": "58ac563d74533c813a87022752e207b2c8591a37c0ab88591d4ade20000a9de3",
+      "loaded": 403,
+      "numeric": "aligned",
+      "python": "3.11.16",
+      "sglang": "0.5.19",
+      "splits": 16,
+      "state": {
+        "buffers": {
+          "replayssm_beta": {
+            "bytes": 73728,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              32
+            ]
+          },
+          "replayssm_d": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_g": {
+            "bytes": 9437184,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_k": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_rawk": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_rawv": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "temporal": {
+            "bytes": 37748736,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ]
+          }
+        },
+        "cache_len": 32,
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": true,
+        "model": "BailingMoeV3ForCausalLM"
+      },
+      "torch": "2.9.1+cu128",
+      "translated": [
+        "model.decoder.attention.g_proj.weight",
+        "model.decoder.attention.kv_a_layernorm.weight",
+        "model.decoder.attention.kv_a_proj_with_mqa.weight",
+        "model.decoder.attention.kv_b_proj.weight",
+        "model.decoder.attention.o_proj.weight",
+        "model.decoder.attention.q_a_layernorm.weight",
+        "model.decoder.attention.q_a_proj.weight",
+        "model.decoder.attention.q_b_proj.weight",
+        "model.decoder.input_layernorm.weight",
+        "model.decoder.mlp.experts.w13_weight",
+        "model.decoder.mlp.experts.w2_weight",
+        "model.decoder.mlp.gate.expert_bias",
+        "model.decoder.mlp.gate.weight",
+        "model.decoder.post_attention_layernorm.weight",
+        "model.eh_proj.weight",
+        "model.enorm.weight",
+        "model.final_layernorm.weight",
+        "model.hnorm.weight"
+      ],
+      "triton": "3.5.1",
+      "uuid": "GPU-1"
+    },
+    {
+      "arm": "R4_b06_lr1e-05",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "kernel_source_sha": "58ac563d74533c813a87022752e207b2c8591a37c0ab88591d4ade20000a9de3",
+      "loaded": 403,
+      "numeric": "aligned",
+      "python": "3.11.16",
+      "sglang": "0.5.19",
+      "splits": 16,
+      "state": {
+        "buffers": {
+          "replayssm_beta": {
+            "bytes": 73728,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              32
+            ]
+          },
+          "replayssm_d": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_g": {
+            "bytes": 9437184,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_k": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_rawk": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "replayssm_rawv": {
+            "bytes": 4718592,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              18,
+              2,
+              16,
+              32,
+              128
+            ]
+          },
+          "temporal": {
+            "bytes": 37748736,
+            "dtype": "torch.float32",
+            "shape": [
+              18,
+              2,
+              16,
+              128,
+              128
+            ]
+          }
+        },
+        "cache_len": 32,
+        "conv": [
+          [
+            18,
+            2,
+            3,
+            6144
+          ]
+        ],
+        "fold_on_commit": true,
+        "model": "BailingMoeV3ForCausalLM"
+      },
+      "torch": "2.9.1+cu128",
+      "translated": [
+        "model.decoder.attention.g_proj.weight",
+        "model.decoder.attention.kv_a_layernorm.weight",
+        "model.decoder.attention.kv_a_proj_with_mqa.weight",
+        "model.decoder.attention.kv_b_proj.weight",
+        "model.decoder.attention.o_proj.weight",
+        "model.decoder.attention.q_a_layernorm.weight",
+        "model.decoder.attention.q_a_proj.weight",
+        "model.decoder.attention.q_b_proj.weight",
+        "model.decoder.input_layernorm.weight",
+        "model.decoder.mlp.experts.w13_weight",
+        "model.decoder.mlp.experts.w2_weight",
+        "model.decoder.mlp.gate.expert_bias",
+        "model.decoder.mlp.gate.weight",
+        "model.decoder.post_attention_layernorm.weight",
+        "model.eh_proj.weight",
+        "model.enorm.weight",
+        "model.final_layernorm.weight",
+        "model.hnorm.weight"
+      ],
+      "triton": "3.5.1",
+      "uuid": "GPU-1"
+    }
+  ]
+}

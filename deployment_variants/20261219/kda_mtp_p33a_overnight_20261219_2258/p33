@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu -o pipefail
+cd "$(dirname "$0")"
+umask 077
+source private/env
+export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONPATH="$PWD/src:$PWD"
+case "$1" in
+ start|resume|bridge)
+   test -f frozen/ready
+   session="p33a-$(basename "$PWD" | tail -c 14)"
+   if tmux has-session -t "=$session" 2>/dev/null; then echo "Active $session";exit 73; fi
+   target=supervise
+   if [ "$1" = bridge ];then target=chain;fi
+   tmux new-session -d -s "$session" "cd '$PWD' && exec bash p33 $target >>ops/supervisor.log 2>&1"
+   echo "$session";;
+ status) cat status.json;echo;tail -6 ops/supervisor.log;;
+ chain) exec "$PY" -uB heartbeat33.py;;
+ supervise) exec "$PY" -uB supervise.py;;
+ report) exec "$PY" -uB report33.py;;
+ check) exec "$PY" -uB independent33.py;;
+ test) exec "$PY" -uB selftest33.py;;
+ cpu) shift;exec "$PY" -uB "$@";;
+ *) exit 64;;
+esac
