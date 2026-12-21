@@ -1,0 +1,11 @@
+{
+  "base": "11a6112e3171603ff4c1d4257664cbbae31cf2ee",
+  "protocol_sha": "2c033b8b7847d271fde34d0d2988500d6a2678bf0a27e494ac055a61bd9b4960",
+  "files": {
+    "results/kda_fastmtp_ablation_20261220_1848/native_scores.csv": "8a409922ef7c63f8b5ecf52b22d3a18d6b1cd4dae052850df3cf1ce42be239a3",
+    "results/kda_fastmtp_ablation_20261220_1848/quality.csv": "e0e392adfaaa5befda2e81cdc7288eaa849ae31d462108c4dde28363cd00d3ac",
+    "results/kda_fastmtp_ablation_20261220_1848/fixed.csv": "84dfca7be17491db5aaf8df112fb7840ca19e470ad2e82f7f120dd5ba3fe4a00",
+    "results/kda_fastmtp_ablation_20261220_1848/decision.json": "bed15e97a0c3aa5cb2959e819407b76007d0dd99871166e66959c547258762a9",
+    "results/kda_mtp_p3_adaptive_pilot_20261219_1424/extra_inputs.csv": "1ebc3dd7d12891c2e4e82b3c77e52e571c855aa0aff65d40ee2385516785c2cc"
+  }
+}
