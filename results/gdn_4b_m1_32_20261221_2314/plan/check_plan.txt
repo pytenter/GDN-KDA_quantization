@@ -1,0 +1,2 @@
+OK: 32 prompts, 224 unique jobs, 112 per GPU, 32 AR + 32 M1 + 32 SVIP + 128 native fixed.
+Largest input plus 4096 output and 16 verification positions: 40672

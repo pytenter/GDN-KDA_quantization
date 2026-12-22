@@ -1,0 +1,6 @@
+* -text
+# Keep the captured scripts byte-identical to the run.
+adapt.py whitespace=-blank-at-eof
+auto32.py whitespace=-blank-at-eof
+launch32.py whitespace=-blank-at-eof
+prep32.py whitespace=-blank-at-eof

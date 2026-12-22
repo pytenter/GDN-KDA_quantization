@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 21 日 · Qwen3.5-4B 自适应 MTP 扩大复核
+
+[中文报告](results/gdn_4b_m1_32_20261221_2314/REPORT.md) · [逐题配对](results/gdn_4b_m1_32_20261221_2314/tables/4B/paired.csv) · [4B 与 9B 同题对照](results/gdn_4b_m1_32_20261221_2314/tables/scale_comparison.csv) · [CPU 复算](results/gdn_4b_m1_32_20261221_2314/REPRODUCE.md) · [实验代码](deployment_variants/20261221/gdn_4b_m1_32_20261221_2314/)
+
+在 32 道开发题、224 条自然生成请求中，沿用 9B 参数的 C5-11 相对 SVIP 的综合解码吞吐提升 **5.709%**（95% 区间为 4.612%～7.067%），相对四档折外固定深度提升 **15.387%**。192 条投机输出均与同卡普通解码逐 token 一致。4B 的固定深度比较仅覆盖各组预设的四档。
+
 ## 12 月 21 日 · Qwen3.5-4B 自适应 MTP 迁移
 
 [中文报告](results/gdn_4b_transfer_20261221_2040/REPORT.md) · [双卡吞吐](results/gdn_4b_transfer_20261221_2040/T5_adaptive.csv) · [逐题配对](results/gdn_4b_transfer_20261221_2040/T7_paired.csv) · [代码与复算](deployment_variants/20261221/gdn_4b_transfer_20261221_2040/)

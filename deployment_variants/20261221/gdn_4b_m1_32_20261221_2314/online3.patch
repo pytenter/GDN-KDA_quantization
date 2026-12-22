@@ -1,0 +1,81 @@
+--- a/src/online3.py
++++ b/src/online3.py
+@@ -259,6 +259,11 @@
+                 ev('feature',segments.entropy[left].replay)
+             else:ev("feature",lambda:segments.observe(left,m))
+-        if mode=="qualify" and not active["key"].startswith("warm-") and (group,left,m,kind) not in checked_features:
++        if checking and not active["key"].startswith("warm-") and (group,left,m,kind) not in checked_features:
+             native=logits_metrics(segments.logits[left:m])
++            assert segments.logits.shape[-1]==248320
++            if svip:
++                ent=vocab_entropy(segments.logits[left:m])
++                torch.testing.assert_close(ent,segments.values[0,left:m,4],atol=3e-5,rtol=4e-5)
++                active['svip_checked']=True
+             got=segments.values[0,left:m]
+             truth=torch.stack((native[:,0],native[:,1],native[:,0]-native[:,1],
+@@ -280,4 +285,7 @@
+             h=segments.values[0,:m].cpu().numpy()
+             exp,gap,_,_=ref(config,group,kind,m,h)
++            if svip:
++                exp0=m if h[m-1,4]>config['bounds'][group][kind] else (-1 if m<14 else 15)
++                assert exp0==exp
+             assert a==exp,(kind,m,a,exp,gap)
+             active.setdefault('checked_actions',[]).append([int(m),int(a),float(gap)])
+@@ -630,5 +638,6 @@
+     opt=dict(temperature=0,top_k=1,top_p=1.,sampling_seed=1,max_new_tokens=cap,ignore_eos=os.getenv("ABL_MODE")=="stress",no_stop_trim=True)
+     milestones={}
+-    pending=[4096,2048,1024,256]
++    pending=[4096,2048,1024,512,256]
++    packets=[]
+     start=perf_counter()
+     first=None
+@@ -636,14 +645,18 @@
+     for packet in engine.generate(input_ids=ids,rid=rid,sampling_params=opt,stream=True):
+         meta=packet["meta_info"]
+-        if first is None and meta["completion_tokens"]:
+-            first=perf_counter()
+-            n0=meta["completion_tokens"]
+-        if pending and meta["completion_tokens"]>=pending[-1]:
+-            milestones[str(pending.pop())]=(meta["completion_tokens"],perf_counter())
++        now=perf_counter()
++        nq=meta["completion_tokens"]
++        if first is None and nq:
++            first=now
++            n0=nq
++        if nq and (not packets or nq!=packets[-1][0]):
++            packets.append((nq,now))
++        while pending and nq>=pending[-1]:
++            milestones[str(pending.pop())]=(nq,now)
+     end=perf_counter()
+     out=packet["output_ids"]
+     assert meta["id"]==rid and meta["prompt_tokens"]==len(ids) and meta["completion_tokens"]==len(out)
+     assert first is not None and not meta.get("cached_tokens",0) and not meta.get("num_retractions",0)
+-    return dict(milestones=milestones,start=start,first_packet=first,end=end,ids=out,output_sha256=ids_hash(out),output_tokens=len(out),first_tokens=n0,
++    return dict(packets=packets,milestones=milestones,start=start,first_packet=first,end=end,ids=out,output_sha256=ids_hash(out),output_tokens=len(out),first_tokens=n0,
+         ttft=first-start,seconds=end-start,decode_seconds=end-first,decode_tokens=len(out)-n0,
+         finish=meta["finish_reason"],verify_count=meta.get("spec_verify_ct"))
+@@ -680,4 +693,5 @@
+     if fn.exists():
+         old=read(fn)
++        assert (old['key'],old['rid'],old['limit'],old['repeat'])==(key,rid,int(os.environ['Q4_LIMIT']),rep)
+         assert old['protocol']==os.environ['AUDIT_HASH'] and old['output_sha256']==ids_hash(old['ids'])
+         assert old["input_sha256"]==case["input_sha256"] and old["method"]==method
+@@ -711,4 +725,11 @@
+                       draft_steps=sum(r["k"]-1 for r in rows),graph_steps=sum(r["draft_graph_steps"] for r in rows),
+                       decisions=sum(len(r["decisions"]) for r in rows))
++    if os.environ['ABL_MODE']=='m1formal':
++        refname=f"early:{g}:{key}:ar:0.json"
++        ref=read(Path(os.environ['ABL_PANEL'])/'out'/('ar32'+os.environ['DEVICE'])/'requests'/refname)
++        if result["ids"]!=ref["ids"] or result["finish"]!=ref["finish"] or result["input_sha256"]!=ref["input_sha256"]:
++            j=next((i for i,(x,y)in enumerate(zip(result['ids'],ref['ids']))if x!=y),min(len(ref['ids']),len(result['ids'])))
++            write(out/(rid+".divergence.json"),dict(first=j,attempt=result))
++            raise AssertionError(('A1 mismatch',rid,j))
+     write(fn,result)
+     print("EARLY_ONLINE",method,rep,key,result["output_tokens"],round(result["seconds"],3),
+@@ -852,5 +873,5 @@
+         assert physical["ring_length"]==ring and physical["state_kv_dtype"]=="torch.bfloat16"
+         for g in dict.fromkeys(q['group'] for q in cases):
+-            warm=tokens[next(q['key'] for q in cases if q['group']==g)]
++            warm=tokens[{'speed8':'v3-speed8-109','speed32':'he-speed32-28'}[g]]
+             for method in (methods):
+                 if args.suite=="qualify":

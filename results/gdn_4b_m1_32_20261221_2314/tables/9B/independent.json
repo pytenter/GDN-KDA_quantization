@@ -1,0 +1,16 @@
+{
+  "requests": 576,
+  "unique_questions": 32,
+  "matched": 544,
+  "rounds": 245391,
+  "window_rows": 2252,
+  "checked": {
+    "contrasts": 442,
+    "intervals": 442,
+    "selection_rows": 1216,
+    "rates": 273,
+    "pairs": 544,
+    "bootstrap": 10000
+  },
+  "passed": true
+}

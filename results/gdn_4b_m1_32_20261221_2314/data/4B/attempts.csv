@@ -1,0 +1,9 @@
+tag,start_utc,elapsed_s,status,argv
+ar320,2026-12-21T15:24:14.526221+00:00,512.3216273784637,0,bash execute.sh 0 ar320 ar 4096 config.json
+ar321,2026-12-21T15:24:14.526357+00:00,513.3021459579468,0,bash execute.sh 1 ar321 ar 4096 config.json
+prear0,2026-12-21T15:17:54.095876+00:00,130.49262356758118,0,bash execute.sh 0 prear0 ar 96 config.json
+prear1,2026-12-21T15:17:54.098602+00:00,137.2457311153412,0,bash execute.sh 1 prear1 ar 96 config.json
+presp0,2026-12-21T15:20:04.630440+00:00,201.04911708831787,0,bash execute.sh 0 presp0 p1check 96 config.json
+presp1,2026-12-21T15:20:11.385755+00:00,238.7799141407013,0,bash execute.sh 1 presp1 p1check 96 config.json
+test320,2026-12-21T15:32:47.023789+00:00,1360.7127740383148,0,bash execute.sh 0 test320 m1formal 4096 config.json
+test321,2026-12-21T15:32:48.009381+00:00,1345.6564095020294,0,bash execute.sh 1 test321 m1formal 4096 config.json
