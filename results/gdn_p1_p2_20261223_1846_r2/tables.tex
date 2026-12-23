@@ -1,0 +1,144 @@
+% Required packages: booktabs, graphicx. Code and values generated from audited records.
+\begin{table*}[htbp]
+\centering\small
+\caption{Throughput on 32 development prompts. A uses length-specific marginal prices. B uses 0.4. Rates pool counts and times within each length.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & Input & Arm & Requests & Decode & E2E & TTFT (s) & Depth & Accepted & Tokens/round & ms/round \\
+\midrule
+9B & 8K & A & 32 & 142.943 & 132.909 & 0.975 & 5.620 & 4.073 & 5.062 & 35.413 \\
+9B & 32K & A & 32 & 122.160 & 91.042 & 4.785 & 4.996 & 3.383 & 4.375 & 35.817 \\
+9B & 8K & B & 32 & 143.452 & 133.178 & 0.992 & 5.462 & 4.035 & 5.025 & 35.027 \\
+9B & 32K & B & 32 & 122.823 & 91.402 & 4.786 & 4.905 & 3.356 & 4.350 & 35.419 \\
+4B & 8K & A & 32 & 237.189 & 219.607 & 0.609 & 5.536 & 4.027 & 5.014 & 21.141 \\
+4B & 32K & A & 32 & 228.363 & 177.135 & 3.240 & 6.581 & 4.893 & 5.883 & 25.763 \\
+4B & 8K & B & 32 & 237.896 & 219.764 & 0.625 & 5.367 & 3.967 & 4.952 & 20.816 \\
+4B & 32K & B & 32 & 230.079 & 178.180 & 3.239 & 6.458 & 4.851 & 5.841 & 25.388 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Paired B/A gains in percent. Per-length gains use equal card weights. Confidence intervals resample prompts.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Metric & 8K & 32K & GPU 0 & GPU 1 & Overall & 95\% CI & W/T/L \\
+\midrule
+9B & decode & +0.365 & +0.565 & +0.309 & +0.620 & +0.465 & [+0.101, +0.900] & 23/0/9 \\
+9B & e2e & +0.220 & +0.406 & +0.139 & +0.487 & +0.313 & [-0.003, +0.635] & 21/0/11 \\
+4B & decode & +0.297 & +0.778 & +0.326 & +0.749 & +0.537 & [+0.147, +1.114] & 21/0/11 \\
+4B & e2e & +0.073 & +0.604 & +0.075 & +0.602 & +0.338 & [-0.024, +0.788] & 20/0/12 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Order and repeat diagnostics for the decode gain in percent. The same prompt is retained across repetitions.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Repeat 1 & Repeat 2 & AB & BA \\
+\midrule
+9B & +0.526 & +0.402 & +0.718 & +0.211 \\
+4B & +0.836 & +0.236 & +0.729 & +0.343 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Same-batch P2 ablations. A single measurement per prompt and arm.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Input & Arm & Decode & E2E & TTFT (s) & Depth & Accepted & Tokens/round & ms/round \\
+\midrule
+9B & 8K & FULL40 & 143.723 & 133.590 & 0.974 & 5.462 & 4.035 & 5.025 & 34.961 \\
+9B & 32K & FULL40 & 122.809 & 91.442 & 4.776 & 4.905 & 3.356 & 4.350 & 35.423 \\
+9B & 8K & STATIC40 & 119.997 & 112.834 & 0.978 & 5.000 & 3.032 & 4.026 & 33.549 \\
+9B & 32K & STATIC40 & 106.959 & 82.331 & 4.784 & 5.000 & 2.818 & 3.812 & 35.640 \\
+9B & 8K & NOEXT40 & 141.591 & 131.754 & 0.973 & 4.701 & 3.807 & 4.797 & 33.878 \\
+9B & 32K & NOEXT40 & 121.148 & 90.516 & 4.777 & 4.163 & 3.156 & 4.151 & 34.260 \\
+9B & 8K & NOLOCK40 & 140.194 & 130.519 & 0.976 & 4.826 & 3.859 & 4.848 & 34.584 \\
+9B & 32K & NOLOCK40 & 119.459 & 89.556 & 4.780 & 4.337 & 3.221 & 4.211 & 35.253 \\
+4B & 8K & FULL40 & 238.338 & 220.648 & 0.607 & 5.367 & 3.967 & 4.952 & 20.777 \\
+4B & 32K & FULL40 & 230.127 & 178.277 & 3.233 & 6.458 & 4.851 & 5.841 & 25.382 \\
+4B & 8K & STATIC40 & 201.009 & 188.253 & 0.609 & 5.000 & 3.037 & 4.031 & 20.052 \\
+4B & 32K & STATIC40 & 199.378 & 159.185 & 3.240 & 5.000 & 3.433 & 4.427 & 22.205 \\
+4B & 8K & NOEXT40 & 230.010 & 213.492 & 0.607 & 4.610 & 3.719 & 4.707 & 20.464 \\
+4B & 32K & NOEXT40 & 224.684 & 174.952 & 3.237 & 5.723 & 4.588 & 5.578 & 24.826 \\
+4B & 8K & NOLOCK40 & 226.763 & 210.679 & 0.607 & 4.746 & 3.784 & 4.774 & 21.051 \\
+4B & 32K & NOLOCK40 & 220.834 & 172.616 & 3.236 & 5.949 & 4.677 & 5.667 & 25.662 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{P2 component gains in percent. Adjusted intervals cover six P2 primary contrasts.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Contrast & 8K & 32K & Overall & 95\% CI & Adjusted CI & E2E \\
+\midrule
+9B & FULL40/STATIC40 & +19.824 & +14.643 & +17.205 & [+14.698, +19.390] & [+14.026, +20.123] & +14.629 \\
+9B & NOEXT40/NOLOCK40 & +1.008 & +1.410 & +1.209 & [+1.045, +1.393] & [+0.991, +1.460] & +1.012 \\
+9B & FULL40/NOEXT40 & +1.529 & +1.340 & +1.435 & [+1.146, +1.861] & [+1.061, +2.019] & +1.209 \\
+9B & FULL40/NOLOCK40 & +2.553 & +2.769 & +2.661 & [+2.285, +3.192] & -- & +2.233 \\
+4B & FULL40/STATIC40 & +18.575 & +15.148 & +16.849 & [+14.213, +19.943] & [+13.488, +21.102] & +14.487 \\
+4B & NOEXT40/NOLOCK40 & +1.430 & +1.753 & +1.591 & [+1.248, +1.932] & [+1.159, +2.046] & +1.346 \\
+4B & FULL40/NOEXT40 & +3.617 & +2.400 & +3.007 & [+2.461, +3.855] & [+2.294, +4.206] & +2.615 \\
+4B & FULL40/NOLOCK40 & +5.099 & +4.195 & +4.646 & [+3.940, +5.617] & -- & +3.996 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Controller activity. Extension tags share the existing scalar read. Rates use emitting rounds.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Phase & Model & Arm & Verifies & Reads & Reads/round & Lock (\%) & Extra (\%) & Wait (ms) & Switch ($\mu$s) \\
+\midrule
+P1 & 9B & A & 24056 & 103352 & 4.296 & 100.000 & 64.982 & 27.770 & 86.762 \\
+P1 & 9B & B & 24214 & 101052 & 4.173 & 100.000 & 65.929 & 27.402 & 88.690 \\
+P1 & 4B & A & 25312 & 129332 & 5.110 & 100.000 & 61.963 & 15.853 & 74.690 \\
+P1 & 4B & B & 25556 & 126870 & 4.964 & 100.000 & 63.648 & 15.582 & 76.415 \\
+P2 & 9B & FULL40 & 12107 & 50526 & 4.173 & 100.000 & 65.929 & 27.416 & 87.449 \\
+P2 & 9B & STATIC40 & 14440 & 57760 & 4.000 & 100.000 & 0.000 & 26.741 & 99.113 \\
+P2 & 9B & NOEXT40 & 12686 & 51828 & 4.085 & 33.643 & 0.000 & 26.317 & 87.257 \\
+P2 & 9B & NOLOCK40 & 12526 & 55967 & 4.468 & 10.466 & 0.000 & 27.159 & 86.384 \\
+P2 & 4B & FULL40 & 12778 & 63435 & 4.964 & 100.000 & 63.648 & 15.735 & 73.296 \\
+P2 & 4B & STATIC40 & 16334 & 65336 & 4.000 & 100.000 & 0.000 & 13.726 & 83.525 \\
+P2 & 4B & NOEXT40 & 13409 & 65134 & 4.857 & 36.028 & 0.000 & 15.279 & 74.577 \\
+P2 & 4B & NOLOCK40 & 13209 & 69619 & 5.271 & 13.226 & 0.000 & 15.988 & 73.759 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Throughput equals tokens per round divided by time per round. Changes are multiplicative.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Phase & Model & Contrast & Tokens/round & Round time & Verifies & Decode \\
+\midrule
+P1 & 9B & B/A & -0.663 & -1.122 & +0.667 & +0.465 \\
+P1 & 4B & B/A & -0.987 & -1.516 & +0.997 & +0.537 \\
+P2 & 9B & FULL40/STATIC40 & +19.292 & +1.781 & -16.172 & +17.205 \\
+P2 & 9B & NOEXT40/NOLOCK40 & -1.261 & -2.441 & +1.277 & +1.209 \\
+P2 & 9B & FULL40/NOEXT40 & +4.779 & +3.297 & -4.561 & +1.435 \\
+P2 & 9B & FULL40/NOLOCK40 & +3.457 & +0.776 & -3.342 & +2.661 \\
+P2 & 4B & FULL40/STATIC40 & +27.431 & +9.056 & -21.526 & +16.849 \\
+P2 & 4B & NOEXT40/NOLOCK40 & -1.505 & -3.048 & +1.528 & +1.591 \\
+P2 & 4B & FULL40/NOEXT40 & +4.905 & +1.843 & -4.676 & +3.007 \\
+P2 & 4B & FULL40/NOLOCK40 & +3.326 & -1.261 & -3.219 & +4.646 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

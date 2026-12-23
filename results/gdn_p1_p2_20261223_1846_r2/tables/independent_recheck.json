@@ -1,0 +1,16 @@
+{
+  "P1": {
+    "n": 256,
+    "rounds": 99138,
+    "packets": 99394,
+    "max_error_seconds": 0,
+    "review": "reconstructed actions, delivery, request and packet clocks, independent inverse-time CI"
+  },
+  "P2": {
+    "n": 256,
+    "rounds": 107489,
+    "packets": 107745,
+    "max_error_seconds": 0,
+    "review": "reconstructed actions, delivery, request and packet clocks, independent inverse-time CI"
+  }
+}

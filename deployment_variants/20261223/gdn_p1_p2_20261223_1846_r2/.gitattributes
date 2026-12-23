@@ -1,0 +1,6 @@
+* -text
+*.csv -text whitespace=cr-at-eol
+# Keep the exact archived scripts and their original digests.
+code/qual.sh whitespace=-blank-at-eol
+code/recheck.py whitespace=-blank-at-eof
+code/report12.py whitespace=-blank-at-eof

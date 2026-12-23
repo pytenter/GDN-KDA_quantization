@@ -1,0 +1,1029 @@
+{
+  "base": "27afd4f5fc51670a1729f20b8588a81b88268aa7",
+  "run_id": "gdn_p1_p2_20261223_1846_r2",
+  "models": {
+    "4B": {
+      "bindings": {
+        "speed32": {
+          "linear": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "linear11": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "linearM211": {
+            "charge": "36996f51948e1b6de9931b446b5d8f9696f30f12d17c914acac50bf048c2dc0d",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.24902432222258097
+          },
+          "linearStatic11": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "linearTau11": {
+            "charge": "0ff243333a19f709e32aaf7039adb8da3d8df4f957d7d5d060df2433d7e9111d",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3999999999999999
+          },
+          "linno": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "static": "dbbc89f7767395be27cd132e66811243750a4352f1a0a66544686d942324d54f",
+          "v3": "3adbae5790d2bacbe9dcad3026a56a1c5c5f670924fc19f366082a13d6b25b7a"
+        },
+        "speed8": {
+          "linear": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "linear11": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "linearM211": {
+            "charge": "6ba9693c01584d29e59824afd116a7967e61a2a0a2e1c188b4791b84a83aa494",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.2939061360395767
+          },
+          "linearStatic11": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "linearTau11": {
+            "charge": "db2115d263a9995250def13491d0a8ce2c44f31dd254f8e12e208a98b0b3aa3e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3999999999999999
+          },
+          "linno": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "static": "282a13abc003166ffed1df1bb4b5367f2fdfa66079d884c024c33f72ea870f75",
+          "v3": "9134306393ef2cd87b93fca2c9fbbf01d11dc8ecdc5db58ff04d8f193182ec07"
+        }
+      },
+      "dim": 2560,
+      "mtp": [
+        {
+          "mtp.fc.weight": {
+            "sha": "a6bdd7de0f5c2c76ef7dc2c0572cf137e1faac13a128bf9c622b158d9be7e476",
+            "shape": [
+              2560,
+              5120
+            ]
+          },
+          "mtp.layers.0.input_layernorm.weight": {
+            "sha": "f679fde323a18b60e878aff4cfd821bc73bebff94d8054da27df4d1fc1dd5155",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.layers.0.mlp.down_proj.weight": {
+            "sha": "5992d93cfbca7dbfc8f07fd7ce16a13405c1a7619699effe26a33fad076f2cd6",
+            "shape": [
+              2560,
+              9216
+            ]
+          },
+          "mtp.layers.0.mlp.gate_proj.weight": {
+            "sha": "ab03470f6e9dfbd1588b49d7856782d52340b39345001d88b5027ffd42f3100f",
+            "shape": [
+              9216,
+              2560
+            ]
+          },
+          "mtp.layers.0.mlp.up_proj.weight": {
+            "sha": "7169016d0aa05d55c364520c20f8625edf84bd9539bf9904d1ddd6f6eda38e2e",
+            "shape": [
+              9216,
+              2560
+            ]
+          },
+          "mtp.layers.0.post_attention_layernorm.weight": {
+            "sha": "5714a65d78054cfdd57e40052957a369a66a76f7575b432775c3af0506774936",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.layers.0.self_attn.k_norm.weight": {
+            "sha": "bd6a818d117e78b8e0d4352813620b12e64ef7e1784cb179eadbdd044fa604e4",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.k_proj.weight": {
+            "sha": "2162b65ed44443955c8271f85e37871ca5bdd53aced8ea2df77cae094cef8ece",
+            "shape": [
+              1024,
+              2560
+            ]
+          },
+          "mtp.layers.0.self_attn.o_proj.weight": {
+            "sha": "2e502eab58b364c9468413475be58b7528e947f654bdf1c817c12b718bb32ddd",
+            "shape": [
+              2560,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.q_norm.weight": {
+            "sha": "bac05e41e1455c12ca942291431b308e1b1ad82dc5152ae305a3a2295b4e46c0",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.q_proj.weight": {
+            "sha": "5b44f1d8ed2f57291ccc485e5efbce2a4b30a89b48ba995e4ed04945341ed192",
+            "shape": [
+              8192,
+              2560
+            ]
+          },
+          "mtp.layers.0.self_attn.v_proj.weight": {
+            "sha": "01dc84c5aadd8bf8ffc9bbe42f0693db71d7e6de5c054778a399da029d469da7",
+            "shape": [
+              1024,
+              2560
+            ]
+          },
+          "mtp.norm.weight": {
+            "sha": "0145245579eb3243b9d6d20a73dd59ec8253984616ac2991718b178e85fa9f9c",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.pre_fc_norm_embedding.weight": {
+            "sha": "9871ba6dbe8f7104c08c6b0dee603567ec0e849ad01bbc55f90552152c29af42",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.pre_fc_norm_hidden.weight": {
+            "sha": "3038dd3606b9eef702877693f9c255ba3fa7afe5e9ade63ecac50db3796599be",
+            "shape": [
+              2560
+            ]
+          }
+        },
+        {
+          "mtp.fc.weight": {
+            "sha": "a6bdd7de0f5c2c76ef7dc2c0572cf137e1faac13a128bf9c622b158d9be7e476",
+            "shape": [
+              2560,
+              5120
+            ]
+          },
+          "mtp.layers.0.input_layernorm.weight": {
+            "sha": "f679fde323a18b60e878aff4cfd821bc73bebff94d8054da27df4d1fc1dd5155",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.layers.0.mlp.down_proj.weight": {
+            "sha": "5992d93cfbca7dbfc8f07fd7ce16a13405c1a7619699effe26a33fad076f2cd6",
+            "shape": [
+              2560,
+              9216
+            ]
+          },
+          "mtp.layers.0.mlp.gate_proj.weight": {
+            "sha": "ab03470f6e9dfbd1588b49d7856782d52340b39345001d88b5027ffd42f3100f",
+            "shape": [
+              9216,
+              2560
+            ]
+          },
+          "mtp.layers.0.mlp.up_proj.weight": {
+            "sha": "7169016d0aa05d55c364520c20f8625edf84bd9539bf9904d1ddd6f6eda38e2e",
+            "shape": [
+              9216,
+              2560
+            ]
+          },
+          "mtp.layers.0.post_attention_layernorm.weight": {
+            "sha": "5714a65d78054cfdd57e40052957a369a66a76f7575b432775c3af0506774936",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.layers.0.self_attn.k_norm.weight": {
+            "sha": "bd6a818d117e78b8e0d4352813620b12e64ef7e1784cb179eadbdd044fa604e4",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.k_proj.weight": {
+            "sha": "2162b65ed44443955c8271f85e37871ca5bdd53aced8ea2df77cae094cef8ece",
+            "shape": [
+              1024,
+              2560
+            ]
+          },
+          "mtp.layers.0.self_attn.o_proj.weight": {
+            "sha": "2e502eab58b364c9468413475be58b7528e947f654bdf1c817c12b718bb32ddd",
+            "shape": [
+              2560,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.q_norm.weight": {
+            "sha": "bac05e41e1455c12ca942291431b308e1b1ad82dc5152ae305a3a2295b4e46c0",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.q_proj.weight": {
+            "sha": "5b44f1d8ed2f57291ccc485e5efbce2a4b30a89b48ba995e4ed04945341ed192",
+            "shape": [
+              8192,
+              2560
+            ]
+          },
+          "mtp.layers.0.self_attn.v_proj.weight": {
+            "sha": "01dc84c5aadd8bf8ffc9bbe42f0693db71d7e6de5c054778a399da029d469da7",
+            "shape": [
+              1024,
+              2560
+            ]
+          },
+          "mtp.norm.weight": {
+            "sha": "0145245579eb3243b9d6d20a73dd59ec8253984616ac2991718b178e85fa9f9c",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.pre_fc_norm_embedding.weight": {
+            "sha": "9871ba6dbe8f7104c08c6b0dee603567ec0e849ad01bbc55f90552152c29af42",
+            "shape": [
+              2560
+            ]
+          },
+          "mtp.pre_fc_norm_hidden.weight": {
+            "sha": "3038dd3606b9eef702877693f9c255ba3fa7afe5e9ade63ecac50db3796599be",
+            "shape": [
+              2560
+            ]
+          }
+        }
+      ],
+      "source": "4c2ab6747c6e417c64df3df568570c4c38f28bc8809ce1f1fa2ea7522e6c4d6a",
+      "weights": "20c7a2bdd94e6041ebcea0631e9e5dc1fa12c690fd34614c444c2b88acd2a286"
+    },
+    "9B": {
+      "bindings": {
+        "speed32": {
+          "linear": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "linear11": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "linearStatic11": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "linearTau11": {
+            "charge": "0ff243333a19f709e32aaf7039adb8da3d8df4f957d7d5d060df2433d7e9111d",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3999999999999999
+          },
+          "linno": {
+            "charge": "2814ffe4bc257ebaec055041536357b0c0a6e81aac0fc14295b64d9a72d52c2e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3782330900255322
+          },
+          "static": "dbbc89f7767395be27cd132e66811243750a4352f1a0a66544686d942324d54f",
+          "v3": "3adbae5790d2bacbe9dcad3026a56a1c5c5f670924fc19f366082a13d6b25b7a"
+        },
+        "speed8": {
+          "linear": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "linear11": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "linearStatic11": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "linearTau11": {
+            "charge": "db2115d263a9995250def13491d0a8ce2c44f31dd254f8e12e208a98b0b3aa3e",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.3999999999999999
+          },
+          "linno": {
+            "charge": "d5b0f4c47f5fe39b13d43763144ca5ae97ec28907d33b6f6a2b521842757ff8c",
+            "heads": "236a143d82255db6d69731f1230bc19cea61e97a2d80a0bbbba49a844d6870d3",
+            "slope": 0.35338789336984755
+          },
+          "static": "282a13abc003166ffed1df1bb4b5367f2fdfa66079d884c024c33f72ea870f75",
+          "v3": "9134306393ef2cd87b93fca2c9fbbf01d11dc8ecdc5db58ff04d8f193182ec07"
+        }
+      },
+      "dim": 4096,
+      "mtp": [
+        {
+          "mtp.fc.weight": {
+            "sha": "a4639d8f4b81cbdc65c61f1cba82816ae1534ec494a95a0b677dba98f04f4017",
+            "shape": [
+              4096,
+              8192
+            ]
+          },
+          "mtp.layers.0.input_layernorm.weight": {
+            "sha": "c8913bfe7cef186fb59b7f1ca80d391ba5eaec45c9c8db54f54e63f6410ae633",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.layers.0.mlp.down_proj.weight": {
+            "sha": "52c72564f7da59c25233b2194a79239cc1e69dd6694130aae87d5fffc472707c",
+            "shape": [
+              4096,
+              12288
+            ]
+          },
+          "mtp.layers.0.mlp.gate_proj.weight": {
+            "sha": "dd3e6d05e9c519ebb16c5eee64b4d4d217d7efb8ae7c88e8dfa96f6e6f7d3eac",
+            "shape": [
+              12288,
+              4096
+            ]
+          },
+          "mtp.layers.0.mlp.up_proj.weight": {
+            "sha": "79e02e92d4cb775120f48cd523577345b277dacb749e56e2d52532583f92800e",
+            "shape": [
+              12288,
+              4096
+            ]
+          },
+          "mtp.layers.0.post_attention_layernorm.weight": {
+            "sha": "63500aa0ed93918f6f3d5f1bfd1656921543931392a06267f81c0b3ad680fdcf",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.k_norm.weight": {
+            "sha": "8f5a8071649fa9a7b6b6afcea6d5404cd849640be2c4f90e6759c4c0a60120ac",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.k_proj.weight": {
+            "sha": "1b0129a3c6f4add6c8417d67e84050f8595f96f7693511beaace9ef56d1ad30a",
+            "shape": [
+              1024,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.o_proj.weight": {
+            "sha": "31140d974d94190127d0f3d908a18bafe5fba0d8c3d7f522e012013795c89924",
+            "shape": [
+              4096,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.q_norm.weight": {
+            "sha": "10e6c9fa42ceb72373c207422c305663a89dfd08f5332cbbe6d1057301fe57d1",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.q_proj.weight": {
+            "sha": "17d3aac05cb017e9ef98f93fe567f1c1ffae08fbe5001b80e67829bda189a584",
+            "shape": [
+              8192,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.v_proj.weight": {
+            "sha": "c21332947c44203ca197d014de23559bf6e88d7c0debca8d4ecad735d717e2c9",
+            "shape": [
+              1024,
+              4096
+            ]
+          },
+          "mtp.norm.weight": {
+            "sha": "7e4daf06ad25b834b3b95c9592fa690b75a4a90fb9f4128ccee8537d7f15988e",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.pre_fc_norm_embedding.weight": {
+            "sha": "8b9bca62497def4783b20dfd58ddf32573a255b44a79f0acf8ca9c611b7bea15",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.pre_fc_norm_hidden.weight": {
+            "sha": "a7410736f9962dd6ebd8ac2b4c355898d057296a03c47795223b7298cac8988c",
+            "shape": [
+              4096
+            ]
+          }
+        },
+        {
+          "mtp.fc.weight": {
+            "sha": "a4639d8f4b81cbdc65c61f1cba82816ae1534ec494a95a0b677dba98f04f4017",
+            "shape": [
+              4096,
+              8192
+            ]
+          },
+          "mtp.layers.0.input_layernorm.weight": {
+            "sha": "c8913bfe7cef186fb59b7f1ca80d391ba5eaec45c9c8db54f54e63f6410ae633",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.layers.0.mlp.down_proj.weight": {
+            "sha": "52c72564f7da59c25233b2194a79239cc1e69dd6694130aae87d5fffc472707c",
+            "shape": [
+              4096,
+              12288
+            ]
+          },
+          "mtp.layers.0.mlp.gate_proj.weight": {
+            "sha": "dd3e6d05e9c519ebb16c5eee64b4d4d217d7efb8ae7c88e8dfa96f6e6f7d3eac",
+            "shape": [
+              12288,
+              4096
+            ]
+          },
+          "mtp.layers.0.mlp.up_proj.weight": {
+            "sha": "79e02e92d4cb775120f48cd523577345b277dacb749e56e2d52532583f92800e",
+            "shape": [
+              12288,
+              4096
+            ]
+          },
+          "mtp.layers.0.post_attention_layernorm.weight": {
+            "sha": "63500aa0ed93918f6f3d5f1bfd1656921543931392a06267f81c0b3ad680fdcf",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.k_norm.weight": {
+            "sha": "8f5a8071649fa9a7b6b6afcea6d5404cd849640be2c4f90e6759c4c0a60120ac",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.k_proj.weight": {
+            "sha": "1b0129a3c6f4add6c8417d67e84050f8595f96f7693511beaace9ef56d1ad30a",
+            "shape": [
+              1024,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.o_proj.weight": {
+            "sha": "31140d974d94190127d0f3d908a18bafe5fba0d8c3d7f522e012013795c89924",
+            "shape": [
+              4096,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.q_norm.weight": {
+            "sha": "10e6c9fa42ceb72373c207422c305663a89dfd08f5332cbbe6d1057301fe57d1",
+            "shape": [
+              256
+            ]
+          },
+          "mtp.layers.0.self_attn.q_proj.weight": {
+            "sha": "17d3aac05cb017e9ef98f93fe567f1c1ffae08fbe5001b80e67829bda189a584",
+            "shape": [
+              8192,
+              4096
+            ]
+          },
+          "mtp.layers.0.self_attn.v_proj.weight": {
+            "sha": "c21332947c44203ca197d014de23559bf6e88d7c0debca8d4ecad735d717e2c9",
+            "shape": [
+              1024,
+              4096
+            ]
+          },
+          "mtp.norm.weight": {
+            "sha": "7e4daf06ad25b834b3b95c9592fa690b75a4a90fb9f4128ccee8537d7f15988e",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.pre_fc_norm_embedding.weight": {
+            "sha": "8b9bca62497def4783b20dfd58ddf32573a255b44a79f0acf8ca9c611b7bea15",
+            "shape": [
+              4096
+            ]
+          },
+          "mtp.pre_fc_norm_hidden.weight": {
+            "sha": "a7410736f9962dd6ebd8ac2b4c355898d057296a03c47795223b7298cac8988c",
+            "shape": [
+              4096
+            ]
+          }
+        }
+      ],
+      "source": "3186422947fe2fed9f62d676747d61e56b8aadcc9977d5f14a207dc471312d67",
+      "weights": "a6fec4eb36d3982144ff49aeb825134198c6e6c1d345612eac938c8bb6eb098d"
+    }
+  },
+  "hardware": "name, driver_version, power.limit [W], clocks.max.sm [MHz], memory.total [MiB]\nNVIDIA GeForce RTX 4090, 580.119.02, 450.00 W, 3105 MHz, 24564 MiB\nNVIDIA GeForce RTX 4090, 580.119.02, 450.00 W, 3105 MHz, 24564 MiB\n",
+  "protocol": "c931ead42947910c724fdd637eb5137104d73576158dc04def91716a5d5b75ef",
+  "rules": [
+    "P1",
+    "P2 if both lower > -0.5"
+  ],
+  "devices": "0,1; original UUID match checked privately",
+  "bindings": {
+    "GDN_P1_P2_4090/CHECKSUMS.sha256": "7f77fc8ddb80e478a5a8f9adf53f6ac4591bc4ecdf7a63091435ee3dc172da9d",
+    "GDN_P1_P2_4090/GDN_P1_P2_4090_Codex.md": "3deb27642fdbb1edc170d4339031593430d65c8ef961b1ac5c85167a8c7e2d66",
+    "GDN_P1_P2_4090/check_queue.py": "5a6d5dc02f65230b5a6d842c23f83b3e4fec6beccf37ade2bddfe07f8467c898",
+    "GDN_P1_P2_4090/jobs_256.csv": "f46969fa746361a6c599d4f1fa87783ba5cd901892c64bcc3887599158663e88",
+    "GDN_P1_P2_4090/jobs_p2.csv": "8839c0945409eea17729f8d99af58354617db97b7c834a656598c3a549a94734",
+    "GDN_P1_P2_4090/pipeline.py": "1cf766361a88b858abcade35f1f9bee7acf1c92e1e1c989de016a62300123f9e",
+    "GDN_P1_P2_4090/policy_reference.py": "7db2215c267aa2a96b38aadc66f96caf51300199f8250cf87bbe585f2d103085",
+    "code/adapter.py": "7584097e87b6ec1a61585cfd775cdab3a48a60da67fd11bf4eb45acaaa6914a3",
+    "code/audit_engine.py": "59320776cfe7306c12b7378941efd1a924cd0649854318307285bd87a0ecf90a",
+    "code/engine.sh": "02e4722132e2e90683622d45a8cf924874f1b3189c70673b8b33c24aba65871a",
+    "code/post.py": "1d603b2a909f94a69fe749197b468e79220e727371965d6bd65d54fb053a937f",
+    "code/prepare_batch.py": "aeaefd559dd5eb05d1d4b9fead2c4afa4d33241ce00d38aa0d6d0f83a87e7902",
+    "code/probes.py": "131d027b7043500f348603facc33466fac1d8d0eb24f60e10b43ec0e745c47f7",
+    "code/progress12.py": "465ccd25495e07b4745dcb9ee5c9a69c28653f02d5249e1198f42f78d8d9426f",
+    "code/qual.sh": "12f3a6fe994f4daf9e3c5db242da31d2f32a9bc692004a212f779321842684cf",
+    "code/replicate.py": "6dd18e7cf1a99ca38e0f8d0a0cc61c921fe69a8c5bf7f35dafb634655d6e8049",
+    "code/run.sh": "dda5faf73e063b68efbec30b91b783d66612efabf69150401c87ee1c5545bf64",
+    "deploy/P1/4B/checksums": "82beaba1e59f6dbbcfe4c651f1c030126b1edfc9a4de87b6530bde02ec955a6a",
+    "deploy/P1/4B/src/actions.py": "f5e386857137bca05c84dfae33a487f286ce8d3e08dc14b1ff147747bbf33882",
+    "deploy/P1/4B/src/align_attention.py": "d7aa27d7ccc0c82b3ae88fbc6a7db31a45b44656d866d765fea6b6e089839142",
+    "deploy/P1/4B/src/analyze.py": "f55dfa584bfae888a24ccc5dde5540f7b080539ce4fcb01ce06fe9e3f0128389",
+    "deploy/P1/4B/src/archive_local.py": "b76d6ee204d0b03c149eecfee4c83ab3948aa96fe1f5254cb5cb414855c627cb",
+    "deploy/P1/4B/src/attention.py": "368419b1c8f4849a9a9ccca44c749383c1ad49f7d8ad5928388e0b0e40c7b9d8",
+    "deploy/P1/4B/src/audit3.py": "d1f7790fa757ee22d8e9a94870cad041db73192f45815f410b8882e6fcb96023",
+    "deploy/P1/4B/src/audit_extended.py": "c17751bd18769affcd04dd5e7774f95952d1d07112f253e86bf4bb6984bb7c36",
+    "deploy/P1/4B/src/baseline_rules.py": "4b6f557db31ea37b210fdaba1fea812b5b58328630548da20342cad59679104d",
+    "deploy/P1/4B/src/bench3.py": "b99f29407692c019984d6764a6995f75b208ed6e19d903fa315466ca0b1534e8",
+    "deploy/P1/4B/src/cases3.py": "71e7543c86b2d3024691ee03bae6274851f10c9612a01fb04df87d81075df1c7",
+    "deploy/P1/4B/src/chart3.py": "9c9749f28764acfe9e60071e26f86c7bb1c710b65dfdf76e47b3ac98768ec180",
+    "deploy/P1/4B/src/check_384.py": "675927f10c956e7b92ee41af7fa405d20a014f16c316d5612969aa1fb660fdb1",
+    "deploy/P1/4B/src/check_panel.py": "e6c41698771e69f249ebe0631f49315fa07c13cbfc475d6b925ec40c658b36bc",
+    "deploy/P1/4B/src/check_primary_32k.py": "cab22bb94d8a68a7627037a2b8d0d9d96acec2f769dbc9c255b4bb085dd22210",
+    "deploy/P1/4B/src/check_stage.py": "ddf2b538eb2a00ffd961ce5eea85643ba43e3cf4b12b7bd0740475242ec74db1",
+    "deploy/P1/4B/src/checkgpu.py": "7f1c5b4354dca303d1f802d1f5f9e9505633dff754d6403587c4ced9e185d284",
+    "deploy/P1/4B/src/checkgpu384.py": "131d027b7043500f348603facc33466fac1d8d0eb24f60e10b43ec0e745c47f7",
+    "deploy/P1/4B/src/choose3.py": "42f5d1743968d6540ebfaa5d9ae0b5342c5e629bf4558d9a4667ef877130e207",
+    "deploy/P1/4B/src/coherent.py": "343e545d67bb66bbcd9d456fe342014c81eb7d0f2a4b59c502f9f6e764275566",
+    "deploy/P1/4B/src/collect_early.py": "ed135c30129d76c8a0a4f9782dde8e763a22aa0208119c55747ad0b5de425d07",
+    "deploy/P1/4B/src/collect_test.py": "9d87a812c9d0d8b9efea868f273d9d4d61efec598323aa140c41958189eade1a",
+    "deploy/P1/4B/src/comparisons3.py": "03c74501487f199025c1555b49e4710eac42d8e70b72e0c9fe2a80aba8cab834",
+    "deploy/P1/4B/src/control_cuda.py": "681f00c76cb08b5d3767d1e3c34af7660a685bcaf30af360b2b86b0641e800c1",
+    "deploy/P1/4B/src/corpus.py": "255c38ea033435faa3196834c9466add0af24fbb5e76e05e4ea29a96e8631f4b",
+    "deploy/P1/4B/src/cross_prefix.py": "26f4830e5b9304e62d8ef774d034db841f41ce9975b3bbb67ac26f6a46ef38c8",
+    "deploy/P1/4B/src/cross_report.py": "f46d4787c64ade0243d95fecb0dc9894fff79b5e578f222c16e2ff79082148c4",
+    "deploy/P1/4B/src/cross_run.py": "f7c1726f4fba98208768bcbff07ea355fbd4b1aa7c7ef1a7ea331af2193c9f00",
+    "deploy/P1/4B/src/decide3.py": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "deploy/P1/4B/src/deep_probe.py": "3314fd13f372a9b4d72df9bbe5b45924b6442ed95beff002a12dcd3c19cb30d5",
+    "deploy/P1/4B/src/diagnose_gpu.py": "4405c8d1b36761399b6d9731500e7be3cf5e5f0a8a75d9faa1b5bf9cc1d5eec0",
+    "deploy/P1/4B/src/dispatch3.py": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "deploy/P1/4B/src/draft_grouped.py": "f1082d5b93ada0e5365c83d03a61d591ff0d4bdfb21d8ed7a5048dbfe0e81b0b",
+    "deploy/P1/4B/src/draft_segments.py": "ca7ecd77948fa2d498fa10e78a4a9046443a74f69cdadb9a7339308e7677dff7",
+    "deploy/P1/4B/src/drive3.py": "91c78d92766f8efb3d6ae844f757dc2c942e6eea8bb4e497c2614dbb894dd077",
+    "deploy/P1/4B/src/entropy.py": "dc2bd4c604a90601ecb86a260c6b11f84c77e18ab9b3a5937d63711417d3dcd2",
+    "deploy/P1/4B/src/evidence3.py": "1dc9a634059849e67a03bc031be15404b346706327c225a5eac5a5642b10a749",
+    "deploy/P1/4B/src/extended_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P1/4B/src/extended_segments.py": "4a7b8c41a6833d8f05a2b7533cb53e0a108daeb8f35737ce42e22bb98754c04c",
+    "deploy/P1/4B/src/features.py": "8ba887d7bd83b3529493a2b737198a1bebec2f457714442c73c9c3f46926ec34",
+    "deploy/P1/4B/src/fit_early.py": "8373725fb000bea47b4883eea9a4ebf9e416188f3a092d2389516263d8c5fc93",
+    "deploy/P1/4B/src/fit_extended.py": "8dcfc4aceff8b98ab7d7bb8577c7d02b6bd82cc7b58d4f957c31ba8adb5a5679",
+    "deploy/P1/4B/src/fork4.py": "56b49dae861b138ff9c94cdf051343858829d6dded615177e90866fced1b5011",
+    "deploy/P1/4B/src/fork_live.py": "07a11b474ee3fffaf2e365303f10f0718567634990e00199aec1b91a5e095b32",
+    "deploy/P1/4B/src/freeze3.py": "4101b0132e006317c3cc1af7ead4028890a4a46a1f4c582a602af0eda12dedfb",
+    "deploy/P1/4B/src/freeze_control3.py": "83c950ebcadc5cd68833c4fcd3ce4dae43829514bbfa1733ec2ceafe2664673b",
+    "deploy/P1/4B/src/freeze_early.py": "a0ca5ceb891946d373126df3bd2887421eb1b3d76f4e0ac9c5abb1e9aa88a2ea",
+    "deploy/P1/4B/src/freeze_inputs.py": "13f3ca1856aea0566d1ab0c9cd39644d1ac79d984664a7f1e0441c12ef46ac03",
+    "deploy/P1/4B/src/graph_costs.py": "229d0ae8e023b64293551506636672e29e7aa149520f68d8ff05f64f6d0968ae",
+    "deploy/P1/4B/src/hibana_feedback.py": "646fa13b26c69aa7a23f12a44b39552b66f5395b190f0891c34427197e527a8f",
+    "deploy/P1/4B/src/interval3.py": "c28029f7769de1f3983b88e9e06ba0f8e1fd21d7ab619bfde42f00aba0fc3387",
+    "deploy/P1/4B/src/ledger3.py": "fc88f49a2111dc11f6781a3893d3bafec31da2886dcb5ad0dbfec703913c824c",
+    "deploy/P1/4B/src/live.py": "a10d100547104d419db7806b403fdc17099048aa01462605e7eb8dc1c1ad0eda",
+    "deploy/P1/4B/src/local_controller.py": "082c9661fe7db2c0518cb437a9e168cd1ca5aa99ae416b20ea9b764daf1369ae",
+    "deploy/P1/4B/src/minfit.py": "08134ac4cc74a50cd55b0b2588f4ab32afbe170c5fef770d71f70a7c47cb9474",
+    "deploy/P1/4B/src/minimum.py": "8cf18fd809ff2f3548bfebe831e8a105e61e4299b9a0323d6903a10a3a8153cb",
+    "deploy/P1/4B/src/numeric.py": "80840ff29885cd40b012aff2e6324e3434747d6ba4485faad5758ba0a0f82817",
+    "deploy/P1/4B/src/online3.py": "14e6a7badd0090a9ef9c70ef4d2e93048ef540fb24e682f3bd51ad27d68c9ea1",
+    "deploy/P1/4B/src/online_early.py": "b5d132e459b31f43a2fd9f801c0aef50082922f764b21d3076f935567c082ecb",
+    "deploy/P1/4B/src/online_extended.py": "cc6331e9144dca4bba92a41815859dcaaa4dd01dd486fa81e286c6e12f5791a0",
+    "deploy/P1/4B/src/online_probe.py": "87acc4717850f3f2c1faf584b1fc26b2d72fca88bd82b73459c85e17e6a2ed96",
+    "deploy/P1/4B/src/online_run.py": "461fa8133b8c3aab0f8f424b1d0f3c8ee106d38a238bacaa1c601f022f5855d9",
+    "deploy/P1/4B/src/online_v3.py": "cf19c9ca19c1ae51465c3c18ad4c635b4b2634d80e55e5bf8d1c7108fc99307f",
+    "deploy/P1/4B/src/p1_kernel.py": "ec9256a2f7869b416a7b0812f63170d802810b53bb39d766afc8578d4a2e6148",
+    "deploy/P1/4B/src/paired.py": "13edb5e65f1784075c15b9168b885f20c071e290605b780c9b6a49d7b94dbb88",
+    "deploy/P1/4B/src/paired_deep.py": "af606e66b332e03df3e823ae159fc173ff7a3c9c27fc8115161967237ac8c4d5",
+    "deploy/P1/4B/src/paired_test.py": "76ffcdb6c8777540406cac6dd03fecbd5cc98eb58b6745f7c7a4e20b25bb5f59",
+    "deploy/P1/4B/src/paper.py": "4c3b0fc326450362edd67a255dc4a09bd4a3d71a95b951c925603e733ddd9fdf",
+    "deploy/P1/4B/src/parity.py": "b15a74d7e652e8153d92556225aad06035f8fb16f6a27f7626e805e402df68c8",
+    "deploy/P1/4B/src/parts3.py": "335a83ccd19aac7a8febb54ec5e69e527a7b01734833a3090cb189bbcc9cca14",
+    "deploy/P1/4B/src/plan.py": "5f1e85f8f52254d7a8dabe7afd47723e850ade75e13b0b4c10c3905b5dfcb572",
+    "deploy/P1/4B/src/plot_early.py": "c366f3a597aa2d68c143b2817e6d3d4e607280cb6234f27cf5268d2345736868",
+    "deploy/P1/4B/src/policies.py": "5ce34426957dbfcbe810bc6a6ba005a0962548d466e1ad33ffa91448708c9877",
+    "deploy/P1/4B/src/policy_early.py": "a40d1e27475ae266034a7815a90f744cebd05c812be9c645736b84097a5e4f78",
+    "deploy/P1/4B/src/policy_ref.py": "c8f125920eb8566a840ed2b4f6defe64dd5553f6b4527ef29068b476fa1f51b6",
+    "deploy/P1/4B/src/policy_reference.py": "7db2215c267aa2a96b38aadc66f96caf51300199f8250cf87bbe585f2d103085",
+    "deploy/P1/4B/src/predict3.py": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "deploy/P1/4B/src/predictor_cost.py": "eb8c2c040001400685be852765285a262874804832f8fc042e7f86348261d8ec",
+    "deploy/P1/4B/src/prepare.py": "b206896ebc455119b3531e192c108cf4d356b134e222928533b4bb139a60fa10",
+    "deploy/P1/4B/src/prior.py": "aadab25ab71038a19df1683c78bc2aa3a5c4c01e1c7ef91cd73db9892fe4227c",
+    "deploy/P1/4B/src/prior3.py": "eb433775562f505dedb186f99602fc53dd04a82402978399318cb24f9806f8c1",
+    "deploy/P1/4B/src/progress3.py": "d8dbe315c646fcb9b3f0a5e7056df4439680a8d2e7960b1bc79d9dd69edb742a",
+    "deploy/P1/4B/src/queue_state.py": "5a629c11e1811a5ad890a73295058185e87820ddfbd3234dfca57c99e7659368",
+    "deploy/P1/4B/src/reference.py": "8090aad89925bae986158dc68faa077a3b7a1342102d45658552d87cdc22759c",
+    "deploy/P1/4B/src/refit3.py": "a77f177c9cc37bf0f62c51163a35b49fa5efd50a0813e6ba546918c2b026cddc",
+    "deploy/P1/4B/src/replay_checks.py": "04694607058158d5b95aaad6f342466bd99050d3d776efb01c2c8d87cbf33136",
+    "deploy/P1/4B/src/report3.py": "3e156a329971a06cdc5cd332639bc5307366d1db8c13a29944f3e9d4dbe8c64b",
+    "deploy/P1/4B/src/report_early.py": "a66dbee2b900c28c7c02c7222efb87081abd09cb31b954c5d10841fd12f332aa",
+    "deploy/P1/4B/src/report_extended.py": "9a4dc6c15d81560650c26b9821be02c78ad7ee976ac3c55bac2eb5d9a5b969bd",
+    "deploy/P1/4B/src/research_figures.py": "5a69410d55387becb6d5731e6c34a7a904eb37709d0e1ef4e77e7ffb85292dce",
+    "deploy/P1/4B/src/runner.py": "24e87920d8c8a57e1e313e58997c8936b3b4ff4a5dad0ecd2156ea8f9ad22047",
+    "deploy/P1/4B/src/scan_analysis.py": "c814fc0e247e161be313efde4461f798bd755d7d82a9d0b24d0d6a7dc5c6dcad",
+    "deploy/P1/4B/src/scores3.py": "fc7150c5de5f402e093fc64001112a2d3bc5db1deab3c6df82f1e52dcf0f7928",
+    "deploy/P1/4B/src/sensitivity.py": "14838d5ba63e3bf2ee8102fe96d28eb4ff510d79d0b71f748bf087aef1815c2e",
+    "deploy/P1/4B/src/signals.py": "e69d60e2ceae21bccf591f1eb8c62cfd68811eb7b37bc06069e8ff70b92afecb",
+    "deploy/P1/4B/src/stat3.py": "5c63e638940f3de12a23180b63759c8b413e12e7bb70bd14760c93f6624c33b9",
+    "deploy/P1/4B/src/state_kernels.py": "c68fadfde505246440bfd4dfffdb3e816f9d5c4514a55844a838cb93cc100c6a",
+    "deploy/P1/4B/src/statistics_early.py": "5249a3acfb48a469a5d22412cf669fa285f261d271e25d131faca80e7de9a17f",
+    "deploy/P1/4B/src/strict.py": "3f8dd419f2c4966fe83ca81f9717c6232fb3d2f789af845d0d7edcc5306eca2c",
+    "deploy/P1/4B/src/summarize_depth.py": "a6959980402a2458ee4c3f338c3b160c5ccf4e17a546e34890c81fa56249d626",
+    "deploy/P1/4B/src/summarize_online.py": "b0dca712c321cbb9b325156198057b38a1c86688e11043487c5ffbef2ac9c6e5",
+    "deploy/P1/4B/src/summarize_trace.py": "c3777ed265504bd06c987b546970f4ad61cab6c32e70883d1ba3f397c29d1a81",
+    "deploy/P1/4B/src/sweep3.py": "39d1f95d39816288093d7f2ad8d61d3e8a6e1ac0c7db05471c04361079784fb8",
+    "deploy/P1/4B/src/sync_formal.py": "dbdc1b024acf8c91885ab200b822111c4de12d869486066a1e77830b2d02e693",
+    "deploy/P1/4B/src/sync_stage.py": "859f28d246f5e02013622321881a687f67e47bc1c491927e39c34aef4b25af98",
+    "deploy/P1/4B/src/tables3.py": "940a63ec98798188c4d1f29199ff1e7e77407e2a5d8484908d7cc15659626d09",
+    "deploy/P1/4B/src/test_extended.py": "dbabecf9fa07b3b292ad64d0ee6878cc4ceb1a81af277bd782dcb8172c147f0e",
+    "deploy/P1/4B/src/utility_models.py": "fe1d95cf8f09549ade360b49e1fd5f6d93d9fc22b28494449cb23ada971f86a1",
+    "deploy/P1/4B/src/v3_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P1/4B/src/v3_segments.py": "2866a05f4e1dd53a8a2f8b46063d953f4170620cb3150abdd88fef88634852a0",
+    "deploy/P1/4B/src/weight4.py": "b98edc858c69caeec90d8ae88e71abbf6267d51f805cd066a2b80c61762567ee",
+    "deploy/P1/9B/checksums": "a47433fdb2fb1041d961fe6fae6b79ab6df6fa563e58059492be928ae8e69f04",
+    "deploy/P1/9B/src/actions.py": "f5e386857137bca05c84dfae33a487f286ce8d3e08dc14b1ff147747bbf33882",
+    "deploy/P1/9B/src/align_attention.py": "d7aa27d7ccc0c82b3ae88fbc6a7db31a45b44656d866d765fea6b6e089839142",
+    "deploy/P1/9B/src/analyze.py": "f55dfa584bfae888a24ccc5dde5540f7b080539ce4fcb01ce06fe9e3f0128389",
+    "deploy/P1/9B/src/archive_local.py": "b76d6ee204d0b03c149eecfee4c83ab3948aa96fe1f5254cb5cb414855c627cb",
+    "deploy/P1/9B/src/attention.py": "368419b1c8f4849a9a9ccca44c749383c1ad49f7d8ad5928388e0b0e40c7b9d8",
+    "deploy/P1/9B/src/audit3.py": "d1f7790fa757ee22d8e9a94870cad041db73192f45815f410b8882e6fcb96023",
+    "deploy/P1/9B/src/audit_extended.py": "c17751bd18769affcd04dd5e7774f95952d1d07112f253e86bf4bb6984bb7c36",
+    "deploy/P1/9B/src/baseline_rules.py": "4b6f557db31ea37b210fdaba1fea812b5b58328630548da20342cad59679104d",
+    "deploy/P1/9B/src/bench3.py": "b99f29407692c019984d6764a6995f75b208ed6e19d903fa315466ca0b1534e8",
+    "deploy/P1/9B/src/cases3.py": "71e7543c86b2d3024691ee03bae6274851f10c9612a01fb04df87d81075df1c7",
+    "deploy/P1/9B/src/chart3.py": "9c9749f28764acfe9e60071e26f86c7bb1c710b65dfdf76e47b3ac98768ec180",
+    "deploy/P1/9B/src/check_384.py": "675927f10c956e7b92ee41af7fa405d20a014f16c316d5612969aa1fb660fdb1",
+    "deploy/P1/9B/src/check_panel.py": "e6c41698771e69f249ebe0631f49315fa07c13cbfc475d6b925ec40c658b36bc",
+    "deploy/P1/9B/src/check_primary_32k.py": "cab22bb94d8a68a7627037a2b8d0d9d96acec2f769dbc9c255b4bb085dd22210",
+    "deploy/P1/9B/src/check_stage.py": "ddf2b538eb2a00ffd961ce5eea85643ba43e3cf4b12b7bd0740475242ec74db1",
+    "deploy/P1/9B/src/checkgpu.py": "7f1c5b4354dca303d1f802d1f5f9e9505633dff754d6403587c4ced9e185d284",
+    "deploy/P1/9B/src/checkgpu384.py": "131d027b7043500f348603facc33466fac1d8d0eb24f60e10b43ec0e745c47f7",
+    "deploy/P1/9B/src/choose3.py": "42f5d1743968d6540ebfaa5d9ae0b5342c5e629bf4558d9a4667ef877130e207",
+    "deploy/P1/9B/src/coherent.py": "343e545d67bb66bbcd9d456fe342014c81eb7d0f2a4b59c502f9f6e764275566",
+    "deploy/P1/9B/src/collect_early.py": "ed135c30129d76c8a0a4f9782dde8e763a22aa0208119c55747ad0b5de425d07",
+    "deploy/P1/9B/src/collect_test.py": "9d87a812c9d0d8b9efea868f273d9d4d61efec598323aa140c41958189eade1a",
+    "deploy/P1/9B/src/comparisons3.py": "03c74501487f199025c1555b49e4710eac42d8e70b72e0c9fe2a80aba8cab834",
+    "deploy/P1/9B/src/control_cuda.py": "681f00c76cb08b5d3767d1e3c34af7660a685bcaf30af360b2b86b0641e800c1",
+    "deploy/P1/9B/src/corpus.py": "255c38ea033435faa3196834c9466add0af24fbb5e76e05e4ea29a96e8631f4b",
+    "deploy/P1/9B/src/cross_prefix.py": "26f4830e5b9304e62d8ef774d034db841f41ce9975b3bbb67ac26f6a46ef38c8",
+    "deploy/P1/9B/src/cross_report.py": "f46d4787c64ade0243d95fecb0dc9894fff79b5e578f222c16e2ff79082148c4",
+    "deploy/P1/9B/src/cross_run.py": "f7c1726f4fba98208768bcbff07ea355fbd4b1aa7c7ef1a7ea331af2193c9f00",
+    "deploy/P1/9B/src/decide3.py": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "deploy/P1/9B/src/deep_probe.py": "3314fd13f372a9b4d72df9bbe5b45924b6442ed95beff002a12dcd3c19cb30d5",
+    "deploy/P1/9B/src/diagnose_gpu.py": "4405c8d1b36761399b6d9731500e7be3cf5e5f0a8a75d9faa1b5bf9cc1d5eec0",
+    "deploy/P1/9B/src/dispatch3.py": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "deploy/P1/9B/src/draft_grouped.py": "f1082d5b93ada0e5365c83d03a61d591ff0d4bdfb21d8ed7a5048dbfe0e81b0b",
+    "deploy/P1/9B/src/draft_segments.py": "ca7ecd77948fa2d498fa10e78a4a9046443a74f69cdadb9a7339308e7677dff7",
+    "deploy/P1/9B/src/drive3.py": "91c78d92766f8efb3d6ae844f757dc2c942e6eea8bb4e497c2614dbb894dd077",
+    "deploy/P1/9B/src/entropy.py": "dc2bd4c604a90601ecb86a260c6b11f84c77e18ab9b3a5937d63711417d3dcd2",
+    "deploy/P1/9B/src/evidence3.py": "1dc9a634059849e67a03bc031be15404b346706327c225a5eac5a5642b10a749",
+    "deploy/P1/9B/src/extended_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P1/9B/src/extended_segments.py": "4a7b8c41a6833d8f05a2b7533cb53e0a108daeb8f35737ce42e22bb98754c04c",
+    "deploy/P1/9B/src/features.py": "8ba887d7bd83b3529493a2b737198a1bebec2f457714442c73c9c3f46926ec34",
+    "deploy/P1/9B/src/fit_early.py": "8373725fb000bea47b4883eea9a4ebf9e416188f3a092d2389516263d8c5fc93",
+    "deploy/P1/9B/src/fit_extended.py": "8dcfc4aceff8b98ab7d7bb8577c7d02b6bd82cc7b58d4f957c31ba8adb5a5679",
+    "deploy/P1/9B/src/fork4.py": "56b49dae861b138ff9c94cdf051343858829d6dded615177e90866fced1b5011",
+    "deploy/P1/9B/src/fork_live.py": "07a11b474ee3fffaf2e365303f10f0718567634990e00199aec1b91a5e095b32",
+    "deploy/P1/9B/src/freeze3.py": "4101b0132e006317c3cc1af7ead4028890a4a46a1f4c582a602af0eda12dedfb",
+    "deploy/P1/9B/src/freeze_control3.py": "83c950ebcadc5cd68833c4fcd3ce4dae43829514bbfa1733ec2ceafe2664673b",
+    "deploy/P1/9B/src/freeze_early.py": "a0ca5ceb891946d373126df3bd2887421eb1b3d76f4e0ac9c5abb1e9aa88a2ea",
+    "deploy/P1/9B/src/freeze_inputs.py": "13f3ca1856aea0566d1ab0c9cd39644d1ac79d984664a7f1e0441c12ef46ac03",
+    "deploy/P1/9B/src/graph_costs.py": "229d0ae8e023b64293551506636672e29e7aa149520f68d8ff05f64f6d0968ae",
+    "deploy/P1/9B/src/hibana_feedback.py": "646fa13b26c69aa7a23f12a44b39552b66f5395b190f0891c34427197e527a8f",
+    "deploy/P1/9B/src/interval3.py": "c28029f7769de1f3983b88e9e06ba0f8e1fd21d7ab619bfde42f00aba0fc3387",
+    "deploy/P1/9B/src/ledger3.py": "fc88f49a2111dc11f6781a3893d3bafec31da2886dcb5ad0dbfec703913c824c",
+    "deploy/P1/9B/src/live.py": "a10d100547104d419db7806b403fdc17099048aa01462605e7eb8dc1c1ad0eda",
+    "deploy/P1/9B/src/local_controller.py": "082c9661fe7db2c0518cb437a9e168cd1ca5aa99ae416b20ea9b764daf1369ae",
+    "deploy/P1/9B/src/minfit.py": "08134ac4cc74a50cd55b0b2588f4ab32afbe170c5fef770d71f70a7c47cb9474",
+    "deploy/P1/9B/src/minimum.py": "8cf18fd809ff2f3548bfebe831e8a105e61e4299b9a0323d6903a10a3a8153cb",
+    "deploy/P1/9B/src/numeric.py": "80840ff29885cd40b012aff2e6324e3434747d6ba4485faad5758ba0a0f82817",
+    "deploy/P1/9B/src/online3.py": "14e6a7badd0090a9ef9c70ef4d2e93048ef540fb24e682f3bd51ad27d68c9ea1",
+    "deploy/P1/9B/src/online_early.py": "b5d132e459b31f43a2fd9f801c0aef50082922f764b21d3076f935567c082ecb",
+    "deploy/P1/9B/src/online_extended.py": "cc6331e9144dca4bba92a41815859dcaaa4dd01dd486fa81e286c6e12f5791a0",
+    "deploy/P1/9B/src/online_probe.py": "87acc4717850f3f2c1faf584b1fc26b2d72fca88bd82b73459c85e17e6a2ed96",
+    "deploy/P1/9B/src/online_run.py": "461fa8133b8c3aab0f8f424b1d0f3c8ee106d38a238bacaa1c601f022f5855d9",
+    "deploy/P1/9B/src/online_v3.py": "cf19c9ca19c1ae51465c3c18ad4c635b4b2634d80e55e5bf8d1c7108fc99307f",
+    "deploy/P1/9B/src/p1_kernel.py": "ec9256a2f7869b416a7b0812f63170d802810b53bb39d766afc8578d4a2e6148",
+    "deploy/P1/9B/src/paired.py": "13edb5e65f1784075c15b9168b885f20c071e290605b780c9b6a49d7b94dbb88",
+    "deploy/P1/9B/src/paired_deep.py": "af606e66b332e03df3e823ae159fc173ff7a3c9c27fc8115161967237ac8c4d5",
+    "deploy/P1/9B/src/paired_test.py": "76ffcdb6c8777540406cac6dd03fecbd5cc98eb58b6745f7c7a4e20b25bb5f59",
+    "deploy/P1/9B/src/paper.py": "4c3b0fc326450362edd67a255dc4a09bd4a3d71a95b951c925603e733ddd9fdf",
+    "deploy/P1/9B/src/parity.py": "b15a74d7e652e8153d92556225aad06035f8fb16f6a27f7626e805e402df68c8",
+    "deploy/P1/9B/src/parts3.py": "335a83ccd19aac7a8febb54ec5e69e527a7b01734833a3090cb189bbcc9cca14",
+    "deploy/P1/9B/src/plan.py": "5f1e85f8f52254d7a8dabe7afd47723e850ade75e13b0b4c10c3905b5dfcb572",
+    "deploy/P1/9B/src/plot_early.py": "c366f3a597aa2d68c143b2817e6d3d4e607280cb6234f27cf5268d2345736868",
+    "deploy/P1/9B/src/policies.py": "5ce34426957dbfcbe810bc6a6ba005a0962548d466e1ad33ffa91448708c9877",
+    "deploy/P1/9B/src/policy_early.py": "a40d1e27475ae266034a7815a90f744cebd05c812be9c645736b84097a5e4f78",
+    "deploy/P1/9B/src/policy_ref.py": "c8f125920eb8566a840ed2b4f6defe64dd5553f6b4527ef29068b476fa1f51b6",
+    "deploy/P1/9B/src/policy_reference.py": "7db2215c267aa2a96b38aadc66f96caf51300199f8250cf87bbe585f2d103085",
+    "deploy/P1/9B/src/predict3.py": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "deploy/P1/9B/src/predictor_cost.py": "eb8c2c040001400685be852765285a262874804832f8fc042e7f86348261d8ec",
+    "deploy/P1/9B/src/prepare.py": "b206896ebc455119b3531e192c108cf4d356b134e222928533b4bb139a60fa10",
+    "deploy/P1/9B/src/prior.py": "aadab25ab71038a19df1683c78bc2aa3a5c4c01e1c7ef91cd73db9892fe4227c",
+    "deploy/P1/9B/src/prior3.py": "eb433775562f505dedb186f99602fc53dd04a82402978399318cb24f9806f8c1",
+    "deploy/P1/9B/src/progress3.py": "d8dbe315c646fcb9b3f0a5e7056df4439680a8d2e7960b1bc79d9dd69edb742a",
+    "deploy/P1/9B/src/queue_state.py": "5a629c11e1811a5ad890a73295058185e87820ddfbd3234dfca57c99e7659368",
+    "deploy/P1/9B/src/reference.py": "8090aad89925bae986158dc68faa077a3b7a1342102d45658552d87cdc22759c",
+    "deploy/P1/9B/src/refit3.py": "a77f177c9cc37bf0f62c51163a35b49fa5efd50a0813e6ba546918c2b026cddc",
+    "deploy/P1/9B/src/replay_checks.py": "04694607058158d5b95aaad6f342466bd99050d3d776efb01c2c8d87cbf33136",
+    "deploy/P1/9B/src/report3.py": "3e156a329971a06cdc5cd332639bc5307366d1db8c13a29944f3e9d4dbe8c64b",
+    "deploy/P1/9B/src/report_early.py": "a66dbee2b900c28c7c02c7222efb87081abd09cb31b954c5d10841fd12f332aa",
+    "deploy/P1/9B/src/report_extended.py": "9a4dc6c15d81560650c26b9821be02c78ad7ee976ac3c55bac2eb5d9a5b969bd",
+    "deploy/P1/9B/src/research_figures.py": "5a69410d55387becb6d5731e6c34a7a904eb37709d0e1ef4e77e7ffb85292dce",
+    "deploy/P1/9B/src/runner.py": "e1f0406d0fdabc11a1c7dadfe812959107940e08035dbeace54d7b0049318af3",
+    "deploy/P1/9B/src/scan_analysis.py": "c814fc0e247e161be313efde4461f798bd755d7d82a9d0b24d0d6a7dc5c6dcad",
+    "deploy/P1/9B/src/scores3.py": "fc7150c5de5f402e093fc64001112a2d3bc5db1deab3c6df82f1e52dcf0f7928",
+    "deploy/P1/9B/src/sensitivity.py": "14838d5ba63e3bf2ee8102fe96d28eb4ff510d79d0b71f748bf087aef1815c2e",
+    "deploy/P1/9B/src/signals.py": "e69d60e2ceae21bccf591f1eb8c62cfd68811eb7b37bc06069e8ff70b92afecb",
+    "deploy/P1/9B/src/stat3.py": "5c63e638940f3de12a23180b63759c8b413e12e7bb70bd14760c93f6624c33b9",
+    "deploy/P1/9B/src/state_kernels.py": "c68fadfde505246440bfd4dfffdb3e816f9d5c4514a55844a838cb93cc100c6a",
+    "deploy/P1/9B/src/statistics_early.py": "5249a3acfb48a469a5d22412cf669fa285f261d271e25d131faca80e7de9a17f",
+    "deploy/P1/9B/src/strict.py": "3f8dd419f2c4966fe83ca81f9717c6232fb3d2f789af845d0d7edcc5306eca2c",
+    "deploy/P1/9B/src/summarize_depth.py": "a6959980402a2458ee4c3f338c3b160c5ccf4e17a546e34890c81fa56249d626",
+    "deploy/P1/9B/src/summarize_online.py": "b0dca712c321cbb9b325156198057b38a1c86688e11043487c5ffbef2ac9c6e5",
+    "deploy/P1/9B/src/summarize_trace.py": "c3777ed265504bd06c987b546970f4ad61cab6c32e70883d1ba3f397c29d1a81",
+    "deploy/P1/9B/src/sweep3.py": "39d1f95d39816288093d7f2ad8d61d3e8a6e1ac0c7db05471c04361079784fb8",
+    "deploy/P1/9B/src/sync_formal.py": "dbdc1b024acf8c91885ab200b822111c4de12d869486066a1e77830b2d02e693",
+    "deploy/P1/9B/src/sync_stage.py": "859f28d246f5e02013622321881a687f67e47bc1c491927e39c34aef4b25af98",
+    "deploy/P1/9B/src/tables3.py": "940a63ec98798188c4d1f29199ff1e7e77407e2a5d8484908d7cc15659626d09",
+    "deploy/P1/9B/src/test_extended.py": "dbabecf9fa07b3b292ad64d0ee6878cc4ceb1a81af277bd782dcb8172c147f0e",
+    "deploy/P1/9B/src/utility_models.py": "fe1d95cf8f09549ade360b49e1fd5f6d93d9fc22b28494449cb23ada971f86a1",
+    "deploy/P1/9B/src/v3_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P1/9B/src/v3_segments.py": "2866a05f4e1dd53a8a2f8b46063d953f4170620cb3150abdd88fef88634852a0",
+    "deploy/P1/9B/src/weight4.py": "b98edc858c69caeec90d8ae88e71abbf6267d51f805cd066a2b80c61762567ee",
+    "deploy/P2/4B/checksums": "94b74bbeb4b393d8ff9b45809056a4e099df85898f6e05d70b11204165fb5b57",
+    "deploy/P2/4B/src/actions.py": "f5e386857137bca05c84dfae33a487f286ce8d3e08dc14b1ff147747bbf33882",
+    "deploy/P2/4B/src/align_attention.py": "d7aa27d7ccc0c82b3ae88fbc6a7db31a45b44656d866d765fea6b6e089839142",
+    "deploy/P2/4B/src/analyze.py": "f55dfa584bfae888a24ccc5dde5540f7b080539ce4fcb01ce06fe9e3f0128389",
+    "deploy/P2/4B/src/archive_local.py": "b76d6ee204d0b03c149eecfee4c83ab3948aa96fe1f5254cb5cb414855c627cb",
+    "deploy/P2/4B/src/attention.py": "368419b1c8f4849a9a9ccca44c749383c1ad49f7d8ad5928388e0b0e40c7b9d8",
+    "deploy/P2/4B/src/audit3.py": "d1f7790fa757ee22d8e9a94870cad041db73192f45815f410b8882e6fcb96023",
+    "deploy/P2/4B/src/audit_extended.py": "c17751bd18769affcd04dd5e7774f95952d1d07112f253e86bf4bb6984bb7c36",
+    "deploy/P2/4B/src/baseline_rules.py": "4b6f557db31ea37b210fdaba1fea812b5b58328630548da20342cad59679104d",
+    "deploy/P2/4B/src/bench3.py": "b99f29407692c019984d6764a6995f75b208ed6e19d903fa315466ca0b1534e8",
+    "deploy/P2/4B/src/cases3.py": "71e7543c86b2d3024691ee03bae6274851f10c9612a01fb04df87d81075df1c7",
+    "deploy/P2/4B/src/chart3.py": "9c9749f28764acfe9e60071e26f86c7bb1c710b65dfdf76e47b3ac98768ec180",
+    "deploy/P2/4B/src/check_384.py": "675927f10c956e7b92ee41af7fa405d20a014f16c316d5612969aa1fb660fdb1",
+    "deploy/P2/4B/src/check_panel.py": "e6c41698771e69f249ebe0631f49315fa07c13cbfc475d6b925ec40c658b36bc",
+    "deploy/P2/4B/src/check_primary_32k.py": "cab22bb94d8a68a7627037a2b8d0d9d96acec2f769dbc9c255b4bb085dd22210",
+    "deploy/P2/4B/src/check_stage.py": "ddf2b538eb2a00ffd961ce5eea85643ba43e3cf4b12b7bd0740475242ec74db1",
+    "deploy/P2/4B/src/checkgpu.py": "7f1c5b4354dca303d1f802d1f5f9e9505633dff754d6403587c4ced9e185d284",
+    "deploy/P2/4B/src/checkgpu384.py": "131d027b7043500f348603facc33466fac1d8d0eb24f60e10b43ec0e745c47f7",
+    "deploy/P2/4B/src/choose3.py": "42f5d1743968d6540ebfaa5d9ae0b5342c5e629bf4558d9a4667ef877130e207",
+    "deploy/P2/4B/src/coherent.py": "343e545d67bb66bbcd9d456fe342014c81eb7d0f2a4b59c502f9f6e764275566",
+    "deploy/P2/4B/src/collect_early.py": "ed135c30129d76c8a0a4f9782dde8e763a22aa0208119c55747ad0b5de425d07",
+    "deploy/P2/4B/src/collect_test.py": "9d87a812c9d0d8b9efea868f273d9d4d61efec598323aa140c41958189eade1a",
+    "deploy/P2/4B/src/comparisons3.py": "03c74501487f199025c1555b49e4710eac42d8e70b72e0c9fe2a80aba8cab834",
+    "deploy/P2/4B/src/control_cuda.py": "681f00c76cb08b5d3767d1e3c34af7660a685bcaf30af360b2b86b0641e800c1",
+    "deploy/P2/4B/src/corpus.py": "255c38ea033435faa3196834c9466add0af24fbb5e76e05e4ea29a96e8631f4b",
+    "deploy/P2/4B/src/cross_prefix.py": "26f4830e5b9304e62d8ef774d034db841f41ce9975b3bbb67ac26f6a46ef38c8",
+    "deploy/P2/4B/src/cross_report.py": "f46d4787c64ade0243d95fecb0dc9894fff79b5e578f222c16e2ff79082148c4",
+    "deploy/P2/4B/src/cross_run.py": "f7c1726f4fba98208768bcbff07ea355fbd4b1aa7c7ef1a7ea331af2193c9f00",
+    "deploy/P2/4B/src/decide3.py": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "deploy/P2/4B/src/deep_probe.py": "3314fd13f372a9b4d72df9bbe5b45924b6442ed95beff002a12dcd3c19cb30d5",
+    "deploy/P2/4B/src/diagnose_gpu.py": "4405c8d1b36761399b6d9731500e7be3cf5e5f0a8a75d9faa1b5bf9cc1d5eec0",
+    "deploy/P2/4B/src/dispatch3.py": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "deploy/P2/4B/src/draft_grouped.py": "f1082d5b93ada0e5365c83d03a61d591ff0d4bdfb21d8ed7a5048dbfe0e81b0b",
+    "deploy/P2/4B/src/draft_segments.py": "ca7ecd77948fa2d498fa10e78a4a9046443a74f69cdadb9a7339308e7677dff7",
+    "deploy/P2/4B/src/drive3.py": "91c78d92766f8efb3d6ae844f757dc2c942e6eea8bb4e497c2614dbb894dd077",
+    "deploy/P2/4B/src/entropy.py": "dc2bd4c604a90601ecb86a260c6b11f84c77e18ab9b3a5937d63711417d3dcd2",
+    "deploy/P2/4B/src/evidence3.py": "1dc9a634059849e67a03bc031be15404b346706327c225a5eac5a5642b10a749",
+    "deploy/P2/4B/src/extended_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P2/4B/src/extended_segments.py": "4a7b8c41a6833d8f05a2b7533cb53e0a108daeb8f35737ce42e22bb98754c04c",
+    "deploy/P2/4B/src/features.py": "8ba887d7bd83b3529493a2b737198a1bebec2f457714442c73c9c3f46926ec34",
+    "deploy/P2/4B/src/fit_early.py": "8373725fb000bea47b4883eea9a4ebf9e416188f3a092d2389516263d8c5fc93",
+    "deploy/P2/4B/src/fit_extended.py": "8dcfc4aceff8b98ab7d7bb8577c7d02b6bd82cc7b58d4f957c31ba8adb5a5679",
+    "deploy/P2/4B/src/fork4.py": "56b49dae861b138ff9c94cdf051343858829d6dded615177e90866fced1b5011",
+    "deploy/P2/4B/src/fork_live.py": "07a11b474ee3fffaf2e365303f10f0718567634990e00199aec1b91a5e095b32",
+    "deploy/P2/4B/src/freeze3.py": "4101b0132e006317c3cc1af7ead4028890a4a46a1f4c582a602af0eda12dedfb",
+    "deploy/P2/4B/src/freeze_control3.py": "83c950ebcadc5cd68833c4fcd3ce4dae43829514bbfa1733ec2ceafe2664673b",
+    "deploy/P2/4B/src/freeze_early.py": "a0ca5ceb891946d373126df3bd2887421eb1b3d76f4e0ac9c5abb1e9aa88a2ea",
+    "deploy/P2/4B/src/freeze_inputs.py": "13f3ca1856aea0566d1ab0c9cd39644d1ac79d984664a7f1e0441c12ef46ac03",
+    "deploy/P2/4B/src/graph_costs.py": "229d0ae8e023b64293551506636672e29e7aa149520f68d8ff05f64f6d0968ae",
+    "deploy/P2/4B/src/hibana_feedback.py": "646fa13b26c69aa7a23f12a44b39552b66f5395b190f0891c34427197e527a8f",
+    "deploy/P2/4B/src/interval3.py": "c28029f7769de1f3983b88e9e06ba0f8e1fd21d7ab619bfde42f00aba0fc3387",
+    "deploy/P2/4B/src/ledger3.py": "fc88f49a2111dc11f6781a3893d3bafec31da2886dcb5ad0dbfec703913c824c",
+    "deploy/P2/4B/src/live.py": "a10d100547104d419db7806b403fdc17099048aa01462605e7eb8dc1c1ad0eda",
+    "deploy/P2/4B/src/local_controller.py": "082c9661fe7db2c0518cb437a9e168cd1ca5aa99ae416b20ea9b764daf1369ae",
+    "deploy/P2/4B/src/minfit.py": "08134ac4cc74a50cd55b0b2588f4ab32afbe170c5fef770d71f70a7c47cb9474",
+    "deploy/P2/4B/src/minimum.py": "8cf18fd809ff2f3548bfebe831e8a105e61e4299b9a0323d6903a10a3a8153cb",
+    "deploy/P2/4B/src/numeric.py": "80840ff29885cd40b012aff2e6324e3434747d6ba4485faad5758ba0a0f82817",
+    "deploy/P2/4B/src/online3.py": "14e6a7badd0090a9ef9c70ef4d2e93048ef540fb24e682f3bd51ad27d68c9ea1",
+    "deploy/P2/4B/src/online_early.py": "b5d132e459b31f43a2fd9f801c0aef50082922f764b21d3076f935567c082ecb",
+    "deploy/P2/4B/src/online_extended.py": "cc6331e9144dca4bba92a41815859dcaaa4dd01dd486fa81e286c6e12f5791a0",
+    "deploy/P2/4B/src/online_probe.py": "87acc4717850f3f2c1faf584b1fc26b2d72fca88bd82b73459c85e17e6a2ed96",
+    "deploy/P2/4B/src/online_run.py": "461fa8133b8c3aab0f8f424b1d0f3c8ee106d38a238bacaa1c601f022f5855d9",
+    "deploy/P2/4B/src/online_v3.py": "cf19c9ca19c1ae51465c3c18ad4c635b4b2634d80e55e5bf8d1c7108fc99307f",
+    "deploy/P2/4B/src/p1_kernel.py": "ec9256a2f7869b416a7b0812f63170d802810b53bb39d766afc8578d4a2e6148",
+    "deploy/P2/4B/src/paired.py": "13edb5e65f1784075c15b9168b885f20c071e290605b780c9b6a49d7b94dbb88",
+    "deploy/P2/4B/src/paired_deep.py": "af606e66b332e03df3e823ae159fc173ff7a3c9c27fc8115161967237ac8c4d5",
+    "deploy/P2/4B/src/paired_test.py": "76ffcdb6c8777540406cac6dd03fecbd5cc98eb58b6745f7c7a4e20b25bb5f59",
+    "deploy/P2/4B/src/paper.py": "4c3b0fc326450362edd67a255dc4a09bd4a3d71a95b951c925603e733ddd9fdf",
+    "deploy/P2/4B/src/parity.py": "b15a74d7e652e8153d92556225aad06035f8fb16f6a27f7626e805e402df68c8",
+    "deploy/P2/4B/src/parts3.py": "335a83ccd19aac7a8febb54ec5e69e527a7b01734833a3090cb189bbcc9cca14",
+    "deploy/P2/4B/src/plan.py": "5f1e85f8f52254d7a8dabe7afd47723e850ade75e13b0b4c10c3905b5dfcb572",
+    "deploy/P2/4B/src/plot_early.py": "c366f3a597aa2d68c143b2817e6d3d4e607280cb6234f27cf5268d2345736868",
+    "deploy/P2/4B/src/policies.py": "5ce34426957dbfcbe810bc6a6ba005a0962548d466e1ad33ffa91448708c9877",
+    "deploy/P2/4B/src/policy_early.py": "a40d1e27475ae266034a7815a90f744cebd05c812be9c645736b84097a5e4f78",
+    "deploy/P2/4B/src/policy_ref.py": "c8f125920eb8566a840ed2b4f6defe64dd5553f6b4527ef29068b476fa1f51b6",
+    "deploy/P2/4B/src/policy_reference.py": "7db2215c267aa2a96b38aadc66f96caf51300199f8250cf87bbe585f2d103085",
+    "deploy/P2/4B/src/predict3.py": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "deploy/P2/4B/src/predictor_cost.py": "eb8c2c040001400685be852765285a262874804832f8fc042e7f86348261d8ec",
+    "deploy/P2/4B/src/prepare.py": "b206896ebc455119b3531e192c108cf4d356b134e222928533b4bb139a60fa10",
+    "deploy/P2/4B/src/prior.py": "aadab25ab71038a19df1683c78bc2aa3a5c4c01e1c7ef91cd73db9892fe4227c",
+    "deploy/P2/4B/src/prior3.py": "eb433775562f505dedb186f99602fc53dd04a82402978399318cb24f9806f8c1",
+    "deploy/P2/4B/src/progress3.py": "d8dbe315c646fcb9b3f0a5e7056df4439680a8d2e7960b1bc79d9dd69edb742a",
+    "deploy/P2/4B/src/queue_state.py": "5a629c11e1811a5ad890a73295058185e87820ddfbd3234dfca57c99e7659368",
+    "deploy/P2/4B/src/reference.py": "8090aad89925bae986158dc68faa077a3b7a1342102d45658552d87cdc22759c",
+    "deploy/P2/4B/src/refit3.py": "a77f177c9cc37bf0f62c51163a35b49fa5efd50a0813e6ba546918c2b026cddc",
+    "deploy/P2/4B/src/replay_checks.py": "04694607058158d5b95aaad6f342466bd99050d3d776efb01c2c8d87cbf33136",
+    "deploy/P2/4B/src/report3.py": "3e156a329971a06cdc5cd332639bc5307366d1db8c13a29944f3e9d4dbe8c64b",
+    "deploy/P2/4B/src/report_early.py": "a66dbee2b900c28c7c02c7222efb87081abd09cb31b954c5d10841fd12f332aa",
+    "deploy/P2/4B/src/report_extended.py": "9a4dc6c15d81560650c26b9821be02c78ad7ee976ac3c55bac2eb5d9a5b969bd",
+    "deploy/P2/4B/src/research_figures.py": "5a69410d55387becb6d5731e6c34a7a904eb37709d0e1ef4e77e7ffb85292dce",
+    "deploy/P2/4B/src/runner.py": "24e87920d8c8a57e1e313e58997c8936b3b4ff4a5dad0ecd2156ea8f9ad22047",
+    "deploy/P2/4B/src/scan_analysis.py": "c814fc0e247e161be313efde4461f798bd755d7d82a9d0b24d0d6a7dc5c6dcad",
+    "deploy/P2/4B/src/scores3.py": "fc7150c5de5f402e093fc64001112a2d3bc5db1deab3c6df82f1e52dcf0f7928",
+    "deploy/P2/4B/src/sensitivity.py": "14838d5ba63e3bf2ee8102fe96d28eb4ff510d79d0b71f748bf087aef1815c2e",
+    "deploy/P2/4B/src/signals.py": "e69d60e2ceae21bccf591f1eb8c62cfd68811eb7b37bc06069e8ff70b92afecb",
+    "deploy/P2/4B/src/stat3.py": "5c63e638940f3de12a23180b63759c8b413e12e7bb70bd14760c93f6624c33b9",
+    "deploy/P2/4B/src/state_kernels.py": "c68fadfde505246440bfd4dfffdb3e816f9d5c4514a55844a838cb93cc100c6a",
+    "deploy/P2/4B/src/statistics_early.py": "5249a3acfb48a469a5d22412cf669fa285f261d271e25d131faca80e7de9a17f",
+    "deploy/P2/4B/src/strict.py": "3f8dd419f2c4966fe83ca81f9717c6232fb3d2f789af845d0d7edcc5306eca2c",
+    "deploy/P2/4B/src/summarize_depth.py": "a6959980402a2458ee4c3f338c3b160c5ccf4e17a546e34890c81fa56249d626",
+    "deploy/P2/4B/src/summarize_online.py": "b0dca712c321cbb9b325156198057b38a1c86688e11043487c5ffbef2ac9c6e5",
+    "deploy/P2/4B/src/summarize_trace.py": "c3777ed265504bd06c987b546970f4ad61cab6c32e70883d1ba3f397c29d1a81",
+    "deploy/P2/4B/src/sweep3.py": "39d1f95d39816288093d7f2ad8d61d3e8a6e1ac0c7db05471c04361079784fb8",
+    "deploy/P2/4B/src/sync_formal.py": "dbdc1b024acf8c91885ab200b822111c4de12d869486066a1e77830b2d02e693",
+    "deploy/P2/4B/src/sync_stage.py": "859f28d246f5e02013622321881a687f67e47bc1c491927e39c34aef4b25af98",
+    "deploy/P2/4B/src/tables3.py": "940a63ec98798188c4d1f29199ff1e7e77407e2a5d8484908d7cc15659626d09",
+    "deploy/P2/4B/src/test_extended.py": "dbabecf9fa07b3b292ad64d0ee6878cc4ceb1a81af277bd782dcb8172c147f0e",
+    "deploy/P2/4B/src/utility_models.py": "fe1d95cf8f09549ade360b49e1fd5f6d93d9fc22b28494449cb23ada971f86a1",
+    "deploy/P2/4B/src/v3_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P2/4B/src/v3_segments.py": "2866a05f4e1dd53a8a2f8b46063d953f4170620cb3150abdd88fef88634852a0",
+    "deploy/P2/4B/src/weight4.py": "b98edc858c69caeec90d8ae88e71abbf6267d51f805cd066a2b80c61762567ee",
+    "deploy/P2/9B/checksums": "c7aef707955bd57a344c41e2347ad7955d53383a82416679804eb02ff3edd2e9",
+    "deploy/P2/9B/src/actions.py": "f5e386857137bca05c84dfae33a487f286ce8d3e08dc14b1ff147747bbf33882",
+    "deploy/P2/9B/src/align_attention.py": "d7aa27d7ccc0c82b3ae88fbc6a7db31a45b44656d866d765fea6b6e089839142",
+    "deploy/P2/9B/src/analyze.py": "f55dfa584bfae888a24ccc5dde5540f7b080539ce4fcb01ce06fe9e3f0128389",
+    "deploy/P2/9B/src/archive_local.py": "b76d6ee204d0b03c149eecfee4c83ab3948aa96fe1f5254cb5cb414855c627cb",
+    "deploy/P2/9B/src/attention.py": "368419b1c8f4849a9a9ccca44c749383c1ad49f7d8ad5928388e0b0e40c7b9d8",
+    "deploy/P2/9B/src/audit3.py": "d1f7790fa757ee22d8e9a94870cad041db73192f45815f410b8882e6fcb96023",
+    "deploy/P2/9B/src/audit_extended.py": "c17751bd18769affcd04dd5e7774f95952d1d07112f253e86bf4bb6984bb7c36",
+    "deploy/P2/9B/src/baseline_rules.py": "4b6f557db31ea37b210fdaba1fea812b5b58328630548da20342cad59679104d",
+    "deploy/P2/9B/src/bench3.py": "b99f29407692c019984d6764a6995f75b208ed6e19d903fa315466ca0b1534e8",
+    "deploy/P2/9B/src/cases3.py": "71e7543c86b2d3024691ee03bae6274851f10c9612a01fb04df87d81075df1c7",
+    "deploy/P2/9B/src/chart3.py": "9c9749f28764acfe9e60071e26f86c7bb1c710b65dfdf76e47b3ac98768ec180",
+    "deploy/P2/9B/src/check_384.py": "675927f10c956e7b92ee41af7fa405d20a014f16c316d5612969aa1fb660fdb1",
+    "deploy/P2/9B/src/check_panel.py": "e6c41698771e69f249ebe0631f49315fa07c13cbfc475d6b925ec40c658b36bc",
+    "deploy/P2/9B/src/check_primary_32k.py": "cab22bb94d8a68a7627037a2b8d0d9d96acec2f769dbc9c255b4bb085dd22210",
+    "deploy/P2/9B/src/check_stage.py": "ddf2b538eb2a00ffd961ce5eea85643ba43e3cf4b12b7bd0740475242ec74db1",
+    "deploy/P2/9B/src/checkgpu.py": "7f1c5b4354dca303d1f802d1f5f9e9505633dff754d6403587c4ced9e185d284",
+    "deploy/P2/9B/src/checkgpu384.py": "131d027b7043500f348603facc33466fac1d8d0eb24f60e10b43ec0e745c47f7",
+    "deploy/P2/9B/src/choose3.py": "42f5d1743968d6540ebfaa5d9ae0b5342c5e629bf4558d9a4667ef877130e207",
+    "deploy/P2/9B/src/coherent.py": "343e545d67bb66bbcd9d456fe342014c81eb7d0f2a4b59c502f9f6e764275566",
+    "deploy/P2/9B/src/collect_early.py": "ed135c30129d76c8a0a4f9782dde8e763a22aa0208119c55747ad0b5de425d07",
+    "deploy/P2/9B/src/collect_test.py": "9d87a812c9d0d8b9efea868f273d9d4d61efec598323aa140c41958189eade1a",
+    "deploy/P2/9B/src/comparisons3.py": "03c74501487f199025c1555b49e4710eac42d8e70b72e0c9fe2a80aba8cab834",
+    "deploy/P2/9B/src/control_cuda.py": "681f00c76cb08b5d3767d1e3c34af7660a685bcaf30af360b2b86b0641e800c1",
+    "deploy/P2/9B/src/corpus.py": "255c38ea033435faa3196834c9466add0af24fbb5e76e05e4ea29a96e8631f4b",
+    "deploy/P2/9B/src/cross_prefix.py": "26f4830e5b9304e62d8ef774d034db841f41ce9975b3bbb67ac26f6a46ef38c8",
+    "deploy/P2/9B/src/cross_report.py": "f46d4787c64ade0243d95fecb0dc9894fff79b5e578f222c16e2ff79082148c4",
+    "deploy/P2/9B/src/cross_run.py": "f7c1726f4fba98208768bcbff07ea355fbd4b1aa7c7ef1a7ea331af2193c9f00",
+    "deploy/P2/9B/src/decide3.py": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "deploy/P2/9B/src/deep_probe.py": "3314fd13f372a9b4d72df9bbe5b45924b6442ed95beff002a12dcd3c19cb30d5",
+    "deploy/P2/9B/src/diagnose_gpu.py": "4405c8d1b36761399b6d9731500e7be3cf5e5f0a8a75d9faa1b5bf9cc1d5eec0",
+    "deploy/P2/9B/src/dispatch3.py": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "deploy/P2/9B/src/draft_grouped.py": "f1082d5b93ada0e5365c83d03a61d591ff0d4bdfb21d8ed7a5048dbfe0e81b0b",
+    "deploy/P2/9B/src/draft_segments.py": "ca7ecd77948fa2d498fa10e78a4a9046443a74f69cdadb9a7339308e7677dff7",
+    "deploy/P2/9B/src/drive3.py": "91c78d92766f8efb3d6ae844f757dc2c942e6eea8bb4e497c2614dbb894dd077",
+    "deploy/P2/9B/src/entropy.py": "dc2bd4c604a90601ecb86a260c6b11f84c77e18ab9b3a5937d63711417d3dcd2",
+    "deploy/P2/9B/src/evidence3.py": "1dc9a634059849e67a03bc031be15404b346706327c225a5eac5a5642b10a749",
+    "deploy/P2/9B/src/extended_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P2/9B/src/extended_segments.py": "4a7b8c41a6833d8f05a2b7533cb53e0a108daeb8f35737ce42e22bb98754c04c",
+    "deploy/P2/9B/src/features.py": "8ba887d7bd83b3529493a2b737198a1bebec2f457714442c73c9c3f46926ec34",
+    "deploy/P2/9B/src/fit_early.py": "8373725fb000bea47b4883eea9a4ebf9e416188f3a092d2389516263d8c5fc93",
+    "deploy/P2/9B/src/fit_extended.py": "8dcfc4aceff8b98ab7d7bb8577c7d02b6bd82cc7b58d4f957c31ba8adb5a5679",
+    "deploy/P2/9B/src/fork4.py": "56b49dae861b138ff9c94cdf051343858829d6dded615177e90866fced1b5011",
+    "deploy/P2/9B/src/fork_live.py": "07a11b474ee3fffaf2e365303f10f0718567634990e00199aec1b91a5e095b32",
+    "deploy/P2/9B/src/freeze3.py": "4101b0132e006317c3cc1af7ead4028890a4a46a1f4c582a602af0eda12dedfb",
+    "deploy/P2/9B/src/freeze_control3.py": "83c950ebcadc5cd68833c4fcd3ce4dae43829514bbfa1733ec2ceafe2664673b",
+    "deploy/P2/9B/src/freeze_early.py": "a0ca5ceb891946d373126df3bd2887421eb1b3d76f4e0ac9c5abb1e9aa88a2ea",
+    "deploy/P2/9B/src/freeze_inputs.py": "13f3ca1856aea0566d1ab0c9cd39644d1ac79d984664a7f1e0441c12ef46ac03",
+    "deploy/P2/9B/src/graph_costs.py": "229d0ae8e023b64293551506636672e29e7aa149520f68d8ff05f64f6d0968ae",
+    "deploy/P2/9B/src/hibana_feedback.py": "646fa13b26c69aa7a23f12a44b39552b66f5395b190f0891c34427197e527a8f",
+    "deploy/P2/9B/src/interval3.py": "c28029f7769de1f3983b88e9e06ba0f8e1fd21d7ab619bfde42f00aba0fc3387",
+    "deploy/P2/9B/src/ledger3.py": "fc88f49a2111dc11f6781a3893d3bafec31da2886dcb5ad0dbfec703913c824c",
+    "deploy/P2/9B/src/live.py": "a10d100547104d419db7806b403fdc17099048aa01462605e7eb8dc1c1ad0eda",
+    "deploy/P2/9B/src/local_controller.py": "082c9661fe7db2c0518cb437a9e168cd1ca5aa99ae416b20ea9b764daf1369ae",
+    "deploy/P2/9B/src/minfit.py": "08134ac4cc74a50cd55b0b2588f4ab32afbe170c5fef770d71f70a7c47cb9474",
+    "deploy/P2/9B/src/minimum.py": "8cf18fd809ff2f3548bfebe831e8a105e61e4299b9a0323d6903a10a3a8153cb",
+    "deploy/P2/9B/src/numeric.py": "80840ff29885cd40b012aff2e6324e3434747d6ba4485faad5758ba0a0f82817",
+    "deploy/P2/9B/src/online3.py": "14e6a7badd0090a9ef9c70ef4d2e93048ef540fb24e682f3bd51ad27d68c9ea1",
+    "deploy/P2/9B/src/online_early.py": "b5d132e459b31f43a2fd9f801c0aef50082922f764b21d3076f935567c082ecb",
+    "deploy/P2/9B/src/online_extended.py": "cc6331e9144dca4bba92a41815859dcaaa4dd01dd486fa81e286c6e12f5791a0",
+    "deploy/P2/9B/src/online_probe.py": "87acc4717850f3f2c1faf584b1fc26b2d72fca88bd82b73459c85e17e6a2ed96",
+    "deploy/P2/9B/src/online_run.py": "461fa8133b8c3aab0f8f424b1d0f3c8ee106d38a238bacaa1c601f022f5855d9",
+    "deploy/P2/9B/src/online_v3.py": "cf19c9ca19c1ae51465c3c18ad4c635b4b2634d80e55e5bf8d1c7108fc99307f",
+    "deploy/P2/9B/src/p1_kernel.py": "ec9256a2f7869b416a7b0812f63170d802810b53bb39d766afc8578d4a2e6148",
+    "deploy/P2/9B/src/paired.py": "13edb5e65f1784075c15b9168b885f20c071e290605b780c9b6a49d7b94dbb88",
+    "deploy/P2/9B/src/paired_deep.py": "af606e66b332e03df3e823ae159fc173ff7a3c9c27fc8115161967237ac8c4d5",
+    "deploy/P2/9B/src/paired_test.py": "76ffcdb6c8777540406cac6dd03fecbd5cc98eb58b6745f7c7a4e20b25bb5f59",
+    "deploy/P2/9B/src/paper.py": "4c3b0fc326450362edd67a255dc4a09bd4a3d71a95b951c925603e733ddd9fdf",
+    "deploy/P2/9B/src/parity.py": "b15a74d7e652e8153d92556225aad06035f8fb16f6a27f7626e805e402df68c8",
+    "deploy/P2/9B/src/parts3.py": "335a83ccd19aac7a8febb54ec5e69e527a7b01734833a3090cb189bbcc9cca14",
+    "deploy/P2/9B/src/plan.py": "5f1e85f8f52254d7a8dabe7afd47723e850ade75e13b0b4c10c3905b5dfcb572",
+    "deploy/P2/9B/src/plot_early.py": "c366f3a597aa2d68c143b2817e6d3d4e607280cb6234f27cf5268d2345736868",
+    "deploy/P2/9B/src/policies.py": "5ce34426957dbfcbe810bc6a6ba005a0962548d466e1ad33ffa91448708c9877",
+    "deploy/P2/9B/src/policy_early.py": "a40d1e27475ae266034a7815a90f744cebd05c812be9c645736b84097a5e4f78",
+    "deploy/P2/9B/src/policy_ref.py": "c8f125920eb8566a840ed2b4f6defe64dd5553f6b4527ef29068b476fa1f51b6",
+    "deploy/P2/9B/src/policy_reference.py": "7db2215c267aa2a96b38aadc66f96caf51300199f8250cf87bbe585f2d103085",
+    "deploy/P2/9B/src/predict3.py": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "deploy/P2/9B/src/predictor_cost.py": "eb8c2c040001400685be852765285a262874804832f8fc042e7f86348261d8ec",
+    "deploy/P2/9B/src/prepare.py": "b206896ebc455119b3531e192c108cf4d356b134e222928533b4bb139a60fa10",
+    "deploy/P2/9B/src/prior.py": "aadab25ab71038a19df1683c78bc2aa3a5c4c01e1c7ef91cd73db9892fe4227c",
+    "deploy/P2/9B/src/prior3.py": "eb433775562f505dedb186f99602fc53dd04a82402978399318cb24f9806f8c1",
+    "deploy/P2/9B/src/progress3.py": "d8dbe315c646fcb9b3f0a5e7056df4439680a8d2e7960b1bc79d9dd69edb742a",
+    "deploy/P2/9B/src/queue_state.py": "5a629c11e1811a5ad890a73295058185e87820ddfbd3234dfca57c99e7659368",
+    "deploy/P2/9B/src/reference.py": "8090aad89925bae986158dc68faa077a3b7a1342102d45658552d87cdc22759c",
+    "deploy/P2/9B/src/refit3.py": "a77f177c9cc37bf0f62c51163a35b49fa5efd50a0813e6ba546918c2b026cddc",
+    "deploy/P2/9B/src/replay_checks.py": "04694607058158d5b95aaad6f342466bd99050d3d776efb01c2c8d87cbf33136",
+    "deploy/P2/9B/src/report3.py": "3e156a329971a06cdc5cd332639bc5307366d1db8c13a29944f3e9d4dbe8c64b",
+    "deploy/P2/9B/src/report_early.py": "a66dbee2b900c28c7c02c7222efb87081abd09cb31b954c5d10841fd12f332aa",
+    "deploy/P2/9B/src/report_extended.py": "9a4dc6c15d81560650c26b9821be02c78ad7ee976ac3c55bac2eb5d9a5b969bd",
+    "deploy/P2/9B/src/research_figures.py": "5a69410d55387becb6d5731e6c34a7a904eb37709d0e1ef4e77e7ffb85292dce",
+    "deploy/P2/9B/src/runner.py": "e1f0406d0fdabc11a1c7dadfe812959107940e08035dbeace54d7b0049318af3",
+    "deploy/P2/9B/src/scan_analysis.py": "c814fc0e247e161be313efde4461f798bd755d7d82a9d0b24d0d6a7dc5c6dcad",
+    "deploy/P2/9B/src/scores3.py": "fc7150c5de5f402e093fc64001112a2d3bc5db1deab3c6df82f1e52dcf0f7928",
+    "deploy/P2/9B/src/sensitivity.py": "14838d5ba63e3bf2ee8102fe96d28eb4ff510d79d0b71f748bf087aef1815c2e",
+    "deploy/P2/9B/src/signals.py": "e69d60e2ceae21bccf591f1eb8c62cfd68811eb7b37bc06069e8ff70b92afecb",
+    "deploy/P2/9B/src/stat3.py": "5c63e638940f3de12a23180b63759c8b413e12e7bb70bd14760c93f6624c33b9",
+    "deploy/P2/9B/src/state_kernels.py": "c68fadfde505246440bfd4dfffdb3e816f9d5c4514a55844a838cb93cc100c6a",
+    "deploy/P2/9B/src/statistics_early.py": "5249a3acfb48a469a5d22412cf669fa285f261d271e25d131faca80e7de9a17f",
+    "deploy/P2/9B/src/strict.py": "3f8dd419f2c4966fe83ca81f9717c6232fb3d2f789af845d0d7edcc5306eca2c",
+    "deploy/P2/9B/src/summarize_depth.py": "a6959980402a2458ee4c3f338c3b160c5ccf4e17a546e34890c81fa56249d626",
+    "deploy/P2/9B/src/summarize_online.py": "b0dca712c321cbb9b325156198057b38a1c86688e11043487c5ffbef2ac9c6e5",
+    "deploy/P2/9B/src/summarize_trace.py": "c3777ed265504bd06c987b546970f4ad61cab6c32e70883d1ba3f397c29d1a81",
+    "deploy/P2/9B/src/sweep3.py": "39d1f95d39816288093d7f2ad8d61d3e8a6e1ac0c7db05471c04361079784fb8",
+    "deploy/P2/9B/src/sync_formal.py": "dbdc1b024acf8c91885ab200b822111c4de12d869486066a1e77830b2d02e693",
+    "deploy/P2/9B/src/sync_stage.py": "859f28d246f5e02013622321881a687f67e47bc1c491927e39c34aef4b25af98",
+    "deploy/P2/9B/src/tables3.py": "940a63ec98798188c4d1f29199ff1e7e77407e2a5d8484908d7cc15659626d09",
+    "deploy/P2/9B/src/test_extended.py": "dbabecf9fa07b3b292ad64d0ee6878cc4ceb1a81af277bd782dcb8172c147f0e",
+    "deploy/P2/9B/src/utility_models.py": "fe1d95cf8f09549ade360b49e1fd5f6d93d9fc22b28494449cb23ada971f86a1",
+    "deploy/P2/9B/src/v3_cuda.py": "874f7e634a100bdb672e7b4ecf15bb7ad8a1486347176a3d08b816e564501990",
+    "deploy/P2/9B/src/v3_segments.py": "2866a05f4e1dd53a8a2f8b46063d953f4170620cb3150abdd88fef88634852a0",
+    "deploy/P2/9B/src/weight4.py": "b98edc858c69caeec90d8ae88e71abbf6267d51f805cd066a2b80c61762567ee",
+    "repo/BASE": "b26d2222643cd458d364558eeca579081427a12c07aca0e04c05ec71ae5a13ea",
+    "repo/results/gdn_ablation384_20261223_1607/data/4B.sha256": "20c7a2bdd94e6041ebcea0631e9e5dc1fa12c690fd34614c444c2b88acd2a286",
+    "repo/results/gdn_ablation384_20261223_1607/data/9B.sha256": "a6fec4eb36d3982144ff49aeb825134198c6e6c1d345612eac938c8bb6eb098d",
+    "repo/results/gdn_ablation384_20261223_1607/plan/jobs_384.csv": "4f9179d992c3e8e763fcd263dc1ccedf24e14de90e3c4c7cbf99aff3ddafc012",
+    "repo/results/gdn_ablation384_20261223_1607/plan/refs.json": "a3a764c748158dfbfec1c287f3298439b3e2b4df6c91ac51e34c37e1b795e07b",
+    "repo/results/gdn_ablation384_20261223_1607/receipts_384.csv": "50d89e54046eda54ead8b7e58c7a0f00ab0f9e5c5b4b526c08e4e347382c6ad5",
+    "repo/results/gdn_ablation384_20261223_1607/static_curves.json": "19b12a352eaf0bd8897d91f70f4eab9ed75506bc8e44ae4791cf2168a0946980",
+    "repo/results/gdn_ablation384_20261223_1607/tables/effects_independent.csv": "394f9c18e7b595b1e971e08c0fac43e7707de47b209ea2ba4f44a12860f7a4cb",
+    "repo/results/gdn_mtp_v3_decision_audit_20261217_1031/methods.json": "f4417938fdfa448e2551ee46940f388f8c4ea940b7123bcdb2377d244c49f5b6"
+  }
+}

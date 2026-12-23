@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 23 日 · Qwen3.5-9B 与 4B 的 P1 定价对照和 P2 组件复核
+
+[中文报告](results/gdn_p1_p2_20261223_1846_r2/REPORT.md) · [论文表格](results/gdn_p1_p2_20261223_1846_r2/paper.pdf) · [512 条正式记录](results/gdn_p1_p2_20261223_1846_r2/) · [配对收益与置信区间](results/gdn_p1_p2_20261223_1846_r2/tables/effects.csv) · [复算说明](results/gdn_p1_p2_20261223_1846_r2/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_p1_p2_20261223_1846_r2/)
+
+在 32 道已曝光开发题上，统一边际价格 0.4 的 TAU40 相对同算子 M1，9B 和 4B 的综合解码吞吐分别提升 **0.465%** 和 **0.537%**。P2 在统一价格下分别复核动态预测、提前锁定和一步补齐。两阶段各 256 条请求，全部与同卡普通解码逐 token 一致。
+
 ## 12 月 23 日 · Qwen3.5-9B 与 4B 的自适应 MTP 组件消融
 
 [中文报告](results/gdn_ablation384_20261223_1607/REPORT.md) · [英文论文表格](results/gdn_ablation384_20261223_1607/paper.pdf) · [384 条逐题结果](results/gdn_ablation384_20261223_1607/receipts_384.csv) · [配对统计](results/gdn_ablation384_20261223_1607/check_effects.csv) · [复算说明](results/gdn_ablation384_20261223_1607/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_ablation384_20261223_1607/)

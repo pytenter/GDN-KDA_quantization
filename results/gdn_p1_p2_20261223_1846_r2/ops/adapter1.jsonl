@@ -1,0 +1,14 @@
+{"utc": "2026-12-23T10:59:46.843120+00:00", "phase": "P1", "event": "enter"}
+{"utc": "2026-12-23T11:05:20.138889+00:00", "phase": "P1", "event": "qualified_local"}
+{"utc": "2026-12-23T11:05:22.839649+00:00", "phase": "P1", "event": "begin_engine", "model": "9B", "attempt": 0, "resumed": 0, "interrupted_block": false}
+{"utc": "2026-12-23T11:23:38.119002+00:00", "phase": "P1", "event": "engine_exit", "model": "9B", "rc": 0, "attempt": 0}
+{"utc": "2026-12-23T11:23:38.704490+00:00", "phase": "P1", "event": "begin_engine", "model": "4B", "attempt": 0, "resumed": 0, "interrupted_block": false}
+{"utc": "2026-12-23T11:37:28.608206+00:00", "phase": "P1", "event": "engine_exit", "model": "4B", "rc": 0, "attempt": 0}
+{"utc": "2026-12-23T11:37:33.338520+00:00", "phase": "P1", "event": "worker_verified", "size": 128}
+{"utc": "2026-12-23T11:41:14.102174+00:00", "phase": "P2", "event": "enter"}
+{"utc": "2026-12-23T11:47:08.949475+00:00", "phase": "P2", "event": "qualified_local"}
+{"utc": "2026-12-23T11:47:11.511816+00:00", "phase": "P2", "event": "begin_engine", "model": "9B", "attempt": 0, "resumed": 0, "interrupted_block": false}
+{"utc": "2026-12-23T12:06:05.939926+00:00", "phase": "P2", "event": "engine_exit", "model": "9B", "rc": 0, "attempt": 0}
+{"utc": "2026-12-23T12:06:06.544666+00:00", "phase": "P2", "event": "begin_engine", "model": "4B", "attempt": 0, "resumed": 0, "interrupted_block": false}
+{"utc": "2026-12-23T12:20:26.165590+00:00", "phase": "P2", "event": "engine_exit", "model": "4B", "rc": 0, "attempt": 0}
+{"utc": "2026-12-23T12:20:31.057352+00:00", "phase": "P2", "event": "worker_verified", "size": 128}

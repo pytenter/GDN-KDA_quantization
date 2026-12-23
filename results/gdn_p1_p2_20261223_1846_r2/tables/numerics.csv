@@ -1,0 +1,49 @@
+phase,model,gpu,context,arm,synthetic,legacy_ks_diff,legacy_action_diff,first_synthetic,qual_live,qual_diff,first_live_diff
+P1,9B,0,speed8,A,966,17,6,"[[1, 2, 9, 15]]",91,0,[]
+P1,9B,0,speed8,B,966,0,0,[],77,0,[]
+P1,9B,0,speed32,A,966,20,10,"[[1, 0, 3, 1]]",0,0,[]
+P1,9B,0,speed32,B,966,0,0,[],0,0,[]
+P1,9B,1,speed8,A,966,17,6,"[[1, 2, 9, 15]]",0,0,[]
+P1,9B,1,speed8,B,966,0,0,[],0,0,[]
+P1,9B,1,speed32,A,966,20,10,"[[1, 0, 3, 1]]",59,0,[]
+P1,9B,1,speed32,B,966,0,0,[],58,0,[]
+P1,4B,0,speed8,A,966,17,6,"[[1, 2, 9, 15]]",88,0,[]
+P1,4B,0,speed8,B,966,0,0,[],86,0,[]
+P1,4B,0,speed32,A,966,20,10,"[[1, 0, 3, 1]]",0,0,[]
+P1,4B,0,speed32,B,966,0,0,[],0,0,[]
+P1,4B,1,speed8,A,966,17,6,"[[1, 2, 9, 15]]",0,0,[]
+P1,4B,1,speed8,B,966,0,0,[],0,0,[]
+P1,4B,1,speed32,A,966,20,10,"[[1, 0, 3, 1]]",75,0,[]
+P1,4B,1,speed32,B,966,0,0,[],75,0,[]
+P2,9B,0,speed8,B,966,0,0,[],77,0,[]
+P2,9B,0,speed8,STATIC40,966,,,,64,,
+P2,9B,0,speed8,NOEXT40,966,,,,77,,
+P2,9B,0,speed8,NOLOCK40,966,,,,95,,
+P2,9B,0,speed32,B,966,0,0,[],0,0,[]
+P2,9B,0,speed32,STATIC40,966,,,,0,,
+P2,9B,0,speed32,NOEXT40,966,,,,0,,
+P2,9B,0,speed32,NOLOCK40,966,,,,0,,
+P2,9B,1,speed8,B,966,0,0,[],0,0,[]
+P2,9B,1,speed8,STATIC40,966,,,,0,,
+P2,9B,1,speed8,NOEXT40,966,,,,0,,
+P2,9B,1,speed8,NOLOCK40,966,,,,0,,
+P2,9B,1,speed32,B,966,0,0,[],58,0,[]
+P2,9B,1,speed32,STATIC40,966,,,,92,,
+P2,9B,1,speed32,NOEXT40,966,,,,63,,
+P2,9B,1,speed32,NOLOCK40,966,,,,66,,
+P2,4B,0,speed8,B,966,0,0,[],86,0,[]
+P2,4B,0,speed8,STATIC40,966,,,,84,,
+P2,4B,0,speed8,NOEXT40,966,,,,87,,
+P2,4B,0,speed8,NOLOCK40,966,,,,101,,
+P2,4B,0,speed32,B,966,0,0,[],0,0,[]
+P2,4B,0,speed32,STATIC40,966,,,,0,,
+P2,4B,0,speed32,NOEXT40,966,,,,0,,
+P2,4B,0,speed32,NOLOCK40,966,,,,0,,
+P2,4B,1,speed8,B,966,0,0,[],0,0,[]
+P2,4B,1,speed8,STATIC40,966,,,,0,,
+P2,4B,1,speed8,NOEXT40,966,,,,0,,
+P2,4B,1,speed8,NOLOCK40,966,,,,0,,
+P2,4B,1,speed32,B,966,0,0,[],75,0,[]
+P2,4B,1,speed32,STATIC40,966,,,,192,,
+P2,4B,1,speed32,NOEXT40,966,,,,77,,
+P2,4B,1,speed32,NOLOCK40,966,,,,87,,

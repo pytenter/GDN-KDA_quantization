@@ -1,0 +1,16 @@
+{
+  "phase": "P2",
+  "run_id": "gdn_p1_p2_20261223_1846_r2",
+  "protocol": "c931ead42947910c724fdd637eb5137104d73576158dc04def91716a5d5b75ef",
+  "sha256": {
+    "gpu0.csv": "3e1218b3bc5786c027de5d4b2b70e41bafbd30bbf0dfbf0c4de5fe6df010ba48",
+    "gpu1.csv": "6cebe7200ca7336ea25421db900dc278c33b0c3bfd4dab57724199bed76730c5"
+  },
+  "rounds": 107489,
+  "preflight_ok": true,
+  "a1_ok": true,
+  "policy_ok": true,
+  "graph_ok": true,
+  "timing_ok": true,
+  "identity_ok": true
+}
