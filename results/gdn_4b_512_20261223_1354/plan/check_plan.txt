@@ -1,0 +1,3 @@
+OK: 32 prompts, 512 new jobs (256/card), 352 missing fixed + 5 x 32, 24 separate drift checks, 736 unique planned requests after merge.
+OK: verified 224 historical requests, 192 A1 receipts, no pilot overlap and both frozen controller price bindings.
+OK: new receipt coverage and public A1 digests. Private token equality, clocks, runtime bindings and drift still require a separate audit.

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Historical 9B only. 128 questions, separate from matched comparisons.}
+\label{tab:qwen4b-history128}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Questions & Records & Decode & E2E & M1 decode & M1 E2E \\
+\midrule
+A1 AR & 128 & 256 & 49.833 & 46.437 & +145.811\% & +122.842\% \\
+C5-11 (M1) & 128 & 256 & 122.627 & 102.883 & +0.000\% & +0.000\% \\
+Utility-V3 & 128 & 256 & 120.824 & 101.600 & +1.489\% & +1.224\% \\
+SVIP & 128 & 256 & 117.367 & 99.161 & +4.481\% & +3.775\% \\
+Draft \& Verify & 128 & 256 & 111.443 & 94.891 & +10.036\% & +8.561\% \\
+SpecDec++ & 128 & 256 & 111.406 & 94.858 & +10.069\% & +8.503\% \\
+S-fast & 128 & 256 & 116.055 & 98.191 & +5.624\% & +4.575\% \\
+Fixed CV15 & 128 & 256 & 109.116 & 93.246 & +12.344\% & +10.681\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}

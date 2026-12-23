@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.75}
+\caption{Frozen 4B pricing vs frozen 9B pricing on the 4B model. Direction M2 / M1.}
+\label{tab:qwen4b-table5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Group & M1 decode & M2 decode & M2/M1 decode & W/T/L & M1 E2E & M2 E2E & M2/M1 E2E & M1 k & M2 k \\
+\midrule
+8K & 237.599 & 235.737 & \shortstack[r]{-0.784\%\\{\footnotesize [-1.263\%, -0.085\%] $^\dagger$}} & 3/0/13 & 220.023 & 218.425 & \shortstack[r]{-0.726\%\\{\footnotesize [-1.178\%, -0.088\%]}} & 5.536 & 5.779 \\
+32K & 229.406 & 222.543 & \shortstack[r]{-3.010\%\\{\footnotesize [-4.300\%, -1.767\%]}} & 0/0/16 & 177.798 & 173.487 & \shortstack[r]{-2.433\%\\{\footnotesize [-3.531\%, -1.412\%]}} & 6.581 & 7.353 \\
+all & 232.713 & 227.797 & \shortstack[r]{-1.903\%\\{\footnotesize [-2.608\%, -1.172\%]}} & 3/0/29 & 193.067 & 189.559 & \shortstack[r]{-1.583\%\\{\footnotesize [-2.187\%, -0.967\%]}} & 6.110 & 6.635 \\
+low\_8K & 252.241 & 247.534 & \shortstack[r]{-2.020\%\\{\footnotesize [-3.131\%, +3.660\%]}} & 1/0/7 & 209.656 & 206.453 & \shortstack[r]{-1.568\%\\{\footnotesize [-2.357\%, +2.193\%]}} & 7.069 & 7.659 \\
+low\_32K & 265.705 & 254.764 & \shortstack[r]{-4.098\%\\{\footnotesize [-6.210\%, -2.050\%]}} & 0/0/8 & 183.470 & 178.127 & \shortstack[r]{-2.721\%\\{\footnotesize [-4.487\%, -0.833\%]}} & 9.094 & 10.324 \\
+high\_8K & 233.791 & 232.627 & \shortstack[r]{-0.486\%\\{\footnotesize [-0.796\%, -0.172\%] $^\dagger$}} & 2/0/6 & 223.122 & 222.042 & \shortstack[r]{-0.474\%\\{\footnotesize [-0.770\%, -0.172\%]}} & 5.199 & 5.368 \\
+high\_32K & 210.993 & 205.907 & \shortstack[r]{-2.245\%\\{\footnotesize [-2.967\%, -1.390\%]}} & 0/0/8 & 174.354 & 170.647 & \shortstack[r]{-2.006\%\\{\footnotesize [-2.643\%, -1.260\%]}} & 5.615 & 6.222 \\
+\bottomrule
+\end{tabular}}
+\par\medskip\begin{minipage}{\textwidth}\footnotesize Depth is measured in proposed tokens. Percentages compare M2 with M1. The dagger marks an effect within the measured cross-run drift. No timing correction was applied.\end{minipage}
+\end{table*}

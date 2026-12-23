@@ -1,0 +1,16 @@
+{
+  "decode": {
+    "broad": true,
+    "cell_alert": {},
+    "pooled_log": -0.008040242805010093,
+    "positive": 1,
+    "threshold": 0.008040242805010093
+  },
+  "e2e": {
+    "broad": true,
+    "cell_alert": {},
+    "pooled_log": -0.004445049025934882,
+    "positive": 1,
+    "threshold": 0.004445049025934882
+  }
+}

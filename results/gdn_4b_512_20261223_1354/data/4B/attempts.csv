@@ -1,0 +1,9 @@
+tag,start_utc,elapsed_s,status,argv
+formal0,2026-12-23T06:18:21.967879+00:00,3923.146580219269,0,bash execute.sh 0 formal0 m1formal 4096 frozen.json
+formal1,2026-12-23T06:18:31.975513+00:00,3489.9286155700684,0,bash execute.sh 1 formal1 m1formal 4096 frozen.json
+post0,2026-12-23T07:23:49.620105+00:00,228.39210104942322,0,bash execute.sh 0 post0 m1formal 4096 frozen.json
+post1,2026-12-23T07:16:46.150046+00:00,198.96191883087158,0,bash execute.sh 1 post1 m1formal 4096 frozen.json
+pre0,2026-12-23T06:15:17.254217+00:00,183.7356195449829,0,bash execute.sh 0 pre0 m1formal 4096 frozen.json
+pre1,2026-12-23T06:15:17.254195+00:00,193.69783973693848,0,bash execute.sh 1 pre1 m1formal 4096 frozen.json
+qual0,2026-12-23T06:07:38.960998+00:00,289.5548059940338,0,bash execute.sh 0 qual0 p1check 96 frozen.json
+qual1,2026-12-23T06:07:38.960977+00:00,372.43541717529297,0,bash execute.sh 1 qual1 p1check 96 frozen.json

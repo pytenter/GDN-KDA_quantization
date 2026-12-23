@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 23 日 · Qwen3.5-4B 自适应 MTP 全深度复核
+
+[中文报告](results/gdn_4b_512_20261223_1354/REPORT.md) · [论文六表](results/gdn_4b_512_20261223_1354/tables/paper/tables.pdf) · [逐题结果](results/gdn_4b_512_20261223_1354/data/4B/requests.csv) · [复算说明](results/gdn_4b_512_20261223_1354/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_4b_512_20261223_1354/)
+
+在 32 道开发题上补测 512 条，合并历史 224 条后，704 条投机输出均与同卡普通解码逐 token 一致。沿用 9B 价格的 C5-11 对 Fixed-1～15 四折折外基线的综合解码收益为 **+15.879%**（95% 区间 +13.105%～+23.836%），端到端收益为 **+13.545%**。24 条独立复测显示解码速率有 −0.801% 的跨批偏移，8K 下两套定价的差距暂不能判定。
+
 ## 12 月 21 日 · Qwen3.5-4B 自适应 MTP 扩大复核
 
 [中文报告](results/gdn_4b_m1_32_20261221_2314/REPORT.md) · [逐题配对](results/gdn_4b_m1_32_20261221_2314/tables/4B/paired.csv) · [4B 与 9B 同题对照](results/gdn_4b_m1_32_20261221_2314/tables/scale_comparison.csv) · [CPU 复算](results/gdn_4b_m1_32_20261221_2314/REPRODUCE.md) · [实验代码](deployment_variants/20261221/gdn_4b_m1_32_20261221_2314/)

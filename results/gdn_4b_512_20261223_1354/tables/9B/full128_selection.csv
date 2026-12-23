@@ -1,0 +1,17 @@
+entropy,band,fold,k,train,test
+low,speed8,0,5,24,8
+low,speed8,1,7,24,8
+low,speed8,2,6,24,8
+low,speed8,3,6,24,8
+low,speed32,0,5,24,8
+low,speed32,1,5,24,8
+low,speed32,2,5,24,8
+low,speed32,3,5,24,8
+high,speed8,0,4,24,8
+high,speed8,1,4,24,8
+high,speed8,2,4,24,8
+high,speed8,3,3,24,8
+high,speed32,0,3,24,8
+high,speed32,1,3,24,8
+high,speed32,2,3,24,8
+high,speed32,3,3,24,8

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.75}
+\caption{M1 relative to each baseline. Within-device ratios and paired 95 percent intervals.}
+\label{tab:qwen4b-table2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Control & 8K decode & 32K decode & Overall decode & Decode W/T/L & Overall E2E & E2E W/T/L \\
+\midrule
+9B & A1 AR & \shortstack[r]{+180.763\%\\{\footnotesize [+122.829\%, +223.053\%]}} & \shortstack[r]{+151.683\%\\{\footnotesize [+117.545\%, +176.966\%]}} & \shortstack[r]{+165.826\%\\{\footnotesize [+131.137\%, +189.861\%]}} & 32/0/0 & \shortstack[r]{+137.640\%\\{\footnotesize [+106.060\%, +159.407\%]}} & 32/0/0 \\
+9B & SVIP & \shortstack[r]{+3.599\%\\{\footnotesize [+2.463\%, +5.203\%]}} & \shortstack[r]{+4.344\%\\{\footnotesize [+3.530\%, +5.393\%]}} & \shortstack[r]{+3.971\%\\{\footnotesize [+3.267\%, +4.943\%]}} & 29/0/3 & \shortstack[r]{+3.285\%\\{\footnotesize [+2.685\%, +4.060\%]}} & 29/0/3 \\
+9B & S-fast & \shortstack[r]{+2.635\%\\{\footnotesize [+1.918\%, +3.688\%]}} & \shortstack[r]{+8.289\%\\{\footnotesize [+5.540\%, +11.033\%]}} & \shortstack[r]{+5.424\%\\{\footnotesize [+4.030\%, +6.869\%]}} & 31/0/1 & \shortstack[r]{+4.308\%\\{\footnotesize [+3.271\%, +5.416\%]}} & 31/0/1 \\
+9B & Draft \& Verify & \shortstack[r]{+7.058\%\\{\footnotesize [+4.712\%, +10.342\%]}} & \shortstack[r]{+7.640\%\\{\footnotesize [+6.407\%, +8.779\%]}} & \shortstack[r]{+7.349\%\\{\footnotesize [+5.997\%, +9.089\%]}} & 32/0/0 & \shortstack[r]{+6.130\%\\{\footnotesize [+4.926\%, +7.655\%]}} & 32/0/0 \\
+9B & SpecDec++ & \shortstack[r]{+8.063\%\\{\footnotesize [+7.043\%, +9.481\%]}} & \shortstack[r]{+10.723\%\\{\footnotesize [+9.580\%, +12.018\%]}} & \shortstack[r]{+9.385\%\\{\footnotesize [+8.613\%, +10.347\%]}} & 32/0/0 & \shortstack[r]{+7.714\%\\{\footnotesize [+6.995\%, +8.507\%]}} & 32/0/0 \\
+9B & Utility-V3 & \shortstack[r]{+0.908\%\\{\footnotesize [+0.557\%, +1.394\%]}} & \shortstack[r]{+2.486\%\\{\footnotesize [+2.016\%, +3.034\%]}} & \shortstack[r]{+1.694\%\\{\footnotesize [+1.403\%, +2.065\%]}} & 27/0/5 & \shortstack[r]{+1.359\%\\{\footnotesize [+1.113\%, +1.631\%]}} & 27/0/5 \\
+9B & Fixed CV4 & \shortstack[r]{+22.151\%\\{\footnotesize [+13.318\%, +34.451\%]}} & \shortstack[r]{+12.621\%\\{\footnotesize [+8.808\%, +16.959\%]}} & \shortstack[r]{+17.289\%\\{\footnotesize [+12.739\%, +23.512\%]}} & 32/0/0 & \shortstack[r]{+14.808\%\\{\footnotesize [+10.645\%, +20.380\%]}} & 32/0/0 \\
+9B & Fixed CV15 & \shortstack[r]{+22.151\%\\{\footnotesize [+13.720\%, +39.691\%]}} & \shortstack[r]{+12.621\%\\{\footnotesize [+8.808\%, +17.472\%]}} & \shortstack[r]{+17.289\%\\{\footnotesize [+13.036\%, +26.093\%]}} & 32/0/0 & \shortstack[r]{+14.808\%\\{\footnotesize [+10.910\%, +22.709\%]}} & 32/0/0 \\
+\addlinespace[3pt]
+4B & A1 AR & \shortstack[r]{+171.303\%\\{\footnotesize [+119.085\%, +207.445\%]}} & \shortstack[r]{+183.568\%\\{\footnotesize [+152.517\%, +214.665\%]}} & \shortstack[r]{+177.368\%\\{\footnotesize [+145.633\%, +200.821\%]}} & 32/0/0 & \shortstack[r]{+149.433\%\\{\footnotesize [+121.130\%, +169.729\%]}} & 32/0/0 \\
+4B & SVIP & \shortstack[r]{+6.250\%\\{\footnotesize [+4.596\%, +8.566\%]}} & \shortstack[r]{+5.171\%\\{\footnotesize [+3.786\%, +6.746\%]}} & \shortstack[r]{+5.709\%\\{\footnotesize [+4.612\%, +7.067\%]}} & 31/0/1 & \shortstack[r]{+4.868\%\\{\footnotesize [+3.935\%, +5.978\%]}} & 31/0/1 \\
+4B & S-fast & \shortstack[r]{+5.627\%\\{\footnotesize [+4.356\%, +7.462\%]}} & \shortstack[r]{+6.917\%\\{\footnotesize [+4.725\%, +9.015\%]}} & \shortstack[r]{+6.270\%\\{\footnotesize [+4.983\%, +7.651\%]}} & 31/0/1 & \shortstack[r]{+5.324\%\\{\footnotesize [+4.240\%, +6.487\%]}} & 31/0/1 \\
+4B & Draft \& Verify & \shortstack[r]{+12.084\%\\{\footnotesize [+9.058\%, +16.287\%]}} & \shortstack[r]{+8.609\%\\{\footnotesize [+6.948\%, +10.570\%]}} & \shortstack[r]{+10.332\%\\{\footnotesize [+8.588\%, +12.570\%]}} & 31/0/1 & \shortstack[r]{+8.948\%\\{\footnotesize [+7.450\%, +10.808\%]}} & 31/0/1 \\
+4B & SpecDec++ & \shortstack[r]{+17.046\%\\{\footnotesize [+12.079\%, +23.403\%]}} & \shortstack[r]{+21.786\%\\{\footnotesize [+12.735\%, +32.287\%]}} & \shortstack[r]{+19.393\%\\{\footnotesize [+14.159\%, +25.313\%]}} & 31/0/1 & \shortstack[r]{+16.363\%\\{\footnotesize [+12.055\%, +21.140\%]}} & 31/0/1 \\
+4B & Utility-V3 & \shortstack[r]{+2.029\%\\{\footnotesize [+1.284\%, +2.636\%]}} & \shortstack[r]{+3.211\%\\{\footnotesize [+2.391\%, +3.988\%]}} & \shortstack[r]{+2.618\%\\{\footnotesize [+2.063\%, +3.107\%]}} & 29/0/3 & \shortstack[r]{+2.422\%\\{\footnotesize [+1.861\%, +3.031\%]}} & 29/0/3 \\
+4B & Fixed CV4 & \shortstack[r]{+17.602\%\\{\footnotesize [+12.751\%, +26.820\%]}} & \shortstack[r]{+13.213\%\\{\footnotesize [+9.278\%, +20.338\%]}} & \shortstack[r]{+15.387\%\\{\footnotesize [+12.484\%, +21.310\%]}} & 31/0/1 & \shortstack[r]{+13.154\%\\{\footnotesize [+10.648\%, +18.137\%]}} & 31/0/1 \\
+4B & Fixed CV15 & \shortstack[r]{+17.602\%\\{\footnotesize [+12.821\%, +29.234\%]}} & \shortstack[r]{+14.182\%\\{\footnotesize [+10.000\%, +24.306\%]}} & \shortstack[r]{+15.879\%\\{\footnotesize [+13.105\%, +23.836\%]}} & 31/0/1 & \shortstack[r]{+13.545\%\\{\footnotesize [+11.179\%, +20.257\%]}} & 31/0/1 \\
+4B & M2 & \shortstack[r]{+0.790\%\\{\footnotesize [+0.085\%, +1.279\%] $^\dagger$}} & \shortstack[r]{+3.103\%\\{\footnotesize [+1.799\%, +4.493\%]}} & \shortstack[r]{+1.940\%\\{\footnotesize [+1.186\%, +2.677\%]}} & 29/0/3 & \shortstack[r]{+1.609\%\\{\footnotesize [+0.977\%, +2.236\%]}} & 29/0/3 \\
+\bottomrule
+\end{tabular}}
+\par\medskip\begin{minipage}{\textwidth}\footnotesize Ratios are equally weighted across device and input length. Intervals use 10,000 question-level paired bootstrap samples. W/T/L counts prompts, not rounds. The dagger indicates a drift-sensitive comparison.\end{minipage}
+\end{table*}

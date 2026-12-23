@@ -1,0 +1,24 @@
+{
+  "requests": 736,
+  "unique_questions": 32,
+  "matched": 704,
+  "rounds": 339519,
+  "window_rows": 2944,
+  "checked": {
+    "contrasts": 3000,
+    "intervals": 3000,
+    "selection_rows": 1216,
+    "rates": 1560,
+    "pairs": 3200,
+    "bootstrap": 10000
+  },
+  "scheduler_check": {
+    "contrasts": 3000,
+    "intervals": 3000,
+    "selection_rows": 1216,
+    "rates": 1560,
+    "pairs": 3200,
+    "bootstrap": 10000
+  },
+  "passed": true
+}

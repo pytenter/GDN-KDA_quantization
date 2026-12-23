@@ -1,0 +1,15 @@
+{
+  "commit": "b660e474bee9fb9979ae50f25601a589472af04d",
+  "files": {
+    "public/formal/folds.json": "7e561aa0d9bc5d4068621b73463252749a124515a964a084b430117afd7f0774",
+    "tables/cases.csv": "9a04bcc7a7e44d1ecb1edb60dc5fe1fd3c6b3c1e94b29ef853c315baf74bfc0c",
+    "public/formal/kln.jsonl.gz": "dbd7b353d2b8f552131b09d12b19815e8153e3992d8e78969e2d6d84da9f7663"
+  },
+  "num_requests": 704,
+  "num_matched": 672,
+  "repeats": {
+    "0": 308,
+    "1": 396
+  },
+  "logical_device_only": true
+}
