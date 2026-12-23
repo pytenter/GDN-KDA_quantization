@@ -1,0 +1,172 @@
+% Requires booktabs. Percentages and rates are rounded only here.
+\begin{table*}[htbp]
+\centering\small
+\caption{Decode throughput excluding the first packet in tokens/s. Each context uses 16 prompts. Dashes indicate arms outside the design.}
+\label{tab:gdn384-tps}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Context & M1 & STATIC & TAU40 & NOLOCK & C500 & M2 & V3 \\
+\midrule
+9B & 8K & 142.934 & 120.008 & 143.260 & 140.103 & 141.547 & -- & -- \\
+9B & 32K & 122.584 & 103.789 & 122.861 & 119.027 & 121.236 & -- & -- \\
+9B & all & 132.339 & 111.597 & 132.639 & 129.080 & 130.965 & -- & -- \\
+4B & 8K & 237.335 & 201.044 & 237.962 & 226.794 & 230.363 & 235.533 & 232.635 \\
+4B & 32K & 229.682 & 196.662 & 230.368 & 220.604 & 223.714 & 222.802 & 222.778 \\
+4B & all & 232.775 & 198.444 & 233.438 & 223.114 & 226.407 & 227.878 & 226.737 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{End-to-end throughput including prefill in tokens/s. Each context uses 16 prompts. Dashes indicate arms outside the design.}
+\label{tab:gdn384-e2e}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Context & M1 & STATIC & TAU40 & NOLOCK & C500 & M2 & V3 \\
+\midrule
+9B & 8K & 132.543 & 112.824 & 133.162 & 130.416 & 131.699 & -- & -- \\
+9B & 32K & 91.244 & 80.406 & 91.422 & 89.244 & 90.497 & -- & -- \\
+9B & all & 108.794 & 94.457 & 109.132 & 106.680 & 107.987 & -- & -- \\
+4B & 8K & 219.710 & 188.217 & 220.280 & 210.632 & 212.817 & 218.173 & 215.723 \\
+4B & 32K & 177.911 & 157.416 & 178.344 & 172.435 & 174.321 & 173.726 & 173.787 \\
+4B & all & 193.046 & 168.800 & 193.527 & 186.362 & 188.362 & 189.648 & 188.922 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{9B paired changes in percent. The last column reports aggregate end-to-end change. Bonferroni intervals cover eight primary comparisons.}
+\label{tab:gdn384-contrasts-9B}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Contrast & 8K & 32K & Overall & 95\% CI & 99.375\% CI & W/T/L & E2E \\
+\midrule
+9B & M1/STATIC & +19.164 & +17.992 & +18.577 & [+15.937, +20.952] & [+15.115, +21.868] & 32/0/0 & +15.444 \\
+9B & M1/TAU40 & -0.244 & -0.221 & -0.233 & [-0.476, +0.129] & [-0.543, +0.282] & 10/0/22 & -0.328 \\
+9B & C500/NOLOCK & +1.031 & +1.910 & +1.470 & [+1.079, +2.150] & [+0.983, +2.488] & 32/0/0 & +1.208 \\
+9B & M1/C500 & +1.005 & +1.072 & +1.038 & [+0.765, +1.449] & [+0.671, +1.608] & 25/0/7 & +0.740 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{4B paired changes in percent. The last column reports aggregate end-to-end change. Bonferroni intervals cover eight primary comparisons.}
+\label{tab:gdn384-contrasts-4B}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Contrast & 8K & 32K & Overall & 95\% CI & 99.375\% CI & W/T/L & E2E \\
+\midrule
+4B & M1/STATIC & +18.056 & +16.410 & +17.230 & [+14.779, +19.991] & [+13.908, +21.050] & 31/0/1 & +14.745 \\
+4B & M1/TAU40 & -0.263 & -0.300 & -0.282 & [-0.444, -0.119] & [-0.512, -0.053] & 10/0/22 & -0.251 \\
+4B & C500/NOLOCK & +1.571 & +1.380 & +1.475 & [+0.746, +2.062] & [+0.420, +2.229] & 30/0/2 & +1.058 \\
+4B & M1/C500 & +3.028 & +2.673 & +2.850 & [+2.212, +3.692] & [+1.984, +4.021] & 30/0/2 & +2.647 \\
+4B & M1/V3 & +2.021 & +3.087 & +2.553 & [+2.058, +2.995] & -- & 29/0/3 & +2.107 \\
+4B & M2/M1 & -0.760 & -3.004 & -1.888 & [-2.551, -1.157] & -- & 2/0/30 & -1.532 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{9B proposal and delivery statistics. Wait is host time at action readback and overlaps GPU work. Switch times are in microseconds per round.}
+\label{tab:gdn384-rounds-9B}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Ctx & Method & $k$ & $L$ & $N$ & ms/round & Verify & V/1K & Reads & Wait ms & Switch $\mu$s \\
+\midrule
+8K & M1 & 5.620 & 4.073 & 5.062 & 35.415 & 5789 & 197.550 & 4.620 & 27.263 & 80.683 \\
+8K & STATIC & 5.000 & 3.032 & 4.026 & 33.546 & 7279 & 248.396 & 4.000 & 25.307 & 98.319 \\
+8K & TAU40 & 5.462 & 4.035 & 5.025 & 35.074 & 5832 & 199.017 & 4.462 & 26.908 & 81.103 \\
+8K & NOLOCK & 4.991 & 3.920 & 4.908 & 35.029 & 5971 & 203.761 & 4.830 & 27.059 & 78.474 \\
+8K & C500 & 4.879 & 3.873 & 4.861 & 34.344 & 6028 & 205.706 & 4.514 & 26.411 & 79.297 \\
+32K & M1 & 4.996 & 3.383 & 4.375 & 35.693 & 6239 & 228.552 & 3.996 & 28.299 & 89.273 \\
+32K & STATIC & 6.000 & 3.039 & 4.032 & 38.850 & 6770 & 248.004 & 5.000 & 31.231 & 101.290 \\
+32K & TAU40 & 4.905 & 3.356 & 4.350 & 35.408 & 6275 & 229.870 & 3.905 & 27.977 & 91.540 \\
+32K & NOLOCK & 4.438 & 3.251 & 4.241 & 35.634 & 6436 & 235.768 & 4.366 & 28.104 & 88.119 \\
+32K & C500 & 4.263 & 3.193 & 4.186 & 34.524 & 6522 & 238.919 & 3.936 & 27.140 & 89.219 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{4B proposal and delivery statistics. Wait is host time at action readback and overlaps GPU work. Switch times are in microseconds per round.}
+\label{tab:gdn384-rounds-4B}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Ctx & Method & $k$ & $L$ & $N$ & ms/round & Verify & V/1K & Reads & Wait ms & Switch $\mu$s \\
+\midrule
+8K & M1 & 5.536 & 4.027 & 5.014 & 21.128 & 5711 & 199.427 & 4.536 & 13.232 & 73.761 \\
+8K & STATIC & 5.000 & 3.037 & 4.031 & 20.048 & 7105 & 248.106 & 4.000 & 12.280 & 83.670 \\
+8K & TAU40 & 5.367 & 3.967 & 4.952 & 20.810 & 5783 & 201.942 & 4.367 & 12.963 & 74.851 \\
+8K & NOLOCK & 4.949 & 3.865 & 4.854 & 21.401 & 5900 & 206.027 & 4.814 & 13.560 & 73.574 \\
+8K & C500 & 4.804 & 3.811 & 4.801 & 20.840 & 5965 & 208.297 & 4.462 & 12.876 & 75.476 \\
+8K & M2 & 5.779 & 4.085 & 5.074 & 21.542 & 5644 & 197.088 & 4.779 & 13.574 & 71.925 \\
+8K & V3 & 5.075 & 3.856 & 4.847 & 20.836 & 5908 & 206.307 & 2.357 & 13.055 & 73.770 \\
+32K & M1 & 6.581 & 4.893 & 5.883 & 25.615 & 6945 & 169.975 & 5.581 & 18.171 & 73.203 \\
+32K & STATIC & 6.000 & 3.795 & 4.789 & 24.354 & 8531 & 208.791 & 5.000 & 16.922 & 85.876 \\
+32K & TAU40 & 6.458 & 4.851 & 5.841 & 25.356 & 6995 & 171.199 & 5.458 & 17.944 & 74.414 \\
+32K & NOLOCK & 6.076 & 4.718 & 5.707 & 25.871 & 7159 & 175.212 & 5.908 & 18.438 & 72.266 \\
+32K & C500 & 5.851 & 4.637 & 5.627 & 25.153 & 7261 & 177.709 & 5.449 & 17.625 & 73.486 \\
+32K & M2 & 7.353 & 5.076 & 6.067 & 27.229 & 6735 & 164.835 & 6.353 & 19.785 & 65.719 \\
+32K & V3 & 6.168 & 4.755 & 5.746 & 25.792 & 7111 & 174.038 & 3.604 & 18.437 & 71.018 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Controller diagnostics. Feature and prediction intervals use separate short probes. Host readback waits in timed runs include outstanding draft work.}
+\label{tab:gdn384-controller}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Arm & Probes & Feature $\mu$s & Predict $\mu$s & Reads & Wait $\mu$s & Reads/1K & Extra/1K \\
+\midrule
+9B & M1 & 150 & 15.509 & 32.988 & 51676 & 6470.759 & 912.971 & 700.470 \\
+9B & STATIC & 174 & 14.425 & 29.813 & 62966 & 6283.399 & 1112.434 & 864.227 \\
+9B & TAU40 & 135 & 16.306 & 34.333 & 50526 & 6580.458 & 892.654 & 678.757 \\
+9B & NOLOCK & 166 & 14.468 & 30.300 & 56935 & 6014.601 & 1005.883 & 786.686 \\
+9B & C500 & 155 & 15.061 & 34.068 & 52883 & 6357.641 & 934.296 & 712.572 \\
+4B & M1 & 163 & 22.333 & 35.063 & 64666 & 3120.166 & 930.500 & 748.388 \\
+4B & STATIC & 324 & 13.938 & 28.990 & 71075 & 3258.638 & 1022.721 & 797.729 \\
+4B & TAU40 & 161 & 23.197 & 35.759 & 63435 & 3160.464 & 912.786 & 728.920 \\
+4B & NOLOCK & 201 & 18.870 & 32.462 & 70698 & 2998.686 & 1017.296 & 829.386 \\
+4B & C500 & 168 & 21.586 & 34.439 & 66180 & 3094.298 & 952.285 & 761.972 \\
+4B & M2 & 181 & 20.012 & 33.778 & 69759 & 3008.429 & 1003.784 & 825.659 \\
+4B & V3 & 160 & 29.441 & 81.242 & 39554 & 5264.594 & 569.155 & 381.821 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Relative changes in percent. Throughput ratio equals delivery ratio divided by round-time ratio, using identical cell weights.}
+\label{tab:gdn384-components}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Model & Contrast & Delivered/round & Time/round & Throughput \\
+\midrule
+9B & M1/STATIC & +16.792 & -1.505 & +18.577 \\
+9B & M1/TAU40 & +0.667 & +0.902 & -0.233 \\
+9B & C500/NOLOCK & -1.136 & -2.569 & +1.470 \\
+9B & M1/C500 & +4.331 & +3.259 & +1.038 \\
+4B & M1/STATIC & +23.686 & +5.507 & +17.230 \\
+4B & M1/TAU40 & +0.997 & +1.282 & -0.282 \\
+4B & C500/NOLOCK & -1.281 & -2.717 & +1.475 \\
+4B & M1/C500 & +4.449 & +1.554 & +2.850 \\
+4B & M1/V3 & +2.903 & +0.342 & +2.553 \\
+4B & M2/M1 & +2.194 & +4.160 & -1.888 \\
+\bottomrule
+\end{tabular}
+\end{table*}

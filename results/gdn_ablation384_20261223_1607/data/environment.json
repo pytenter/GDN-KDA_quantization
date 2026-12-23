@@ -1,0 +1,4390 @@
+{
+  "9B0": {
+    "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "sglang": "0.5.19",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "triton": "3.5.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "ring": 32,
+    "kmax": 15,
+    "seed": 1,
+    "methods": [
+      "linearStatic11",
+      "linearTau11",
+      "linear11",
+      "linno",
+      "linear"
+    ],
+    "protocol": "9c56b669520b279829e60a043cd394daea42f7220176d18cc13de6bc5239e2b9",
+    "dispatch": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "policy": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "features": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "code_sha256": "2f59725e8c4c06e68cf5afd3837d501161fa715efa9dcbcbffa10e1b8b432852",
+    "card": 0,
+    "argv": {
+      "--language-only": true,
+      "--tp-size": "1",
+      "--dtype": "bfloat16",
+      "--device": "cuda",
+      "--context-length": "40750",
+      "--max-total-tokens": "40782",
+      "--mem-fraction-static": "0.94",
+      "--sampling-backend": "pytorch",
+      "--attention-backend": "triton",
+      "--linear-attn-backend": "triton",
+      "--linear-attn-verify-backend": "triton",
+      "--cuda-graph-config": "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+      "--disable-radix-cache": true,
+      "--mamba-radix-cache-strategy": "no_buffer",
+      "--mamba-ssm-dtype": "float32",
+      "--max-running-requests": "1",
+      "--chunked-prefill-size": "4096",
+      "--max-prefill-tokens": "4096",
+      "--random-seed": "1",
+      "--stream-interval": "1",
+      "--decode-log-interval": "1000000",
+      "--log-level": "warning",
+      "--speculative-algorithm": "NEXTN",
+      "--speculative-num-steps": "15",
+      "--speculative-eagle-topk": "1",
+      "--speculative-num-draft-tokens": "16",
+      "--speculative-accept-threshold-single": "1.0",
+      "--speculative-accept-threshold-acc": "1.0",
+      "--enable-linear-replayssm-spec": true,
+      "--linear-replayssm-cache-len": "32"
+    },
+    "graph": {
+      "count": 490,
+      "decisions": 280,
+      "target": 32,
+      "extend": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "draft": {
+      "shapes": [
+        [
+          40783,
+          4,
+          256
+        ],
+        [
+          40783,
+          4,
+          256
+        ]
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    "mtp_sha": "fca6cf60fe8a2511ff388574ef9973f60dedac20568a0071ff94eb397f55c834",
+    "parity": {
+      "checks": 4480,
+      "passed": true
+    },
+    "controller": "edc8849e0173c502fbae0327e17c50c290524ed36b102506241f1b3c3ca2e683",
+    "p0": {
+      "fix": "aligned2",
+      "stage": "m1formal",
+      "device": 0
+    },
+    "peak": 23099,
+    "graphs": {
+      "target_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "draft_extend_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "target_split_count": 32,
+      "draft_extend_split_count": 32,
+      "real_and_graph_batch": 1,
+      "adaptive_controller": false,
+      "ring": 32
+    },
+    "path": {
+      "route": "grouped",
+      "split_count": 32,
+      "partial_dtype": "torch.float32",
+      "native_source_sha256": {
+        "verify_mla.py": "d8616b1648293df806c57e46b1caaecfe31529a01f2e2a78c864cdf1fe7c77ce",
+        "triton_backend.py": "16e2572d15597175e136a04eaee7000d08da0b4fbc3380f8badb8f8250646f09"
+      },
+      "dispatch_shapes": [
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        }
+      ],
+      "device_replay_counters_in_qualification": false
+    },
+    "weight_dtype": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ],
+    "physical_buffers": {
+      "temporal": {
+        "shape": [
+          24,
+          2,
+          32,
+          128,
+          128
+        ],
+        "dtype": "torch.float32",
+        "bytes": 100663296
+      },
+      "replayssm_d": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_k": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_g": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      },
+      "replayssm_rawv": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_rawk": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_beta": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      }
+    }
+  },
+  "4B0": {
+    "model": "Qwen/Qwen3.5-4B",
+    "sglang": "0.5.19",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "triton": "3.5.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "ring": 32,
+    "kmax": 15,
+    "seed": 1,
+    "methods": [
+      "linearStatic11",
+      "linearTau11",
+      "linear11",
+      "linno",
+      "v3",
+      "linear",
+      "linearM211"
+    ],
+    "protocol": "f0d38eaef5306201b81aa9c95d3e5c33a0f5b3d0f6156c2475f30d02bef2c54e",
+    "dispatch": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "policy": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "features": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "code_sha256": "2f59725e8c4c06e68cf5afd3837d501161fa715efa9dcbcbffa10e1b8b432852",
+    "card": 0,
+    "argv": {
+      "--language-only": true,
+      "--tp-size": "1",
+      "--dtype": "bfloat16",
+      "--device": "cuda",
+      "--context-length": "40750",
+      "--max-total-tokens": "40782",
+      "--mem-fraction-static": "0.94",
+      "--sampling-backend": "pytorch",
+      "--attention-backend": "triton",
+      "--linear-attn-backend": "triton",
+      "--linear-attn-verify-backend": "triton",
+      "--cuda-graph-config": "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+      "--disable-radix-cache": true,
+      "--mamba-radix-cache-strategy": "no_buffer",
+      "--mamba-ssm-dtype": "float32",
+      "--max-running-requests": "1",
+      "--chunked-prefill-size": "4096",
+      "--max-prefill-tokens": "4096",
+      "--random-seed": "1",
+      "--stream-interval": "1",
+      "--decode-log-interval": "1000000",
+      "--log-level": "warning",
+      "--speculative-algorithm": "NEXTN",
+      "--speculative-num-steps": "15",
+      "--speculative-eagle-topk": "1",
+      "--speculative-num-draft-tokens": "16",
+      "--speculative-accept-threshold-single": "1.0",
+      "--speculative-accept-threshold-acc": "1.0",
+      "--enable-linear-replayssm-spec": true,
+      "--linear-replayssm-cache-len": "32"
+    },
+    "graph": {
+      "count": 518,
+      "decisions": 308,
+      "target": 32,
+      "extend": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "draft": {
+      "shapes": [
+        [
+          40783,
+          4,
+          256
+        ],
+        [
+          40783,
+          4,
+          256
+        ]
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    "mtp_sha": "c5394abc492be7508a54e0f0e4716eae74133cd21d141c42a63a3d55a2ee867e",
+    "parity": {
+      "checks": 4480,
+      "passed": true
+    },
+    "controller": "9440bebfca11d3bbc61b17b2ca1a776ffdef09136adbd5969eeb2bb5bb6a6e76",
+    "p0": {
+      "fix": "aligned2",
+      "stage": "m1formal",
+      "device": 0
+    },
+    "peak": 13509,
+    "graphs": {
+      "target_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "draft_extend_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "target_split_count": 32,
+      "draft_extend_split_count": 32,
+      "real_and_graph_batch": 1,
+      "adaptive_controller": false,
+      "ring": 32
+    },
+    "path": {
+      "route": "grouped",
+      "split_count": 32,
+      "partial_dtype": "torch.float32",
+      "native_source_sha256": {
+        "verify_mla.py": "d8616b1648293df806c57e46b1caaecfe31529a01f2e2a78c864cdf1fe7c77ce",
+        "triton_backend.py": "16e2572d15597175e136a04eaee7000d08da0b4fbc3380f8badb8f8250646f09"
+      },
+      "dispatch_shapes": [
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        }
+      ],
+      "device_replay_counters_in_qualification": false
+    },
+    "weight_dtype": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ],
+    "physical_buffers": {
+      "temporal": {
+        "shape": [
+          24,
+          2,
+          32,
+          128,
+          128
+        ],
+        "dtype": "torch.float32",
+        "bytes": 100663296
+      },
+      "replayssm_d": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_k": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_g": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      },
+      "replayssm_rawv": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_rawk": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_beta": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      }
+    }
+  },
+  "9B1": {
+    "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "sglang": "0.5.19",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "triton": "3.5.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "ring": 32,
+    "kmax": 15,
+    "seed": 1,
+    "methods": [
+      "linno",
+      "linear",
+      "linearTau11",
+      "linear11",
+      "linearStatic11"
+    ],
+    "protocol": "c408f3b168d33efbc8bb8328b7915e20accd7976bbc25a63534d2566ec7b738e",
+    "dispatch": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "policy": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "features": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "code_sha256": "2f59725e8c4c06e68cf5afd3837d501161fa715efa9dcbcbffa10e1b8b432852",
+    "card": 1,
+    "argv": {
+      "--language-only": true,
+      "--tp-size": "1",
+      "--dtype": "bfloat16",
+      "--device": "cuda",
+      "--context-length": "40750",
+      "--max-total-tokens": "40782",
+      "--mem-fraction-static": "0.94",
+      "--sampling-backend": "pytorch",
+      "--attention-backend": "triton",
+      "--linear-attn-backend": "triton",
+      "--linear-attn-verify-backend": "triton",
+      "--cuda-graph-config": "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+      "--disable-radix-cache": true,
+      "--mamba-radix-cache-strategy": "no_buffer",
+      "--mamba-ssm-dtype": "float32",
+      "--max-running-requests": "1",
+      "--chunked-prefill-size": "4096",
+      "--max-prefill-tokens": "4096",
+      "--random-seed": "1",
+      "--stream-interval": "1",
+      "--decode-log-interval": "1000000",
+      "--log-level": "warning",
+      "--speculative-algorithm": "NEXTN",
+      "--speculative-num-steps": "15",
+      "--speculative-eagle-topk": "1",
+      "--speculative-num-draft-tokens": "16",
+      "--speculative-accept-threshold-single": "1.0",
+      "--speculative-accept-threshold-acc": "1.0",
+      "--enable-linear-replayssm-spec": true,
+      "--linear-replayssm-cache-len": "32"
+    },
+    "graph": {
+      "count": 490,
+      "decisions": 280,
+      "target": 32,
+      "extend": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "draft": {
+      "shapes": [
+        [
+          40783,
+          4,
+          256
+        ],
+        [
+          40783,
+          4,
+          256
+        ]
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    "mtp_sha": "fca6cf60fe8a2511ff388574ef9973f60dedac20568a0071ff94eb397f55c834",
+    "parity": {
+      "checks": 4480,
+      "passed": true
+    },
+    "controller": "edc8849e0173c502fbae0327e17c50c290524ed36b102506241f1b3c3ca2e683",
+    "p0": {
+      "fix": "aligned2",
+      "stage": "m1formal",
+      "device": 1
+    },
+    "peak": 23097,
+    "graphs": {
+      "target_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "draft_extend_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "target_split_count": 32,
+      "draft_extend_split_count": 32,
+      "real_and_graph_batch": 1,
+      "adaptive_controller": false,
+      "ring": 32
+    },
+    "path": {
+      "route": "grouped",
+      "split_count": 32,
+      "partial_dtype": "torch.float32",
+      "native_source_sha256": {
+        "verify_mla.py": "d8616b1648293df806c57e46b1caaecfe31529a01f2e2a78c864cdf1fe7c77ce",
+        "triton_backend.py": "16e2572d15597175e136a04eaee7000d08da0b4fbc3380f8badb8f8250646f09"
+      },
+      "dispatch_shapes": [
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        }
+      ],
+      "device_replay_counters_in_qualification": false
+    },
+    "weight_dtype": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ],
+    "physical_buffers": {
+      "temporal": {
+        "shape": [
+          24,
+          2,
+          32,
+          128,
+          128
+        ],
+        "dtype": "torch.float32",
+        "bytes": 100663296
+      },
+      "replayssm_d": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_k": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_g": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      },
+      "replayssm_rawv": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_rawk": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_beta": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      }
+    }
+  },
+  "4B1": {
+    "model": "Qwen/Qwen3.5-4B",
+    "sglang": "0.5.19",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "triton": "3.5.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "ring": 32,
+    "kmax": 15,
+    "seed": 1,
+    "methods": [
+      "linear",
+      "linno",
+      "linearM211",
+      "linearTau11",
+      "v3",
+      "linearStatic11",
+      "linear11"
+    ],
+    "protocol": "a976d6199bb2d4ef9ecf7a169a7f32405e4ef3395607e8b7322d5cb564c1a64e",
+    "dispatch": "dcf404d726347f753117716e19c69b79fd3a04717290bc39ceb31a259a559849",
+    "policy": "e435a12ea5ca61442cb603fc22fb5996090c8c082685a8124c0ec9e1bd6b88df",
+    "features": "13223bd070c9d1002605e683cc7fba666986f0ab6985bb54f0cf80abfde01d0c",
+    "code_sha256": "2f59725e8c4c06e68cf5afd3837d501161fa715efa9dcbcbffa10e1b8b432852",
+    "card": 1,
+    "argv": {
+      "--language-only": true,
+      "--tp-size": "1",
+      "--dtype": "bfloat16",
+      "--device": "cuda",
+      "--context-length": "40750",
+      "--max-total-tokens": "40782",
+      "--mem-fraction-static": "0.94",
+      "--sampling-backend": "pytorch",
+      "--attention-backend": "triton",
+      "--linear-attn-backend": "triton",
+      "--linear-attn-verify-backend": "triton",
+      "--cuda-graph-config": "{\"decode\": {\"backend\": \"full\", \"bs\": [1], \"max_bs\": 1}, \"prefill\": {\"backend\": \"disabled\"}}",
+      "--disable-radix-cache": true,
+      "--mamba-radix-cache-strategy": "no_buffer",
+      "--mamba-ssm-dtype": "float32",
+      "--max-running-requests": "1",
+      "--chunked-prefill-size": "4096",
+      "--max-prefill-tokens": "4096",
+      "--random-seed": "1",
+      "--stream-interval": "1",
+      "--decode-log-interval": "1000000",
+      "--log-level": "warning",
+      "--speculative-algorithm": "NEXTN",
+      "--speculative-num-steps": "15",
+      "--speculative-eagle-topk": "1",
+      "--speculative-num-draft-tokens": "16",
+      "--speculative-accept-threshold-single": "1.0",
+      "--speculative-accept-threshold-acc": "1.0",
+      "--enable-linear-replayssm-spec": true,
+      "--linear-replayssm-cache-len": "32"
+    },
+    "graph": {
+      "count": 518,
+      "decisions": 308,
+      "target": 32,
+      "extend": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "draft": {
+      "shapes": [
+        [
+          40783,
+          4,
+          256
+        ],
+        [
+          40783,
+          4,
+          256
+        ]
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    "mtp_sha": "c5394abc492be7508a54e0f0e4716eae74133cd21d141c42a63a3d55a2ee867e",
+    "parity": {
+      "checks": 4480,
+      "passed": true
+    },
+    "controller": "9440bebfca11d3bbc61b17b2ca1a776ffdef09136adbd5969eeb2bb5bb6a6e76",
+    "p0": {
+      "fix": "aligned2",
+      "stage": "m1formal",
+      "device": 1
+    },
+    "peak": 13507,
+    "graphs": {
+      "target_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "draft_extend_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "target_split_count": 32,
+      "draft_extend_split_count": 32,
+      "real_and_graph_batch": 1,
+      "adaptive_controller": false,
+      "ring": 32
+    },
+    "path": {
+      "route": "grouped",
+      "split_count": 32,
+      "partial_dtype": "torch.float32",
+      "native_source_sha256": {
+        "verify_mla.py": "d8616b1648293df806c57e46b1caaecfe31529a01f2e2a78c864cdf1fe7c77ce",
+        "triton_backend.py": "16e2572d15597175e136a04eaee7000d08da0b4fbc3380f8badb8f8250646f09"
+      },
+      "dispatch_shapes": [
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 3,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 7,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 11,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 15,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 19,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 23,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 27,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 2,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 3,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 4,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 5,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 6,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 7,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 8,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 9,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 10,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 11,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 12,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 13,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 14,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 15,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        },
+        {
+          "layer": 31,
+          "batch": 1,
+          "query_rows": 16,
+          "query_dtype": "torch.bfloat16",
+          "kv_dtype": "torch.bfloat16"
+        }
+      ],
+      "device_replay_counters_in_qualification": false
+    },
+    "weight_dtype": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ],
+    "physical_buffers": {
+      "temporal": {
+        "shape": [
+          24,
+          2,
+          32,
+          128,
+          128
+        ],
+        "dtype": "torch.float32",
+        "bytes": 100663296
+      },
+      "replayssm_d": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_k": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_g": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      },
+      "replayssm_rawv": {
+        "shape": [
+          24,
+          2,
+          32,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 12582912
+      },
+      "replayssm_rawk": {
+        "shape": [
+          24,
+          2,
+          16,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 6291456
+      },
+      "replayssm_beta": {
+        "shape": [
+          24,
+          2,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "bytes": 196608
+      }
+    }
+  }
+}

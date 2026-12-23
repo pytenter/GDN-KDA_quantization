@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 23 日 · Qwen3.5-9B 与 4B 的自适应 MTP 组件消融
+
+[中文报告](results/gdn_ablation384_20261223_1607/REPORT.md) · [英文论文表格](results/gdn_ablation384_20261223_1607/paper.pdf) · [384 条逐题结果](results/gdn_ablation384_20261223_1607/receipts_384.csv) · [配对统计](results/gdn_ablation384_20261223_1607/check_effects.csv) · [复算说明](results/gdn_ablation384_20261223_1607/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_ablation384_20261223_1607/)
+
+在同一批 32 道开发题上完成 384 次自然生成，全部与各自同卡的普通解码逐 token 一致。相对保留相同判断路径的静态预测，动态预测使 9B、4B 综合解码吞吐分别提升 **18.577%** 和 **17.230%**。提前锁定和一步补齐均有正收益。硬件定价未超过历史 0.4 阈值，4B 改用专属价格后吞吐下降 1.888%。
+
 ## 12 月 23 日 · Qwen3.5-4B 自适应 MTP 全深度复核
 
 [中文报告](results/gdn_4b_512_20261223_1354/REPORT.md) · [论文六表](results/gdn_4b_512_20261223_1354/tables/paper/tables.pdf) · [逐题结果](results/gdn_4b_512_20261223_1354/data/4B/requests.csv) · [复算说明](results/gdn_4b_512_20261223_1354/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_4b_512_20261223_1354/)

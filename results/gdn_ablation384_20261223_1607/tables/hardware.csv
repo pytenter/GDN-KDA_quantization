@@ -1,0 +1,5 @@
+model,gpu,samples,elapsed_s,peak_sampled_MiB,max_temp_C,busy_samples,busy_med_clock_mhz,busy_med_w
+9B,0,79,1595.0,23099,70,73,2625.0,285.36
+9B,1,68,1381.0,23097,68,61,2715.0,307.7
+4B,0,74,1481.0,13509,66,67,2625.0,278.85
+4B,1,70,1398.0,13507,67,63,2730.0,302.99

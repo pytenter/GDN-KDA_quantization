@@ -1,0 +1,54 @@
+[
+  {
+    "model": "9B",
+    "gpu": 0,
+    "qual_graphs": 626,
+    "qual_decisions": 280,
+    "synthetic_tie_cases": 28,
+    "tie_errors_old": 26,
+    "tie_errors_final": 0,
+    "short_outputs_matched_after_fix": 7,
+    "short_actions_matched_after_fix": 7,
+    "formal_graphs": 490,
+    "formal_decisions": 280,
+    "mtp_match": true
+  },
+  {
+    "model": "9B",
+    "gpu": 1,
+    "qual_graphs": 626,
+    "qual_decisions": 280,
+    "synthetic_tie_cases": 28,
+    "tie_errors_old": 26,
+    "tie_errors_final": 0,
+    "short_outputs_matched_after_fix": 7,
+    "short_actions_matched_after_fix": 7,
+    "formal_graphs": 490,
+    "formal_decisions": 280,
+    "mtp_match": true
+  },
+  {
+    "model": "4B",
+    "gpu": 0,
+    "qual_graphs": 654,
+    "qual_decisions": 308,
+    "synthetic_tie_cases": 28,
+    "tie_errors_old": null,
+    "tie_errors_final": 0,
+    "formal_graphs": 518,
+    "formal_decisions": 308,
+    "mtp_match": true
+  },
+  {
+    "model": "4B",
+    "gpu": 1,
+    "qual_graphs": 654,
+    "qual_decisions": 308,
+    "synthetic_tie_cases": 28,
+    "tie_errors_old": null,
+    "tie_errors_final": 0,
+    "formal_graphs": 518,
+    "formal_decisions": 308,
+    "mtp_match": true
+  }
+]

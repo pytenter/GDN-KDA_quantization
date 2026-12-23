@@ -1,0 +1,17 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=15mm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\floatsep}{10pt}
+\setlength{\textfloatsep}{10pt}
+\renewcommand{\floatpagefraction}{0.44}
+\begin{document}
+\noindent{\Large\bfseries Qwen3.5 adaptive MTP component study}\par
+\smallskip
+\noindent Development panel of 32 prompts on two RTX 4090 GPUs. Each model and prompt uses the same physical device for all methods. All 384 natural generations match their aligned AR references. Each method runs once per prompt. Aggregate effects use equally weighted GPU and input-length cells. Confidence intervals use 10,000 paired stratified bootstrap draws over prompts. They do not measure across-run hardware variability.\par
+\input{tables.tex}
+\clearpage
+\end{document}

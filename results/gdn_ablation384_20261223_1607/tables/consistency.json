@@ -1,0 +1,8 @@
+{
+  "comparisons": 60,
+  "max_abs_delta": 1.4566126083082054e-13,
+  "bootstrap": 10000,
+  "seed": 446,
+  "subjects": 32,
+  "max_identity_error": 3.3306690738754696e-16
+}

@@ -1,0 +1,12 @@
+{
+  "9B": {
+    "weights_checked": 13,
+    "runtime_checked": 16,
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "4B": {
+    "weights_checked": 10,
+    "runtime_checked": 11,
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  }
+}

@@ -1,0 +1,2 @@
+PASS | 32 prompts | 64 A1 references | 9B 160 + 4B 224 | 192 per GPU | per-card slot imbalance <= 1
+CPU validation of historical receipts and planned jobs only. No new GPU results.
