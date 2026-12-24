@@ -1,5 +1,11 @@
 # 2026-12-24 · Qwen3.5 自适应投机解码
 
+## 12 月 24 日 · Qwen3.5-9B 和 4B 的 TAU40 四基准组件消融
+
+[实验索引](../../results/gdn_tau40_4bench_20261224_1953/) · [中文报告](../../results/gdn_tau40_4bench_20261224_1953/REPORT.md) · [吞吐与逐轮指标](../../results/gdn_tau40_4bench_20261224_1953/tables/rates.csv) · [配对增益与区间](../../results/gdn_tau40_4bench_20261224_1953/tables/effects.csv) · [代码与复算](gdn_tau40_4bench_20261224_1953/)
+
+双 RTX 4090 共完成 4,160 条新请求，3,328 条投机输出均与同卡普通解码逐 token 一致。按四基准等权汇总，动态预测相对静态曲线的解码增益为 **9B +12.209%、4B +12.233%**。统一停止相对同时关闭锁定和补齐的增益为 **9B +2.550%、4B +5.328%**。分母不同，两项不可相加。SPEED-Bench 使用已曝光开发题。
+
 ## 12 月 24 日 · Qwen3.5-9B 与 4B 的 TAU40 固定深度选型和新题复核
 
 [实验索引](../../results/gdn_tau40_p1p2_20261224_1040/) · [中文报告](../../results/gdn_tau40_p1p2_20261224_1040/REPORT.md) · [论文表格](../../results/gdn_tau40_p1p2_20261224_1040/tables.pdf) · [六组结果](../../results/gdn_tau40_p1p2_20261224_1040/primary.csv) · [八方法数据](../../results/gdn_tau40_p1p2_20261224_1040/P2/stats/rates.csv) · [复算与部署](gdn_tau40_p1p2_20261224_1040/)

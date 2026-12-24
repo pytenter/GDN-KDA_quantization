@@ -1,0 +1,24 @@
+short pass {'requests': 3840, 'packets': 547149, 'rounds': 272753}
+speed pass {'requests': 320, 'packets': 233907, 'rounds': 107489}
+{
+  "batch": "gdn_tau40_4bench_20261224_1953",
+  "bootstrap": 50000,
+  "checked": {
+    "aggregate": 48,
+    "depth": 600,
+    "effects": 80,
+    "rates": 50
+  },
+  "max_abs_difference": {
+    "aggregate": 2.5757174171303632e-14,
+    "depth": 0.0,
+    "effects": 2.6201263381153694e-14,
+    "rates": 4.440892098500626e-16
+  },
+  "sha256": {
+    "aggregate.csv": "ad7737fae19171ef52aad48b16a475e2e1a559efde2ea1e287a75b92419f915d",
+    "depth.csv": "e41506dcf8cf9c04d395a06b8282a57f3cb3b1c5654203a2155e73351cc9daaf",
+    "effects.csv": "23ccebc03f65abf685ed22ebcf768b8be0c5b05ec74daec41f8595a5e560e923",
+    "rates.csv": "c91f5ac4232f1d1f298ca7706ab31bce6c51a03f1e475acb4f952ee46dbc3ffb"
+  }
+}

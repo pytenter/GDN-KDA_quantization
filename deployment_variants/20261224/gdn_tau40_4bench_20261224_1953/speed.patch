@@ -1,0 +1,435 @@
+--- a/code/adapter.py
++++ b/code/adapter.py
+@@ -8,8 +8,8 @@
+  assert (R/'ops/qual.rc').read_text().strip()=='0'
+  assert rd(R/'checks/qualification.json')
+  assert all(filehash(R/k)==v for k,v in rd(R/'checks/runner.json').items())
+- assert rd(R/'queue.json')['physical']==2880
+- assert len(rows(R/'jobs.csv'))==2880
++ assert rd(R/'queue.json')['physical']==320
++ assert len(rows(R/'jobs.csv'))==320
+  return q
+ def validate_part(m,i,st,check=True):
+  tag='run'+st+str(i);w=R/'deploy'/m;out=w/'out'/tag
+@@ -59,28 +59,14 @@
+    assert all(all(r[k]==v for k,v in j.items())for r,j in zip(total,refs[:len(total)],strict=True))
+    write(R/'checks'/f'validated{i}.csv',csvbytes(total))
+    event('checked',i,n=len(total),model=m,tag=tag)
+- assert len(total)==1440
++ assert len(total)==160
+  write(dst,csvbytes(total))
+ def validate_inputs(m,i):
+- # Independent reconstruction at audit. No reference answers or tests available to engine.
+- from transformers import AutoTokenizer
+- w=R/'deploy'/m;out=w/'out'/('runAR'+str(i));args=rd(out/'manifest.json')['argv']
+- tok=AutoTokenizer.from_pretrained(args[args.index('--model-path')+1],local_files_only=True)
+- bank={r['unit']:r['user_messages'] for r in map(json.loads,(R/'private/messages.jsonl').read_text().splitlines())}
+- plan=rd(w/'plans'/('runAR'+str(i)+'.json'))['runAR'+str(i)]
+- entries=rd(w/'input-tokens.json');bound={}
+- for key,arm,_ in plan['jobs']:
+-  j=plan['meta'][key+':ar:0'];u=j['unit'];x=bank[u];seq=[{'role':'user','content':x[0]}]
+-  if j['turn']=='2':
+-   r=rd(out/'requests'/reqname(u+'-t1','ar'))
+-   ans=tok.decode(r['ids'],skip_special_tokens=True,clean_up_tokenization_spaces=False)
+-   seq.extend([{'role':'assistant','content':ans},{'role':'user','content':x[1]}])
+-  text=tok.apply_chat_template(seq,tokenize=False,add_generation_prompt=True,enable_thinking=False)
+-  ids=tok.encode(text,add_special_tokens=False)
+-  if j['turn']=='2':bound[key]=dict(input_ids=ids,input_sha256=ih(ids),history_sha256=ih(r['ids']))
+-  else:assert entries[key]['input_ids']==ids
+- assert len(bound)==8
+- return bound
++ bank=rd(R/'deploy'/m/'input-tokens.json')
++ for r in rows(R/'selection.csv'):
++  v=bank[r['unit']]
++  assert v['input_sha256']==ih(v['input_ids'])==r['fingerprint'] and len(v['input_ids'])==int(r['length'])
++ return {}
+ def audit():
+  pr=envcheck();jobs=rows(R/'jobs.csv');data=[];run=R.name;sig=filehash(R/'protocol.json')
+  pub=R/'public';pub.mkdir(exist_ok=True)
+@@ -109,7 +95,7 @@
+       counter.update(requests=1,rounds=len(rs),packets=len(pts),output_tokens=x['output_tokens'],A1=int(arm=='ar'),second_turn=int(d['turn']=='2'))
+    assert csvbytes(batch)==(R/f'gpu{i}.csv').read_bytes()
+    data+=batch
+- assert len(data)==len(set(x['raw_sha']for x in data))==2880 and counter['A1']==192 and counter['second_turn']==480
++ assert len(data)==len(set(x['raw_sha']for x in data))==320 and counter['A1']==64 and counter['second_turn']==0
+  assert all(all(r[k]==v for k,v in j.items())for r,j in zip(data,jobs,strict=True))
+  assert all(x['ids_equal']==1 for x in data)
+  write(pub/'environment.json',env)
+--- a/code/audit.py
++++ b/code/audit.py
+@@ -13,7 +13,7 @@
+  with p.open() as f:return list(csv.DictReader(f))
+ def check_files():
+  j=rd(R/'protocol.json')
+- assert j['run_id']==R.name and j['base']=='25e46afb49af9af87717ec143e9a1fe70e2c0f1e'
++ assert j['run_id']==R.name and j['base']=='73d2a32b052be243b74d43c7265fc42e3d7f0c23'
+  assert j['devices']==subprocess.check_output(['nvidia-smi','--query-gpu=uuid','--format=csv,noheader'],text=True).splitlines()
+  assert filehash(Path((R/'ops/origin').read_text().strip())/'base.sh')==j['base_script']
+  for f,h in j['files'].items():assert filehash(R/f)==h,f
+@@ -33,7 +33,7 @@
+  assert rd(path/'controller.json')==rd(w/'frozen.json') and a['controller']==filehash(path/'controller.json')
+  assert a['p0']==dict(fix='aligned2',stage='ar' if ar else 'p1check' if qual else 'm1formal',device=i)
+  assert a['protocol']==h and a['code_sha256']==filehash(w/'src/online3.py') and a['schedule']==tag
+- assert a['cap']==(72 if qual else 1024) and a['executions']==t['jobs'] and a['methods']==t['methods']==(['ar'] if ar else SD)
++ assert a['cap']==(72 if qual else 4096) and a['executions']==t['jobs'] and a['methods']==t['methods']==(['ar'] if ar else SD)
+  if complete:assert rd(path/'complete.json')==dict(passed=True,suite='ar' if ar else 'online',requests=len(t['jobs']))
+  v=rd(path/'physical.json')
+  assert v['buffers']['temporal']['dtype']=='torch.float32' and v['ring_length']==32 and v['state_kv_dtype']=='torch.bfloat16'
+@@ -51,31 +51,29 @@
+   assert p['route']=='grouped' and p['partial_dtype']=='torch.float32'
+   assert {(x['layer'],x['query_rows']) for x in p['dispatch_shapes'] if x['kv_dtype']==x['query_dtype']=='torch.bfloat16' and x['batch']==1}=={(l,j) for l in range(3,32,4) for j in range(2,17)}
+   assert rd(path/'draft_kv.json')['dtype']=='torch.bfloat16' and rd(path/'action-parity.json')['passed']
+-  assert rd(path/'classifier.json')==dict(**pr['models'][m]['spec'],carry_dim=4096 if m=='9B' else 2560,start=2,graph=True)
++  assert all(pr['models'][m]['config']==pr['models'][m]['source'] for m in MODELS)
+   if qual:
+    assert rd(path/'eager-graph.json')['pass_all'] and rd(path/'numeric.json')['tie']==[0,1,0]
+-   assert rd(path/'switches.json')['exhaustive']==480 and rd(path/'p12_checks.json')['comparisons']==2*15*69 and all(r['comparisons']==14*69 for r in rd(path/'p12_checks.json')['rows'])
++   assert rd(path/'switches.json')['exhaustive']==480 and rd(path/'p12_checks.json')['comparisons']==2*len(SD)*15*69 and all(r['comparisons']==14*69 for r in rd(path/'p12_checks.json')['rows'])
+  return path,t,h
+-def reqname(key,arm):return f'early:speed8:{key}:{arm}:0.json'
++def band(key):return 'speed32' if '-speed32-' in key or key=='q32' else 'speed8'
++def reqname(key,arm):return f'early:{band(key)}:{key}:{arm}:0.json'
+ def validate(y,key,arm,model,x,pos,qual,c):
+  d=y['k'];a=y['actions'];ms=y['decisions'];l=y['accepted'];n=y['after']-y['before']
+  assert y['graph'] and y['verify_width']==d+1 and 1<=d<=15 and y['before']==pos and y['method']==arm
+- assert y['group']=='speed8' and 1<=n<=l+1<=d+1 and (n==l+1 or y['after']==x['output_tokens'])
++ assert y['group']==band(key) and 1<=n<=l+1<=d+1 and (n==l+1 or y['after']==x['output_tokens'])
+  assert sum(y['bursts'])==y['draft_graph_steps']==d-1 and y['sync_ns']>=0 and y['wall_ns']>0
+  if arm.startswith('fixed'):
+   assert d==int(arm[5:]) and not ms and not a and y['bursts']==[d-1]
+  else:
+   assert ms and len(a)==len(ms) and a[-1]==d and all(v<0 and ms[j]-v==ms[j+1] for j,v in enumerate(a[:-1]))
+-  if arm!='v3':
+-   assert ms==list(range(2 if arm=='specpp' else 1,ms[-1]+1))
+-   if arm=='linearTau11':assert d==ms[-1]+1 and type(y['p12_extend'])==bool
+-   else:assert d==ms[-1] or d==15 and ms[-1]==14
+-  else:assert ms[0]==1 and all(v in [-1,-2] for v in a[:-1]) and d>=ms[-1]
+- if arm=='dv':
+-  if pos==1:c['gamma']=.6;c['smooth']=None
+-  assert y['gamma']==c['gamma'] and y['smooth']==c['smooth']
+-  sm=l/d if c['smooth'] is None else .5*c['smooth']+.5*l/d
+-  c['smooth']=sm;c['gamma']=.9*y['gamma']+.1*(y['gamma']+(.01 if sm<=.9 else -.01))
++  assert arm in SD and ms==list(range(1,len(a)+1)) and 1<=len(a)<=14
++  assert a==[-1]*(len(ms)-1)+[d] and d in (ms[-1],ms[-1]+1)
++  assert type(y['p12_extend'])==bool
++  if y['p12_extend']:assert arm=='linearTau11' and d==ms[-1]+1
++  if arm.endswith('11'):assert d==ms[-1]+1
++  if arm=='linearStatic11':assert d==5 and not y['p12_extend']
++  if arm=='linno':assert d==ms[-1] or (d==15 and ms[-1]==14)
+  if qual:
+   if pos==1:c['ring']=[0,0,0]
+   r,b,f=c['ring'];f=int(f or r>16);assert y['ring_before']==[r,b,f]
+@@ -86,18 +84,13 @@
+   r2=l+1 if f else r+l+1;b2=(b+r)%32 if f else b
+   c['ring']=[r2,b2,int(r2+2*(d+1)>32)]
+   assert y['ring_after']==c['ring'] and (r2+b2)%32==(pos+l)%32
+-  if arm=='linearTau11':
+-   assert len(y['switch_checks'])==len(ms) and all(t['action']==a[j] for j,t in enumerate(y['switch_checks']))
+-  if arm=='specpp':
+-   pr=1.
+-   assert len(y['spec_audit'])==len(ms)
+-   for j,(step,prior,current,prob,p,stop) in enumerate(y['spec_audit']):
+-    pr*=prob
+-    assert abs(pr-p)<1e-5 and step==ms[j] and bool(stop)==(1-p>(.5 if model=='9B' else .9))
+-    assert (a[j]==step if stop else a[j]==(15 if step==14 else -1))
+-  if arm=='dv':
+-   assert len(y['dv_audit'])==len(ms)
+-   for j,v in enumerate(y['dv_audit']):assert a[j]==(ms[j] if v<y['gamma'] else 15 if ms[j]==14 else -1)
++  ck=y['switch_checks']
++  assert len(ck)==len(ms)
++  for t,v,j in zip(ck,a,ms,strict=True):
++   k=t['kstar']; assert j==t['m'] and j<=k<=15
++   want=j if k==j and arm in ('linear','linno') else j+1 if j==14 or (k<=j+1 and arm!='linno') else -1
++   assert v==want==t['action']
++  assert y['p12_extend']==(arm.endswith('11') and ck[-1]['kstar']==ms[-1])
+  return y['after']
+ def validate_file(m,i,tag,key,arm,env,tok,extra=None):
+  out,t,h=env
+@@ -108,9 +101,9 @@
+  f=out/'requests'/reqname(key,arm)
+  x=rd(f); rf=out/'rounds'/f.name
+  name=f.name[:-5];rec=x if ar else rd(out.parent/(('qual' if qual else 'run')+'AR'+str(i))/'requests'/reqname(key,'ar'))
+- assert x['assignment']==j and x['job_id']==j['job_id'] and x['rid']==name and x['key']==key and x['method']==arm and x['repeat']==0 and x['group']=='speed8'
++ assert x['assignment']==j and x['job_id']==j['job_id'] and x['rid']==name and x['key']==key and x['method']==arm and x['repeat']==0 and x['group']==band(key)
+  assert x['protocol']==h and x['run_id']==R.name and x['protocol_sha']==filehash(R/'protocol.json')
+- assert x['phase']==('qual' if qual else 'run') and x['limit']==(72 if qual else 1024)
++ assert x['phase']==('qual' if qual else 'run') and x['limit']==(72 if qual else 4096)
+  if j.get('turn')=='2':
+   b=rd(out/'bound'/(key+'.json'))
+   z=rd(out.parent/('runAR'+str(i))/'requests'/reqname(j['unit']+'-t1','ar'))
+@@ -167,7 +160,7 @@
+       stat['classifier']+=len(y.get('spec_audit',[]))
+       stat['price_check']+=len(y.get('switch_checks',[]))
+    print(m,i,stat,flush=True)
+-   assert stat['req']==45 and all(stat[k]>0 for k in SD+['flush','length','stop','full','first','partial','classifier','price_check','verify_with_empty_shards'])
++   assert stat['req']==20 and all(stat[k]>0 for k in SD+['flush','length','stop','full','first','partial','price_check','verify_with_empty_shards'])
+    result[m+'-'+str(i)]=dict(stat)
+  write(R/'checks/qualification.json',result)
+ if __name__=='__main__':qualify()
+--- a/code/build.py
++++ b/code/build.py
+@@ -17,11 +17,6 @@
+  f=w/'src/online3.py'
+  dim=4096 if m=='9B' else 2560
+  assert sha(f)=='14e6a7badd0090a9ef9c70ef4d2e93048ef540fb24e682f3bd51ad27d68c9ea1'
+- patch(f,'        spec=None\n',f"""        assert segments.carry.shape==(1,{dim}) and segments.carry.dtype==torch.bfloat16
+-        spec=Predictor.load(config['paper'],segments,Path(os.environ['ABL_PANEL']))
+-        write(root/'classifier.json',dict(**config['paper'],carry_dim=segments.carry.shape[-1],start=2,graph=True))
+-""")
+- patch(f,'verify384(segments,rules,config,root)',"verify384(segments,rules,dict(config,methods={g:['linearTau11'] for g in config['methods']}),root)")
+  patch(f,'    if os.environ[\'ABL_MODE\']==\'m1formal\':',"    if method!='ar':")
+  patch(f,"ref=read(Path(os.environ['ABL_PANEL'])/'ref'/os.environ['DEVICE']/(key+'.json'))","ref=read(out.parent/(os.environ['CROSS_AR'])/'requests'/refname)")
+  patch(f,'    assert all(r[\'graph\'] and 1<=r','    assert method=="ar" or all(r[\'graph\'] and 1<=r')
+@@ -41,22 +36,26 @@
+     if (out/"manifest.json").exists():""")
+  shutil.copyfile(R/'code/turn2.py',w/'src/turn2.py')
+  compile(f.read_text(),str(f),'exec')
++PIN={'9B': '7e36b8b6cdfa27d21170196c86ba734c4af0648349749062892dfae7679d6816', '4B': '054a4ec4162978d96052dadd67fe9d8f567bd0cb23ad3068aefe3f34e578a9f1'}
++METHODS={'FULL40': 'linearTau11', 'STATIC40': 'linearStatic11', 'NOEXT40': 'linear', 'NOLOCK40': 'linno'}
+ def build(m):
+  old=O/'deploy/P2'/m
+  w=R/'deploy'/m
+  assert not w.exists()
+  w.mkdir();shutil.copytree(old/'src',w/'src',ignore=shutil.ignore_patterns('__pycache__'))
+  shutil.copyfile(old/'execute.sh',w/'execute.sh')
+- official=Path(os.environ['O'] if m=='9B' else os.environ['X4'])
+- shutil.copyfile(official/'src/paper.py',w/'src/paper.py')
+- shutil.copyfile(official/'selected.pt',w/'selected.pt')
+  cfg=get(old/'frozen.json')
+- assert cfg['cap']==15 and cfg['paper']==dict(alpha=.9,D=3 if m=='9B' else 0,h=.5 if m=='9B' else .9,sha256=sha(w/'selected.pt'))
+- assert cfg['paper']['sha256']==('9aeb57881e5f22fdccf95a4d1f4369085db2e22bc31e020bf6f5da2093577b3d' if m=='9B' else '3bae479e142da43e39dda90d288bb8e13984a4e6ba3bcb1c411a8dc9b25f2674')
+- assert cfg['bounds']['speed8']['svip-tuned']==.8623298687114018 and cfg['bounds']['speed8']['svip-h16']==1.6
+- a=cfg['live']['speed8']['linearTau11'];assert a['feature']=='F1b' and a['p12_tau']==.4 and a['schedule']==list(range(1,15))
+- cfg['methods']={g:SD for g in cfg['methods']}
+- put(w/'frozen.json',cfg)
++ assert sha(old/'frozen.json')==PIN[m]
++ assert cfg['cap']==15 and get(old/'methods.json')==METHODS
++ curves=get(R/'static.json')['curves']
++ for band in ('speed8','speed32'):
++  assert cfg['methods'][band]==SD
++  for kind in SD:
++   q=cfg['live'][band][kind]
++   assert q['feature']=='F1b' and q['p12_tau']==.4 and q['schedule']==list(range(1,15)) and not q['steps']
++   assert q['heads']==cfg['live'][band]['linearTau11']['heads']
++   if kind=='linearStatic11': assert q['static']==curves[band]['survival']
++ shutil.copyfile(old/'frozen.json',w/'frozen.json')
+  adapt(w,m)
+  model=Path(os.environ['V'])/'models/Qwen3.5-9B' if m=='9B' else Path(os.environ['M'])
+  tok=AutoTokenizer.from_pretrained(str(model),local_files_only=True)
+@@ -73,10 +72,22 @@
+   if not key.startswith('warm'):
+    folds[key]=fold
+    cases.append(dict(key=key,turn=turn,unit=unit,group='speed8',role='test',input_sha256=hs(ids) if ids else 'pending'))
+- def key(j):return j['unit']+'-t'+str(j['turn'])
+- for x in jobs:
+-  if x['model']==m and x['method']=='ar':enc(key(x),msgs[x['unit']][int(x['turn'])-1],int(x['turn']),x['unit'],x['fold'])
+- enc('warm-short','Describe a bicycle in one sentence.')
++ def key(j):return j['unit']
++ bank=get(old/'input-tokens.json')
++ history={r['unit']:r for r in csv.DictReader(open(R/'selection.csv'))}
++ warm=get(old/'plans'/'formal0.json')['formal0']['warm']
++ assert set(warm)=={'speed8','speed32'} and set(warm.values()).isdisjoint(history)
++ for k,v in history.items():
++  ids=bank[k]['input_ids']
++  assert hs(ids)==v['fingerprint'] and len(ids)==int(v['length']) and len(ids)+4112<=40750
++  band='speed32' if v['dataset']=='32K' else 'speed8'
++  assert ('-speed32-' in k)==(band=='speed32')
++  tokens[k]=dict(input_ids=ids,input_sha256=hs(ids))
++  folds[k]=v['fold']
++  cases.append(dict(key=k,turn=1,unit=k,group=band,role='test',input_sha256=hs(ids)))
++ for k in warm.values():tokens[k]=bank[k]
++ enc('q32','Write a short recipe for making tea.')
++ cases[-1]['group']='speed32'
+  enc('qzero','Respond with just the letter Z.')
+  enc('qchain','List the integers from 1 to 175, separated by a space. Include all integers.')
+  enc('qmix','Describe how the different seasons affect wild birds, in a short paragraph.')
+@@ -90,11 +101,11 @@
+     tag=('qual' if qual else 'run')+stage+str(i)
+     methods=['ar'] if stage=='AR' else SD
+     if qual:
+-     rows=[(k,a,dict(job_id='check-'+tag+'-'+k+'-'+a)) for k in ['qzero','qchain','qmix'] for a in methods]
++     rows=[(k,a,dict(job_id='check-'+tag+'-'+k+'-'+a)) for k in ['qzero','qchain','qmix','q32'] for a in methods]
+     else:rows=[(key(j),j['method'],j)for j in jobs if j['model']==m and int(j['gpu'])==i and j['stage']==stage]
+     meta={k+':'+a+':0':j for k,a,j in rows}
+     assert len(meta)==len(rows)
+-    plan=dict(device=i,band='speed8',mode='test',rep=0,keys=list(dict.fromkeys(k for k,a,j in rows)),jobs=[[k,a,0]for k,a,j in rows],methods=methods,meta=meta,warm=dict(speed8='warm-short'))
++    plan=dict(device=i,band='speed32' if i else 'speed8',mode='test',rep=0,keys=list(dict.fromkeys(k for k,a,j in rows)),jobs=[[k,a,0]for k,a,j in rows],methods=methods,meta=meta,warm=warm)
+     put(w/'plans'/(tag+'.json'),{tag:plan})
+  files=[p for p in sorted(w.rglob('*')) if p.is_file()]
+  payload=''.join(sha(f)+'  '+str(f.relative_to(R))+'\n'for f in files)
+@@ -102,4 +113,8 @@
+  for plan in (w/'plans').glob('*.json'):plan.with_suffix('.sha').write_text(hashlib.sha256((payload+sha(plan)+R.name).encode()).hexdigest())
+  print(m,len(cases),len(tokens),sha(w/'frozen.json'),flush=True)
+ if __name__=='__main__':
+- for m in MODELS:build(m)
++ for m in MODELS:
++  w=R/'deploy'/m
++  if w.exists():
++   assert (w/'checksums').is_file() and len(list((w/'plans').glob('*.sha')))==8 and not (w/'out').exists(), 'partial build: preserve run, inspect logs'
++  else: build(m)
+--- a/code/engine.sh
++++ b/code/engine.sh
+@@ -11,7 +11,7 @@
+ export CROSS_AR=${1}AR$gpu
+ w=deploy/$model; tag=$1$stage$gpu
+ [[ "$stage" == AR ]] && mode=ar || mode=m1formal
+-cap=1024
++cap=4096
+ if [[ $1 == qual ]];then cap=72; if [[ $stage == SD ]];then mode=p1check;fi;fi
+ if [[ $model == 9B ]];then export M="$V/models/Qwen3.5-9B";fi
+ sha256sum --quiet -c "$w/checksums"
+--- a/code/freeze.py
++++ b/code/freeze.py
+@@ -2,12 +2,12 @@
+ import os,hashlib,json,subprocess,sys,importlib.metadata as im
+ from build import R,O,get,sha,put
+ assert (R/'checks/weights.ok').exists()
+-files=['queue.json','jobs.csv','selection.csv','private/messages.jsonl','history.json','ops/origin','ops/verify.sh','code/build.py','code/turn2.py','code/engine.sh','code/freeze.py','code/startqual.sh']
++files=['static.json','queue.json','jobs.csv','selection.csv','private/messages.jsonl','history.json','ops/origin','ops/verify.sh','code/build.py','code/turn2.py','code/engine.sh','code/freeze.py','code/startqual.sh']
+ files+=[str(p.relative_to(R)) for p in (R/'GDN_TAU40_CrossTask').iterdir() if p.is_file()]
+ q=get(R/'queue.json')
+ ids=subprocess.check_output(['nvidia-smi','--query-gpu=uuid','--format=csv,noheader'],text=True).splitlines()
+ prev=get(O/'manifest.private.json')
+-assert prev['devices']==ids and q['physical']==2880
++assert prev['devices']==ids and q['physical']==320
+ models={}
+ for m in ['9B','4B']:
+  w=R/'deploy'/m
+@@ -18,5 +18,5 @@
+  models[m]=dict(model=get(w/'new-test.json')['archived_manifest']['model'],template={p.name:sha(p) for p in base.iterdir() if 'tokenizer' in p.name or 'template' in p.name},weights=weights.read_text().splitlines(),config=sha(w/'frozen.json'),source=sha(O/'deploy/P2'/m/'frozen.json'),spec=cfg['paper'],mtp=prev['models'][m]['mtp'])
+ assert im.version('sglang').startswith('0.5.19')
+ assert not (R/'protocol.json').exists()
+-put(R/'protocol.json',dict(run_id=R.name,origin=O.name,base=q['base'],devices=ids,models=models,inputs=q,files={f:sha(R/f) for f in sorted(files)},runtime={k:im.version(k) for k in ['sglang','numpy','torch','transformers','triton']},python=sys.version,base_script=sha(Path((R/'ops/origin').read_text().strip())/'base.sh'),sampler=dict(max_tokens=1024,seed=1,temperature=0,top_k=1,thinking=False,eos='natural'),path=dict(group='speed8',ar='aligned2',tp=1,batch=1,cache='full BF16',target='FP32 GDN',ring=32,splits=32,controller='P2 FULL40',kmax=15),stats=dict(seed=446,B=10000,units='dataset/gpu/fold stratified, paired, MT dialogue intact, equal log ratios, CV reselect per draw')))
++put(R/'protocol.json',dict(run_id=R.name,origin=O.name,base=q['base'],devices=ids,models=models,inputs=q,files={f:sha(R/f) for f in sorted(files)},runtime={k:im.version(k) for k in ['sglang','numpy','torch','transformers','triton']},python=sys.version,base_script=sha(Path((R/'ops/origin').read_text().strip())/'base.sh'),sampler=dict(max_tokens=4096,seed=1,temperature=0,top_k=1,thinking=False,eos='natural'),path=dict(group='speed8/speed32',ar='aligned2',tp=1,batch=1,cache='full BF16',target='FP32 GDN',ring=32,splits=32,controller='ablation4',kmax=15),stats=dict(seed=446,B=50000,units='paired by subject, stratify GPU and MT category or SPEED entropy, equal GPU weight, no fitting')))
+ print('sealed',sha(R/'protocol.json'))
+--- a/GDN_TAU40_CrossTask/prepare.py
++++ b/GDN_TAU40_CrossTask/prepare.py
+@@ -8,8 +8,7 @@
+   'HE':('HumanEval.jsonl.gz','openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz','b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef',164)
+ }
+ MODELS=['9B','4B']
+-FIXED=['fixed'+str(i) for i in range(1,9)]
+-SD=FIXED+['dv','specpp','svip-tuned','svip-h16','v3','linearTau11']
++SD=['linearTau11', 'linearStatic11', 'linear', 'linno']
+ ARMS=['ar']+SD
+ BASE='25e46afb49af9af87717ec143e9a1fe70e2c0f1e'
+ def check(b,msg):
+@@ -54,78 +53,3 @@
+         check(all(isinstance(x,str) and x.strip() for x in raw),'empty user message')
+         yield dict(dataset=task,source_id=key,category=cat,unit=task+'-'+key.replace('/','_'),
+                    prompt_hash=sha(dump(raw)),user_messages=messages)
+-def selection(cache,fetch,denied):
+-    bank={t:list(records(t,cache,fetch)) for t in SOURCES}
+-    uids={row['unit'] for pool in bank.values() for row in pool}
+-    check(set(denied)<=uids and all(validsha(x) for x in denied.values()),'exclusions must map candidate unit IDs to evidence SHA-256')
+-    chosen=[]
+-    for name,pool in bank.items():
+-        groups=collections.defaultdict(list)
+-        for row in pool:
+-            if row['unit'] not in denied:groups[row['category']].append(row)
+-        check(len(groups)==(8 if name=='MT' else 1),'missing stratum')
+-        for j,cat in enumerate(sorted(groups)):
+-            n=2 if name=='MT' else 32
+-            candidates=sorted(groups[cat],key=lambda x:tag('pick|'+x['unit']))
+-            check(len(candidates)>=n,'too few eligible samples '+cat)
+-            for i,x in enumerate(candidates[:n]):
+-                card=(i+j)%2
+-                fold=(j+2*card)%4 if name=='MT' else (i//2)%4
+-                chosen.append(dict(x,gpu=card,fold=fold))
+-    check(len(chosen)==len({x['prompt_hash'] for x in chosen})==80,'selection size or overlap')
+-    bins=collections.Counter((x['dataset'],x['gpu'],x['fold']) for x in chosen)
+-    check(len(bins)==24 and all(v==(2 if k[0]=='MT' else 4) for k,v in bins.items()),'fold balance')
+-    return chosen
+-def schedule(chosen):
+-    jobs=[]
+-    base=[0]+[(i+1)//2 if i%2 else len(SD)-i//2 for i in range(1,len(SD))]
+-    for g in range(2):
+-        seq=0
+-        for mnum,model in enumerate(MODELS):
+-            queues={}
+-            for task in SOURCES:
+-                prompts=sorted([x for x in chosen if x['gpu']==g and x['dataset']==task],
+-                             key=lambda x:tag('order|'+model+'|'+x['unit']))
+-                queues[task]=[(row,t+1) for row in prompts for t in range(len(row['user_messages']))]
+-                check(len(queues[task])==16,'card task balance')
+-            for stage in ['AR','SD']:
+-                for i in range(16):
+-                    tasks=list(SOURCES)
+-                    off=(g+i+mnum)%3
+-                    for task in tasks[off:]+tasks[:off]:
+-                        row,t=queues[task][i]
+-                        shift=(i+7*g+4*mnum+3*tasks.index(task))%len(SD)
+-                        arms=['ar'] if stage=='AR' else [SD[(k+shift)%len(SD)] for k in base]
+-                        for slot,arm in enumerate(arms,1):
+-                            seq+=1
+-                            jobs.append(dict(job_id=f'x446-{model}-g{g}-{seq:04d}',gpu=g,card_sequence=seq,
+-                                model=model,stage=stage,dataset=task,unit=row['unit'],turn=t,fold=row['fold'],
+-                                slot=slot,method=arm,max_new_tokens=1024))
+-    check(len(jobs)==len({j['job_id'] for j in jobs})==len({(j['model'],j['unit'],j['turn'],j['method']) for j in jobs})==2880,'coverage')
+-    return jobs
+-
+-def build(cache,out,fetch=False,exclude=None):
+-    os.umask(0o077)
+-    denied={} if exclude is None else json.loads(exclude.read_bytes())
+-    picked=selection(cache,fetch,denied)
+-    jobs=schedule(picked)
+-    selected=[{k:v for k,v in r.items() if k!='user_messages'} for r in picked]
+-    # Only user-provided material goes to the model. No answers, test functions or canonical solutions.
+-    public=csvbytes(selected)
+-    queue=csvbytes(jobs)
+-    inputs=b''.join((json.dumps(dict(unit=r['unit'],user_messages=r['user_messages']),ensure_ascii=False)+'\n').encode() for r in picked)
+-    immutable(out/'selection.csv',public)
+-    immutable(out/'jobs.csv',queue)
+-    immutable(out/'private'/'messages.jsonl',inputs)
+-    immutable(out/'queue.json',dump(dict(base=BASE,seed=446,sources=SOURCES,selection_sha256=sha(public),
+-        jobs_sha256=sha(queue),inputs_sha256=sha(inputs),excluded_sha256=sha(dump(denied)),exclusions=len(denied),
+-        models=MODELS,units=80,contexts_per_model=96,physical=len(jobs),arms=ARMS)))
+-    print('OK | MT 16 dialogues (32 turns) + GSM 32 + HE 32 | 2 models | 15 arms | 1440 physical jobs per GPU')
+-if __name__=='__main__':
+-    p=argparse.ArgumentParser(description=__doc__)
+-    p.add_argument('--cache',type=Path,required=True)
+-    p.add_argument('--out',type=Path,required=True)
+-    p.add_argument('--fetch',action='store_true',help='Fetch missing files from the pinned canonical repositories.')
+-    p.add_argument('--exclude',type=Path,help='Optional JSON {unit: evidence_file_sha256} from prior access only.')
+-    a=p.parse_args()
+-    build(a.cache,a.out,a.fetch,a.exclude)
+--- a/code/progress.py
++++ b/code/progress.py
+@@ -10,7 +10,7 @@
+  for i in [0,1]:
+   assigned=[x for x in jobs if int(x['gpu'])==i];complete=[];by=collections.defaultdict(list);a1={}
+   for j in assigned:
+-   tag='run'+j['stage']+str(i);key=j['unit']+'-t'+j['turn']
++   tag='run'+j['stage']+str(i);key=j['unit']
+    p=R/'deploy'/j['model']/'out'/tag/'requests'/reqname(key,j['method'])
+    if not p.exists():continue
+    d=rd(p);idx=j['model'],key
+@@ -30,7 +30,7 @@
+     engines={(j['model'],j['stage'])for j in assigned[len(complete):]}-{(j['model'],j['stage'])for j,d,t in complete}
+     projected=round(est*max(1,(complete[-1][2]-since)/sum(d['seconds'] for _,d,_ in complete))+len(engines)*90)
+   tail=complete[-32:]
+-  entry['cards'][str(i)]=dict(checked_outputs=len(complete),remaining=1440-len(complete),last=complete[-1][0]['job_id'] if complete else None,eta_seconds=projected,recent_decode_tps=round(sum(y['decode_tokens'] for _,y,_ in tail)/sum(y['decode_seconds'] for _,y,_ in tail),3) if tail and sum(y['decode_seconds'] for _,y,_ in tail) else None,age_seconds=int(now-tail[-1][2]) if tail else None)
++  entry['cards'][str(i)]=dict(checked_outputs=len(complete),remaining=len(assigned)-len(complete),last=complete[-1][0]['job_id'] if complete else None,eta_seconds=projected,recent_decode_tps=round(sum(y['decode_tokens'] for _,y,_ in tail)/sum(y['decode_seconds'] for _,y,_ in tail),3) if tail and sum(y['decode_seconds'] for _,y,_ in tail) else None,age_seconds=int(now-tail[-1][2]) if tail else None)
+  entry['gpu']=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.used,utilization.gpu,power.draw','--format=csv,noheader,nounits'],text=True).splitlines()
+  write(R/'ops/progress.json',entry)
+  print(json.dumps(entry),flush=True)
+--- a/code/startqual.sh
++++ b/code/startqual.sh
+@@ -5,10 +5,14 @@
+ mkdir -p deploy
+ source "$(cat ops/origin)"/base.sh
+ cd "$R"
+-export PREVIOUS="${PREVIOUS:?Set PREVIOUS to the private P2 run}" X4=$W
++export PREVIOUS="${PREVIOUS:?Set PREVIOUS to the private P2 run}"
+ for i in {1..90};do test -f checks/weights.ok && break; sleep 3;done;test -f checks/weights.ok
+-"$PY" -B code/build.py
+-"$PY" -B code/freeze.py
++if [[ ! -f protocol.json ]]; then
++ "$PY" -B code/build.py
++ "$PY" -B code/freeze.py
++else
++ "$PY" -B -c 'import sys;sys.path.insert(0,"code");import audit;audit.check_files()'
++fi
+ qual(){
+  for m in 9B 4B; do
+   for s in AR SD;do

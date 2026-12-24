@@ -1,0 +1,58 @@
+{
+  "long/jobs_p2.csv": [
+    "deployment_variants/20261223/gdn_p1_p2_20261223_1846_r2/GDN_P1_P2_4090/jobs_p2.csv",
+    "8839c0945409eea17729f8d99af58354617db97b7c834a656598c3a549a94734"
+  ],
+  "long/policy_reference.py": [
+    "deployment_variants/20261223/gdn_p1_p2_20261223_1846_r2/GDN_P1_P2_4090/policy_reference.py",
+    "7db2215c267aa2a96b38aadc66f96caf51300199f8250cf87bbe585f2d103085"
+  ],
+  "panel.csv": [
+    "results/gdn_tau40_p1p2_20261224_1040/P2/selection.csv",
+    "0b6eb2a15ae508f6ade5fe776b2819ce6d5645f2620d564f94e7326317f8471a"
+  ],
+  "short/adapter.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/adapter.py",
+    "24ad6ce5fb3ced8a1e95c5c1de6c08061fe35d43276cb3fc3e2507c44471aadf"
+  ],
+  "short/audit.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/audit.py",
+    "2b5f6ad11fe8c108a29c236a330b04b8e75486f8c0d6013b90826c42cd8b8f39"
+  ],
+  "short/build.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/build.py",
+    "109f5edba11b919dae93427e2bad2770ef7dfe9fa9c27d5e51e9615ffddf7201"
+  ],
+  "short/engine.sh": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/engine.sh",
+    "4d9678c903b39508b6fbd5dffc085bbeaeb572c377458dc20cfba6d690cfe959"
+  ],
+  "short/freeze.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/freeze.py",
+    "a66829c158ccd20858e600649cf95c2d12bdbd0495ee16822764b263bf4374d9"
+  ],
+  "short/prepare.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/GDN_TAU40_CrossTask/prepare.py",
+    "c8ca2245b007936726f21839d7a8db702d61de2ac52eeab9c5ad44a65b6ad330"
+  ],
+  "short/progress.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/progress.py",
+    "448d68028a9e38e3217f379450c0a715edb939cc1e04eb375304e7e129bad687"
+  ],
+  "short/startqual.sh": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/startqual.sh",
+    "12d600ec731f840dab726e2a8db311b56c96bd82376e1b8262d8e8372ebb96a6"
+  ],
+  "short/turn2.py": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/code/turn2.py",
+    "fc7afb41d9d4f8ee2617f075258d1220bbdb74141d58dc13d3b186d1726db8f1"
+  ],
+  "short/verify.sh": [
+    "deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/ops/verify.sh",
+    "4f5d3213e264f4dd6c30a99656d78dcf798d280e6c64c4b50226e801021fa489"
+  ],
+  "static.txt": [
+    "results/gdn_ablation384_20261223_1607/static_curves.json",
+    "19b12a352eaf0bd8897d91f70f4eab9ed75506bc8e44ae4791cf2168a0946980"
+  ]
+}

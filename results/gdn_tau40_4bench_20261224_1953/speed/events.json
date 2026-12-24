@@ -1,0 +1,194 @@
+[
+  {
+    "event": "launch",
+    "gpu": 1,
+    "model": "9B",
+    "resume": 0,
+    "t": 1798121004.9502566,
+    "tag": "runAR1"
+  },
+  {
+    "event": "launch",
+    "gpu": 0,
+    "model": "9B",
+    "resume": 0,
+    "t": 1798121004.9508886,
+    "tag": "runAR0"
+  },
+  {
+    "event": "exit",
+    "gpu": 1,
+    "model": "9B",
+    "rc": 0,
+    "t": 1798121626.6887498,
+    "tag": "runAR1"
+  },
+  {
+    "event": "checked",
+    "gpu": 1,
+    "model": "9B",
+    "n": 16,
+    "t": 1798121627.5076725,
+    "tag": "runAR1"
+  },
+  {
+    "event": "launch",
+    "gpu": 1,
+    "model": "9B",
+    "resume": 0,
+    "t": 1798121627.5078387,
+    "tag": "runSD1"
+  },
+  {
+    "event": "exit",
+    "gpu": 0,
+    "model": "9B",
+    "rc": 0,
+    "t": 1798121749.6948318,
+    "tag": "runAR0"
+  },
+  {
+    "event": "checked",
+    "gpu": 0,
+    "model": "9B",
+    "n": 16,
+    "t": 1798121750.536309,
+    "tag": "runAR0"
+  },
+  {
+    "event": "launch",
+    "gpu": 0,
+    "model": "9B",
+    "resume": 0,
+    "t": 1798121750.5364938,
+    "tag": "runSD0"
+  },
+  {
+    "event": "exit",
+    "gpu": 1,
+    "model": "9B",
+    "rc": 0,
+    "t": 1798122755.5797246,
+    "tag": "runSD1"
+  },
+  {
+    "event": "checked",
+    "gpu": 1,
+    "model": "9B",
+    "n": 80,
+    "t": 1798122757.332142,
+    "tag": "runSD1"
+  },
+  {
+    "event": "launch",
+    "gpu": 1,
+    "model": "4B",
+    "resume": 0,
+    "t": 1798122757.3323193,
+    "tag": "runAR1"
+  },
+  {
+    "event": "exit",
+    "gpu": 0,
+    "model": "9B",
+    "rc": 0,
+    "t": 1798123049.4398406,
+    "tag": "runSD0"
+  },
+  {
+    "event": "checked",
+    "gpu": 0,
+    "model": "9B",
+    "n": 80,
+    "t": 1798123051.398038,
+    "tag": "runSD0"
+  },
+  {
+    "event": "launch",
+    "gpu": 0,
+    "model": "4B",
+    "resume": 0,
+    "t": 1798123051.3982139,
+    "tag": "runAR0"
+  },
+  {
+    "event": "exit",
+    "gpu": 1,
+    "model": "4B",
+    "rc": 0,
+    "t": 1798123269.609999,
+    "tag": "runAR1"
+  },
+  {
+    "event": "checked",
+    "gpu": 1,
+    "model": "4B",
+    "n": 96,
+    "t": 1798123270.4405513,
+    "tag": "runAR1"
+  },
+  {
+    "event": "launch",
+    "gpu": 1,
+    "model": "4B",
+    "resume": 0,
+    "t": 1798123270.4407277,
+    "tag": "runSD1"
+  },
+  {
+    "event": "exit",
+    "gpu": 0,
+    "model": "4B",
+    "rc": 0,
+    "t": 1798123566.8877,
+    "tag": "runAR0"
+  },
+  {
+    "event": "checked",
+    "gpu": 0,
+    "model": "4B",
+    "n": 96,
+    "t": 1798123567.7276242,
+    "tag": "runAR0"
+  },
+  {
+    "event": "launch",
+    "gpu": 0,
+    "model": "4B",
+    "resume": 0,
+    "t": 1798123567.7277973,
+    "tag": "runSD0"
+  },
+  {
+    "event": "exit",
+    "gpu": 1,
+    "model": "4B",
+    "rc": 0,
+    "t": 1798124124.3971457,
+    "tag": "runSD1"
+  },
+  {
+    "event": "checked",
+    "gpu": 1,
+    "model": "4B",
+    "n": 160,
+    "t": 1798124126.3579664,
+    "tag": "runSD1"
+  },
+  {
+    "event": "exit",
+    "gpu": 0,
+    "model": "4B",
+    "rc": 0,
+    "t": 1798124472.4234252,
+    "tag": "runSD0"
+  },
+  {
+    "event": "checked",
+    "gpu": 0,
+    "model": "4B",
+    "n": 160,
+    "t": 1798124474.483555,
+    "tag": "runSD0"
+  }
+]

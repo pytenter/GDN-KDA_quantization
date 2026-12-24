@@ -1,0 +1,95 @@
+{
+  "base": "73d2a32b052be243b74d43c7265fc42e3d7f0c23",
+  "base_script": "0f4ac6e2e30023fc90a7a8849182a9ace396fddadaf23e97314a22e7d16582f7",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "models": {
+    "4B": {
+      "code_sha256": "bdd2f2c73fb442fe490cfcb2231e4ebc1d71e9636d79e5eea2f6893b7ecd900b",
+      "frozen_sha256": "054a4ec4162978d96052dadd67fe9d8f567bd0cb23ad3068aefe3f34e578a9f1",
+      "mtp_manifest_sha256": "760e55206c5eb17415f98173feb662003522766d639f911707ba34d202dd3010",
+      "revision": "Qwen/Qwen3.5-4B",
+      "template": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weights_digests": [
+        "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+        "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+        "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      ],
+      "weights_verified": true
+    },
+    "9B": {
+      "code_sha256": "bdd2f2c73fb442fe490cfcb2231e4ebc1d71e9636d79e5eea2f6893b7ecd900b",
+      "frozen_sha256": "7e36b8b6cdfa27d21170196c86ba734c4af0648349749062892dfae7679d6816",
+      "mtp_manifest_sha256": "37c53740cd8b07b0ad87404f404e839f2c2dadfa53dde0c73d655bcbb4e782c7",
+      "revision": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "template": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weights_digests": [
+        "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+        "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+        "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+        "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6",
+        "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+        "2d4464e2ead06bc9bc718c781309ad1e7baded626d66e8dcdc8b469ba185faf0",
+        "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      ],
+      "weights_verified": true
+    }
+  },
+  "origin": "gdn_p1_p2_20261223_1846_r2",
+  "path": {
+    "ar": "aligned2",
+    "batch": 1,
+    "cache": "full BF16",
+    "controller": "ablation4",
+    "group": "speed8",
+    "kmax": 15,
+    "ring": 32,
+    "splits": 32,
+    "target": "FP32 GDN",
+    "tp": 1
+  },
+  "protocol_sha256": "dec95426655465822c45c0af43a69d1116f3c298564ea2e96a682b474f829d1d",
+  "run_id": "gdn_tau40_4bench_20261224_1953_short",
+  "runtime": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  },
+  "same_cards_as_pinned_r2": true,
+  "sampler": {
+    "eos": "natural",
+    "max_tokens": 1024,
+    "seed": 1,
+    "temperature": 0,
+    "thinking": false,
+    "top_k": 1
+  },
+  "shards": 2,
+  "stats": {
+    "B": 50000,
+    "seed": 446,
+    "units": "paired by subject, stratify GPU and MT category or SPEED entropy, equal GPU weight, no fitting"
+  }
+}

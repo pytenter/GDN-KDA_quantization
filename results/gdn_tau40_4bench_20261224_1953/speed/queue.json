@@ -1,0 +1,18 @@
+{
+  "arms": {
+    "AR": "ar",
+    "FULL40": "linearTau11",
+    "NOEXT40": "linear",
+    "NOLOCK40": "linno",
+    "STATIC40": "linearStatic11"
+  },
+  "base": "73d2a32b052be243b74d43c7265fc42e3d7f0c23",
+  "inputs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "jobs": "0a7719c9b08313171432232c4a90041fd0b0a5661df898c0f8a1c03f1caf6e2f",
+  "package": "31e120276165c595623b6f071af45f06e0cc41ebf140b4f554e5d770cd7d24bc",
+  "physical": 320,
+  "run_id": "gdn_tau40_4bench_20261224_1953_speed",
+  "scope": "speed",
+  "seed": 446,
+  "selection": "fed000ab7256805534cccf4b7707eeee8b69044f3bdf602a00685f9e3c066fc1"
+}
