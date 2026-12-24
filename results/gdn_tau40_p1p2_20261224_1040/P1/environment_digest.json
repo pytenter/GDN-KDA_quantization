@@ -1,0 +1,131 @@
+{
+  "base": "890393652f7d963938d89ccada4faa2122c38b5c",
+  "base_script": "0f4ac6e2e30023fc90a7a8849182a9ace396fddadaf23e97314a22e7d16582f7",
+  "bridge": {
+    "base": "0f4ac6e2e30023fc90a7a8849182a9ace396fddadaf23e97314a22e7d16582f7",
+    "bridge": "acf5a8af52bbc7af73fa1c6a107c84a313602da5d6d61273c50df307ce30c5ed",
+    "phase": "P1",
+    "previous_manifest": "c931ead42947910c724fdd637eb5137104d73576158dc04def91716a5d5b75ef",
+    "scripts": {
+      "GDN_TAU40_CrossTask/prepare.py": "db68022445539f048814efc5c04522c369103e73d26152b1cae37751692abcb4",
+      "code/adapter.py": "cc64a2f7f969cd7a70d4ca05b5bb5692e91aae1315fa7eb62b896d0086e7492b",
+      "code/audit.py": "7d8e0c976b73adb8372fa91b916a019aeedc1a19ca304553f0686228ba3f7987",
+      "code/build.py": "109f5edba11b919dae93427e2bad2770ef7dfe9fa9c27d5e51e9615ffddf7201",
+      "code/engine.sh": "4d9678c903b39508b6fbd5dffc085bbeaeb572c377458dc20cfba6d690cfe959",
+      "code/freeze.py": "78c4da4ad6ad27147eccab546bdec27eb75b4f9e6cffd93ffc2750e706eada2c",
+      "code/progress.py": "7d213290ce373e4cda02d53809a44ff97627edb124c1991515236ce4922d11e4",
+      "code/startqual.sh": "c70fb268e49552e4090e5e5dbfb95a94800d6fc314677e76bc8fe5d4aa7f2879",
+      "code/turn2.py": "fc7afb41d9d4f8ee2617f075258d1220bbdb74141d58dc13d3b186d1726db8f1",
+      "ops/verify.sh": "4f5d3213e264f4dd6c30a99656d78dcf798d280e6c64c4b50226e801021fa489"
+    }
+  },
+  "code": {
+    "code/adapter.py": "cc64a2f7f969cd7a70d4ca05b5bb5692e91aae1315fa7eb62b896d0086e7492b",
+    "code/audit.py": "7d8e0c976b73adb8372fa91b916a019aeedc1a19ca304553f0686228ba3f7987",
+    "code/build.py": "109f5edba11b919dae93427e2bad2770ef7dfe9fa9c27d5e51e9615ffddf7201",
+    "code/engine.sh": "4d9678c903b39508b6fbd5dffc085bbeaeb572c377458dc20cfba6d690cfe959",
+    "code/freeze.py": "78c4da4ad6ad27147eccab546bdec27eb75b4f9e6cffd93ffc2750e706eada2c",
+    "code/progress.py": "7d213290ce373e4cda02d53809a44ff97627edb124c1991515236ce4922d11e4",
+    "code/startqual.sh": "c70fb268e49552e4090e5e5dbfb95a94800d6fc314677e76bc8fe5d4aa7f2879",
+    "code/turn2.py": "fc7afb41d9d4f8ee2617f075258d1220bbdb74141d58dc13d3b186d1726db8f1"
+  },
+  "models": {
+    "4B": {
+      "config": "243168b0c83b649f3882396634ef9caea9b943d04c9026fff64b80e6973d8696",
+      "model": "Qwen/Qwen3.5-4B",
+      "mtp_sha256": "1427bcfabdc7c93418970c09581ff7e1d3d332971a92bfde42d88edbf7cdd88b",
+      "source": "054a4ec4162978d96052dadd67fe9d8f567bd0cb23ad3068aefe3f34e578a9f1",
+      "spec": {
+        "D": 0,
+        "alpha": 0.9,
+        "h": 0.9,
+        "sha256": "3bae479e142da43e39dda90d288bb8e13984a4e6ba3bcb1c411a8dc9b25f2674"
+      },
+      "template": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weights": [
+        "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61  model.safetensors-00001-of-00002.safetensors",
+        "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188  model.safetensors-00002-of-00002.safetensors",
+        "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670  config.json",
+        "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d  model.safetensors.index.json",
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516  preprocessor_config.json",
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8  tokenizer_config.json",
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42  tokenizer.json",
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13  video_preprocessor_config.json",
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003  vocab.json",
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715  chat_template.jinja"
+      ]
+    },
+    "9B": {
+      "config": "9e295d55d5d3dcee7911a89e5040eeb8870368c34ae8f5d4a9e5d1eda0cef4b1",
+      "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "mtp_sha256": "cdda5ead7345b1f5899eb1c107130b14545eae1cc447f32a8f08166b821e0e21",
+      "source": "7e36b8b6cdfa27d21170196c86ba734c4af0648349749062892dfae7679d6816",
+      "spec": {
+        "D": 3,
+        "alpha": 0.9,
+        "h": 0.5,
+        "sha256": "9aeb57881e5f22fdccf95a4d1f4369085db2e22bc31e020bf6f5da2093577b3d"
+      },
+      "template": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weights": [
+        "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e  model.safetensors-00001-of-00004.safetensors",
+        "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330  model.safetensors-00002-of-00004.safetensors",
+        "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec  model.safetensors-00003-of-00004.safetensors",
+        "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6  model.safetensors-00004-of-00004.safetensors",
+        "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05  config.json",
+        "2d4464e2ead06bc9bc718c781309ad1e7baded626d66e8dcdc8b469ba185faf0  configuration.json",
+        "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5  model.safetensors.index.json",
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516  preprocessor_config.json",
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8  tokenizer_config.json",
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42  tokenizer.json",
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13  video_preprocessor_config.json",
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003  vocab.json",
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715  chat_template.jinja"
+      ]
+    }
+  },
+  "origin": "gdn_p1_p2_20261223_1846_r2",
+  "path": {
+    "ar": "aligned2",
+    "batch": 1,
+    "cache": "full BF16",
+    "controller": "P2 FULL40",
+    "group": "speed8",
+    "kmax": 15,
+    "ring": 32,
+    "splits": 32,
+    "target": "FP32 GDN",
+    "tp": 1
+  },
+  "protocol_sha256": "71d5a7affac676c4e500d6272c9dd85ab532d2a9570f0420dea8453836b83885",
+  "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+  "run_id": "gdn_tau40_p1p2_20261224_1040_P1",
+  "runtime": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  },
+  "sampler": {
+    "eos": "natural",
+    "max_tokens": 1024,
+    "seed": 1,
+    "temperature": 0,
+    "thinking": false,
+    "top_k": 1
+  },
+  "stats": {
+    "B": 10000,
+    "seed": 446,
+    "units": "P1 pooled selection; P2 fixed k, GPU and MT category strata, paired dialogue bootstrap"
+  }
+}

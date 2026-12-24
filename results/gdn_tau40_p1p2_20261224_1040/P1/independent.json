@@ -1,0 +1,21 @@
+{
+  "comparisons": 612,
+  "k": {
+    "4B": {
+      "GSM": 5,
+      "HE": 7,
+      "MT": 3
+    },
+    "9B": {
+      "GSM": 5,
+      "HE": 8,
+      "MT": 3
+    }
+  },
+  "max_absolute_error": 0.0,
+  "packets": 369465,
+  "requests": 3264,
+  "rounds": 296527,
+  "run_id": "gdn_tau40_p1p2_20261224_1040_P1",
+  "stats_match": true
+}

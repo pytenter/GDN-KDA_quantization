@@ -1,0 +1,45 @@
+{
+  "attempts": 1,
+  "clock": "controller start through latest full verification, before export",
+  "events": [
+    [
+      "2026-12-24T06:01:28+00:00",
+      "setup",
+      "running"
+    ],
+    [
+      "2026-12-24T06:01:29+00:00",
+      "P1",
+      "running"
+    ],
+    [
+      "2026-12-24T07:51:40+00:00",
+      "P1",
+      "audited"
+    ],
+    [
+      "2026-12-24T07:51:40+00:00",
+      "freeze",
+      "running"
+    ],
+    [
+      "2026-12-24T07:51:41+00:00",
+      "P2",
+      "running"
+    ],
+    [
+      "2026-12-24T10:41:07+00:00",
+      "P2",
+      "audited"
+    ],
+    [
+      "2026-12-24T10:41:09+00:00",
+      "verify",
+      "PASSED"
+    ]
+  ],
+  "hours": 4.661388888888889,
+  "start_bjt": "2026-12-24 14:01:28",
+  "verified_bjt": "2026-12-24 18:41:09",
+  "worker_events": []
+}

@@ -1,0 +1,81 @@
+{
+  "arms": [
+    "ar",
+    "fixed1",
+    "fixed2",
+    "fixed3",
+    "fixed4",
+    "fixed5",
+    "fixed6",
+    "fixed7",
+    "fixed8",
+    "fixed9",
+    "fixed10",
+    "fixed11",
+    "fixed12",
+    "fixed13",
+    "fixed14",
+    "fixed15",
+    "linearTau11"
+  ],
+  "base": "890393652f7d963938d89ccada4faa2122c38b5c",
+  "contexts_per_model": 96,
+  "design_sha256": "5066ad87b1ffc8da74a9d64ae988b99686c0828b9f05eae0679db9f706cbe8ce",
+  "engine_sd": [
+    "fixed1",
+    "fixed2",
+    "fixed3",
+    "fixed4",
+    "fixed5",
+    "fixed6",
+    "fixed7",
+    "fixed8",
+    "fixed9",
+    "fixed10",
+    "fixed11",
+    "fixed12",
+    "fixed13",
+    "fixed14",
+    "fixed15",
+    "dv",
+    "specpp",
+    "svip-tuned",
+    "svip-h16",
+    "v3",
+    "linearTau11"
+  ],
+  "fixed_depth": null,
+  "inputs_sha256": "37eb8db8db61e1af505ef9bb5c6265f4f58006d523db94fb85e6ad43af2e5ac6",
+  "jobs_sha256": "654706fdc648d00bf6c2f606680b340b05eccea3e6cf1a8cb2bc8d9b52542b2a",
+  "lock_sha256": null,
+  "models": [
+    "9B",
+    "4B"
+  ],
+  "origin": "25e46afb49af9af87717ec143e9a1fe70e2c0f1e",
+  "phase": "P1",
+  "physical": 3264,
+  "seed": 446,
+  "selection_sha256": "7ee75eb9a8b29ab3db5ba0e69df7a8ad34667ae7845a6ed975a717debc0aeb74",
+  "sources": {
+    "GSM": [
+      "test.jsonl",
+      "openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+      "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      1319
+    ],
+    "HE": [
+      "HumanEval.jsonl.gz",
+      "openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+      "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+      164
+    ],
+    "MT": [
+      "question.jsonl",
+      "lm-sys/FastChat/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl",
+      "119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7",
+      80
+    ]
+  },
+  "units": 80
+}

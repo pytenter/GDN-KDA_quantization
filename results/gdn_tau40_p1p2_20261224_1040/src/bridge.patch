@@ -1,0 +1,15 @@
+--- original/site_run.py
++++ site/site_run.py
+@@ -109,6 +109,12 @@
+             run([py,"-B","code/audit.py"],"qualification_audit.log")
+             put(d/"checks/runner.json",{str(p.relative_to(d)):filehash(p) for p in sorted((d/"code").iterdir()) if p.is_file()})
+             adapter("preflight")
++            # No timing until the reporting entry point is installed and sealed.
++            marker=root/"site/report.ready"
++            while not marker.is_file():
++                status(d,"WAIT_FOR_REPORT_ENTRY")
++                time.sleep(5)
++            subprocess.run(["sha256sum","--quiet","-c","site/report.ready"],cwd=root,check=True)
+             status(d,"RUNNING")
+             with (d/"ops/progress.jsonl").open("ab") as log,(d/"ops/progress.log").open("ab") as err:
+                 monitor=subprocess.Popen([py,"-B","code/progress.py"],cwd=d,env=env,stdout=log,stderr=err)

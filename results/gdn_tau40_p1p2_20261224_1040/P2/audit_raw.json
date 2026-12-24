@@ -1,0 +1,23 @@
+{
+  "a1_ok": true,
+  "counts": {
+    "A1": 768,
+    "output_tokens": 2170592,
+    "packets": 762592,
+    "requests": 6144,
+    "rounds": 485892,
+    "second_turn": 1024
+  },
+  "coverage_ok": true,
+  "graph_ok": true,
+  "identity_ok": true,
+  "physical": 6144,
+  "policy_ok": true,
+  "protocol": "0482966bf02ae1262128c1c53f0419c0ae74d1bed78e93e52042726638fa2b3f",
+  "run_id": "gdn_tau40_p1p2_20261224_1040_P2",
+  "sha256": {
+    "gpu0.csv": "7ffa89588a8023bc98c3a99cbd2d05c2ba3152b9b16b1a86244a26f781cf271a",
+    "gpu1.csv": "aa2361e4066d884b3affe4c3a82cca9a4a7dd950a6eb4177080d2fdc67954861"
+  },
+  "timing_ok": true
+}

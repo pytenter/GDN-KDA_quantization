@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 24 日 · Qwen3.5-9B 与 4B 的 TAU40 固定深度选型和新题复核
+
+[实验索引](results/gdn_tau40_p1p2_20261224_1040/) · [中文报告](results/gdn_tau40_p1p2_20261224_1040/REPORT.md) · [论文表格](results/gdn_tau40_p1p2_20261224_1040/tables.pdf) · [六组结果](results/gdn_tau40_p1p2_20261224_1040/primary.csv) · [八方法数据](results/gdn_tau40_p1p2_20261224_1040/P2/stats/rates.csv) · [复算与部署](deployment_variants/20261224/gdn_tau40_p1p2_20261224_1040/)
+
+P1 扫描 Fixed-1～15 并冻结六个深度。P2 在 320 道新题或对话上比较八种方法。相对冻结固定深度，TAU40 在三个任务上的综合解码吞吐提升 **9B +7.215%、4B +6.123%**。两个阶段合计 9,408 条请求。
+
 ## 12 月 23–24 日 · Qwen3.5-9B 与 4B 的 TAU40 跨任务复测
 
 [两轮结果](results/gdn_tau40_cross_task_20261223_2145/) · [中文报告](results/gdn_tau40_cross_task_20261223_2145/COMPARISON.md) · [论文表格](results/gdn_tau40_cross_task_20261223_2145/output/pdf/comparison.pdf) · [各方法对折外固定深度](results/gdn_tau40_cross_task_20261223_2145/repeat/vs_cv.csv) · [复算](results/gdn_tau40_cross_task_20261223_2145/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/)

@@ -1,0 +1,46 @@
+{
+  "GSM_excluded": 272,
+  "device_mapping_matched": true,
+  "extra_exclusions": 0,
+  "id_overlap": 0,
+  "normalized_overlap": 0,
+  "p1": 80,
+  "p2": 320,
+  "prior_first_and_repeat_panels_identical": true,
+  "prior_receipt_digests": [
+    "700d82e15239dcc2de7f66d5973e0db503740f60e7004b3b179f0c4c3256bd8b",
+    "1c1bee5f3ac28a0dbb3ba6f7314c43ffc2ce400b0b88144be2d2b888e7ab8380"
+  ],
+  "prior_source_comparison": {
+    "gsm_hf_sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+    "history_notes": "Searched published source and local run filenames. No prior MT-Bench or HumanEval manifests identified. Private historical coverage not exhaustive. No sealed inputs opened.",
+    "old_norm_set_sha": "6284412b23ba30f8f313047ae327dead37b6114e3b4ff93a0f4bc720d04779cd",
+    "old_unique": 272,
+    "ordered_equal": 1319,
+    "previous_formal": 256,
+    "previous_warm": 16,
+    "prior_overlap": []
+  },
+  "prompt_hash_overlap": 0,
+  "scope": "Original and repeat pilot, pinned GSM8K prior 256+16, historical task manifests and available project directory names. No evidence of additional exposures in these sources. External exposure unknown.",
+  "sources": {
+    "GSM": [
+      "test.jsonl",
+      "openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+      "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      1319
+    ],
+    "HE": [
+      "HumanEval.jsonl.gz",
+      "openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+      "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+      164
+    ],
+    "MT": [
+      "question.jsonl",
+      "lm-sys/FastChat/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl",
+      "119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7",
+      80
+    ]
+  }
+}

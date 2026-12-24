@@ -1,0 +1,29 @@
+{
+  "design": "5066ad87b1ffc8da74a9d64ae988b99686c0828b9f05eae0679db9f706cbe8ce",
+  "files": {
+    "audit_raw.json": "ca364a097b86993e97d3231ae702b1eb8b737445e8647b98678a8ca0b96f9844",
+    "gpu0.csv": "9c3d595c2a8a1349bb4c2b4b652f8c7f7f6ac80ba9db7e6ec75834727d4a2f9d",
+    "gpu1.csv": "ee31ba684f60c373ea24455ffe26e6101df1d1a14ad073a7ffee9ccdb13fb5e7",
+    "independent.json": "80c33ddf5c56a83eea21554a82288eb516a84820abd32fdc00eabd1612379f9a",
+    "jobs.csv": "654706fdc648d00bf6c2f606680b340b05eccea3e6cf1a8cb2bc8d9b52542b2a",
+    "protocol.json": "71d5a7affac676c4e500d6272c9dd85ab532d2a9570f0420dea8453836b83885",
+    "queue.json": "4fed1f9cd672ccb8fb10169030803bb026ffac87dc1ccea4334f39d59dd404df",
+    "selection.csv": "7ee75eb9a8b29ab3db5ba0e69df7a8ad34667ae7845a6ed975a717debc0aeb74",
+    "stats/depth.csv": "5182b86225133351d886888082842d6d18c6ad2488e26784995bd3d12e3bf67e",
+    "stats/rates.csv": "da4e730262f68028d5de4044f64d897b2145e5a402e50cd1709becd7cfee5191",
+    "stats/selected.json": "ee62cfdb6997ce6511caeaabaf8da81148e110898d32c0ebb0711de2bd6bdcea"
+  },
+  "k": {
+    "4B": {
+      "GSM": 5,
+      "HE": 7,
+      "MT": 3
+    },
+    "9B": {
+      "GSM": 5,
+      "HE": 8,
+      "MT": 3
+    }
+  },
+  "run_id": "gdn_tau40_p1p2_20261224_1040_P1"
+}

@@ -1,0 +1,9 @@
+{
+  "comparisons": 804,
+  "max_absolute_error": 8.526512829121202e-14,
+  "packets": 762592,
+  "requests": 6144,
+  "rounds": 485892,
+  "run_id": "gdn_tau40_p1p2_20261224_1040_P2",
+  "stats_match": true
+}

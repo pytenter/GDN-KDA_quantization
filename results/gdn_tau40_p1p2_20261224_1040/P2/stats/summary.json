@@ -1,0 +1,21 @@
+{
+  "adjusted": "Bonferroni two-sided family 0.05 / 6, percentile intervals",
+  "aggregate": "equal-log ratios across GPUs, then tasks; pointwise 95% CI",
+  "bootstrap": 10000,
+  "depth": {
+    "4B": {
+      "GSM": 5,
+      "HE": 7,
+      "MT": 3
+    },
+    "9B": {
+      "GSM": 5,
+      "HE": 8,
+      "MT": 3
+    }
+  },
+  "phase": "P2",
+  "primary": "six decode gains over frozen BestFixed",
+  "requests": 6144,
+  "seed": 446
+}

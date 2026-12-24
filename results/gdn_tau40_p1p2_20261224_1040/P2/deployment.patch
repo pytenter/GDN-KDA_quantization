@@ -1,0 +1,117 @@
+--- pilot/GDN_TAU40_CrossTask/prepare.py
++++ P2/GDN_TAU40_CrossTask/prepare.py
+@@ -8,7 +8,7 @@
+   'HE':('HumanEval.jsonl.gz','openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz','b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef',164)
+ }
+ MODELS=['9B','4B']
+-FIXED=['fixed'+str(i) for i in range(1,9)]
++FIXED=['fixed'+str(i) for i in range(1,16)]
+ SD=FIXED+['dv','specpp','svip-tuned','svip-h16','v3','linearTau11']
+ ARMS=['ar']+SD
+ BASE='25e46afb49af9af87717ec143e9a1fe70e2c0f1e'
+--- pilot/code/adapter.py
++++ P2/code/adapter.py
+@@ -8,8 +8,8 @@
+  assert (R/'ops/qual.rc').read_text().strip()=='0'
+  assert rd(R/'checks/qualification.json')
+  assert all(filehash(R/k)==v for k,v in rd(R/'checks/runner.json').items())
+- assert rd(R/'queue.json')['physical']==2880
+- assert len(rows(R/'jobs.csv'))==2880
++ assert rd(R/'queue.json')['physical']==6144
++ assert len(rows(R/'jobs.csv'))==6144
+  return q
+ def validate_part(m,i,st,check=True):
+  tag='run'+st+str(i);w=R/'deploy'/m;out=w/'out'/tag
+@@ -59,7 +59,7 @@
+    assert all(all(r[k]==v for k,v in j.items())for r,j in zip(total,refs[:len(total)],strict=True))
+    write(R/'checks'/f'validated{i}.csv',csvbytes(total))
+    event('checked',i,n=len(total),model=m,tag=tag)
+- assert len(total)==1440
++ assert len(total)==3072
+  write(dst,csvbytes(total))
+ def validate_inputs(m,i):
+  # Independent reconstruction at audit. No reference answers or tests available to engine.
+@@ -79,7 +79,7 @@
+   ids=tok.encode(text,add_special_tokens=False)
+   if j['turn']=='2':bound[key]=dict(input_ids=ids,input_sha256=ih(ids),history_sha256=ih(r['ids']))
+   else:assert entries[key]['input_ids']==ids
+- assert len(bound)==8
++ assert len(bound)==32
+  return bound
+ def audit():
+  pr=envcheck();jobs=rows(R/'jobs.csv');data=[];run=R.name;sig=filehash(R/'protocol.json')
+@@ -109,7 +109,7 @@
+       counter.update(requests=1,rounds=len(rs),packets=len(pts),output_tokens=x['output_tokens'],A1=int(arm=='ar'),second_turn=int(d['turn']=='2'))
+    assert csvbytes(batch)==(R/f'gpu{i}.csv').read_bytes()
+    data+=batch
+- assert len(data)==len(set(x['raw_sha']for x in data))==2880 and counter['A1']==192 and counter['second_turn']==480
++ assert len(data)==len(set(x['raw_sha']for x in data))==6144 and counter['A1']==768 and counter['second_turn']==1024
+  assert all(all(r[k]==v for k,v in j.items())for r,j in zip(data,jobs,strict=True))
+  assert all(x['ids_equal']==1 for x in data)
+  write(pub/'environment.json',env)
+--- pilot/code/audit.py
++++ P2/code/audit.py
+@@ -13,7 +13,7 @@
+  with p.open() as f:return list(csv.DictReader(f))
+ def check_files():
+  j=rd(R/'protocol.json')
+- assert j['run_id']==R.name and j['base']=='25e46afb49af9af87717ec143e9a1fe70e2c0f1e'
++ assert j['run_id']==R.name and j['base']=='890393652f7d963938d89ccada4faa2122c38b5c'
+  assert j['devices']==subprocess.check_output(['nvidia-smi','--query-gpu=uuid','--format=csv,noheader'],text=True).splitlines()
+  assert filehash(Path((R/'ops/origin').read_text().strip())/'base.sh')==j['base_script']
+  for f,h in j['files'].items():assert filehash(R/f)==h,f
+@@ -167,7 +167,7 @@
+       stat['classifier']+=len(y.get('spec_audit',[]))
+       stat['price_check']+=len(y.get('switch_checks',[]))
+    print(m,i,stat,flush=True)
+-   assert stat['req']==45 and all(stat[k]>0 for k in SD+['flush','length','stop','full','first','partial','classifier','price_check','verify_with_empty_shards'])
++   assert stat['req']==3*(1+len(SD)) and all(stat[k]>0 for k in SD+['flush','length','stop','full','first','partial','classifier','price_check','verify_with_empty_shards'])
+    result[m+'-'+str(i)]=dict(stat)
+  write(R/'checks/qualification.json',result)
+ if __name__=='__main__':qualify()
+--- pilot/code/freeze.py
++++ P2/code/freeze.py
+@@ -7,7 +7,7 @@
+ q=get(R/'queue.json')
+ ids=subprocess.check_output(['nvidia-smi','--query-gpu=uuid','--format=csv,noheader'],text=True).splitlines()
+ prev=get(O/'manifest.private.json')
+-assert prev['devices']==ids and q['physical']==2880
++assert prev['devices']==ids and q['physical']==6144
+ models={}
+ for m in ['9B','4B']:
+  w=R/'deploy'/m
+@@ -18,5 +18,5 @@
+  models[m]=dict(model=get(w/'new-test.json')['archived_manifest']['model'],template={p.name:sha(p) for p in base.iterdir() if 'tokenizer' in p.name or 'template' in p.name},weights=weights.read_text().splitlines(),config=sha(w/'frozen.json'),source=sha(O/'deploy/P2'/m/'frozen.json'),spec=cfg['paper'],mtp=prev['models'][m]['mtp'])
+ assert im.version('sglang').startswith('0.5.19')
+ assert not (R/'protocol.json').exists()
+-put(R/'protocol.json',dict(run_id=R.name,origin=O.name,base=q['base'],devices=ids,models=models,inputs=q,files={f:sha(R/f) for f in sorted(files)},runtime={k:im.version(k) for k in ['sglang','numpy','torch','transformers','triton']},python=sys.version,base_script=sha(Path((R/'ops/origin').read_text().strip())/'base.sh'),sampler=dict(max_tokens=1024,seed=1,temperature=0,top_k=1,thinking=False,eos='natural'),path=dict(group='speed8',ar='aligned2',tp=1,batch=1,cache='full BF16',target='FP32 GDN',ring=32,splits=32,controller='P2 FULL40',kmax=15),stats=dict(seed=446,B=10000,units='dataset/gpu/fold stratified, paired, MT dialogue intact, equal log ratios, CV reselect per draw')))
++put(R/'protocol.json',dict(run_id=R.name,origin=O.name,base=q['base'],devices=ids,models=models,inputs=q,files={f:sha(R/f) for f in sorted(files)},runtime={k:im.version(k) for k in ['sglang','numpy','torch','transformers','triton']},python=sys.version,base_script=sha(Path((R/'ops/origin').read_text().strip())/'base.sh'),sampler=dict(max_tokens=1024,seed=1,temperature=0,top_k=1,thinking=False,eos='natural'),path=dict(group='speed8',ar='aligned2',tp=1,batch=1,cache='full BF16',target='FP32 GDN',ring=32,splits=32,controller='P2 FULL40',kmax=15),stats=dict(seed=446,B=10000,units='P1 pooled selection; P2 fixed k, GPU and MT category strata, paired dialogue bootstrap')))
+ print('sealed',sha(R/'protocol.json'))
+--- pilot/code/progress.py
++++ P2/code/progress.py
+@@ -30,7 +30,7 @@
+     engines={(j['model'],j['stage'])for j in assigned[len(complete):]}-{(j['model'],j['stage'])for j,d,t in complete}
+     projected=round(est*max(1,(complete[-1][2]-since)/sum(d['seconds'] for _,d,_ in complete))+len(engines)*90)
+   tail=complete[-32:]
+-  entry['cards'][str(i)]=dict(checked_outputs=len(complete),remaining=1440-len(complete),last=complete[-1][0]['job_id'] if complete else None,eta_seconds=projected,recent_decode_tps=round(sum(y['decode_tokens'] for _,y,_ in tail)/sum(y['decode_seconds'] for _,y,_ in tail),3) if tail and sum(y['decode_seconds'] for _,y,_ in tail) else None,age_seconds=int(now-tail[-1][2]) if tail else None)
++  entry['cards'][str(i)]=dict(checked_outputs=len(complete),remaining=len(assigned)-len(complete),last=complete[-1][0]['job_id'] if complete else None,eta_seconds=projected,recent_decode_tps=round(sum(y['decode_tokens'] for _,y,_ in tail)/sum(y['decode_seconds'] for _,y,_ in tail),3) if tail and sum(y['decode_seconds'] for _,y,_ in tail) else None,age_seconds=int(now-tail[-1][2]) if tail else None)
+  entry['gpu']=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.used,utilization.gpu,power.draw','--format=csv,noheader,nounits'],text=True).splitlines()
+  write(R/'ops/progress.json',entry)
+  print(json.dumps(entry),flush=True)
+--- pilot/code/startqual.sh
++++ P2/code/startqual.sh
+@@ -7,8 +7,12 @@
+ cd "$R"
+ export PREVIOUS="${PREVIOUS:?Set PREVIOUS to the private P2 run}" X4=$W
+ for i in {1..90};do test -f checks/weights.ok && break; sleep 3;done;test -f checks/weights.ok
+-"$PY" -B code/build.py
+-"$PY" -B code/freeze.py
++if [[ ! -s protocol.json ]]; then
++ "$PY" -B code/build.py
++ "$PY" -B code/freeze.py
++else
++ "$PY" -B -c 'import sys; sys.path.insert(0,"code"); import audit; audit.check_files()'
++fi
+ qual(){
+  for m in 9B 4B; do
+   for s in AR SD;do
