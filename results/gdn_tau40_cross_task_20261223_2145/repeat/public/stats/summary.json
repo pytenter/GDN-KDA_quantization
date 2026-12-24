@@ -1,0 +1,79 @@
+{
+  "bootstrap": 10000,
+  "conditions": [
+    {
+      "comparisons": {
+        "Fixed-CV1-8": 5.924,
+        "svip-h16": 6.321,
+        "svip-tuned": 7.35,
+        "v3": 1.965
+      },
+      "cv_at_upper_boundary": false,
+      "dataset": "MT",
+      "model": "9B",
+      "positive_vs_cv_and_svip": true
+    },
+    {
+      "comparisons": {
+        "Fixed-CV1-8": 3.897,
+        "svip-h16": 9.842,
+        "svip-tuned": 11.394,
+        "v3": 3.527
+      },
+      "cv_at_upper_boundary": false,
+      "dataset": "MT",
+      "model": "4B",
+      "positive_vs_cv_and_svip": true
+    },
+    {
+      "comparisons": {
+        "Fixed-CV1-8": 6.704,
+        "svip-h16": 10.341,
+        "svip-tuned": 4.505,
+        "v3": 4.619
+      },
+      "cv_at_upper_boundary": false,
+      "dataset": "GSM",
+      "model": "9B",
+      "positive_vs_cv_and_svip": true
+    },
+    {
+      "comparisons": {
+        "Fixed-CV1-8": 3.271,
+        "svip-h16": 13.79,
+        "svip-tuned": 7.531,
+        "v3": 4.029
+      },
+      "cv_at_upper_boundary": false,
+      "dataset": "GSM",
+      "model": "4B",
+      "positive_vs_cv_and_svip": true
+    },
+    {
+      "comparisons": {
+        "Fixed-CV1-8": 7.924,
+        "svip-h16": 6.006,
+        "svip-tuned": 4.538,
+        "v3": 3.982
+      },
+      "cv_at_upper_boundary": true,
+      "dataset": "HE",
+      "model": "9B",
+      "positive_vs_cv_and_svip": true
+    },
+    {
+      "comparisons": {
+        "Fixed-CV1-8": 4.244,
+        "svip-h16": 5.633,
+        "svip-tuned": 4.162,
+        "v3": 1.954
+      },
+      "cv_at_upper_boundary": false,
+      "dataset": "HE",
+      "model": "4B",
+      "positive_vs_cv_and_svip": true
+    }
+  ],
+  "interpretation": "exploratory; paired unadjusted intervals; no quality evaluation",
+  "seed": 446
+}

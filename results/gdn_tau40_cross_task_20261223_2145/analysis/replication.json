@@ -1,0 +1,9 @@
+{
+  "total_pairs": 2880,
+  "fresh_receipts": 5760,
+  "changed": {},
+  "round_traces_compared": 2688,
+  "round_trace_differences": [],
+  "repeat_fold_changes": 0,
+  "notes": "Both runs kept separately. No extra independent subjects. No pooling of repeated runs."
+}

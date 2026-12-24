@@ -1,0 +1,38 @@
+{
+  "9B": {
+    "matches": {
+      "unchanged_except_method_list": true,
+      "v3": true,
+      "predictor": true,
+      "spec": true,
+      "svip": true
+    },
+    "spec": {
+      "D": 3,
+      "alpha": 0.9,
+      "h": 0.5,
+      "sha256": "9aeb57881e5f22fdccf95a4d1f4369085db2e22bc31e020bf6f5da2093577b3d"
+    },
+    "V3": "e226fbe7b22e34c6a4407fc5679a151e7ce140eb0f59f72980f8ac23ce610033",
+    "F1": "b9d301d5b26b7324f84dfcf3ca976610f14fe6276c86ffcdde12f70f8580a69d",
+    "TAU40": "1c5e6051778d19c0f9d360d15762f4d318323a7f112876e552205d77bb73acb4"
+  },
+  "4B": {
+    "matches": {
+      "unchanged_except_method_list": true,
+      "v3": true,
+      "predictor": true,
+      "spec": true,
+      "svip": true
+    },
+    "spec": {
+      "D": 0,
+      "alpha": 0.9,
+      "h": 0.9,
+      "sha256": "3bae479e142da43e39dda90d288bb8e13984a4e6ba3bcb1c411a8dc9b25f2674"
+    },
+    "V3": "e226fbe7b22e34c6a4407fc5679a151e7ce140eb0f59f72980f8ac23ce610033",
+    "F1": "b9d301d5b26b7324f84dfcf3ca976610f14fe6276c86ffcdde12f70f8580a69d",
+    "TAU40": "1c5e6051778d19c0f9d360d15762f4d318323a7f112876e552205d77bb73acb4"
+  }
+}

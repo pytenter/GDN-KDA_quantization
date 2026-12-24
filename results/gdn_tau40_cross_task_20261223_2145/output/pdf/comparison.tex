@@ -1,0 +1,19 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm,headheight=14pt,headsep=14pt,includeheadfoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{accent}{HTML}{006A66}
+\definecolor{muted}{HTML}{45586A}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent}QWEN3.5 \quad / \quad CROSS-TASK REPLICATION}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}GDN \quad TP1 \quad BATCH 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Two RTX 4090 GPUs \quad | \quad SGLang 0.5.19}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\parindent}{0pt}
+\begin{document}
+\color{ink}
+\input{comparison-tables.tex}
+\end{document}

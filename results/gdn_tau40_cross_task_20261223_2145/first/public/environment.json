@@ -1,0 +1,238 @@
+[
+  {
+    "cap": 1024,
+    "code_sha256": "229638e9392e98a880704e3e36d6062d8b704705d50e8c1caf15d989d319e969",
+    "controller": "7afedd604f0a01d713eeeb5b33b27f740ff99ba9fbadc9ebd411122975b6abb0",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "ar"
+    ],
+    "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "natural_stop": true,
+    "p0": {
+      "device": 0,
+      "fix": "aligned2",
+      "stage": "ar"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runAR0",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "229638e9392e98a880704e3e36d6062d8b704705d50e8c1caf15d989d319e969",
+    "controller": "7afedd604f0a01d713eeeb5b33b27f740ff99ba9fbadc9ebd411122975b6abb0",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "fixed1",
+      "fixed2",
+      "fixed3",
+      "fixed4",
+      "fixed5",
+      "fixed6",
+      "fixed7",
+      "fixed8",
+      "dv",
+      "specpp",
+      "svip-tuned",
+      "svip-h16",
+      "v3",
+      "linearTau11"
+    ],
+    "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "natural_stop": true,
+    "p0": {
+      "device": 0,
+      "fix": "aligned2",
+      "stage": "m1formal"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runSD0",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "e38317d899237b531c7297d23c5811ff95b47ace14eba883f9f1317f96c5f938",
+    "controller": "123139aa553d62bf04f12879b459b95d466334176afe2869badfcf5acc6c6da9",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "ar"
+    ],
+    "model": "Qwen/Qwen3.5-4B",
+    "natural_stop": true,
+    "p0": {
+      "device": 0,
+      "fix": "aligned2",
+      "stage": "ar"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runAR0",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "e38317d899237b531c7297d23c5811ff95b47ace14eba883f9f1317f96c5f938",
+    "controller": "123139aa553d62bf04f12879b459b95d466334176afe2869badfcf5acc6c6da9",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "fixed1",
+      "fixed2",
+      "fixed3",
+      "fixed4",
+      "fixed5",
+      "fixed6",
+      "fixed7",
+      "fixed8",
+      "dv",
+      "specpp",
+      "svip-tuned",
+      "svip-h16",
+      "v3",
+      "linearTau11"
+    ],
+    "model": "Qwen/Qwen3.5-4B",
+    "natural_stop": true,
+    "p0": {
+      "device": 0,
+      "fix": "aligned2",
+      "stage": "m1formal"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runSD0",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "229638e9392e98a880704e3e36d6062d8b704705d50e8c1caf15d989d319e969",
+    "controller": "7afedd604f0a01d713eeeb5b33b27f740ff99ba9fbadc9ebd411122975b6abb0",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "ar"
+    ],
+    "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "natural_stop": true,
+    "p0": {
+      "device": 1,
+      "fix": "aligned2",
+      "stage": "ar"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runAR1",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "229638e9392e98a880704e3e36d6062d8b704705d50e8c1caf15d989d319e969",
+    "controller": "7afedd604f0a01d713eeeb5b33b27f740ff99ba9fbadc9ebd411122975b6abb0",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "fixed1",
+      "fixed2",
+      "fixed3",
+      "fixed4",
+      "fixed5",
+      "fixed6",
+      "fixed7",
+      "fixed8",
+      "dv",
+      "specpp",
+      "svip-tuned",
+      "svip-h16",
+      "v3",
+      "linearTau11"
+    ],
+    "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "natural_stop": true,
+    "p0": {
+      "device": 1,
+      "fix": "aligned2",
+      "stage": "m1formal"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runSD1",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "e38317d899237b531c7297d23c5811ff95b47ace14eba883f9f1317f96c5f938",
+    "controller": "123139aa553d62bf04f12879b459b95d466334176afe2869badfcf5acc6c6da9",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "ar"
+    ],
+    "model": "Qwen/Qwen3.5-4B",
+    "natural_stop": true,
+    "p0": {
+      "device": 1,
+      "fix": "aligned2",
+      "stage": "ar"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runAR1",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  },
+  {
+    "cap": 1024,
+    "code_sha256": "e38317d899237b531c7297d23c5811ff95b47ace14eba883f9f1317f96c5f938",
+    "controller": "123139aa553d62bf04f12879b459b95d466334176afe2869badfcf5acc6c6da9",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "methods": [
+      "fixed1",
+      "fixed2",
+      "fixed3",
+      "fixed4",
+      "fixed5",
+      "fixed6",
+      "fixed7",
+      "fixed8",
+      "dv",
+      "specpp",
+      "svip-tuned",
+      "svip-h16",
+      "v3",
+      "linearTau11"
+    ],
+    "model": "Qwen/Qwen3.5-4B",
+    "natural_stop": true,
+    "p0": {
+      "device": 1,
+      "fix": "aligned2",
+      "stage": "m1formal"
+    },
+    "ring": 32,
+    "seed": 1,
+    "sglang": "0.5.19",
+    "tag": "runSD1",
+    "torch": "2.9.1+cu128",
+    "triton": "3.5.1"
+  }
+]

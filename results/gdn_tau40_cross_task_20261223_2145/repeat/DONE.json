@@ -1,0 +1,13 @@
+{
+  "REPORT.md": "e307770e0721f789b598503905e1dd8f1cc098efef0ae11c56f9c3b13f39e8cf",
+  "REPRODUCE.md": "8dd1b2e1c14585982faeb378e14e5229cafa7048829ef1960e1c3506fb376bf5",
+  "audit_raw.json": "91a8137070a65239f30e6c29c3ab6538ac1026d55b249f00a41da908569b35b8",
+  "gpu0.csv": "96fbffd0bdc93ab359edf86c6789bf4ec7d8397ac934e326d7998decf5e4d9a2",
+  "gpu1.csv": "5eb944a0ab1d0d55d96c7e23e796fc21a3797173d987f55ae6f097605ace47a8",
+  "independent.json": "5febf6d394a88091af18917ec90f75ae9b69f1cf075c83d72d4c2f665d818ed4",
+  "stats/effects.csv": "c2ade723e39e84329215f7508bfae5ddcfc2a56a006d5cb00cc28c4c8b5b0bc3",
+  "stats/folds.csv": "968c3bcf0abfc4914a40b4495fe9482871862c010ed5da275e08418b19b7002f",
+  "stats/rates.csv": "8afd0020d03aeb8cca1f564942e016bbf64c47eb548fcb56c8becf97f295765e",
+  "stats/summary.json": "f52e1b831ca36d90e4a1a2c7daedbb9f3c43953ef6b639dc3524fe5b4ed95381",
+  "tables.tex": "99471ffe1916c64f3425361fbc94d6da348be9851d29a8e6a200b029559bf7e9"
+}

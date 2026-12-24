@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 23–24 日 · Qwen3.5-9B 与 4B 的 TAU40 跨任务复测
+
+[两轮结果](results/gdn_tau40_cross_task_20261223_2145/) · [中文报告](results/gdn_tau40_cross_task_20261223_2145/COMPARISON.md) · [论文表格](results/gdn_tau40_cross_task_20261223_2145/output/pdf/comparison.pdf) · [各方法对折外固定深度](results/gdn_tau40_cross_task_20261223_2145/repeat/vs_cv.csv) · [复算](results/gdn_tau40_cross_task_20261223_2145/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_tau40_cross_task_20261223_2145/)
+
+MT-Bench、GSM8K 和 HumanEval 各测 15 种方法。两轮各 2,880 条请求，复测沿用首轮题目和方法顺序。TAU40 相对折外固定深度的复测解码收益为 **9B +5.924%～+7.924%**、**4B +3.271%～+4.244%**。4B 在 HumanEval 上的端到端收益区间跨零。
+
 ## 12 月 23 日 · Qwen3.5-9B 与 4B 的 P1 定价对照和 P2 组件复核
 
 [中文报告](results/gdn_p1_p2_20261223_1846_r2/REPORT.md) · [论文表格](results/gdn_p1_p2_20261223_1846_r2/paper.pdf) · [512 条正式记录](results/gdn_p1_p2_20261223_1846_r2/) · [配对收益与置信区间](results/gdn_p1_p2_20261223_1846_r2/tables/effects.csv) · [复算说明](results/gdn_p1_p2_20261223_1846_r2/REPRODUCE.md) · [实验代码](deployment_variants/20261223/gdn_p1_p2_20261223_1846_r2/)

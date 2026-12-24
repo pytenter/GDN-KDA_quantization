@@ -1,0 +1,194 @@
+{
+  "base": "25e46afb49af9af87717ec143e9a1fe70e2c0f1e",
+  "base_script": "0f4ac6e2e30023fc90a7a8849182a9ace396fddadaf23e97314a22e7d16582f7",
+  "files": {
+    "GDN_TAU40_CrossTask/CHECKSUMS.sha256": "342729db6e5e8043a0e343cad490623189320fd34c34cfa0e69d64f9ec4f6ab8",
+    "GDN_TAU40_CrossTask/GDN_TAU40_CrossTask_Codex.md": "82a4cb5708805c43a21bc965103f920e3dc6e9d248d893f699b72c801d34d98a",
+    "GDN_TAU40_CrossTask/jobs.csv": "d51cdb389f90eeb946e04a64a4a5abe7e6270d97af4c9a71d6d183d791fcc2ff",
+    "GDN_TAU40_CrossTask/prepare.py": "c8ca2245b007936726f21839d7a8db702d61de2ac52eeab9c5ad44a65b6ad330",
+    "GDN_TAU40_CrossTask/score.py": "f914be6791859798e86003ce9415acb66daa54e0a64ef32d3a8098c454a0843e",
+    "GDN_TAU40_CrossTask/selection.csv": "7ee75eb9a8b29ab3db5ba0e69df7a8ad34667ae7845a6ed975a717debc0aeb74",
+    "GDN_TAU40_CrossTask/supervise.py": "82d8e83e725d04928cf5e43bdc6534214c316e20d5d66e5b0af008af303b0bef",
+    "code/build.py": "109f5edba11b919dae93427e2bad2770ef7dfe9fa9c27d5e51e9615ffddf7201",
+    "code/engine.sh": "114666b8865e4bb864cd0a278c4c69dcfbfb3f55780d3fd785f8147e222139dd",
+    "code/freeze.py": "a66829c158ccd20858e600649cf95c2d12bdbd0495ee16822764b263bf4374d9",
+    "code/startqual.sh": "376ba7edb85bf8b96e33d05d308f6a00755c13e023e3c1365c5e6c039b131f99",
+    "code/turn2.py": "fc7afb41d9d4f8ee2617f075258d1220bbdb74141d58dc13d3b186d1726db8f1",
+    "deploy/4B/checksums": "0512a62f2b082054c9489db0f85a6b25760fe15d8402182bfb3fd41817bd9ad1",
+    "deploy/4B/plans/qualAR0.sha": "66a9cc37767f357ef5e0ae0d6c7997fbd3c922b454a9435f762e70e20d528c96",
+    "deploy/4B/plans/qualAR1.sha": "94a378f8b4bcf4820a31df8543cf54e687e30a3d536fe320cc47001b99e6e379",
+    "deploy/4B/plans/qualSD0.sha": "8d617bd05ee96909fb99afd11ee369e6658e85600806adbf1a2a2209fc5e7711",
+    "deploy/4B/plans/qualSD1.sha": "3d9790151b989d4f30c25ad233595a4a5937174e2713d84643f89bf4c743158c",
+    "deploy/4B/plans/runAR0.sha": "11f222ab143481836b606eea57251284f882da01b15a6d1da77ddb2fbd92bbf7",
+    "deploy/4B/plans/runAR1.sha": "344136bf393c5f60f997d62514f96c281104bdb09d5c3beed1087e4220325b54",
+    "deploy/4B/plans/runSD0.sha": "6360139fecd2f39a89b0851e61cef09f6e0336c07fe3b7acab05c82ecc6b57c7",
+    "deploy/4B/plans/runSD1.sha": "64cf6cf3b23001ae58c09deca8657f484aaf010a0eaa0dad23065ebeb58d6104",
+    "deploy/9B/checksums": "c5fae54a1da0452f2f97da5452a2e07950b8af5c9ee7982ab3cab10c01578c36",
+    "deploy/9B/plans/qualAR0.sha": "26708ecae3fd176012411fc4a74ba1739c9b56b4e461e3242524d966ea0167a8",
+    "deploy/9B/plans/qualAR1.sha": "69b4f3323080b6f33629dd7c9b7f5a1c243b5ac9d04e19accb50ec357a9bd51e",
+    "deploy/9B/plans/qualSD0.sha": "11652a6d79db8aa47e79fad6d242db233ac87fc50076529f08f15d20775ba4af",
+    "deploy/9B/plans/qualSD1.sha": "7fb7442b1e22cc68c90ae6767b4695da7b8bf363de162d4fa8cba7b801ad0ddf",
+    "deploy/9B/plans/runAR0.sha": "f070bdcaeb4b2f45a5a60c20f5e5b540eed74e1d9f628bd7478427c4bfdfe9a9",
+    "deploy/9B/plans/runAR1.sha": "0d40cd0231655bbccda9d91a61136b7d223afec14c22e104e6497929fb7693b3",
+    "deploy/9B/plans/runSD0.sha": "b809a8b3e4a7f99c8133b4b3eae4afea4d6b3e4078dd5e738356dd328ddd8623",
+    "deploy/9B/plans/runSD1.sha": "faa721293003c1a29d63e84599f9118f05da58ae0f2f64db1bc428ff050001b9",
+    "history.json": "946a14b2ba3153d2c9196baa30de57e19b219af2b39a1bc5b40058de9b1170f3",
+    "jobs.csv": "d51cdb389f90eeb946e04a64a4a5abe7e6270d97af4c9a71d6d183d791fcc2ff",
+    "ops/origin": "207d1eeaf33bf52cdea1286eb1215533e82462353f378d12ce685dd4b370d014",
+    "ops/verify.sh": "d03adbd3d84039d200c0b7f2666db11aae7687859ea6fdcc2a6637a046fdc9e3",
+    "private/messages.jsonl": "37eb8db8db61e1af505ef9bb5c6265f4f58006d523db94fb85e6ad43af2e5ac6",
+    "queue.json": "6b7a84ce822ab483e16f0e9ff273a19709c82521eacec2d2e402c06b56978801",
+    "selection.csv": "7ee75eb9a8b29ab3db5ba0e69df7a8ad34667ae7845a6ed975a717debc0aeb74"
+  },
+  "inputs": {
+    "arms": [
+      "ar",
+      "fixed1",
+      "fixed2",
+      "fixed3",
+      "fixed4",
+      "fixed5",
+      "fixed6",
+      "fixed7",
+      "fixed8",
+      "dv",
+      "specpp",
+      "svip-tuned",
+      "svip-h16",
+      "v3",
+      "linearTau11"
+    ],
+    "base": "25e46afb49af9af87717ec143e9a1fe70e2c0f1e",
+    "contexts_per_model": 96,
+    "excluded_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "exclusions": 0,
+    "inputs_sha256": "37eb8db8db61e1af505ef9bb5c6265f4f58006d523db94fb85e6ad43af2e5ac6",
+    "jobs_sha256": "d51cdb389f90eeb946e04a64a4a5abe7e6270d97af4c9a71d6d183d791fcc2ff",
+    "models": [
+      "9B",
+      "4B"
+    ],
+    "physical": 2880,
+    "seed": 446,
+    "selection_sha256": "7ee75eb9a8b29ab3db5ba0e69df7a8ad34667ae7845a6ed975a717debc0aeb74",
+    "sources": {
+      "GSM": [
+        "test.jsonl",
+        "openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+        "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        1319
+      ],
+      "HE": [
+        "HumanEval.jsonl.gz",
+        "openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+        "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+        164
+      ],
+      "MT": [
+        "question.jsonl",
+        "lm-sys/FastChat/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl",
+        "119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7",
+        80
+      ]
+    },
+    "units": 80
+  },
+  "models": {
+    "4B": {
+      "config": "1a6473d1aa11d5531984105ebf7309c4b6c3a0cd3f5ee8e3ed4eaf268ab8599e",
+      "model": "Qwen/Qwen3.5-4B",
+      "source": "054a4ec4162978d96052dadd67fe9d8f567bd0cb23ad3068aefe3f34e578a9f1",
+      "spec": {
+        "D": 0,
+        "alpha": 0.9,
+        "h": 0.9,
+        "sha256": "3bae479e142da43e39dda90d288bb8e13984a4e6ba3bcb1c411a8dc9b25f2674"
+      },
+      "template": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weights": [
+        "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61  model.safetensors-00001-of-00002.safetensors",
+        "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188  model.safetensors-00002-of-00002.safetensors",
+        "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670  config.json",
+        "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d  model.safetensors.index.json",
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516  preprocessor_config.json",
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8  tokenizer_config.json",
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42  tokenizer.json",
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13  video_preprocessor_config.json",
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003  vocab.json",
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715  chat_template.jinja"
+      ],
+      "mtp_hash": "760e55206c5eb17415f98173feb662003522766d639f911707ba34d202dd3010"
+    },
+    "9B": {
+      "config": "750e3128539c96005ebe30a48f2b7f7e963f9537921c918869a26473fe893a7c",
+      "model": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "source": "7e36b8b6cdfa27d21170196c86ba734c4af0648349749062892dfae7679d6816",
+      "spec": {
+        "D": 3,
+        "alpha": 0.9,
+        "h": 0.5,
+        "sha256": "9aeb57881e5f22fdccf95a4d1f4369085db2e22bc31e020bf6f5da2093577b3d"
+      },
+      "template": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weights": [
+        "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e  model.safetensors-00001-of-00004.safetensors",
+        "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330  model.safetensors-00002-of-00004.safetensors",
+        "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec  model.safetensors-00003-of-00004.safetensors",
+        "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6  model.safetensors-00004-of-00004.safetensors",
+        "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05  config.json",
+        "2d4464e2ead06bc9bc718c781309ad1e7baded626d66e8dcdc8b469ba185faf0  configuration.json",
+        "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5  model.safetensors.index.json",
+        "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516  preprocessor_config.json",
+        "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8  tokenizer_config.json",
+        "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42  tokenizer.json",
+        "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13  video_preprocessor_config.json",
+        "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003  vocab.json",
+        "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715  chat_template.jinja"
+      ],
+      "mtp_hash": "37c53740cd8b07b0ad87404f404e839f2c2dadfa53dde0c73d655bcbb4e782c7"
+    }
+  },
+  "origin": "gdn_p1_p2_20261223_1846_r2",
+  "path": {
+    "ar": "aligned2",
+    "batch": 1,
+    "cache": "full BF16",
+    "controller": "P2 FULL40",
+    "group": "speed8",
+    "kmax": 15,
+    "ring": 32,
+    "splits": 32,
+    "target": "FP32 GDN",
+    "tp": 1
+  },
+  "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+  "run_id": "gdn_tau40_cross_task_20261223_2257_rep2",
+  "runtime": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  },
+  "sampler": {
+    "eos": "natural",
+    "max_tokens": 1024,
+    "seed": 1,
+    "temperature": 0,
+    "thinking": false,
+    "top_k": 1
+  },
+  "stats": {
+    "B": 10000,
+    "seed": 446,
+    "units": "dataset/gpu/fold stratified, paired, MT dialogue intact, equal log ratios, CV reselect per draw"
+  }
+}

@@ -1,0 +1,305 @@
+{\color{ink}\fontsize{20}{24}\selectfont\bfseries TAU40 across three short-input tasks\par}\vspace{4pt}
+{\small\color{muted}Two runs on the same two RTX 4090 GPUs. Each run contains 2,880 requests. Each question stays on its original GPU. MT is MT-Bench, GSM is GSM8K and HE is HumanEval.\par}
+\par\vspace{9pt}{\bfseries\color{accent}1. Decode throughput and gain over Fixed-CV\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Task & Run 1 tok/s & Gain [95\% CI] & Run 2 tok/s & Gain [95\% CI] \\
+\midrule
+9B MT & 112.498 & +5.993 [4.439, 7.669] & 112.426 & +5.924 [4.372, 7.587] \\
+9B GSM & 153.027 & +6.766 [4.994, 8.437] & 152.945 & +6.704 [4.935, 8.363] \\
+9B HE & 173.405 & +7.970 [5.207, 11.126] & 173.367 & +7.924 [5.194, 11.083] \\
+4B MT & 187.386 & +4.236 [3.205, 6.382] & 186.778 & +3.897 [2.814, 6.083] \\
+4B GSM & 249.559 & +3.504 [2.287, 5.968] & 248.994 & +3.271 [2.036, 5.716] \\
+4B HE & 302.909 & +4.442 [2.791, 6.302] & 302.294 & +4.244 [2.564, 6.120] \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}2. End-to-end throughput and gain over Fixed-CV\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Task & Run 1 tok/s & Gain [95\% CI] & Run 2 tok/s & Gain [95\% CI] \\
+\midrule
+9B MT & 110.303 & +5.708 [4.206, 7.308] & 110.203 & +5.645 [4.133, 7.245] \\
+9B GSM & 146.036 & +6.014 [4.351, 7.541] & 145.834 & +5.921 [4.259, 7.441] \\
+9B HE & 153.315 & +4.762 [1.290, 8.030] & 152.883 & +4.707 [1.163, 7.881] \\
+4B MT & 180.993 & +3.921 [2.933, 5.962] & 180.290 & +3.544 [2.510, 5.621] \\
+4B GSM & 230.613 & +2.769 [1.658, 4.984] & 229.977 & +2.520 [1.403, 4.711] \\
+4B HE & 257.177 & +1.683 [0.046, 3.286] & 256.446 & +1.540 [-0.228, 3.175] \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}Throughput pools delivered tokens and seconds. Gains use the geometric mean of two within-device ratios. Intervals in percent use 10,000 paired, stratified resamples with fixed-depth selection repeated in each draw.\par}
+\par\vspace{9pt}{\bfseries\color{accent}3. Decode gain over Fixed-CV in the repeat run (percent)\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+Draft \& Verify & -3.404 & -0.646 & +1.995 & -10.646 & -7.293 & -1.898 \\
+SpecDec++ & -7.820 & -8.228 & -0.241 & -13.308 & -14.775 & -5.333 \\
+SVIP & -1.328 & +2.104 & +3.239 & -6.730 & -3.962 & +0.078 \\
+S-fast & -0.373 & -3.296 & +1.809 & -5.412 & -9.245 & -1.316 \\
+Utility-V3 & +3.883 & +1.993 & +3.790 & +0.357 & -0.729 & +2.245 \\
+\textbf{TAU40} & \textbf{+5.924} & \textbf{+6.704} & \textbf{+7.924} & \textbf{+3.897} & \textbf{+3.271} & \textbf{+4.244} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}4. Native depths chosen for each held-out fold\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Task & Run 1, folds 0--3 & Run 2, folds 0--3 \\
+\midrule
+9B MT & 3\quad 3\quad 3\quad 3 & 3\quad 3\quad 3\quad 3 \\
+9B GSM & 5\quad 6\quad 5\quad 6 & 5\quad 6\quad 5\quad 6 \\
+9B HE & 8\quad 8\quad 8\quad 8 & 8\quad 8\quad 8\quad 8 \\
+4B MT & 3\quad 3\quad 3\quad 3 & 3\quad 3\quad 3\quad 3 \\
+4B GSM & 5\quad 5\quad 5\quad 5 & 5\quad 5\quad 5\quad 5 \\
+4B HE & 7\quad 7\quad 7\quad 7 & 7\quad 7\quad 7\quad 7 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}Each run chooses among native depths 1 to 8 on the other three folds. A choice of 8 reaches the search boundary. Repeated timings on the same questions do not increase the number of independent subjects.\par}
+\newpage
+{\color{ink}\fontsize{20}{24}\selectfont\bfseries Throughput by method, run 1\par}\vspace{4pt}
+{\small\color{muted}Each cell covers 32 requests. MT groups the two turns in each of 16 conversations. The upper limit is 1,024 output tokens per turn, with natural EOS.\par}
+\par\vspace{9pt}{\bfseries\color{accent}5. Decode after first token (tok/s)\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+AR & 51.547 & 51.622 & 51.622 & 89.518 & 89.679 & 89.605 \\
+Fixed-1 & 85.300 & 90.861 & 91.473 & 148.974 & 159.065 & 161.664 \\
+Fixed-2 & 101.131 & 116.208 & 117.998 & 172.969 & 200.768 & 208.926 \\
+Fixed-3 & 106.163 & 130.680 & 136.935 & 179.767 & 223.302 & 242.532 \\
+Fixed-4 & 105.743 & 140.110 & 148.755 & 176.305 & 234.592 & 263.081 \\
+Fixed-5 & 102.475 & 143.979 & 154.890 & 168.936 & 241.069 & 277.089 \\
+Fixed-6 & 98.122 & 143.952 & 157.698 & 160.810 & 238.514 & 283.628 \\
+Fixed-7 & 93.122 & 142.795 & 158.740 & 152.269 & 231.720 & 290.309 \\
+Fixed-8 & 88.505 & 139.531 & 160.309 & 143.599 & 226.523 & 286.353 \\
+Fixed-CV & 106.163 & 143.137 & 160.309 & 179.767 & 241.069 & 290.309 \\
+Draft \& Verify & 103.147 & 143.033 & 163.958 & 161.521 & 224.617 & 285.451 \\
+SpecDec++ & 98.104 & 131.973 & 160.316 & 156.212 & 206.300 & 275.091 \\
+SVIP & 105.125 & 146.721 & 166.257 & 168.394 & 232.543 & 290.905 \\
+S-fast & 106.158 & 138.833 & 163.261 & 170.408 & 219.521 & 286.657 \\
+Utility-V3 & 110.465 & 146.653 & 166.683 & 180.809 & 239.656 & 297.185 \\
+\textbf{TAU40} & \textbf{112.498} & \textbf{153.027} & \textbf{173.405} & \textbf{187.386} & \textbf{249.559} & \textbf{302.909} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}6. End-to-end including prefill (tok/s)\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+AR & 51.171 & 50.996 & 50.278 & 88.204 & 87.504 & 86.045 \\
+Fixed-1 & 84.161 & 88.687 & 86.862 & 145.169 & 151.790 & 149.744 \\
+Fixed-2 & 99.494 & 112.562 & 110.264 & 167.794 & 189.170 & 189.078 \\
+Fixed-3 & 104.369 & 126.053 & 126.434 & 174.163 & 208.991 & 216.265 \\
+Fixed-4 & 103.945 & 134.762 & 136.464 & 170.895 & 218.789 & 232.056 \\
+Fixed-5 & 100.801 & 138.276 & 141.592 & 163.978 & 224.371 & 242.755 \\
+Fixed-6 & 96.584 & 138.284 & 143.888 & 156.259 & 222.235 & 247.846 \\
+Fixed-7 & 91.753 & 137.193 & 144.654 & 148.247 & 216.354 & 253.061 \\
+Fixed-8 & 87.264 & 134.176 & 146.087 & 139.994 & 211.816 & 249.897 \\
+Fixed-CV & 104.369 & 137.548 & 146.087 & 174.163 & 224.371 & 253.061 \\
+Draft \& Verify & 101.275 & 136.818 & 145.715 & 156.691 & 208.991 & 244.608 \\
+SpecDec++ & 96.379 & 126.647 & 142.753 & 151.520 & 193.182 & 237.699 \\
+SVIP & 103.219 & 140.200 & 147.754 & 163.198 & 216.171 & 249.576 \\
+S-fast & 104.161 & 132.640 & 144.303 & 164.972 & 204.405 & 245.027 \\
+Utility-V3 & 108.380 & 140.265 & 148.241 & 174.909 & 222.111 & 254.253 \\
+\textbf{TAU40} & \textbf{110.303} & \textbf{146.036} & \textbf{153.315} & \textbf{180.993} & \textbf{230.613} & \textbf{257.177} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}Fixed-CV reuses measured native requests. The AR reference runs before the speculative methods. All methods use the same input and deliver the same token sequence for each request.\par}
+\newpage
+{\color{ink}\fontsize{20}{24}\selectfont\bfseries Throughput by method, run 2\par}\vspace{4pt}
+{\small\color{muted}Each cell covers 32 requests. MT groups the two turns in each of 16 conversations. The upper limit is 1,024 output tokens per turn, with natural EOS.\par}
+\par\vspace{9pt}{\bfseries\color{accent}7. Decode after first token (tok/s)\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+AR & 51.611 & 51.677 & 51.678 & 89.222 & 89.458 & 89.463 \\
+Fixed-1 & 85.296 & 90.854 & 91.473 & 148.964 & 159.040 & 161.645 \\
+Fixed-2 & 101.130 & 116.200 & 118.009 & 172.964 & 200.752 & 208.986 \\
+Fixed-3 & 106.163 & 130.693 & 136.954 & 179.766 & 223.285 & 242.508 \\
+Fixed-4 & 105.742 & 140.110 & 148.732 & 176.308 & 234.572 & 263.027 \\
+Fixed-5 & 102.474 & 143.991 & 154.959 & 168.926 & 241.054 & 277.072 \\
+Fixed-6 & 98.122 & 143.968 & 157.724 & 160.800 & 238.495 & 283.612 \\
+Fixed-7 & 93.121 & 142.798 & 158.735 & 152.257 & 231.705 & 290.283 \\
+Fixed-8 & 88.503 & 139.526 & 160.343 & 143.588 & 226.496 & 286.434 \\
+Fixed-CV & 106.163 & 143.147 & 160.343 & 179.766 & 241.054 & 290.283 \\
+Draft \& Verify & 102.540 & 142.334 & 163.298 & 160.685 & 223.616 & 284.389 \\
+SpecDec++ & 97.826 & 131.659 & 159.826 & 155.781 & 205.656 & 274.350 \\
+SVIP & 104.757 & 146.232 & 165.704 & 167.732 & 231.632 & 290.269 \\
+S-fast & 105.807 & 138.490 & 163.018 & 169.982 & 219.026 & 286.356 \\
+Utility-V3 & 110.268 & 146.483 & 166.490 & 180.416 & 239.296 & 296.959 \\
+\textbf{TAU40} & \textbf{112.426} & \textbf{152.945} & \textbf{173.367} & \textbf{186.778} & \textbf{248.994} & \textbf{302.294} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}8. End-to-end including prefill (tok/s)\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+AR & 51.229 & 51.033 & 50.320 & 87.891 & 87.290 & 85.891 \\
+Fixed-1 & 84.136 & 88.630 & 86.773 & 145.109 & 151.738 & 149.672 \\
+Fixed-2 & 99.471 & 112.477 & 110.177 & 167.727 & 189.132 & 189.124 \\
+Fixed-3 & 104.338 & 125.914 & 126.407 & 174.118 & 208.898 & 215.952 \\
+Fixed-4 & 103.920 & 134.649 & 136.251 & 170.833 & 218.632 & 231.950 \\
+Fixed-5 & 100.768 & 138.253 & 141.420 & 163.933 & 224.274 & 242.738 \\
+Fixed-6 & 96.555 & 138.219 & 143.740 & 156.277 & 222.174 & 247.815 \\
+Fixed-7 & 91.729 & 137.168 & 144.503 & 148.212 & 216.221 & 252.699 \\
+Fixed-8 & 87.251 & 134.132 & 145.754 & 139.987 & 211.710 & 249.998 \\
+Fixed-CV & 104.338 & 137.487 & 145.754 & 174.118 & 224.274 & 252.699 \\
+Draft \& Verify & 100.668 & 136.092 & 144.872 & 155.838 & 208.008 & 243.528 \\
+SpecDec++ & 96.100 & 126.258 & 142.048 & 151.084 & 192.491 & 236.853 \\
+SVIP & 102.836 & 139.657 & 147.124 & 162.562 & 215.226 & 248.581 \\
+S-fast & 103.807 & 132.239 & 143.973 & 164.511 & 203.764 & 244.694 \\
+Utility-V3 & 108.160 & 139.981 & 147.846 & 174.434 & 221.607 & 253.408 \\
+\textbf{TAU40} & \textbf{110.203} & \textbf{145.834} & \textbf{152.883} & \textbf{180.290} & \textbf{229.977} & \textbf{256.446} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}Fixed-CV reuses measured native requests. The AR reference runs before the speculative methods. All methods use the same input and deliver the same token sequence for each request.\par}
+\newpage
+{\color{ink}\fontsize{20}{24}\selectfont\bfseries Paired gains, run 1\par}\vspace{4pt}
+{\small\color{muted}TAU40 relative to each reference. Values are percent gains with unadjusted two-sided 95\% intervals. A negative value favors the reference. The two clocks use the same selected depth.\par}
+\par\vspace{9pt}{\bfseries\color{accent}9. TAU40 relative to SVIP\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Task & Decode [95\% CI] & End-to-end [95\% CI] & Decode W/T/L \\
+\midrule
+9B MT & +7.038 [6.471, 7.668] & +6.885 [6.335, 7.495] & 15/0/1 \\
+9B GSM & +4.229 [2.985, 5.552] & +4.093 [2.969, 5.285] & 27/0/5 \\
+9B HE & +4.208 [2.269, 6.184] & +3.671 [2.023, 5.236] & 25/0/7 \\
+4B MT & +11.318 [10.602, 11.903] & +10.944 [10.232, 11.511] & 15/0/1 \\
+4B GSM & +7.369 [6.311, 8.387] & +6.726 [5.723, 7.684] & 32/0/0 \\
+4B HE & +4.153 [2.473, 5.441] & +3.069 [1.577, 4.241] & 24/0/8 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}10. TAU40 relative to S-fast\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Task & Decode [95\% CI] & End-to-end [95\% CI] & Decode W/T/L \\
+\midrule
+9B MT & +6.036 [5.183, 6.904] & +5.955 [5.095, 6.815] & 16/0/0 \\
+9B GSM & +10.137 [8.549, 11.831] & +9.997 [8.492, 11.594] & 31/0/1 \\
+9B HE & +5.865 [3.811, 8.687] & +6.002 [4.411, 8.211] & 25/0/7 \\
+4B MT & +9.925 [9.364, 10.511] & +9.676 [9.090, 10.267] & 15/0/1 \\
+4B GSM & +13.801 [12.235, 15.231] & +12.923 [11.441, 14.277] & 32/0/0 \\
+4B HE & +5.734 [3.093, 7.684] & +5.019 [2.842, 6.722] & 26/0/6 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}11. TAU40 relative to Utility-V3\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Task & Decode [95\% CI] & End-to-end [95\% CI] & Decode W/T/L \\
+\midrule
+9B MT & +1.849 [1.649, 2.114] & +1.781 [1.590, 2.033] & 15/0/1 \\
+9B GSM & +4.556 [3.698, 5.453] & +4.292 [3.476, 5.130] & 31/0/1 \\
+9B HE & +3.882 [2.281, 6.457] & +3.307 [1.884, 5.225] & 23/0/9 \\
+4B MT & +3.639 [3.261, 4.002] & +3.479 [3.150, 3.785] & 16/0/0 \\
+4B GSM & +4.111 [3.126, 5.080] & +3.808 [2.904, 4.688] & 28/0/4 \\
+4B HE & +2.094 [0.835, 3.534] & +1.271 [0.135, 2.494] & 23/0/9 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}Wins, ties and losses compare paired decode times at identical output length. A conversation counts once. The tasks measure speed only. No generated code was executed.\par}
+\newpage
+{\color{ink}\fontsize{20}{24}\selectfont\bfseries Paired gains, run 2\par}\vspace{4pt}
+{\small\color{muted}TAU40 relative to each reference. Values are percent gains with unadjusted two-sided 95\% intervals. A negative value favors the reference. The two clocks use the same selected depth.\par}
+\par\vspace{9pt}{\bfseries\color{accent}12. TAU40 relative to SVIP\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Task & Decode [95\% CI] & End-to-end [95\% CI] & Decode W/T/L \\
+\midrule
+9B MT & +7.350 [6.753, 8.015] & +7.190 [6.616, 7.836] & 15/0/1 \\
+9B GSM & +4.505 [3.264, 5.837] & +4.346 [3.195, 5.566] & 28/0/4 \\
+9B HE & +4.538 [2.611, 6.526] & +3.835 [2.183, 5.343] & 24/0/8 \\
+4B MT & +11.394 [10.664, 12.011] & +10.947 [10.221, 11.545] & 15/0/1 \\
+4B GSM & +7.531 [6.455, 8.577] & +6.877 [5.848, 7.869] & 32/0/0 \\
+4B HE & +4.162 [2.393, 5.504] & +3.187 [1.530, 4.496] & 25/0/7 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}13. TAU40 relative to S-fast\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Task & Decode [95\% CI] & End-to-end [95\% CI] & Decode W/T/L \\
+\midrule
+9B MT & +6.321 [5.533, 7.137] & +6.224 [5.424, 7.046] & 16/0/0 \\
+9B GSM & +10.341 [8.727, 12.073] & +10.168 [8.631, 11.800] & 31/0/1 \\
+9B HE & +6.006 [3.997, 8.769] & +5.953 [4.384, 8.025] & 25/0/7 \\
+4B MT & +9.842 [9.224, 10.483] & +9.554 [8.921, 10.187] & 15/0/1 \\
+4B GSM & +13.790 [12.222, 15.193] & +12.953 [11.493, 14.268] & 32/0/0 \\
+4B HE & +5.633 [2.906, 7.646] & +4.849 [2.501, 6.644] & 26/0/6 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}14. TAU40 relative to Utility-V3\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Task & Decode [95\% CI] & End-to-end [95\% CI] & Decode W/T/L \\
+\midrule
+9B MT & +1.965 [1.786, 2.210] & +1.897 [1.714, 2.145] & 15/0/1 \\
+9B GSM & +4.619 [3.756, 5.526] & +4.363 [3.524, 5.206] & 31/0/1 \\
+9B HE & +3.982 [2.379, 6.540] & +3.295 [1.857, 5.157] & 23/0/9 \\
+4B MT & +3.527 [3.204, 3.819] & +3.357 [3.080, 3.606] & 16/0/0 \\
+4B GSM & +4.029 [3.065, 4.970] & +3.749 [2.846, 4.622] & 28/0/4 \\
+4B HE & +1.954 [0.686, 3.360] & +1.294 [0.046, 2.682] & 22/0/10 \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}Wins, ties and losses compare paired decode times at identical output length. A conversation counts once. The tasks measure speed only. No generated code was executed.\par}
+\newpage
+{\color{ink}\fontsize{20}{24}\selectfont\bfseries Delivery and round cost\par}\vspace{4pt}
+{\small\color{muted}Repeat run. Each round below emits at least one token. Time includes decision and verification costs, measured from the request stream. Lower round time alone need not raise throughput.\par}
+\par\vspace{9pt}{\bfseries\color{accent}15. Mean proposed depth\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+Fixed-CV & 3.000 & 5.447 & 8.000 & 3.000 & 5.000 & 7.000 \\
+Draft \& Verify & 2.808 & 5.970 & 7.099 & 2.601 & 5.638 & 7.946 \\
+SpecDec++ & 4.830 & 7.509 & 7.769 & 5.043 & 7.718 & 9.353 \\
+SVIP & 2.573 & 5.297 & 6.372 & 2.388 & 4.893 & 6.986 \\
+S-fast & 3.687 & 8.448 & 9.065 & 3.389 & 7.958 & 9.678 \\
+Utility-V3 & 3.607 & 6.314 & 7.635 & 3.382 & 5.928 & 8.339 \\
+\textbf{TAU40} & \textbf{3.836} & \textbf{6.346} & \textbf{7.632} & \textbf{3.659} & \textbf{5.975} & \textbf{8.253} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}16. Delivered tokens per emitting round\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+Fixed-CV & 2.867 & 4.817 & 6.504 & 2.811 & 4.566 & 6.462 \\
+Draft \& Verify & 3.008 & 5.414 & 6.597 & 2.842 & 5.108 & 7.484 \\
+SpecDec++ & 3.361 & 5.510 & 6.658 & 3.264 & 5.256 & 7.628 \\
+SVIP & 2.903 & 5.155 & 6.233 & 2.748 & 4.789 & 6.951 \\
+S-fast & 3.259 & 6.042 & 7.226 & 3.071 & 5.622 & 8.044 \\
+Utility-V3 & 3.264 & 5.403 & 6.641 & 3.104 & 5.103 & 7.493 \\
+\textbf{TAU40} & \textbf{3.322} & \textbf{5.580} & \textbf{6.846} & \textbf{3.185} & \textbf{5.240} & \textbf{7.484} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+\par\vspace{9pt}{\bfseries\color{accent}17. Decode milliseconds per emitting round\par}\vspace{3pt}
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Method & 9B MT & 9B GSM & 9B HE & 4B MT & 4B GSM & 4B HE \\
+\midrule
+Fixed-CV & 27.002 & 33.648 & 40.566 & 15.637 & 18.942 & 22.260 \\
+Draft \& Verify & 29.331 & 38.035 & 40.401 & 17.685 & 22.845 & 26.316 \\
+SpecDec++ & 34.361 & 41.848 & 41.657 & 20.950 & 25.555 & 27.804 \\
+SVIP & 27.714 & 35.249 & 37.616 & 16.383 & 20.674 & 23.946 \\
+S-fast & 30.799 & 43.629 & 44.327 & 18.067 & 25.667 & 28.092 \\
+Utility-V3 & 29.603 & 36.884 & 39.885 & 17.205 & 21.327 & 25.232 \\
+\textbf{TAU40} & \textbf{29.544} & \textbf{36.486} & \textbf{39.491} & \textbf{17.051} & \textbf{21.043} & \textbf{24.758} \\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{4pt}
+{\small\color{muted}All speculative methods use one native draft chain, BF16 KV, FP32 recurrent state, 32 ReplaySSM slots and 32-way Split-KV. The short-input pilot uses the frozen speed8 setting without retraining or task-specific tuning.\par}

@@ -1,0 +1,19 @@
+{
+  "first": "gdn_tau40_cross_task_20261223_2145",
+  "second": "gdn_tau40_cross_task_20261223_2257_rep2",
+  "protocols": [
+    "482d2923a83df8a228291ecc1192022cd5837511b5afe815272c02a8ab797efe",
+    "d13fcd32f3ae42e3ac8c73a0090949c0e9e0d5d7dcfe1ea57d16752cc29025ec"
+  ],
+  "same_devices": true,
+  "same_modules": true,
+  "same_inputs": true,
+  "same_queue": true,
+  "same_policies": true,
+  "same_parameters": true,
+  "expected_differences": [
+    "run_id",
+    "run-specific plan digests"
+  ],
+  "reused_formal_requests": 0
+}

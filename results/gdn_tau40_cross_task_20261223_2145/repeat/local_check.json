@@ -1,0 +1,16 @@
+{
+  "run_id": "gdn_tau40_cross_task_20261223_2257_rep2",
+  "stats_match": true,
+  "n": 2880,
+  "rounds": 278349,
+  "packets": 350904,
+  "outputs": 1048005,
+  "fixed_selections": 24,
+  "rates": 96,
+  "effect_rows": 180,
+  "comparisons": 1284,
+  "max_absolute_error": 8.526512829121202e-14,
+  "bootstrap": 10000,
+  "seed": 446,
+  "check": "packet clocks, round accounting, output hashes, throughput ratios by GPU, out-of-fold reselection in each draw, confidence bounds, W/T/L"
+}

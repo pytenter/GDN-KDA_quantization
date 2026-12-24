@@ -1,0 +1,10 @@
+{
+  "gsm_hf_sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+  "previous_formal": 256,
+  "previous_warm": 16,
+  "ordered_equal": 1319,
+  "prior_overlap": [],
+  "old_unique": 272,
+  "old_norm_set_sha": "6284412b23ba30f8f313047ae327dead37b6114e3b4ff93a0f4bc720d04779cd",
+  "history_notes": "Searched published source and local run filenames. No prior MT-Bench or HumanEval manifests identified. Private historical coverage not exhaustive. No sealed inputs opened."
+}
