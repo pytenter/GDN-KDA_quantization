@@ -1,0 +1,3 @@
+* -text
+*.csv -text whitespace=cr-at-eol
+*.gz binary

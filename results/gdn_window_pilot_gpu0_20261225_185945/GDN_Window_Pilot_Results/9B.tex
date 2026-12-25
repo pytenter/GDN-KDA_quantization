@@ -1,0 +1,12 @@
+% Development pilot only, 9B, max output 1024
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 53.064 (1.000$\times$) & 53.149 (1.000$\times$) & 53.149 (1.000$\times$) & 52.308 (1.000$\times$) & 50.000 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 106.845 (2.014$\times$) & 145.934 (2.746$\times$) & 157.378 (2.961$\times$) & 78.097 (1.493$\times$) & 82.806 (1.656$\times$) & 2.252$\times$ \\
+Online Window Optimization, ACL 2025 & 104.153 (1.963$\times$) & 140.593 (2.645$\times$) & 150.156 (2.825$\times$) & 86.696 (1.657$\times$) & 84.961 (1.699$\times$) & 2.227$\times$ \\
+BanditSpec (UCBSpec), ICML 2025 & 99.452 (1.874$\times$) & 129.475 (2.436$\times$) & 141.483 (2.662$\times$) & 79.106 (1.512$\times$) & 80.626 (1.613$\times$) & 2.087$\times$ \\
+TAU40 & 113.849 (2.146$\times$) & 157.058 (2.955$\times$) & 171.580 (3.228$\times$) & 90.480 (1.730$\times$) & 90.171 (1.803$\times$) & 2.452$\times$ \\
+\bottomrule
+\end{tabular}

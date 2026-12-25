@@ -1,5 +1,10 @@
 # GDN / KDA 实验结果
 
+## 12 月 25 日 · Qwen3.5-9B 和 4B 的窗口选深试跑与 TAU40 P1
+
+- [单卡窗口试跑](gdn_window_pilot_gpu0_20261225_185945/) · [五法主表](gdn_window_pilot_gpu0_20261225_185945/GDN_Window_Pilot_Results/REPORT.md) · [480 条计时](gdn_window_pilot_gpu0_20261225_185945/GDN_Window_Pilot_Results/requests.csv)。四任务等权解码吞吐相对 Best Fixed 提高 **9B 8.859%、4B 7.829%**。本轮仅用 GPU 0，属于开发集小样本试跑。
+- [双卡预测与开销实验](gdn_tau40_pred_cost_20261225_091236/) · [中文复核报告](gdn_tau40_pred_cost_20261225_091236/P1_review.zh.md) · [928 条计时](gdn_tau40_pred_cost_20261225_091236/TAU40_P1_Results/timings.csv)。序列置信度改善了连续接受预测，净吞吐增益尚未确认。固定轨迹下少做末次判断，每轮节省 **1.618～1.774 ms**。
+
 ## 12 月 25 日 · Qwen3.5-9B 和 4B 的 SPEED-Bench 独立留出实验
 
 [实验索引](gdn_speed_tau40_holdout_20261225_121308/) · [中文报告](gdn_speed_tau40_holdout_20261225_121308/REPORT.zh.md) · [八方法主表](gdn_speed_tau40_holdout_20261225_121308/SPEED_TAU40_Results/REPORT.md) · [收益与区间](gdn_speed_tau40_holdout_20261225_121308/SPEED_TAU40_Results/effects.csv) · [代码与复算](../deployment_variants/20261225/gdn_speed_tau40_holdout_20261225_121308/)

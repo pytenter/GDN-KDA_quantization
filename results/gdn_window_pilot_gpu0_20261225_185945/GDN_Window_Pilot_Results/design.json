@@ -1,0 +1,84 @@
+{
+  "SPEED": "previously exposed high-entropy development split",
+  "arms": [
+    "ar",
+    "fixed",
+    "owo",
+    "ucbspec",
+    "linearTau11"
+  ],
+  "batch": 1,
+  "cap": 1024,
+  "dev_fixed": {
+    "4B": {
+      "32K": 5,
+      "8K": 5,
+      "GSM": 5,
+      "HE": 7,
+      "MT": 3
+    },
+    "9B": {
+      "32K": 4,
+      "8K": 5,
+      "GSM": 5,
+      "HE": 8,
+      "MT": 3
+    }
+  },
+  "greedy": true,
+  "measurement": "natural, fresh paired AR per GPU, one run per method, model and input",
+  "models": [
+    "9B",
+    "4B"
+  ],
+  "physical_gpu": 0,
+  "pilot_only": true,
+  "policy": {
+    "owo": {
+      "cap": 0.98,
+      "cost": "rolling affine total cost vs k-1, positive slope retained on rank loss",
+      "history": 8,
+      "initial": [
+        2,
+        5
+      ]
+    },
+    "ucbref": {
+      "action_range": [
+        1,
+        4
+      ],
+      "exploration": "common term per released implementation",
+      "initial": "1234123",
+      "only": "qualification",
+      "reward": "(accepted+1)/s"
+    },
+    "ucbspec": {
+      "action_range": [
+        1,
+        15
+      ],
+      "confidence": 0.05,
+      "initial": "ascending once",
+      "radius_scale_tps": 15.0,
+      "reward": "(accepted+1)/s"
+    }
+  },
+  "protocols": {
+    "pilot": "1dcbcbe3b1a69a4fcddfe8fca2c31ffd99d7363ec746513b22d9a8f7bf6428b9"
+  },
+  "revision": "641be2fdcedf9a384164fec2fc5fa09a8e338e8c",
+  "seed": 1,
+  "short_input": "37eb8db8db61e1af505ef9bb5c6265f4f58006d523db94fb85e6ad43af2e5ac6",
+  "single_card": true,
+  "single_chain": true,
+  "source_package": "7b35db6c4426efeb0a69ba832b203ba932d9e2a28812d232da1d408f2ba0c48b",
+  "source_panel_field": "block",
+  "stats": {
+    "bootstrap": 10000,
+    "comparison": "development pilot only, descriptive intervals, no selection",
+    "seed": 446,
+    "strata": "single physical GPU 0, task and original panel block",
+    "unit": "subject incl both MT turns"
+  }
+}
