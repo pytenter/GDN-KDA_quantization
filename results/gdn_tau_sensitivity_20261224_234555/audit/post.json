@@ -1,0 +1,1 @@
+{"anchors": {"input_ok": 96, "output_ok": 96, "policy_ok": 96}, "ar": 96, "files": 21, "sd": 864, "stages": {"short": {"bindings": 8, "checks": 74520, "qualAR": 12, "qualSD": 108, "runAR": 64, "runSD": 576}, "speed": {"bindings": 8, "checks": 74520, "qualAR": 16, "qualSD": 144, "runAR": 32, "runSD": 288}}, "verified": true}

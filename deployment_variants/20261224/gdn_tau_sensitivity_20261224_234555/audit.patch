@@ -1,0 +1,11 @@
+--- a/runtime/short/adapter.py
++++ b/runtime/short/adapter.py
+@@ -109,7 +109,7 @@
+       counter.update(requests=1,rounds=len(rs),packets=len(pts),output_tokens=x['output_tokens'],A1=int(arm=='ar'),second_turn=int(d['turn']=='2'))
+    assert csvbytes(batch)==(R/f'gpu{i}.csv').read_bytes()
+    data+=batch
+- assert len(data)==len(set(x['raw_sha']for x in data))==640 and counter['A1']==64 and counter['second_turn']==80
++ assert len(data)==len(set(x['raw_sha']for x in data))==640 and counter['A1']==64 and counter['second_turn']==sum(j['turn']=='2' for j in jobs)==160
+  assert all(all(r[k]==v for k,v in j.items())for r,j in zip(data,jobs,strict=True))
+  assert all(x['ids_equal']==1 for x in data)
+  write(pub/'environment.json',env)

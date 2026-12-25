@@ -1,5 +1,11 @@
 # 2026-12-24 · Qwen3.5 自适应投机解码
 
+## 12 月 24 日 · Qwen3.5-9B 和 4B 的九档阈值敏感性
+
+[实验索引](../../results/gdn_tau_sensitivity_20261224_234555/INDEX.md) · [中文主表](../../results/gdn_tau_sensitivity_20261224_234555/tables/REPORT.md) · [阈值差异与区间](../../results/gdn_tau_sensitivity_20261224_234555/SUPPLEMENT.zh.md) · [逐请求计时](../../results/gdn_tau_sensitivity_20261224_234555/paired_times.csv) · [代码与复算](gdn_tau_sensitivity_20261224_234555/)
+
+两张 RTX 4090 共完成 960 条正式请求。四基准等权解码吞吐下，统一使用 τ = 0.40 比各模型九档中的观察最高点低 0.642%（9B）和 0.147%（4B）。每档每任务 8 个已曝光样本，结果用于探索。
+
 ## 12 月 24 日 · Qwen3.5-9B 和 4B 的 TAU40 四基准组件消融
 
 [实验索引](../../results/gdn_tau40_4bench_20261224_1953/) · [中文报告](../../results/gdn_tau40_4bench_20261224_1953/REPORT.md) · [吞吐与逐轮指标](../../results/gdn_tau40_4bench_20261224_1953/tables/rates.csv) · [配对增益与区间](../../results/gdn_tau40_4bench_20261224_1953/tables/effects.csv) · [代码与复算](gdn_tau40_4bench_20261224_1953/)
