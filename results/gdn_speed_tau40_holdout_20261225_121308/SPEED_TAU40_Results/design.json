@@ -1,0 +1,65 @@
+{
+  "ar": 128,
+  "archive": "0916e3875e0a503d93b1fede019c0db33af143429f9ba3334f85b346a704b10c",
+  "arms": [
+    "AR",
+    "Fixed",
+    "Draft & Verify",
+    "SpecDec++",
+    "SVIP",
+    "S-fast",
+    "Utility-V3",
+    "TAU40"
+  ],
+  "controllers": {
+    "4B": "520d48e92be6efdba940d78e99e97dfd1963ef589c1c0e93eed3dd8fe27fdc50",
+    "9B": "f4869bd623cb0ce6f96db24154fdcb9f8413d6fe990836f2a7ef52b7d7ed6e51"
+  },
+  "counts": {
+    "packets": 907758,
+    "rounds": 601124
+  },
+  "exclusions": {
+    "speed32-eligible": 413,
+    "speed8-eligible": 395
+  },
+  "gpu": "2 x RTX 4090, independent TP1",
+  "primary": "TAU40/Fixed decode, four simultaneous contrasts, 50000 subject resamples, 98.75% percentile per contrast",
+  "private_seal": "a96f5b1dd012b49db4e20f76e33c3f9f05f46a511551914939cfad9413baa257",
+  "prompt_count": 64,
+  "protocol": "62650b71333d0e16aa989f937f81b8710b096873f73faf2f7573ae3ce4f98bf8",
+  "queue": "a1fe2a34d1de6f0c649ae6f4b83e18353b5d59a2d24ec21b46ea13043e696dec",
+  "requests": 1024,
+  "revision": "fa4e669bee2a4393c56aa8ed05a7c667897f9590",
+  "sampler": {
+    "eos": "natural",
+    "max_tokens": 4096,
+    "seed": 1,
+    "temperature": 0,
+    "thinking": false,
+    "top_k": 1
+  },
+  "scope": "SPEED-Bench high_entropy/open_books only",
+  "selection": "seed 446, 8 per length quartile per band split 4:4",
+  "settings": {
+    "ar": "aligned2",
+    "batch": 1,
+    "cache": "full BF16",
+    "controller": "8-way frozen, TAU40 F1b tau=.4, kmax=15",
+    "group": "speed8/speed32",
+    "kmax": 15,
+    "ring": 32,
+    "splits": 32,
+    "target": "FP32 GDN",
+    "tp": 1
+  },
+  "source": "d119e508256798cd6f01c05acb8aa733e58b8501",
+  "speculative": 896,
+  "versions": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  }
+}

@@ -1,0 +1,1025 @@
+job_id,unit,dataset,gpu,stratum,model,turn,stage,arm,method,position,max_new_tokens
+H0001,ho-speed8-12,8K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0002,ho-speed32-00,32K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0003,ho-speed8-04,8K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0004,ho-speed8-14,8K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0005,ho-speed8-22,8K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0006,ho-speed8-20,8K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0007,ho-speed32-16,32K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0008,ho-speed8-26,8K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0009,ho-speed32-10,32K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0010,ho-speed8-08,8K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0011,ho-speed8-10,8K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0012,ho-speed8-28,8K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0013,ho-speed8-30,8K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0014,ho-speed32-30,32K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0015,ho-speed32-02,32K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0016,ho-speed32-20,32K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0017,ho-speed8-24,8K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0018,ho-speed8-06,8K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0019,ho-speed32-22,32K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0020,ho-speed32-12,32K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0021,ho-speed32-24,32K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0022,ho-speed8-02,8K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0023,ho-speed32-28,32K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0024,ho-speed8-00,8K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0025,ho-speed32-08,32K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0026,ho-speed8-16,8K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0027,ho-speed32-04,32K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0028,ho-speed8-18,8K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0029,ho-speed32-26,32K,0,Q4,9B,1,AR,AR,ar,0,4096
+H0030,ho-speed32-14,32K,0,Q2,9B,1,AR,AR,ar,0,4096
+H0031,ho-speed32-06,32K,0,Q1,9B,1,AR,AR,ar,0,4096
+H0032,ho-speed32-18,32K,0,Q3,9B,1,AR,AR,ar,0,4096
+H0033,ho-speed8-12,8K,0,Q2,9B,1,SD,Draft & Verify,dv,1,4096
+H0034,ho-speed8-12,8K,0,Q2,9B,1,SD,SpecDec++,specpp,2,4096
+H0035,ho-speed8-12,8K,0,Q2,9B,1,SD,Fixed,fixed5,3,4096
+H0036,ho-speed8-12,8K,0,Q2,9B,1,SD,SVIP,svip-tuned,4,4096
+H0037,ho-speed8-12,8K,0,Q2,9B,1,SD,TAU40,linearTau11,5,4096
+H0038,ho-speed8-12,8K,0,Q2,9B,1,SD,S-fast,svip-h16,6,4096
+H0039,ho-speed8-12,8K,0,Q2,9B,1,SD,Utility-V3,v3,7,4096
+H0040,ho-speed32-00,32K,0,Q1,9B,1,SD,TAU40,linearTau11,1,4096
+H0041,ho-speed32-00,32K,0,Q1,9B,1,SD,Fixed,fixed4,2,4096
+H0042,ho-speed32-00,32K,0,Q1,9B,1,SD,Utility-V3,v3,3,4096
+H0043,ho-speed32-00,32K,0,Q1,9B,1,SD,Draft & Verify,dv,4,4096
+H0044,ho-speed32-00,32K,0,Q1,9B,1,SD,S-fast,svip-h24,5,4096
+H0045,ho-speed32-00,32K,0,Q1,9B,1,SD,SpecDec++,specpp,6,4096
+H0046,ho-speed32-00,32K,0,Q1,9B,1,SD,SVIP,svip-tuned,7,4096
+H0047,ho-speed8-04,8K,0,Q1,9B,1,SD,S-fast,svip-h16,1,4096
+H0048,ho-speed8-04,8K,0,Q1,9B,1,SD,Utility-V3,v3,2,4096
+H0049,ho-speed8-04,8K,0,Q1,9B,1,SD,SVIP,svip-tuned,3,4096
+H0050,ho-speed8-04,8K,0,Q1,9B,1,SD,TAU40,linearTau11,4,4096
+H0051,ho-speed8-04,8K,0,Q1,9B,1,SD,SpecDec++,specpp,5,4096
+H0052,ho-speed8-04,8K,0,Q1,9B,1,SD,Fixed,fixed5,6,4096
+H0053,ho-speed8-04,8K,0,Q1,9B,1,SD,Draft & Verify,dv,7,4096
+H0054,ho-speed8-14,8K,0,Q2,9B,1,SD,Utility-V3,v3,1,4096
+H0055,ho-speed8-14,8K,0,Q2,9B,1,SD,S-fast,svip-h16,2,4096
+H0056,ho-speed8-14,8K,0,Q2,9B,1,SD,TAU40,linearTau11,3,4096
+H0057,ho-speed8-14,8K,0,Q2,9B,1,SD,SVIP,svip-tuned,4,4096
+H0058,ho-speed8-14,8K,0,Q2,9B,1,SD,Fixed,fixed5,5,4096
+H0059,ho-speed8-14,8K,0,Q2,9B,1,SD,SpecDec++,specpp,6,4096
+H0060,ho-speed8-14,8K,0,Q2,9B,1,SD,Draft & Verify,dv,7,4096
+H0061,ho-speed8-22,8K,0,Q3,9B,1,SD,Draft & Verify,dv,1,4096
+H0062,ho-speed8-22,8K,0,Q3,9B,1,SD,SpecDec++,specpp,2,4096
+H0063,ho-speed8-22,8K,0,Q3,9B,1,SD,Fixed,fixed5,3,4096
+H0064,ho-speed8-22,8K,0,Q3,9B,1,SD,SVIP,svip-tuned,4,4096
+H0065,ho-speed8-22,8K,0,Q3,9B,1,SD,TAU40,linearTau11,5,4096
+H0066,ho-speed8-22,8K,0,Q3,9B,1,SD,S-fast,svip-h16,6,4096
+H0067,ho-speed8-22,8K,0,Q3,9B,1,SD,Utility-V3,v3,7,4096
+H0068,ho-speed8-20,8K,0,Q3,9B,1,SD,Utility-V3,v3,1,4096
+H0069,ho-speed8-20,8K,0,Q3,9B,1,SD,S-fast,svip-h16,2,4096
+H0070,ho-speed8-20,8K,0,Q3,9B,1,SD,TAU40,linearTau11,3,4096
+H0071,ho-speed8-20,8K,0,Q3,9B,1,SD,SVIP,svip-tuned,4,4096
+H0072,ho-speed8-20,8K,0,Q3,9B,1,SD,Fixed,fixed5,5,4096
+H0073,ho-speed8-20,8K,0,Q3,9B,1,SD,SpecDec++,specpp,6,4096
+H0074,ho-speed8-20,8K,0,Q3,9B,1,SD,Draft & Verify,dv,7,4096
+H0075,ho-speed32-16,32K,0,Q3,9B,1,SD,SVIP,svip-tuned,1,4096
+H0076,ho-speed32-16,32K,0,Q3,9B,1,SD,S-fast,svip-h24,2,4096
+H0077,ho-speed32-16,32K,0,Q3,9B,1,SD,SpecDec++,specpp,3,4096
+H0078,ho-speed32-16,32K,0,Q3,9B,1,SD,Utility-V3,v3,4,4096
+H0079,ho-speed32-16,32K,0,Q3,9B,1,SD,Draft & Verify,dv,5,4096
+H0080,ho-speed32-16,32K,0,Q3,9B,1,SD,TAU40,linearTau11,6,4096
+H0081,ho-speed32-16,32K,0,Q3,9B,1,SD,Fixed,fixed4,7,4096
+H0082,ho-speed8-26,8K,0,Q4,9B,1,SD,SpecDec++,specpp,1,4096
+H0083,ho-speed8-26,8K,0,Q4,9B,1,SD,SVIP,svip-tuned,2,4096
+H0084,ho-speed8-26,8K,0,Q4,9B,1,SD,Draft & Verify,dv,3,4096
+H0085,ho-speed8-26,8K,0,Q4,9B,1,SD,S-fast,svip-h16,4,4096
+H0086,ho-speed8-26,8K,0,Q4,9B,1,SD,Fixed,fixed5,5,4096
+H0087,ho-speed8-26,8K,0,Q4,9B,1,SD,Utility-V3,v3,6,4096
+H0088,ho-speed8-26,8K,0,Q4,9B,1,SD,TAU40,linearTau11,7,4096
+H0089,ho-speed32-10,32K,0,Q2,9B,1,SD,TAU40,linearTau11,1,4096
+H0090,ho-speed32-10,32K,0,Q2,9B,1,SD,Fixed,fixed4,2,4096
+H0091,ho-speed32-10,32K,0,Q2,9B,1,SD,Utility-V3,v3,3,4096
+H0092,ho-speed32-10,32K,0,Q2,9B,1,SD,Draft & Verify,dv,4,4096
+H0093,ho-speed32-10,32K,0,Q2,9B,1,SD,S-fast,svip-h24,5,4096
+H0094,ho-speed32-10,32K,0,Q2,9B,1,SD,SpecDec++,specpp,6,4096
+H0095,ho-speed32-10,32K,0,Q2,9B,1,SD,SVIP,svip-tuned,7,4096
+H0096,ho-speed8-08,8K,0,Q2,9B,1,SD,S-fast,svip-h16,1,4096
+H0097,ho-speed8-08,8K,0,Q2,9B,1,SD,Utility-V3,v3,2,4096
+H0098,ho-speed8-08,8K,0,Q2,9B,1,SD,SVIP,svip-tuned,3,4096
+H0099,ho-speed8-08,8K,0,Q2,9B,1,SD,TAU40,linearTau11,4,4096
+H0100,ho-speed8-08,8K,0,Q2,9B,1,SD,SpecDec++,specpp,5,4096
+H0101,ho-speed8-08,8K,0,Q2,9B,1,SD,Fixed,fixed5,6,4096
+H0102,ho-speed8-08,8K,0,Q2,9B,1,SD,Draft & Verify,dv,7,4096
+H0103,ho-speed8-10,8K,0,Q2,9B,1,SD,Draft & Verify,dv,1,4096
+H0104,ho-speed8-10,8K,0,Q2,9B,1,SD,Fixed,fixed5,2,4096
+H0105,ho-speed8-10,8K,0,Q2,9B,1,SD,SpecDec++,specpp,3,4096
+H0106,ho-speed8-10,8K,0,Q2,9B,1,SD,TAU40,linearTau11,4,4096
+H0107,ho-speed8-10,8K,0,Q2,9B,1,SD,SVIP,svip-tuned,5,4096
+H0108,ho-speed8-10,8K,0,Q2,9B,1,SD,Utility-V3,v3,6,4096
+H0109,ho-speed8-10,8K,0,Q2,9B,1,SD,S-fast,svip-h16,7,4096
+H0110,ho-speed8-28,8K,0,Q4,9B,1,SD,TAU40,linearTau11,1,4096
+H0111,ho-speed8-28,8K,0,Q4,9B,1,SD,Utility-V3,v3,2,4096
+H0112,ho-speed8-28,8K,0,Q4,9B,1,SD,Fixed,fixed5,3,4096
+H0113,ho-speed8-28,8K,0,Q4,9B,1,SD,S-fast,svip-h16,4,4096
+H0114,ho-speed8-28,8K,0,Q4,9B,1,SD,Draft & Verify,dv,5,4096
+H0115,ho-speed8-28,8K,0,Q4,9B,1,SD,SVIP,svip-tuned,6,4096
+H0116,ho-speed8-28,8K,0,Q4,9B,1,SD,SpecDec++,specpp,7,4096
+H0117,ho-speed8-30,8K,0,Q4,9B,1,SD,Utility-V3,v3,1,4096
+H0118,ho-speed8-30,8K,0,Q4,9B,1,SD,TAU40,linearTau11,2,4096
+H0119,ho-speed8-30,8K,0,Q4,9B,1,SD,S-fast,svip-h16,3,4096
+H0120,ho-speed8-30,8K,0,Q4,9B,1,SD,Fixed,fixed5,4,4096
+H0121,ho-speed8-30,8K,0,Q4,9B,1,SD,SVIP,svip-tuned,5,4096
+H0122,ho-speed8-30,8K,0,Q4,9B,1,SD,Draft & Verify,dv,6,4096
+H0123,ho-speed8-30,8K,0,Q4,9B,1,SD,SpecDec++,specpp,7,4096
+H0124,ho-speed32-30,32K,0,Q4,9B,1,SD,TAU40,linearTau11,1,4096
+H0125,ho-speed32-30,32K,0,Q4,9B,1,SD,Fixed,fixed4,2,4096
+H0126,ho-speed32-30,32K,0,Q4,9B,1,SD,Utility-V3,v3,3,4096
+H0127,ho-speed32-30,32K,0,Q4,9B,1,SD,Draft & Verify,dv,4,4096
+H0128,ho-speed32-30,32K,0,Q4,9B,1,SD,S-fast,svip-h24,5,4096
+H0129,ho-speed32-30,32K,0,Q4,9B,1,SD,SpecDec++,specpp,6,4096
+H0130,ho-speed32-30,32K,0,Q4,9B,1,SD,SVIP,svip-tuned,7,4096
+H0131,ho-speed32-02,32K,0,Q1,9B,1,SD,SVIP,svip-tuned,1,4096
+H0132,ho-speed32-02,32K,0,Q1,9B,1,SD,SpecDec++,specpp,2,4096
+H0133,ho-speed32-02,32K,0,Q1,9B,1,SD,S-fast,svip-h24,3,4096
+H0134,ho-speed32-02,32K,0,Q1,9B,1,SD,Draft & Verify,dv,4,4096
+H0135,ho-speed32-02,32K,0,Q1,9B,1,SD,Utility-V3,v3,5,4096
+H0136,ho-speed32-02,32K,0,Q1,9B,1,SD,Fixed,fixed4,6,4096
+H0137,ho-speed32-02,32K,0,Q1,9B,1,SD,TAU40,linearTau11,7,4096
+H0138,ho-speed32-20,32K,0,Q3,9B,1,SD,Fixed,fixed4,1,4096
+H0139,ho-speed32-20,32K,0,Q3,9B,1,SD,TAU40,linearTau11,2,4096
+H0140,ho-speed32-20,32K,0,Q3,9B,1,SD,Draft & Verify,dv,3,4096
+H0141,ho-speed32-20,32K,0,Q3,9B,1,SD,Utility-V3,v3,4,4096
+H0142,ho-speed32-20,32K,0,Q3,9B,1,SD,SpecDec++,specpp,5,4096
+H0143,ho-speed32-20,32K,0,Q3,9B,1,SD,S-fast,svip-h24,6,4096
+H0144,ho-speed32-20,32K,0,Q3,9B,1,SD,SVIP,svip-tuned,7,4096
+H0145,ho-speed8-24,8K,0,Q4,9B,1,SD,SpecDec++,specpp,1,4096
+H0146,ho-speed8-24,8K,0,Q4,9B,1,SD,Draft & Verify,dv,2,4096
+H0147,ho-speed8-24,8K,0,Q4,9B,1,SD,SVIP,svip-tuned,3,4096
+H0148,ho-speed8-24,8K,0,Q4,9B,1,SD,Fixed,fixed5,4,4096
+H0149,ho-speed8-24,8K,0,Q4,9B,1,SD,S-fast,svip-h16,5,4096
+H0150,ho-speed8-24,8K,0,Q4,9B,1,SD,TAU40,linearTau11,6,4096
+H0151,ho-speed8-24,8K,0,Q4,9B,1,SD,Utility-V3,v3,7,4096
+H0152,ho-speed8-06,8K,0,Q1,9B,1,SD,Draft & Verify,dv,1,4096
+H0153,ho-speed8-06,8K,0,Q1,9B,1,SD,Fixed,fixed5,2,4096
+H0154,ho-speed8-06,8K,0,Q1,9B,1,SD,SpecDec++,specpp,3,4096
+H0155,ho-speed8-06,8K,0,Q1,9B,1,SD,TAU40,linearTau11,4,4096
+H0156,ho-speed8-06,8K,0,Q1,9B,1,SD,SVIP,svip-tuned,5,4096
+H0157,ho-speed8-06,8K,0,Q1,9B,1,SD,Utility-V3,v3,6,4096
+H0158,ho-speed8-06,8K,0,Q1,9B,1,SD,S-fast,svip-h16,7,4096
+H0159,ho-speed32-22,32K,0,Q3,9B,1,SD,TAU40,linearTau11,1,4096
+H0160,ho-speed32-22,32K,0,Q3,9B,1,SD,Fixed,fixed4,2,4096
+H0161,ho-speed32-22,32K,0,Q3,9B,1,SD,Utility-V3,v3,3,4096
+H0162,ho-speed32-22,32K,0,Q3,9B,1,SD,Draft & Verify,dv,4,4096
+H0163,ho-speed32-22,32K,0,Q3,9B,1,SD,S-fast,svip-h24,5,4096
+H0164,ho-speed32-22,32K,0,Q3,9B,1,SD,SpecDec++,specpp,6,4096
+H0165,ho-speed32-22,32K,0,Q3,9B,1,SD,SVIP,svip-tuned,7,4096
+H0166,ho-speed32-12,32K,0,Q2,9B,1,SD,SVIP,svip-tuned,1,4096
+H0167,ho-speed32-12,32K,0,Q2,9B,1,SD,SpecDec++,specpp,2,4096
+H0168,ho-speed32-12,32K,0,Q2,9B,1,SD,S-fast,svip-h24,3,4096
+H0169,ho-speed32-12,32K,0,Q2,9B,1,SD,Draft & Verify,dv,4,4096
+H0170,ho-speed32-12,32K,0,Q2,9B,1,SD,Utility-V3,v3,5,4096
+H0171,ho-speed32-12,32K,0,Q2,9B,1,SD,Fixed,fixed4,6,4096
+H0172,ho-speed32-12,32K,0,Q2,9B,1,SD,TAU40,linearTau11,7,4096
+H0173,ho-speed32-24,32K,0,Q4,9B,1,SD,SVIP,svip-tuned,1,4096
+H0174,ho-speed32-24,32K,0,Q4,9B,1,SD,SpecDec++,specpp,2,4096
+H0175,ho-speed32-24,32K,0,Q4,9B,1,SD,S-fast,svip-h24,3,4096
+H0176,ho-speed32-24,32K,0,Q4,9B,1,SD,Draft & Verify,dv,4,4096
+H0177,ho-speed32-24,32K,0,Q4,9B,1,SD,Utility-V3,v3,5,4096
+H0178,ho-speed32-24,32K,0,Q4,9B,1,SD,Fixed,fixed4,6,4096
+H0179,ho-speed32-24,32K,0,Q4,9B,1,SD,TAU40,linearTau11,7,4096
+H0180,ho-speed8-02,8K,0,Q1,9B,1,SD,Fixed,fixed5,1,4096
+H0181,ho-speed8-02,8K,0,Q1,9B,1,SD,Draft & Verify,dv,2,4096
+H0182,ho-speed8-02,8K,0,Q1,9B,1,SD,TAU40,linearTau11,3,4096
+H0183,ho-speed8-02,8K,0,Q1,9B,1,SD,SpecDec++,specpp,4,4096
+H0184,ho-speed8-02,8K,0,Q1,9B,1,SD,Utility-V3,v3,5,4096
+H0185,ho-speed8-02,8K,0,Q1,9B,1,SD,SVIP,svip-tuned,6,4096
+H0186,ho-speed8-02,8K,0,Q1,9B,1,SD,S-fast,svip-h16,7,4096
+H0187,ho-speed32-28,32K,0,Q4,9B,1,SD,SpecDec++,specpp,1,4096
+H0188,ho-speed32-28,32K,0,Q4,9B,1,SD,SVIP,svip-tuned,2,4096
+H0189,ho-speed32-28,32K,0,Q4,9B,1,SD,Draft & Verify,dv,3,4096
+H0190,ho-speed32-28,32K,0,Q4,9B,1,SD,S-fast,svip-h24,4,4096
+H0191,ho-speed32-28,32K,0,Q4,9B,1,SD,Fixed,fixed4,5,4096
+H0192,ho-speed32-28,32K,0,Q4,9B,1,SD,Utility-V3,v3,6,4096
+H0193,ho-speed32-28,32K,0,Q4,9B,1,SD,TAU40,linearTau11,7,4096
+H0194,ho-speed8-00,8K,0,Q1,9B,1,SD,S-fast,svip-h16,1,4096
+H0195,ho-speed8-00,8K,0,Q1,9B,1,SD,SVIP,svip-tuned,2,4096
+H0196,ho-speed8-00,8K,0,Q1,9B,1,SD,Utility-V3,v3,3,4096
+H0197,ho-speed8-00,8K,0,Q1,9B,1,SD,SpecDec++,specpp,4,4096
+H0198,ho-speed8-00,8K,0,Q1,9B,1,SD,TAU40,linearTau11,5,4096
+H0199,ho-speed8-00,8K,0,Q1,9B,1,SD,Draft & Verify,dv,6,4096
+H0200,ho-speed8-00,8K,0,Q1,9B,1,SD,Fixed,fixed5,7,4096
+H0201,ho-speed32-08,32K,0,Q2,9B,1,SD,SpecDec++,specpp,1,4096
+H0202,ho-speed32-08,32K,0,Q2,9B,1,SD,SVIP,svip-tuned,2,4096
+H0203,ho-speed32-08,32K,0,Q2,9B,1,SD,Draft & Verify,dv,3,4096
+H0204,ho-speed32-08,32K,0,Q2,9B,1,SD,S-fast,svip-h24,4,4096
+H0205,ho-speed32-08,32K,0,Q2,9B,1,SD,Fixed,fixed4,5,4096
+H0206,ho-speed32-08,32K,0,Q2,9B,1,SD,Utility-V3,v3,6,4096
+H0207,ho-speed32-08,32K,0,Q2,9B,1,SD,TAU40,linearTau11,7,4096
+H0208,ho-speed8-16,8K,0,Q3,9B,1,SD,S-fast,svip-h16,1,4096
+H0209,ho-speed8-16,8K,0,Q3,9B,1,SD,Utility-V3,v3,2,4096
+H0210,ho-speed8-16,8K,0,Q3,9B,1,SD,SVIP,svip-tuned,3,4096
+H0211,ho-speed8-16,8K,0,Q3,9B,1,SD,TAU40,linearTau11,4,4096
+H0212,ho-speed8-16,8K,0,Q3,9B,1,SD,SpecDec++,specpp,5,4096
+H0213,ho-speed8-16,8K,0,Q3,9B,1,SD,Fixed,fixed5,6,4096
+H0214,ho-speed8-16,8K,0,Q3,9B,1,SD,Draft & Verify,dv,7,4096
+H0215,ho-speed32-04,32K,0,Q1,9B,1,SD,SpecDec++,specpp,1,4096
+H0216,ho-speed32-04,32K,0,Q1,9B,1,SD,SVIP,svip-tuned,2,4096
+H0217,ho-speed32-04,32K,0,Q1,9B,1,SD,Draft & Verify,dv,3,4096
+H0218,ho-speed32-04,32K,0,Q1,9B,1,SD,S-fast,svip-h24,4,4096
+H0219,ho-speed32-04,32K,0,Q1,9B,1,SD,Fixed,fixed4,5,4096
+H0220,ho-speed32-04,32K,0,Q1,9B,1,SD,Utility-V3,v3,6,4096
+H0221,ho-speed32-04,32K,0,Q1,9B,1,SD,TAU40,linearTau11,7,4096
+H0222,ho-speed8-18,8K,0,Q3,9B,1,SD,Draft & Verify,dv,1,4096
+H0223,ho-speed8-18,8K,0,Q3,9B,1,SD,Fixed,fixed5,2,4096
+H0224,ho-speed8-18,8K,0,Q3,9B,1,SD,SpecDec++,specpp,3,4096
+H0225,ho-speed8-18,8K,0,Q3,9B,1,SD,TAU40,linearTau11,4,4096
+H0226,ho-speed8-18,8K,0,Q3,9B,1,SD,SVIP,svip-tuned,5,4096
+H0227,ho-speed8-18,8K,0,Q3,9B,1,SD,Utility-V3,v3,6,4096
+H0228,ho-speed8-18,8K,0,Q3,9B,1,SD,S-fast,svip-h16,7,4096
+H0229,ho-speed32-26,32K,0,Q4,9B,1,SD,TAU40,linearTau11,1,4096
+H0230,ho-speed32-26,32K,0,Q4,9B,1,SD,Utility-V3,v3,2,4096
+H0231,ho-speed32-26,32K,0,Q4,9B,1,SD,Fixed,fixed4,3,4096
+H0232,ho-speed32-26,32K,0,Q4,9B,1,SD,S-fast,svip-h24,4,4096
+H0233,ho-speed32-26,32K,0,Q4,9B,1,SD,Draft & Verify,dv,5,4096
+H0234,ho-speed32-26,32K,0,Q4,9B,1,SD,SVIP,svip-tuned,6,4096
+H0235,ho-speed32-26,32K,0,Q4,9B,1,SD,SpecDec++,specpp,7,4096
+H0236,ho-speed32-14,32K,0,Q2,9B,1,SD,TAU40,linearTau11,1,4096
+H0237,ho-speed32-14,32K,0,Q2,9B,1,SD,Utility-V3,v3,2,4096
+H0238,ho-speed32-14,32K,0,Q2,9B,1,SD,Fixed,fixed4,3,4096
+H0239,ho-speed32-14,32K,0,Q2,9B,1,SD,S-fast,svip-h24,4,4096
+H0240,ho-speed32-14,32K,0,Q2,9B,1,SD,Draft & Verify,dv,5,4096
+H0241,ho-speed32-14,32K,0,Q2,9B,1,SD,SVIP,svip-tuned,6,4096
+H0242,ho-speed32-14,32K,0,Q2,9B,1,SD,SpecDec++,specpp,7,4096
+H0243,ho-speed32-06,32K,0,Q1,9B,1,SD,TAU40,linearTau11,1,4096
+H0244,ho-speed32-06,32K,0,Q1,9B,1,SD,Utility-V3,v3,2,4096
+H0245,ho-speed32-06,32K,0,Q1,9B,1,SD,Fixed,fixed4,3,4096
+H0246,ho-speed32-06,32K,0,Q1,9B,1,SD,S-fast,svip-h24,4,4096
+H0247,ho-speed32-06,32K,0,Q1,9B,1,SD,Draft & Verify,dv,5,4096
+H0248,ho-speed32-06,32K,0,Q1,9B,1,SD,SVIP,svip-tuned,6,4096
+H0249,ho-speed32-06,32K,0,Q1,9B,1,SD,SpecDec++,specpp,7,4096
+H0250,ho-speed32-18,32K,0,Q3,9B,1,SD,SVIP,svip-tuned,1,4096
+H0251,ho-speed32-18,32K,0,Q3,9B,1,SD,SpecDec++,specpp,2,4096
+H0252,ho-speed32-18,32K,0,Q3,9B,1,SD,S-fast,svip-h24,3,4096
+H0253,ho-speed32-18,32K,0,Q3,9B,1,SD,Draft & Verify,dv,4,4096
+H0254,ho-speed32-18,32K,0,Q3,9B,1,SD,Utility-V3,v3,5,4096
+H0255,ho-speed32-18,32K,0,Q3,9B,1,SD,Fixed,fixed4,6,4096
+H0256,ho-speed32-18,32K,0,Q3,9B,1,SD,TAU40,linearTau11,7,4096
+H0257,ho-speed32-24,32K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0258,ho-speed8-18,8K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0259,ho-speed8-00,8K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0260,ho-speed8-02,8K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0261,ho-speed32-06,32K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0262,ho-speed8-28,8K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0263,ho-speed8-08,8K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0264,ho-speed32-20,32K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0265,ho-speed32-04,32K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0266,ho-speed8-22,8K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0267,ho-speed32-30,32K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0268,ho-speed8-24,8K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0269,ho-speed32-14,32K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0270,ho-speed8-12,8K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0271,ho-speed32-02,32K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0272,ho-speed32-12,32K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0273,ho-speed8-06,8K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0274,ho-speed8-20,8K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0275,ho-speed32-16,32K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0276,ho-speed32-18,32K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0277,ho-speed8-04,8K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0278,ho-speed32-00,32K,0,Q1,4B,1,AR,AR,ar,0,4096
+H0279,ho-speed32-26,32K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0280,ho-speed32-28,32K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0281,ho-speed32-22,32K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0282,ho-speed32-10,32K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0283,ho-speed32-08,32K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0284,ho-speed8-30,8K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0285,ho-speed8-10,8K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0286,ho-speed8-14,8K,0,Q2,4B,1,AR,AR,ar,0,4096
+H0287,ho-speed8-16,8K,0,Q3,4B,1,AR,AR,ar,0,4096
+H0288,ho-speed8-26,8K,0,Q4,4B,1,AR,AR,ar,0,4096
+H0289,ho-speed32-24,32K,0,Q4,4B,1,SD,Fixed,fixed5,1,4096
+H0290,ho-speed32-24,32K,0,Q4,4B,1,SD,Draft & Verify,dv,2,4096
+H0291,ho-speed32-24,32K,0,Q4,4B,1,SD,TAU40,linearTau11,3,4096
+H0292,ho-speed32-24,32K,0,Q4,4B,1,SD,SpecDec++,specpp,4,4096
+H0293,ho-speed32-24,32K,0,Q4,4B,1,SD,Utility-V3,v3,5,4096
+H0294,ho-speed32-24,32K,0,Q4,4B,1,SD,SVIP,svip-tuned,6,4096
+H0295,ho-speed32-24,32K,0,Q4,4B,1,SD,S-fast,svip-h24,7,4096
+H0296,ho-speed8-18,8K,0,Q3,4B,1,SD,Draft & Verify,dv,1,4096
+H0297,ho-speed8-18,8K,0,Q3,4B,1,SD,SpecDec++,specpp,2,4096
+H0298,ho-speed8-18,8K,0,Q3,4B,1,SD,Fixed,fixed5,3,4096
+H0299,ho-speed8-18,8K,0,Q3,4B,1,SD,SVIP,svip-tuned,4,4096
+H0300,ho-speed8-18,8K,0,Q3,4B,1,SD,TAU40,linearTau11,5,4096
+H0301,ho-speed8-18,8K,0,Q3,4B,1,SD,S-fast,svip-h16,6,4096
+H0302,ho-speed8-18,8K,0,Q3,4B,1,SD,Utility-V3,v3,7,4096
+H0303,ho-speed8-00,8K,0,Q1,4B,1,SD,Fixed,fixed5,1,4096
+H0304,ho-speed8-00,8K,0,Q1,4B,1,SD,Draft & Verify,dv,2,4096
+H0305,ho-speed8-00,8K,0,Q1,4B,1,SD,TAU40,linearTau11,3,4096
+H0306,ho-speed8-00,8K,0,Q1,4B,1,SD,SpecDec++,specpp,4,4096
+H0307,ho-speed8-00,8K,0,Q1,4B,1,SD,Utility-V3,v3,5,4096
+H0308,ho-speed8-00,8K,0,Q1,4B,1,SD,SVIP,svip-tuned,6,4096
+H0309,ho-speed8-00,8K,0,Q1,4B,1,SD,S-fast,svip-h16,7,4096
+H0310,ho-speed8-02,8K,0,Q1,4B,1,SD,S-fast,svip-h16,1,4096
+H0311,ho-speed8-02,8K,0,Q1,4B,1,SD,SVIP,svip-tuned,2,4096
+H0312,ho-speed8-02,8K,0,Q1,4B,1,SD,Utility-V3,v3,3,4096
+H0313,ho-speed8-02,8K,0,Q1,4B,1,SD,SpecDec++,specpp,4,4096
+H0314,ho-speed8-02,8K,0,Q1,4B,1,SD,TAU40,linearTau11,5,4096
+H0315,ho-speed8-02,8K,0,Q1,4B,1,SD,Draft & Verify,dv,6,4096
+H0316,ho-speed8-02,8K,0,Q1,4B,1,SD,Fixed,fixed5,7,4096
+H0317,ho-speed32-06,32K,0,Q1,4B,1,SD,TAU40,linearTau11,1,4096
+H0318,ho-speed32-06,32K,0,Q1,4B,1,SD,Fixed,fixed5,2,4096
+H0319,ho-speed32-06,32K,0,Q1,4B,1,SD,Utility-V3,v3,3,4096
+H0320,ho-speed32-06,32K,0,Q1,4B,1,SD,Draft & Verify,dv,4,4096
+H0321,ho-speed32-06,32K,0,Q1,4B,1,SD,S-fast,svip-h24,5,4096
+H0322,ho-speed32-06,32K,0,Q1,4B,1,SD,SpecDec++,specpp,6,4096
+H0323,ho-speed32-06,32K,0,Q1,4B,1,SD,SVIP,svip-tuned,7,4096
+H0324,ho-speed8-28,8K,0,Q4,4B,1,SD,SpecDec++,specpp,1,4096
+H0325,ho-speed8-28,8K,0,Q4,4B,1,SD,SVIP,svip-tuned,2,4096
+H0326,ho-speed8-28,8K,0,Q4,4B,1,SD,Draft & Verify,dv,3,4096
+H0327,ho-speed8-28,8K,0,Q4,4B,1,SD,S-fast,svip-h16,4,4096
+H0328,ho-speed8-28,8K,0,Q4,4B,1,SD,Fixed,fixed5,5,4096
+H0329,ho-speed8-28,8K,0,Q4,4B,1,SD,Utility-V3,v3,6,4096
+H0330,ho-speed8-28,8K,0,Q4,4B,1,SD,TAU40,linearTau11,7,4096
+H0331,ho-speed8-08,8K,0,Q2,4B,1,SD,Draft & Verify,dv,1,4096
+H0332,ho-speed8-08,8K,0,Q2,4B,1,SD,SpecDec++,specpp,2,4096
+H0333,ho-speed8-08,8K,0,Q2,4B,1,SD,Fixed,fixed5,3,4096
+H0334,ho-speed8-08,8K,0,Q2,4B,1,SD,SVIP,svip-tuned,4,4096
+H0335,ho-speed8-08,8K,0,Q2,4B,1,SD,TAU40,linearTau11,5,4096
+H0336,ho-speed8-08,8K,0,Q2,4B,1,SD,S-fast,svip-h16,6,4096
+H0337,ho-speed8-08,8K,0,Q2,4B,1,SD,Utility-V3,v3,7,4096
+H0338,ho-speed32-20,32K,0,Q3,4B,1,SD,SpecDec++,specpp,1,4096
+H0339,ho-speed32-20,32K,0,Q3,4B,1,SD,SVIP,svip-tuned,2,4096
+H0340,ho-speed32-20,32K,0,Q3,4B,1,SD,Draft & Verify,dv,3,4096
+H0341,ho-speed32-20,32K,0,Q3,4B,1,SD,S-fast,svip-h24,4,4096
+H0342,ho-speed32-20,32K,0,Q3,4B,1,SD,Fixed,fixed5,5,4096
+H0343,ho-speed32-20,32K,0,Q3,4B,1,SD,Utility-V3,v3,6,4096
+H0344,ho-speed32-20,32K,0,Q3,4B,1,SD,TAU40,linearTau11,7,4096
+H0345,ho-speed32-04,32K,0,Q1,4B,1,SD,SVIP,svip-tuned,1,4096
+H0346,ho-speed32-04,32K,0,Q1,4B,1,SD,SpecDec++,specpp,2,4096
+H0347,ho-speed32-04,32K,0,Q1,4B,1,SD,S-fast,svip-h24,3,4096
+H0348,ho-speed32-04,32K,0,Q1,4B,1,SD,Draft & Verify,dv,4,4096
+H0349,ho-speed32-04,32K,0,Q1,4B,1,SD,Utility-V3,v3,5,4096
+H0350,ho-speed32-04,32K,0,Q1,4B,1,SD,Fixed,fixed5,6,4096
+H0351,ho-speed32-04,32K,0,Q1,4B,1,SD,TAU40,linearTau11,7,4096
+H0352,ho-speed8-22,8K,0,Q3,4B,1,SD,Utility-V3,v3,1,4096
+H0353,ho-speed8-22,8K,0,Q3,4B,1,SD,S-fast,svip-h16,2,4096
+H0354,ho-speed8-22,8K,0,Q3,4B,1,SD,TAU40,linearTau11,3,4096
+H0355,ho-speed8-22,8K,0,Q3,4B,1,SD,SVIP,svip-tuned,4,4096
+H0356,ho-speed8-22,8K,0,Q3,4B,1,SD,Fixed,fixed5,5,4096
+H0357,ho-speed8-22,8K,0,Q3,4B,1,SD,SpecDec++,specpp,6,4096
+H0358,ho-speed8-22,8K,0,Q3,4B,1,SD,Draft & Verify,dv,7,4096
+H0359,ho-speed32-30,32K,0,Q4,4B,1,SD,S-fast,svip-h24,1,4096
+H0360,ho-speed32-30,32K,0,Q4,4B,1,SD,SVIP,svip-tuned,2,4096
+H0361,ho-speed32-30,32K,0,Q4,4B,1,SD,Utility-V3,v3,3,4096
+H0362,ho-speed32-30,32K,0,Q4,4B,1,SD,SpecDec++,specpp,4,4096
+H0363,ho-speed32-30,32K,0,Q4,4B,1,SD,TAU40,linearTau11,5,4096
+H0364,ho-speed32-30,32K,0,Q4,4B,1,SD,Draft & Verify,dv,6,4096
+H0365,ho-speed32-30,32K,0,Q4,4B,1,SD,Fixed,fixed5,7,4096
+H0366,ho-speed8-24,8K,0,Q4,4B,1,SD,TAU40,linearTau11,1,4096
+H0367,ho-speed8-24,8K,0,Q4,4B,1,SD,Utility-V3,v3,2,4096
+H0368,ho-speed8-24,8K,0,Q4,4B,1,SD,Fixed,fixed5,3,4096
+H0369,ho-speed8-24,8K,0,Q4,4B,1,SD,S-fast,svip-h16,4,4096
+H0370,ho-speed8-24,8K,0,Q4,4B,1,SD,Draft & Verify,dv,5,4096
+H0371,ho-speed8-24,8K,0,Q4,4B,1,SD,SVIP,svip-tuned,6,4096
+H0372,ho-speed8-24,8K,0,Q4,4B,1,SD,SpecDec++,specpp,7,4096
+H0373,ho-speed32-14,32K,0,Q2,4B,1,SD,Utility-V3,v3,1,4096
+H0374,ho-speed32-14,32K,0,Q2,4B,1,SD,TAU40,linearTau11,2,4096
+H0375,ho-speed32-14,32K,0,Q2,4B,1,SD,S-fast,svip-h24,3,4096
+H0376,ho-speed32-14,32K,0,Q2,4B,1,SD,Fixed,fixed5,4,4096
+H0377,ho-speed32-14,32K,0,Q2,4B,1,SD,SVIP,svip-tuned,5,4096
+H0378,ho-speed32-14,32K,0,Q2,4B,1,SD,Draft & Verify,dv,6,4096
+H0379,ho-speed32-14,32K,0,Q2,4B,1,SD,SpecDec++,specpp,7,4096
+H0380,ho-speed8-12,8K,0,Q2,4B,1,SD,Utility-V3,v3,1,4096
+H0381,ho-speed8-12,8K,0,Q2,4B,1,SD,S-fast,svip-h16,2,4096
+H0382,ho-speed8-12,8K,0,Q2,4B,1,SD,TAU40,linearTau11,3,4096
+H0383,ho-speed8-12,8K,0,Q2,4B,1,SD,SVIP,svip-tuned,4,4096
+H0384,ho-speed8-12,8K,0,Q2,4B,1,SD,Fixed,fixed5,5,4096
+H0385,ho-speed8-12,8K,0,Q2,4B,1,SD,SpecDec++,specpp,6,4096
+H0386,ho-speed8-12,8K,0,Q2,4B,1,SD,Draft & Verify,dv,7,4096
+H0387,ho-speed32-02,32K,0,Q1,4B,1,SD,SpecDec++,specpp,1,4096
+H0388,ho-speed32-02,32K,0,Q1,4B,1,SD,SVIP,svip-tuned,2,4096
+H0389,ho-speed32-02,32K,0,Q1,4B,1,SD,Draft & Verify,dv,3,4096
+H0390,ho-speed32-02,32K,0,Q1,4B,1,SD,S-fast,svip-h24,4,4096
+H0391,ho-speed32-02,32K,0,Q1,4B,1,SD,Fixed,fixed5,5,4096
+H0392,ho-speed32-02,32K,0,Q1,4B,1,SD,Utility-V3,v3,6,4096
+H0393,ho-speed32-02,32K,0,Q1,4B,1,SD,TAU40,linearTau11,7,4096
+H0394,ho-speed32-12,32K,0,Q2,4B,1,SD,SpecDec++,specpp,1,4096
+H0395,ho-speed32-12,32K,0,Q2,4B,1,SD,Draft & Verify,dv,2,4096
+H0396,ho-speed32-12,32K,0,Q2,4B,1,SD,SVIP,svip-tuned,3,4096
+H0397,ho-speed32-12,32K,0,Q2,4B,1,SD,Fixed,fixed5,4,4096
+H0398,ho-speed32-12,32K,0,Q2,4B,1,SD,S-fast,svip-h24,5,4096
+H0399,ho-speed32-12,32K,0,Q2,4B,1,SD,TAU40,linearTau11,6,4096
+H0400,ho-speed32-12,32K,0,Q2,4B,1,SD,Utility-V3,v3,7,4096
+H0401,ho-speed8-06,8K,0,Q1,4B,1,SD,SVIP,svip-tuned,1,4096
+H0402,ho-speed8-06,8K,0,Q1,4B,1,SD,S-fast,svip-h16,2,4096
+H0403,ho-speed8-06,8K,0,Q1,4B,1,SD,SpecDec++,specpp,3,4096
+H0404,ho-speed8-06,8K,0,Q1,4B,1,SD,Utility-V3,v3,4,4096
+H0405,ho-speed8-06,8K,0,Q1,4B,1,SD,Draft & Verify,dv,5,4096
+H0406,ho-speed8-06,8K,0,Q1,4B,1,SD,TAU40,linearTau11,6,4096
+H0407,ho-speed8-06,8K,0,Q1,4B,1,SD,Fixed,fixed5,7,4096
+H0408,ho-speed8-20,8K,0,Q3,4B,1,SD,S-fast,svip-h16,1,4096
+H0409,ho-speed8-20,8K,0,Q3,4B,1,SD,Utility-V3,v3,2,4096
+H0410,ho-speed8-20,8K,0,Q3,4B,1,SD,SVIP,svip-tuned,3,4096
+H0411,ho-speed8-20,8K,0,Q3,4B,1,SD,TAU40,linearTau11,4,4096
+H0412,ho-speed8-20,8K,0,Q3,4B,1,SD,SpecDec++,specpp,5,4096
+H0413,ho-speed8-20,8K,0,Q3,4B,1,SD,Fixed,fixed5,6,4096
+H0414,ho-speed8-20,8K,0,Q3,4B,1,SD,Draft & Verify,dv,7,4096
+H0415,ho-speed32-16,32K,0,Q3,4B,1,SD,TAU40,linearTau11,1,4096
+H0416,ho-speed32-16,32K,0,Q3,4B,1,SD,Utility-V3,v3,2,4096
+H0417,ho-speed32-16,32K,0,Q3,4B,1,SD,Fixed,fixed5,3,4096
+H0418,ho-speed32-16,32K,0,Q3,4B,1,SD,S-fast,svip-h24,4,4096
+H0419,ho-speed32-16,32K,0,Q3,4B,1,SD,Draft & Verify,dv,5,4096
+H0420,ho-speed32-16,32K,0,Q3,4B,1,SD,SVIP,svip-tuned,6,4096
+H0421,ho-speed32-16,32K,0,Q3,4B,1,SD,SpecDec++,specpp,7,4096
+H0422,ho-speed32-18,32K,0,Q3,4B,1,SD,Utility-V3,v3,1,4096
+H0423,ho-speed32-18,32K,0,Q3,4B,1,SD,TAU40,linearTau11,2,4096
+H0424,ho-speed32-18,32K,0,Q3,4B,1,SD,S-fast,svip-h24,3,4096
+H0425,ho-speed32-18,32K,0,Q3,4B,1,SD,Fixed,fixed5,4,4096
+H0426,ho-speed32-18,32K,0,Q3,4B,1,SD,SVIP,svip-tuned,5,4096
+H0427,ho-speed32-18,32K,0,Q3,4B,1,SD,Draft & Verify,dv,6,4096
+H0428,ho-speed32-18,32K,0,Q3,4B,1,SD,SpecDec++,specpp,7,4096
+H0429,ho-speed8-04,8K,0,Q1,4B,1,SD,Fixed,fixed5,1,4096
+H0430,ho-speed8-04,8K,0,Q1,4B,1,SD,TAU40,linearTau11,2,4096
+H0431,ho-speed8-04,8K,0,Q1,4B,1,SD,Draft & Verify,dv,3,4096
+H0432,ho-speed8-04,8K,0,Q1,4B,1,SD,Utility-V3,v3,4,4096
+H0433,ho-speed8-04,8K,0,Q1,4B,1,SD,SpecDec++,specpp,5,4096
+H0434,ho-speed8-04,8K,0,Q1,4B,1,SD,S-fast,svip-h16,6,4096
+H0435,ho-speed8-04,8K,0,Q1,4B,1,SD,SVIP,svip-tuned,7,4096
+H0436,ho-speed32-00,32K,0,Q1,4B,1,SD,TAU40,linearTau11,1,4096
+H0437,ho-speed32-00,32K,0,Q1,4B,1,SD,Utility-V3,v3,2,4096
+H0438,ho-speed32-00,32K,0,Q1,4B,1,SD,Fixed,fixed5,3,4096
+H0439,ho-speed32-00,32K,0,Q1,4B,1,SD,S-fast,svip-h24,4,4096
+H0440,ho-speed32-00,32K,0,Q1,4B,1,SD,Draft & Verify,dv,5,4096
+H0441,ho-speed32-00,32K,0,Q1,4B,1,SD,SVIP,svip-tuned,6,4096
+H0442,ho-speed32-00,32K,0,Q1,4B,1,SD,SpecDec++,specpp,7,4096
+H0443,ho-speed32-26,32K,0,Q4,4B,1,SD,SVIP,svip-tuned,1,4096
+H0444,ho-speed32-26,32K,0,Q4,4B,1,SD,S-fast,svip-h24,2,4096
+H0445,ho-speed32-26,32K,0,Q4,4B,1,SD,SpecDec++,specpp,3,4096
+H0446,ho-speed32-26,32K,0,Q4,4B,1,SD,Utility-V3,v3,4,4096
+H0447,ho-speed32-26,32K,0,Q4,4B,1,SD,Draft & Verify,dv,5,4096
+H0448,ho-speed32-26,32K,0,Q4,4B,1,SD,TAU40,linearTau11,6,4096
+H0449,ho-speed32-26,32K,0,Q4,4B,1,SD,Fixed,fixed5,7,4096
+H0450,ho-speed32-28,32K,0,Q4,4B,1,SD,Fixed,fixed5,1,4096
+H0451,ho-speed32-28,32K,0,Q4,4B,1,SD,TAU40,linearTau11,2,4096
+H0452,ho-speed32-28,32K,0,Q4,4B,1,SD,Draft & Verify,dv,3,4096
+H0453,ho-speed32-28,32K,0,Q4,4B,1,SD,Utility-V3,v3,4,4096
+H0454,ho-speed32-28,32K,0,Q4,4B,1,SD,SpecDec++,specpp,5,4096
+H0455,ho-speed32-28,32K,0,Q4,4B,1,SD,S-fast,svip-h24,6,4096
+H0456,ho-speed32-28,32K,0,Q4,4B,1,SD,SVIP,svip-tuned,7,4096
+H0457,ho-speed32-22,32K,0,Q3,4B,1,SD,SpecDec++,specpp,1,4096
+H0458,ho-speed32-22,32K,0,Q3,4B,1,SD,Draft & Verify,dv,2,4096
+H0459,ho-speed32-22,32K,0,Q3,4B,1,SD,SVIP,svip-tuned,3,4096
+H0460,ho-speed32-22,32K,0,Q3,4B,1,SD,Fixed,fixed5,4,4096
+H0461,ho-speed32-22,32K,0,Q3,4B,1,SD,S-fast,svip-h24,5,4096
+H0462,ho-speed32-22,32K,0,Q3,4B,1,SD,TAU40,linearTau11,6,4096
+H0463,ho-speed32-22,32K,0,Q3,4B,1,SD,Utility-V3,v3,7,4096
+H0464,ho-speed32-10,32K,0,Q2,4B,1,SD,Draft & Verify,dv,1,4096
+H0465,ho-speed32-10,32K,0,Q2,4B,1,SD,SpecDec++,specpp,2,4096
+H0466,ho-speed32-10,32K,0,Q2,4B,1,SD,Fixed,fixed5,3,4096
+H0467,ho-speed32-10,32K,0,Q2,4B,1,SD,SVIP,svip-tuned,4,4096
+H0468,ho-speed32-10,32K,0,Q2,4B,1,SD,TAU40,linearTau11,5,4096
+H0469,ho-speed32-10,32K,0,Q2,4B,1,SD,S-fast,svip-h24,6,4096
+H0470,ho-speed32-10,32K,0,Q2,4B,1,SD,Utility-V3,v3,7,4096
+H0471,ho-speed32-08,32K,0,Q2,4B,1,SD,Utility-V3,v3,1,4096
+H0472,ho-speed32-08,32K,0,Q2,4B,1,SD,S-fast,svip-h24,2,4096
+H0473,ho-speed32-08,32K,0,Q2,4B,1,SD,TAU40,linearTau11,3,4096
+H0474,ho-speed32-08,32K,0,Q2,4B,1,SD,SVIP,svip-tuned,4,4096
+H0475,ho-speed32-08,32K,0,Q2,4B,1,SD,Fixed,fixed5,5,4096
+H0476,ho-speed32-08,32K,0,Q2,4B,1,SD,SpecDec++,specpp,6,4096
+H0477,ho-speed32-08,32K,0,Q2,4B,1,SD,Draft & Verify,dv,7,4096
+H0478,ho-speed8-30,8K,0,Q4,4B,1,SD,Utility-V3,v3,1,4096
+H0479,ho-speed8-30,8K,0,Q4,4B,1,SD,TAU40,linearTau11,2,4096
+H0480,ho-speed8-30,8K,0,Q4,4B,1,SD,S-fast,svip-h16,3,4096
+H0481,ho-speed8-30,8K,0,Q4,4B,1,SD,Fixed,fixed5,4,4096
+H0482,ho-speed8-30,8K,0,Q4,4B,1,SD,SVIP,svip-tuned,5,4096
+H0483,ho-speed8-30,8K,0,Q4,4B,1,SD,Draft & Verify,dv,6,4096
+H0484,ho-speed8-30,8K,0,Q4,4B,1,SD,SpecDec++,specpp,7,4096
+H0485,ho-speed8-10,8K,0,Q2,4B,1,SD,S-fast,svip-h16,1,4096
+H0486,ho-speed8-10,8K,0,Q2,4B,1,SD,Utility-V3,v3,2,4096
+H0487,ho-speed8-10,8K,0,Q2,4B,1,SD,SVIP,svip-tuned,3,4096
+H0488,ho-speed8-10,8K,0,Q2,4B,1,SD,TAU40,linearTau11,4,4096
+H0489,ho-speed8-10,8K,0,Q2,4B,1,SD,SpecDec++,specpp,5,4096
+H0490,ho-speed8-10,8K,0,Q2,4B,1,SD,Fixed,fixed5,6,4096
+H0491,ho-speed8-10,8K,0,Q2,4B,1,SD,Draft & Verify,dv,7,4096
+H0492,ho-speed8-14,8K,0,Q2,4B,1,SD,Draft & Verify,dv,1,4096
+H0493,ho-speed8-14,8K,0,Q2,4B,1,SD,Fixed,fixed5,2,4096
+H0494,ho-speed8-14,8K,0,Q2,4B,1,SD,SpecDec++,specpp,3,4096
+H0495,ho-speed8-14,8K,0,Q2,4B,1,SD,TAU40,linearTau11,4,4096
+H0496,ho-speed8-14,8K,0,Q2,4B,1,SD,SVIP,svip-tuned,5,4096
+H0497,ho-speed8-14,8K,0,Q2,4B,1,SD,Utility-V3,v3,6,4096
+H0498,ho-speed8-14,8K,0,Q2,4B,1,SD,S-fast,svip-h16,7,4096
+H0499,ho-speed8-16,8K,0,Q3,4B,1,SD,Draft & Verify,dv,1,4096
+H0500,ho-speed8-16,8K,0,Q3,4B,1,SD,Fixed,fixed5,2,4096
+H0501,ho-speed8-16,8K,0,Q3,4B,1,SD,SpecDec++,specpp,3,4096
+H0502,ho-speed8-16,8K,0,Q3,4B,1,SD,TAU40,linearTau11,4,4096
+H0503,ho-speed8-16,8K,0,Q3,4B,1,SD,SVIP,svip-tuned,5,4096
+H0504,ho-speed8-16,8K,0,Q3,4B,1,SD,Utility-V3,v3,6,4096
+H0505,ho-speed8-16,8K,0,Q3,4B,1,SD,S-fast,svip-h16,7,4096
+H0506,ho-speed8-26,8K,0,Q4,4B,1,SD,SpecDec++,specpp,1,4096
+H0507,ho-speed8-26,8K,0,Q4,4B,1,SD,Draft & Verify,dv,2,4096
+H0508,ho-speed8-26,8K,0,Q4,4B,1,SD,SVIP,svip-tuned,3,4096
+H0509,ho-speed8-26,8K,0,Q4,4B,1,SD,Fixed,fixed5,4,4096
+H0510,ho-speed8-26,8K,0,Q4,4B,1,SD,S-fast,svip-h16,5,4096
+H0511,ho-speed8-26,8K,0,Q4,4B,1,SD,TAU40,linearTau11,6,4096
+H0512,ho-speed8-26,8K,0,Q4,4B,1,SD,Utility-V3,v3,7,4096
+H0513,ho-speed32-23,32K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0514,ho-speed32-17,32K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0515,ho-speed8-25,8K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0516,ho-speed8-09,8K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0517,ho-speed8-11,8K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0518,ho-speed32-19,32K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0519,ho-speed8-13,8K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0520,ho-speed8-17,8K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0521,ho-speed32-03,32K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0522,ho-speed32-11,32K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0523,ho-speed8-23,8K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0524,ho-speed32-09,32K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0525,ho-speed32-25,32K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0526,ho-speed8-27,8K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0527,ho-speed32-27,32K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0528,ho-speed8-05,8K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0529,ho-speed32-13,32K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0530,ho-speed32-07,32K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0531,ho-speed8-29,8K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0532,ho-speed8-01,8K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0533,ho-speed32-29,32K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0534,ho-speed8-03,8K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0535,ho-speed8-07,8K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0536,ho-speed32-15,32K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0537,ho-speed8-19,8K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0538,ho-speed8-31,8K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0539,ho-speed32-31,32K,1,Q4,9B,1,AR,AR,ar,0,4096
+H0540,ho-speed32-01,32K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0541,ho-speed8-15,8K,1,Q2,9B,1,AR,AR,ar,0,4096
+H0542,ho-speed32-21,32K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0543,ho-speed32-05,32K,1,Q1,9B,1,AR,AR,ar,0,4096
+H0544,ho-speed8-21,8K,1,Q3,9B,1,AR,AR,ar,0,4096
+H0545,ho-speed32-23,32K,1,Q3,9B,1,SD,SpecDec++,specpp,1,4096
+H0546,ho-speed32-23,32K,1,Q3,9B,1,SD,SVIP,svip-tuned,2,4096
+H0547,ho-speed32-23,32K,1,Q3,9B,1,SD,Draft & Verify,dv,3,4096
+H0548,ho-speed32-23,32K,1,Q3,9B,1,SD,S-fast,svip-h24,4,4096
+H0549,ho-speed32-23,32K,1,Q3,9B,1,SD,Fixed,fixed4,5,4096
+H0550,ho-speed32-23,32K,1,Q3,9B,1,SD,Utility-V3,v3,6,4096
+H0551,ho-speed32-23,32K,1,Q3,9B,1,SD,TAU40,linearTau11,7,4096
+H0552,ho-speed32-17,32K,1,Q3,9B,1,SD,TAU40,linearTau11,1,4096
+H0553,ho-speed32-17,32K,1,Q3,9B,1,SD,Utility-V3,v3,2,4096
+H0554,ho-speed32-17,32K,1,Q3,9B,1,SD,Fixed,fixed4,3,4096
+H0555,ho-speed32-17,32K,1,Q3,9B,1,SD,S-fast,svip-h24,4,4096
+H0556,ho-speed32-17,32K,1,Q3,9B,1,SD,Draft & Verify,dv,5,4096
+H0557,ho-speed32-17,32K,1,Q3,9B,1,SD,SVIP,svip-tuned,6,4096
+H0558,ho-speed32-17,32K,1,Q3,9B,1,SD,SpecDec++,specpp,7,4096
+H0559,ho-speed8-25,8K,1,Q4,9B,1,SD,S-fast,svip-h16,1,4096
+H0560,ho-speed8-25,8K,1,Q4,9B,1,SD,Utility-V3,v3,2,4096
+H0561,ho-speed8-25,8K,1,Q4,9B,1,SD,SVIP,svip-tuned,3,4096
+H0562,ho-speed8-25,8K,1,Q4,9B,1,SD,TAU40,linearTau11,4,4096
+H0563,ho-speed8-25,8K,1,Q4,9B,1,SD,SpecDec++,specpp,5,4096
+H0564,ho-speed8-25,8K,1,Q4,9B,1,SD,Fixed,fixed5,6,4096
+H0565,ho-speed8-25,8K,1,Q4,9B,1,SD,Draft & Verify,dv,7,4096
+H0566,ho-speed8-09,8K,1,Q2,9B,1,SD,SVIP,svip-tuned,1,4096
+H0567,ho-speed8-09,8K,1,Q2,9B,1,SD,S-fast,svip-h16,2,4096
+H0568,ho-speed8-09,8K,1,Q2,9B,1,SD,SpecDec++,specpp,3,4096
+H0569,ho-speed8-09,8K,1,Q2,9B,1,SD,Utility-V3,v3,4,4096
+H0570,ho-speed8-09,8K,1,Q2,9B,1,SD,Draft & Verify,dv,5,4096
+H0571,ho-speed8-09,8K,1,Q2,9B,1,SD,TAU40,linearTau11,6,4096
+H0572,ho-speed8-09,8K,1,Q2,9B,1,SD,Fixed,fixed5,7,4096
+H0573,ho-speed8-11,8K,1,Q2,9B,1,SD,Fixed,fixed5,1,4096
+H0574,ho-speed8-11,8K,1,Q2,9B,1,SD,TAU40,linearTau11,2,4096
+H0575,ho-speed8-11,8K,1,Q2,9B,1,SD,Draft & Verify,dv,3,4096
+H0576,ho-speed8-11,8K,1,Q2,9B,1,SD,Utility-V3,v3,4,4096
+H0577,ho-speed8-11,8K,1,Q2,9B,1,SD,SpecDec++,specpp,5,4096
+H0578,ho-speed8-11,8K,1,Q2,9B,1,SD,S-fast,svip-h16,6,4096
+H0579,ho-speed8-11,8K,1,Q2,9B,1,SD,SVIP,svip-tuned,7,4096
+H0580,ho-speed32-19,32K,1,Q3,9B,1,SD,Utility-V3,v3,1,4096
+H0581,ho-speed32-19,32K,1,Q3,9B,1,SD,TAU40,linearTau11,2,4096
+H0582,ho-speed32-19,32K,1,Q3,9B,1,SD,S-fast,svip-h24,3,4096
+H0583,ho-speed32-19,32K,1,Q3,9B,1,SD,Fixed,fixed4,4,4096
+H0584,ho-speed32-19,32K,1,Q3,9B,1,SD,SVIP,svip-tuned,5,4096
+H0585,ho-speed32-19,32K,1,Q3,9B,1,SD,Draft & Verify,dv,6,4096
+H0586,ho-speed32-19,32K,1,Q3,9B,1,SD,SpecDec++,specpp,7,4096
+H0587,ho-speed8-13,8K,1,Q2,9B,1,SD,TAU40,linearTau11,1,4096
+H0588,ho-speed8-13,8K,1,Q2,9B,1,SD,Fixed,fixed5,2,4096
+H0589,ho-speed8-13,8K,1,Q2,9B,1,SD,Utility-V3,v3,3,4096
+H0590,ho-speed8-13,8K,1,Q2,9B,1,SD,Draft & Verify,dv,4,4096
+H0591,ho-speed8-13,8K,1,Q2,9B,1,SD,S-fast,svip-h16,5,4096
+H0592,ho-speed8-13,8K,1,Q2,9B,1,SD,SpecDec++,specpp,6,4096
+H0593,ho-speed8-13,8K,1,Q2,9B,1,SD,SVIP,svip-tuned,7,4096
+H0594,ho-speed8-17,8K,1,Q3,9B,1,SD,SpecDec++,specpp,1,4096
+H0595,ho-speed8-17,8K,1,Q3,9B,1,SD,SVIP,svip-tuned,2,4096
+H0596,ho-speed8-17,8K,1,Q3,9B,1,SD,Draft & Verify,dv,3,4096
+H0597,ho-speed8-17,8K,1,Q3,9B,1,SD,S-fast,svip-h16,4,4096
+H0598,ho-speed8-17,8K,1,Q3,9B,1,SD,Fixed,fixed5,5,4096
+H0599,ho-speed8-17,8K,1,Q3,9B,1,SD,Utility-V3,v3,6,4096
+H0600,ho-speed8-17,8K,1,Q3,9B,1,SD,TAU40,linearTau11,7,4096
+H0601,ho-speed32-03,32K,1,Q1,9B,1,SD,Draft & Verify,dv,1,4096
+H0602,ho-speed32-03,32K,1,Q1,9B,1,SD,SpecDec++,specpp,2,4096
+H0603,ho-speed32-03,32K,1,Q1,9B,1,SD,Fixed,fixed4,3,4096
+H0604,ho-speed32-03,32K,1,Q1,9B,1,SD,SVIP,svip-tuned,4,4096
+H0605,ho-speed32-03,32K,1,Q1,9B,1,SD,TAU40,linearTau11,5,4096
+H0606,ho-speed32-03,32K,1,Q1,9B,1,SD,S-fast,svip-h24,6,4096
+H0607,ho-speed32-03,32K,1,Q1,9B,1,SD,Utility-V3,v3,7,4096
+H0608,ho-speed32-11,32K,1,Q2,9B,1,SD,S-fast,svip-h24,1,4096
+H0609,ho-speed32-11,32K,1,Q2,9B,1,SD,Utility-V3,v3,2,4096
+H0610,ho-speed32-11,32K,1,Q2,9B,1,SD,SVIP,svip-tuned,3,4096
+H0611,ho-speed32-11,32K,1,Q2,9B,1,SD,TAU40,linearTau11,4,4096
+H0612,ho-speed32-11,32K,1,Q2,9B,1,SD,SpecDec++,specpp,5,4096
+H0613,ho-speed32-11,32K,1,Q2,9B,1,SD,Fixed,fixed4,6,4096
+H0614,ho-speed32-11,32K,1,Q2,9B,1,SD,Draft & Verify,dv,7,4096
+H0615,ho-speed8-23,8K,1,Q3,9B,1,SD,TAU40,linearTau11,1,4096
+H0616,ho-speed8-23,8K,1,Q3,9B,1,SD,Utility-V3,v3,2,4096
+H0617,ho-speed8-23,8K,1,Q3,9B,1,SD,Fixed,fixed5,3,4096
+H0618,ho-speed8-23,8K,1,Q3,9B,1,SD,S-fast,svip-h16,4,4096
+H0619,ho-speed8-23,8K,1,Q3,9B,1,SD,Draft & Verify,dv,5,4096
+H0620,ho-speed8-23,8K,1,Q3,9B,1,SD,SVIP,svip-tuned,6,4096
+H0621,ho-speed8-23,8K,1,Q3,9B,1,SD,SpecDec++,specpp,7,4096
+H0622,ho-speed32-09,32K,1,Q2,9B,1,SD,Draft & Verify,dv,1,4096
+H0623,ho-speed32-09,32K,1,Q2,9B,1,SD,Fixed,fixed4,2,4096
+H0624,ho-speed32-09,32K,1,Q2,9B,1,SD,SpecDec++,specpp,3,4096
+H0625,ho-speed32-09,32K,1,Q2,9B,1,SD,TAU40,linearTau11,4,4096
+H0626,ho-speed32-09,32K,1,Q2,9B,1,SD,SVIP,svip-tuned,5,4096
+H0627,ho-speed32-09,32K,1,Q2,9B,1,SD,Utility-V3,v3,6,4096
+H0628,ho-speed32-09,32K,1,Q2,9B,1,SD,S-fast,svip-h24,7,4096
+H0629,ho-speed32-25,32K,1,Q4,9B,1,SD,S-fast,svip-h24,1,4096
+H0630,ho-speed32-25,32K,1,Q4,9B,1,SD,Utility-V3,v3,2,4096
+H0631,ho-speed32-25,32K,1,Q4,9B,1,SD,SVIP,svip-tuned,3,4096
+H0632,ho-speed32-25,32K,1,Q4,9B,1,SD,TAU40,linearTau11,4,4096
+H0633,ho-speed32-25,32K,1,Q4,9B,1,SD,SpecDec++,specpp,5,4096
+H0634,ho-speed32-25,32K,1,Q4,9B,1,SD,Fixed,fixed4,6,4096
+H0635,ho-speed32-25,32K,1,Q4,9B,1,SD,Draft & Verify,dv,7,4096
+H0636,ho-speed8-27,8K,1,Q4,9B,1,SD,Draft & Verify,dv,1,4096
+H0637,ho-speed8-27,8K,1,Q4,9B,1,SD,Fixed,fixed5,2,4096
+H0638,ho-speed8-27,8K,1,Q4,9B,1,SD,SpecDec++,specpp,3,4096
+H0639,ho-speed8-27,8K,1,Q4,9B,1,SD,TAU40,linearTau11,4,4096
+H0640,ho-speed8-27,8K,1,Q4,9B,1,SD,SVIP,svip-tuned,5,4096
+H0641,ho-speed8-27,8K,1,Q4,9B,1,SD,Utility-V3,v3,6,4096
+H0642,ho-speed8-27,8K,1,Q4,9B,1,SD,S-fast,svip-h16,7,4096
+H0643,ho-speed32-27,32K,1,Q4,9B,1,SD,Draft & Verify,dv,1,4096
+H0644,ho-speed32-27,32K,1,Q4,9B,1,SD,Fixed,fixed4,2,4096
+H0645,ho-speed32-27,32K,1,Q4,9B,1,SD,SpecDec++,specpp,3,4096
+H0646,ho-speed32-27,32K,1,Q4,9B,1,SD,TAU40,linearTau11,4,4096
+H0647,ho-speed32-27,32K,1,Q4,9B,1,SD,SVIP,svip-tuned,5,4096
+H0648,ho-speed32-27,32K,1,Q4,9B,1,SD,Utility-V3,v3,6,4096
+H0649,ho-speed32-27,32K,1,Q4,9B,1,SD,S-fast,svip-h24,7,4096
+H0650,ho-speed8-05,8K,1,Q1,9B,1,SD,Fixed,fixed5,1,4096
+H0651,ho-speed8-05,8K,1,Q1,9B,1,SD,Draft & Verify,dv,2,4096
+H0652,ho-speed8-05,8K,1,Q1,9B,1,SD,TAU40,linearTau11,3,4096
+H0653,ho-speed8-05,8K,1,Q1,9B,1,SD,SpecDec++,specpp,4,4096
+H0654,ho-speed8-05,8K,1,Q1,9B,1,SD,Utility-V3,v3,5,4096
+H0655,ho-speed8-05,8K,1,Q1,9B,1,SD,SVIP,svip-tuned,6,4096
+H0656,ho-speed8-05,8K,1,Q1,9B,1,SD,S-fast,svip-h16,7,4096
+H0657,ho-speed32-13,32K,1,Q2,9B,1,SD,Fixed,fixed4,1,4096
+H0658,ho-speed32-13,32K,1,Q2,9B,1,SD,Draft & Verify,dv,2,4096
+H0659,ho-speed32-13,32K,1,Q2,9B,1,SD,TAU40,linearTau11,3,4096
+H0660,ho-speed32-13,32K,1,Q2,9B,1,SD,SpecDec++,specpp,4,4096
+H0661,ho-speed32-13,32K,1,Q2,9B,1,SD,Utility-V3,v3,5,4096
+H0662,ho-speed32-13,32K,1,Q2,9B,1,SD,SVIP,svip-tuned,6,4096
+H0663,ho-speed32-13,32K,1,Q2,9B,1,SD,S-fast,svip-h24,7,4096
+H0664,ho-speed32-07,32K,1,Q1,9B,1,SD,Utility-V3,v3,1,4096
+H0665,ho-speed32-07,32K,1,Q1,9B,1,SD,S-fast,svip-h24,2,4096
+H0666,ho-speed32-07,32K,1,Q1,9B,1,SD,TAU40,linearTau11,3,4096
+H0667,ho-speed32-07,32K,1,Q1,9B,1,SD,SVIP,svip-tuned,4,4096
+H0668,ho-speed32-07,32K,1,Q1,9B,1,SD,Fixed,fixed4,5,4096
+H0669,ho-speed32-07,32K,1,Q1,9B,1,SD,SpecDec++,specpp,6,4096
+H0670,ho-speed32-07,32K,1,Q1,9B,1,SD,Draft & Verify,dv,7,4096
+H0671,ho-speed8-29,8K,1,Q4,9B,1,SD,Fixed,fixed5,1,4096
+H0672,ho-speed8-29,8K,1,Q4,9B,1,SD,Draft & Verify,dv,2,4096
+H0673,ho-speed8-29,8K,1,Q4,9B,1,SD,TAU40,linearTau11,3,4096
+H0674,ho-speed8-29,8K,1,Q4,9B,1,SD,SpecDec++,specpp,4,4096
+H0675,ho-speed8-29,8K,1,Q4,9B,1,SD,Utility-V3,v3,5,4096
+H0676,ho-speed8-29,8K,1,Q4,9B,1,SD,SVIP,svip-tuned,6,4096
+H0677,ho-speed8-29,8K,1,Q4,9B,1,SD,S-fast,svip-h16,7,4096
+H0678,ho-speed8-01,8K,1,Q1,9B,1,SD,S-fast,svip-h16,1,4096
+H0679,ho-speed8-01,8K,1,Q1,9B,1,SD,SVIP,svip-tuned,2,4096
+H0680,ho-speed8-01,8K,1,Q1,9B,1,SD,Utility-V3,v3,3,4096
+H0681,ho-speed8-01,8K,1,Q1,9B,1,SD,SpecDec++,specpp,4,4096
+H0682,ho-speed8-01,8K,1,Q1,9B,1,SD,TAU40,linearTau11,5,4096
+H0683,ho-speed8-01,8K,1,Q1,9B,1,SD,Draft & Verify,dv,6,4096
+H0684,ho-speed8-01,8K,1,Q1,9B,1,SD,Fixed,fixed5,7,4096
+H0685,ho-speed32-29,32K,1,Q4,9B,1,SD,Fixed,fixed4,1,4096
+H0686,ho-speed32-29,32K,1,Q4,9B,1,SD,Draft & Verify,dv,2,4096
+H0687,ho-speed32-29,32K,1,Q4,9B,1,SD,TAU40,linearTau11,3,4096
+H0688,ho-speed32-29,32K,1,Q4,9B,1,SD,SpecDec++,specpp,4,4096
+H0689,ho-speed32-29,32K,1,Q4,9B,1,SD,Utility-V3,v3,5,4096
+H0690,ho-speed32-29,32K,1,Q4,9B,1,SD,SVIP,svip-tuned,6,4096
+H0691,ho-speed32-29,32K,1,Q4,9B,1,SD,S-fast,svip-h24,7,4096
+H0692,ho-speed8-03,8K,1,Q1,9B,1,SD,SVIP,svip-tuned,1,4096
+H0693,ho-speed8-03,8K,1,Q1,9B,1,SD,S-fast,svip-h16,2,4096
+H0694,ho-speed8-03,8K,1,Q1,9B,1,SD,SpecDec++,specpp,3,4096
+H0695,ho-speed8-03,8K,1,Q1,9B,1,SD,Utility-V3,v3,4,4096
+H0696,ho-speed8-03,8K,1,Q1,9B,1,SD,Draft & Verify,dv,5,4096
+H0697,ho-speed8-03,8K,1,Q1,9B,1,SD,TAU40,linearTau11,6,4096
+H0698,ho-speed8-03,8K,1,Q1,9B,1,SD,Fixed,fixed5,7,4096
+H0699,ho-speed8-07,8K,1,Q1,9B,1,SD,Fixed,fixed5,1,4096
+H0700,ho-speed8-07,8K,1,Q1,9B,1,SD,TAU40,linearTau11,2,4096
+H0701,ho-speed8-07,8K,1,Q1,9B,1,SD,Draft & Verify,dv,3,4096
+H0702,ho-speed8-07,8K,1,Q1,9B,1,SD,Utility-V3,v3,4,4096
+H0703,ho-speed8-07,8K,1,Q1,9B,1,SD,SpecDec++,specpp,5,4096
+H0704,ho-speed8-07,8K,1,Q1,9B,1,SD,S-fast,svip-h16,6,4096
+H0705,ho-speed8-07,8K,1,Q1,9B,1,SD,SVIP,svip-tuned,7,4096
+H0706,ho-speed32-15,32K,1,Q2,9B,1,SD,S-fast,svip-h24,1,4096
+H0707,ho-speed32-15,32K,1,Q2,9B,1,SD,SVIP,svip-tuned,2,4096
+H0708,ho-speed32-15,32K,1,Q2,9B,1,SD,Utility-V3,v3,3,4096
+H0709,ho-speed32-15,32K,1,Q2,9B,1,SD,SpecDec++,specpp,4,4096
+H0710,ho-speed32-15,32K,1,Q2,9B,1,SD,TAU40,linearTau11,5,4096
+H0711,ho-speed32-15,32K,1,Q2,9B,1,SD,Draft & Verify,dv,6,4096
+H0712,ho-speed32-15,32K,1,Q2,9B,1,SD,Fixed,fixed4,7,4096
+H0713,ho-speed8-19,8K,1,Q3,9B,1,SD,Utility-V3,v3,1,4096
+H0714,ho-speed8-19,8K,1,Q3,9B,1,SD,TAU40,linearTau11,2,4096
+H0715,ho-speed8-19,8K,1,Q3,9B,1,SD,S-fast,svip-h16,3,4096
+H0716,ho-speed8-19,8K,1,Q3,9B,1,SD,Fixed,fixed5,4,4096
+H0717,ho-speed8-19,8K,1,Q3,9B,1,SD,SVIP,svip-tuned,5,4096
+H0718,ho-speed8-19,8K,1,Q3,9B,1,SD,Draft & Verify,dv,6,4096
+H0719,ho-speed8-19,8K,1,Q3,9B,1,SD,SpecDec++,specpp,7,4096
+H0720,ho-speed8-31,8K,1,Q4,9B,1,SD,S-fast,svip-h16,1,4096
+H0721,ho-speed8-31,8K,1,Q4,9B,1,SD,SVIP,svip-tuned,2,4096
+H0722,ho-speed8-31,8K,1,Q4,9B,1,SD,Utility-V3,v3,3,4096
+H0723,ho-speed8-31,8K,1,Q4,9B,1,SD,SpecDec++,specpp,4,4096
+H0724,ho-speed8-31,8K,1,Q4,9B,1,SD,TAU40,linearTau11,5,4096
+H0725,ho-speed8-31,8K,1,Q4,9B,1,SD,Draft & Verify,dv,6,4096
+H0726,ho-speed8-31,8K,1,Q4,9B,1,SD,Fixed,fixed5,7,4096
+H0727,ho-speed32-31,32K,1,Q4,9B,1,SD,S-fast,svip-h24,1,4096
+H0728,ho-speed32-31,32K,1,Q4,9B,1,SD,SVIP,svip-tuned,2,4096
+H0729,ho-speed32-31,32K,1,Q4,9B,1,SD,Utility-V3,v3,3,4096
+H0730,ho-speed32-31,32K,1,Q4,9B,1,SD,SpecDec++,specpp,4,4096
+H0731,ho-speed32-31,32K,1,Q4,9B,1,SD,TAU40,linearTau11,5,4096
+H0732,ho-speed32-31,32K,1,Q4,9B,1,SD,Draft & Verify,dv,6,4096
+H0733,ho-speed32-31,32K,1,Q4,9B,1,SD,Fixed,fixed4,7,4096
+H0734,ho-speed32-01,32K,1,Q1,9B,1,SD,S-fast,svip-h24,1,4096
+H0735,ho-speed32-01,32K,1,Q1,9B,1,SD,Utility-V3,v3,2,4096
+H0736,ho-speed32-01,32K,1,Q1,9B,1,SD,SVIP,svip-tuned,3,4096
+H0737,ho-speed32-01,32K,1,Q1,9B,1,SD,TAU40,linearTau11,4,4096
+H0738,ho-speed32-01,32K,1,Q1,9B,1,SD,SpecDec++,specpp,5,4096
+H0739,ho-speed32-01,32K,1,Q1,9B,1,SD,Fixed,fixed4,6,4096
+H0740,ho-speed32-01,32K,1,Q1,9B,1,SD,Draft & Verify,dv,7,4096
+H0741,ho-speed8-15,8K,1,Q2,9B,1,SD,SVIP,svip-tuned,1,4096
+H0742,ho-speed8-15,8K,1,Q2,9B,1,SD,SpecDec++,specpp,2,4096
+H0743,ho-speed8-15,8K,1,Q2,9B,1,SD,S-fast,svip-h16,3,4096
+H0744,ho-speed8-15,8K,1,Q2,9B,1,SD,Draft & Verify,dv,4,4096
+H0745,ho-speed8-15,8K,1,Q2,9B,1,SD,Utility-V3,v3,5,4096
+H0746,ho-speed8-15,8K,1,Q2,9B,1,SD,Fixed,fixed5,6,4096
+H0747,ho-speed8-15,8K,1,Q2,9B,1,SD,TAU40,linearTau11,7,4096
+H0748,ho-speed32-21,32K,1,Q3,9B,1,SD,SpecDec++,specpp,1,4096
+H0749,ho-speed32-21,32K,1,Q3,9B,1,SD,Draft & Verify,dv,2,4096
+H0750,ho-speed32-21,32K,1,Q3,9B,1,SD,SVIP,svip-tuned,3,4096
+H0751,ho-speed32-21,32K,1,Q3,9B,1,SD,Fixed,fixed4,4,4096
+H0752,ho-speed32-21,32K,1,Q3,9B,1,SD,S-fast,svip-h24,5,4096
+H0753,ho-speed32-21,32K,1,Q3,9B,1,SD,TAU40,linearTau11,6,4096
+H0754,ho-speed32-21,32K,1,Q3,9B,1,SD,Utility-V3,v3,7,4096
+H0755,ho-speed32-05,32K,1,Q1,9B,1,SD,Draft & Verify,dv,1,4096
+H0756,ho-speed32-05,32K,1,Q1,9B,1,SD,Fixed,fixed4,2,4096
+H0757,ho-speed32-05,32K,1,Q1,9B,1,SD,SpecDec++,specpp,3,4096
+H0758,ho-speed32-05,32K,1,Q1,9B,1,SD,TAU40,linearTau11,4,4096
+H0759,ho-speed32-05,32K,1,Q1,9B,1,SD,SVIP,svip-tuned,5,4096
+H0760,ho-speed32-05,32K,1,Q1,9B,1,SD,Utility-V3,v3,6,4096
+H0761,ho-speed32-05,32K,1,Q1,9B,1,SD,S-fast,svip-h24,7,4096
+H0762,ho-speed8-21,8K,1,Q3,9B,1,SD,SpecDec++,specpp,1,4096
+H0763,ho-speed8-21,8K,1,Q3,9B,1,SD,Draft & Verify,dv,2,4096
+H0764,ho-speed8-21,8K,1,Q3,9B,1,SD,SVIP,svip-tuned,3,4096
+H0765,ho-speed8-21,8K,1,Q3,9B,1,SD,Fixed,fixed5,4,4096
+H0766,ho-speed8-21,8K,1,Q3,9B,1,SD,S-fast,svip-h16,5,4096
+H0767,ho-speed8-21,8K,1,Q3,9B,1,SD,TAU40,linearTau11,6,4096
+H0768,ho-speed8-21,8K,1,Q3,9B,1,SD,Utility-V3,v3,7,4096
+H0769,ho-speed32-07,32K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0770,ho-speed32-17,32K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0771,ho-speed32-11,32K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0772,ho-speed32-23,32K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0773,ho-speed8-31,8K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0774,ho-speed8-19,8K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0775,ho-speed32-15,32K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0776,ho-speed32-29,32K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0777,ho-speed32-21,32K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0778,ho-speed8-23,8K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0779,ho-speed32-31,32K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0780,ho-speed32-19,32K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0781,ho-speed8-11,8K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0782,ho-speed32-05,32K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0783,ho-speed8-13,8K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0784,ho-speed8-21,8K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0785,ho-speed8-07,8K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0786,ho-speed32-01,32K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0787,ho-speed32-03,32K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0788,ho-speed8-09,8K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0789,ho-speed8-25,8K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0790,ho-speed32-27,32K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0791,ho-speed8-27,8K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0792,ho-speed32-13,32K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0793,ho-speed8-03,8K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0794,ho-speed32-09,32K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0795,ho-speed8-05,8K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0796,ho-speed32-25,32K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0797,ho-speed8-15,8K,1,Q2,4B,1,AR,AR,ar,0,4096
+H0798,ho-speed8-29,8K,1,Q4,4B,1,AR,AR,ar,0,4096
+H0799,ho-speed8-01,8K,1,Q1,4B,1,AR,AR,ar,0,4096
+H0800,ho-speed8-17,8K,1,Q3,4B,1,AR,AR,ar,0,4096
+H0801,ho-speed32-07,32K,1,Q1,4B,1,SD,SVIP,svip-tuned,1,4096
+H0802,ho-speed32-07,32K,1,Q1,4B,1,SD,S-fast,svip-h24,2,4096
+H0803,ho-speed32-07,32K,1,Q1,4B,1,SD,SpecDec++,specpp,3,4096
+H0804,ho-speed32-07,32K,1,Q1,4B,1,SD,Utility-V3,v3,4,4096
+H0805,ho-speed32-07,32K,1,Q1,4B,1,SD,Draft & Verify,dv,5,4096
+H0806,ho-speed32-07,32K,1,Q1,4B,1,SD,TAU40,linearTau11,6,4096
+H0807,ho-speed32-07,32K,1,Q1,4B,1,SD,Fixed,fixed5,7,4096
+H0808,ho-speed32-17,32K,1,Q3,4B,1,SD,Utility-V3,v3,1,4096
+H0809,ho-speed32-17,32K,1,Q3,4B,1,SD,TAU40,linearTau11,2,4096
+H0810,ho-speed32-17,32K,1,Q3,4B,1,SD,S-fast,svip-h24,3,4096
+H0811,ho-speed32-17,32K,1,Q3,4B,1,SD,Fixed,fixed5,4,4096
+H0812,ho-speed32-17,32K,1,Q3,4B,1,SD,SVIP,svip-tuned,5,4096
+H0813,ho-speed32-17,32K,1,Q3,4B,1,SD,Draft & Verify,dv,6,4096
+H0814,ho-speed32-17,32K,1,Q3,4B,1,SD,SpecDec++,specpp,7,4096
+H0815,ho-speed32-11,32K,1,Q2,4B,1,SD,S-fast,svip-h24,1,4096
+H0816,ho-speed32-11,32K,1,Q2,4B,1,SD,Utility-V3,v3,2,4096
+H0817,ho-speed32-11,32K,1,Q2,4B,1,SD,SVIP,svip-tuned,3,4096
+H0818,ho-speed32-11,32K,1,Q2,4B,1,SD,TAU40,linearTau11,4,4096
+H0819,ho-speed32-11,32K,1,Q2,4B,1,SD,SpecDec++,specpp,5,4096
+H0820,ho-speed32-11,32K,1,Q2,4B,1,SD,Fixed,fixed5,6,4096
+H0821,ho-speed32-11,32K,1,Q2,4B,1,SD,Draft & Verify,dv,7,4096
+H0822,ho-speed32-23,32K,1,Q3,4B,1,SD,SpecDec++,specpp,1,4096
+H0823,ho-speed32-23,32K,1,Q3,4B,1,SD,Draft & Verify,dv,2,4096
+H0824,ho-speed32-23,32K,1,Q3,4B,1,SD,SVIP,svip-tuned,3,4096
+H0825,ho-speed32-23,32K,1,Q3,4B,1,SD,Fixed,fixed5,4,4096
+H0826,ho-speed32-23,32K,1,Q3,4B,1,SD,S-fast,svip-h24,5,4096
+H0827,ho-speed32-23,32K,1,Q3,4B,1,SD,TAU40,linearTau11,6,4096
+H0828,ho-speed32-23,32K,1,Q3,4B,1,SD,Utility-V3,v3,7,4096
+H0829,ho-speed8-31,8K,1,Q4,4B,1,SD,Draft & Verify,dv,1,4096
+H0830,ho-speed8-31,8K,1,Q4,4B,1,SD,SpecDec++,specpp,2,4096
+H0831,ho-speed8-31,8K,1,Q4,4B,1,SD,Fixed,fixed5,3,4096
+H0832,ho-speed8-31,8K,1,Q4,4B,1,SD,SVIP,svip-tuned,4,4096
+H0833,ho-speed8-31,8K,1,Q4,4B,1,SD,TAU40,linearTau11,5,4096
+H0834,ho-speed8-31,8K,1,Q4,4B,1,SD,S-fast,svip-h16,6,4096
+H0835,ho-speed8-31,8K,1,Q4,4B,1,SD,Utility-V3,v3,7,4096
+H0836,ho-speed8-19,8K,1,Q3,4B,1,SD,Fixed,fixed5,1,4096
+H0837,ho-speed8-19,8K,1,Q3,4B,1,SD,Draft & Verify,dv,2,4096
+H0838,ho-speed8-19,8K,1,Q3,4B,1,SD,TAU40,linearTau11,3,4096
+H0839,ho-speed8-19,8K,1,Q3,4B,1,SD,SpecDec++,specpp,4,4096
+H0840,ho-speed8-19,8K,1,Q3,4B,1,SD,Utility-V3,v3,5,4096
+H0841,ho-speed8-19,8K,1,Q3,4B,1,SD,SVIP,svip-tuned,6,4096
+H0842,ho-speed8-19,8K,1,Q3,4B,1,SD,S-fast,svip-h16,7,4096
+H0843,ho-speed32-15,32K,1,Q2,4B,1,SD,Draft & Verify,dv,1,4096
+H0844,ho-speed32-15,32K,1,Q2,4B,1,SD,Fixed,fixed5,2,4096
+H0845,ho-speed32-15,32K,1,Q2,4B,1,SD,SpecDec++,specpp,3,4096
+H0846,ho-speed32-15,32K,1,Q2,4B,1,SD,TAU40,linearTau11,4,4096
+H0847,ho-speed32-15,32K,1,Q2,4B,1,SD,SVIP,svip-tuned,5,4096
+H0848,ho-speed32-15,32K,1,Q2,4B,1,SD,Utility-V3,v3,6,4096
+H0849,ho-speed32-15,32K,1,Q2,4B,1,SD,S-fast,svip-h24,7,4096
+H0850,ho-speed32-29,32K,1,Q4,4B,1,SD,TAU40,linearTau11,1,4096
+H0851,ho-speed32-29,32K,1,Q4,4B,1,SD,Fixed,fixed5,2,4096
+H0852,ho-speed32-29,32K,1,Q4,4B,1,SD,Utility-V3,v3,3,4096
+H0853,ho-speed32-29,32K,1,Q4,4B,1,SD,Draft & Verify,dv,4,4096
+H0854,ho-speed32-29,32K,1,Q4,4B,1,SD,S-fast,svip-h24,5,4096
+H0855,ho-speed32-29,32K,1,Q4,4B,1,SD,SpecDec++,specpp,6,4096
+H0856,ho-speed32-29,32K,1,Q4,4B,1,SD,SVIP,svip-tuned,7,4096
+H0857,ho-speed32-21,32K,1,Q3,4B,1,SD,Draft & Verify,dv,1,4096
+H0858,ho-speed32-21,32K,1,Q3,4B,1,SD,SpecDec++,specpp,2,4096
+H0859,ho-speed32-21,32K,1,Q3,4B,1,SD,Fixed,fixed5,3,4096
+H0860,ho-speed32-21,32K,1,Q3,4B,1,SD,SVIP,svip-tuned,4,4096
+H0861,ho-speed32-21,32K,1,Q3,4B,1,SD,TAU40,linearTau11,5,4096
+H0862,ho-speed32-21,32K,1,Q3,4B,1,SD,S-fast,svip-h24,6,4096
+H0863,ho-speed32-21,32K,1,Q3,4B,1,SD,Utility-V3,v3,7,4096
+H0864,ho-speed8-23,8K,1,Q3,4B,1,SD,S-fast,svip-h16,1,4096
+H0865,ho-speed8-23,8K,1,Q3,4B,1,SD,SVIP,svip-tuned,2,4096
+H0866,ho-speed8-23,8K,1,Q3,4B,1,SD,Utility-V3,v3,3,4096
+H0867,ho-speed8-23,8K,1,Q3,4B,1,SD,SpecDec++,specpp,4,4096
+H0868,ho-speed8-23,8K,1,Q3,4B,1,SD,TAU40,linearTau11,5,4096
+H0869,ho-speed8-23,8K,1,Q3,4B,1,SD,Draft & Verify,dv,6,4096
+H0870,ho-speed8-23,8K,1,Q3,4B,1,SD,Fixed,fixed5,7,4096
+H0871,ho-speed32-31,32K,1,Q4,4B,1,SD,SVIP,svip-tuned,1,4096
+H0872,ho-speed32-31,32K,1,Q4,4B,1,SD,SpecDec++,specpp,2,4096
+H0873,ho-speed32-31,32K,1,Q4,4B,1,SD,S-fast,svip-h24,3,4096
+H0874,ho-speed32-31,32K,1,Q4,4B,1,SD,Draft & Verify,dv,4,4096
+H0875,ho-speed32-31,32K,1,Q4,4B,1,SD,Utility-V3,v3,5,4096
+H0876,ho-speed32-31,32K,1,Q4,4B,1,SD,Fixed,fixed5,6,4096
+H0877,ho-speed32-31,32K,1,Q4,4B,1,SD,TAU40,linearTau11,7,4096
+H0878,ho-speed32-19,32K,1,Q3,4B,1,SD,Utility-V3,v3,1,4096
+H0879,ho-speed32-19,32K,1,Q3,4B,1,SD,S-fast,svip-h24,2,4096
+H0880,ho-speed32-19,32K,1,Q3,4B,1,SD,TAU40,linearTau11,3,4096
+H0881,ho-speed32-19,32K,1,Q3,4B,1,SD,SVIP,svip-tuned,4,4096
+H0882,ho-speed32-19,32K,1,Q3,4B,1,SD,Fixed,fixed5,5,4096
+H0883,ho-speed32-19,32K,1,Q3,4B,1,SD,SpecDec++,specpp,6,4096
+H0884,ho-speed32-19,32K,1,Q3,4B,1,SD,Draft & Verify,dv,7,4096
+H0885,ho-speed8-11,8K,1,Q2,4B,1,SD,Fixed,fixed5,1,4096
+H0886,ho-speed8-11,8K,1,Q2,4B,1,SD,Draft & Verify,dv,2,4096
+H0887,ho-speed8-11,8K,1,Q2,4B,1,SD,TAU40,linearTau11,3,4096
+H0888,ho-speed8-11,8K,1,Q2,4B,1,SD,SpecDec++,specpp,4,4096
+H0889,ho-speed8-11,8K,1,Q2,4B,1,SD,Utility-V3,v3,5,4096
+H0890,ho-speed8-11,8K,1,Q2,4B,1,SD,SVIP,svip-tuned,6,4096
+H0891,ho-speed8-11,8K,1,Q2,4B,1,SD,S-fast,svip-h16,7,4096
+H0892,ho-speed32-05,32K,1,Q1,4B,1,SD,Fixed,fixed5,1,4096
+H0893,ho-speed32-05,32K,1,Q1,4B,1,SD,TAU40,linearTau11,2,4096
+H0894,ho-speed32-05,32K,1,Q1,4B,1,SD,Draft & Verify,dv,3,4096
+H0895,ho-speed32-05,32K,1,Q1,4B,1,SD,Utility-V3,v3,4,4096
+H0896,ho-speed32-05,32K,1,Q1,4B,1,SD,SpecDec++,specpp,5,4096
+H0897,ho-speed32-05,32K,1,Q1,4B,1,SD,S-fast,svip-h24,6,4096
+H0898,ho-speed32-05,32K,1,Q1,4B,1,SD,SVIP,svip-tuned,7,4096
+H0899,ho-speed8-13,8K,1,Q2,4B,1,SD,S-fast,svip-h16,1,4096
+H0900,ho-speed8-13,8K,1,Q2,4B,1,SD,SVIP,svip-tuned,2,4096
+H0901,ho-speed8-13,8K,1,Q2,4B,1,SD,Utility-V3,v3,3,4096
+H0902,ho-speed8-13,8K,1,Q2,4B,1,SD,SpecDec++,specpp,4,4096
+H0903,ho-speed8-13,8K,1,Q2,4B,1,SD,TAU40,linearTau11,5,4096
+H0904,ho-speed8-13,8K,1,Q2,4B,1,SD,Draft & Verify,dv,6,4096
+H0905,ho-speed8-13,8K,1,Q2,4B,1,SD,Fixed,fixed5,7,4096
+H0906,ho-speed8-21,8K,1,Q3,4B,1,SD,SVIP,svip-tuned,1,4096
+H0907,ho-speed8-21,8K,1,Q3,4B,1,SD,S-fast,svip-h16,2,4096
+H0908,ho-speed8-21,8K,1,Q3,4B,1,SD,SpecDec++,specpp,3,4096
+H0909,ho-speed8-21,8K,1,Q3,4B,1,SD,Utility-V3,v3,4,4096
+H0910,ho-speed8-21,8K,1,Q3,4B,1,SD,Draft & Verify,dv,5,4096
+H0911,ho-speed8-21,8K,1,Q3,4B,1,SD,TAU40,linearTau11,6,4096
+H0912,ho-speed8-21,8K,1,Q3,4B,1,SD,Fixed,fixed5,7,4096
+H0913,ho-speed8-07,8K,1,Q1,4B,1,SD,TAU40,linearTau11,1,4096
+H0914,ho-speed8-07,8K,1,Q1,4B,1,SD,Fixed,fixed5,2,4096
+H0915,ho-speed8-07,8K,1,Q1,4B,1,SD,Utility-V3,v3,3,4096
+H0916,ho-speed8-07,8K,1,Q1,4B,1,SD,Draft & Verify,dv,4,4096
+H0917,ho-speed8-07,8K,1,Q1,4B,1,SD,S-fast,svip-h16,5,4096
+H0918,ho-speed8-07,8K,1,Q1,4B,1,SD,SpecDec++,specpp,6,4096
+H0919,ho-speed8-07,8K,1,Q1,4B,1,SD,SVIP,svip-tuned,7,4096
+H0920,ho-speed32-01,32K,1,Q1,4B,1,SD,TAU40,linearTau11,1,4096
+H0921,ho-speed32-01,32K,1,Q1,4B,1,SD,Fixed,fixed5,2,4096
+H0922,ho-speed32-01,32K,1,Q1,4B,1,SD,Utility-V3,v3,3,4096
+H0923,ho-speed32-01,32K,1,Q1,4B,1,SD,Draft & Verify,dv,4,4096
+H0924,ho-speed32-01,32K,1,Q1,4B,1,SD,S-fast,svip-h24,5,4096
+H0925,ho-speed32-01,32K,1,Q1,4B,1,SD,SpecDec++,specpp,6,4096
+H0926,ho-speed32-01,32K,1,Q1,4B,1,SD,SVIP,svip-tuned,7,4096
+H0927,ho-speed32-03,32K,1,Q1,4B,1,SD,SVIP,svip-tuned,1,4096
+H0928,ho-speed32-03,32K,1,Q1,4B,1,SD,SpecDec++,specpp,2,4096
+H0929,ho-speed32-03,32K,1,Q1,4B,1,SD,S-fast,svip-h24,3,4096
+H0930,ho-speed32-03,32K,1,Q1,4B,1,SD,Draft & Verify,dv,4,4096
+H0931,ho-speed32-03,32K,1,Q1,4B,1,SD,Utility-V3,v3,5,4096
+H0932,ho-speed32-03,32K,1,Q1,4B,1,SD,Fixed,fixed5,6,4096
+H0933,ho-speed32-03,32K,1,Q1,4B,1,SD,TAU40,linearTau11,7,4096
+H0934,ho-speed8-09,8K,1,Q2,4B,1,SD,SVIP,svip-tuned,1,4096
+H0935,ho-speed8-09,8K,1,Q2,4B,1,SD,S-fast,svip-h16,2,4096
+H0936,ho-speed8-09,8K,1,Q2,4B,1,SD,SpecDec++,specpp,3,4096
+H0937,ho-speed8-09,8K,1,Q2,4B,1,SD,Utility-V3,v3,4,4096
+H0938,ho-speed8-09,8K,1,Q2,4B,1,SD,Draft & Verify,dv,5,4096
+H0939,ho-speed8-09,8K,1,Q2,4B,1,SD,TAU40,linearTau11,6,4096
+H0940,ho-speed8-09,8K,1,Q2,4B,1,SD,Fixed,fixed5,7,4096
+H0941,ho-speed8-25,8K,1,Q4,4B,1,SD,Utility-V3,v3,1,4096
+H0942,ho-speed8-25,8K,1,Q4,4B,1,SD,S-fast,svip-h16,2,4096
+H0943,ho-speed8-25,8K,1,Q4,4B,1,SD,TAU40,linearTau11,3,4096
+H0944,ho-speed8-25,8K,1,Q4,4B,1,SD,SVIP,svip-tuned,4,4096
+H0945,ho-speed8-25,8K,1,Q4,4B,1,SD,Fixed,fixed5,5,4096
+H0946,ho-speed8-25,8K,1,Q4,4B,1,SD,SpecDec++,specpp,6,4096
+H0947,ho-speed8-25,8K,1,Q4,4B,1,SD,Draft & Verify,dv,7,4096
+H0948,ho-speed32-27,32K,1,Q4,4B,1,SD,SpecDec++,specpp,1,4096
+H0949,ho-speed32-27,32K,1,Q4,4B,1,SD,SVIP,svip-tuned,2,4096
+H0950,ho-speed32-27,32K,1,Q4,4B,1,SD,Draft & Verify,dv,3,4096
+H0951,ho-speed32-27,32K,1,Q4,4B,1,SD,S-fast,svip-h24,4,4096
+H0952,ho-speed32-27,32K,1,Q4,4B,1,SD,Fixed,fixed5,5,4096
+H0953,ho-speed32-27,32K,1,Q4,4B,1,SD,Utility-V3,v3,6,4096
+H0954,ho-speed32-27,32K,1,Q4,4B,1,SD,TAU40,linearTau11,7,4096
+H0955,ho-speed8-27,8K,1,Q4,4B,1,SD,S-fast,svip-h16,1,4096
+H0956,ho-speed8-27,8K,1,Q4,4B,1,SD,Utility-V3,v3,2,4096
+H0957,ho-speed8-27,8K,1,Q4,4B,1,SD,SVIP,svip-tuned,3,4096
+H0958,ho-speed8-27,8K,1,Q4,4B,1,SD,TAU40,linearTau11,4,4096
+H0959,ho-speed8-27,8K,1,Q4,4B,1,SD,SpecDec++,specpp,5,4096
+H0960,ho-speed8-27,8K,1,Q4,4B,1,SD,Fixed,fixed5,6,4096
+H0961,ho-speed8-27,8K,1,Q4,4B,1,SD,Draft & Verify,dv,7,4096
+H0962,ho-speed32-13,32K,1,Q2,4B,1,SD,Fixed,fixed5,1,4096
+H0963,ho-speed32-13,32K,1,Q2,4B,1,SD,Draft & Verify,dv,2,4096
+H0964,ho-speed32-13,32K,1,Q2,4B,1,SD,TAU40,linearTau11,3,4096
+H0965,ho-speed32-13,32K,1,Q2,4B,1,SD,SpecDec++,specpp,4,4096
+H0966,ho-speed32-13,32K,1,Q2,4B,1,SD,Utility-V3,v3,5,4096
+H0967,ho-speed32-13,32K,1,Q2,4B,1,SD,SVIP,svip-tuned,6,4096
+H0968,ho-speed32-13,32K,1,Q2,4B,1,SD,S-fast,svip-h24,7,4096
+H0969,ho-speed8-03,8K,1,Q1,4B,1,SD,SVIP,svip-tuned,1,4096
+H0970,ho-speed8-03,8K,1,Q1,4B,1,SD,SpecDec++,specpp,2,4096
+H0971,ho-speed8-03,8K,1,Q1,4B,1,SD,S-fast,svip-h16,3,4096
+H0972,ho-speed8-03,8K,1,Q1,4B,1,SD,Draft & Verify,dv,4,4096
+H0973,ho-speed8-03,8K,1,Q1,4B,1,SD,Utility-V3,v3,5,4096
+H0974,ho-speed8-03,8K,1,Q1,4B,1,SD,Fixed,fixed5,6,4096
+H0975,ho-speed8-03,8K,1,Q1,4B,1,SD,TAU40,linearTau11,7,4096
+H0976,ho-speed32-09,32K,1,Q2,4B,1,SD,S-fast,svip-h24,1,4096
+H0977,ho-speed32-09,32K,1,Q2,4B,1,SD,SVIP,svip-tuned,2,4096
+H0978,ho-speed32-09,32K,1,Q2,4B,1,SD,Utility-V3,v3,3,4096
+H0979,ho-speed32-09,32K,1,Q2,4B,1,SD,SpecDec++,specpp,4,4096
+H0980,ho-speed32-09,32K,1,Q2,4B,1,SD,TAU40,linearTau11,5,4096
+H0981,ho-speed32-09,32K,1,Q2,4B,1,SD,Draft & Verify,dv,6,4096
+H0982,ho-speed32-09,32K,1,Q2,4B,1,SD,Fixed,fixed5,7,4096
+H0983,ho-speed8-05,8K,1,Q1,4B,1,SD,SpecDec++,specpp,1,4096
+H0984,ho-speed8-05,8K,1,Q1,4B,1,SD,SVIP,svip-tuned,2,4096
+H0985,ho-speed8-05,8K,1,Q1,4B,1,SD,Draft & Verify,dv,3,4096
+H0986,ho-speed8-05,8K,1,Q1,4B,1,SD,S-fast,svip-h16,4,4096
+H0987,ho-speed8-05,8K,1,Q1,4B,1,SD,Fixed,fixed5,5,4096
+H0988,ho-speed8-05,8K,1,Q1,4B,1,SD,Utility-V3,v3,6,4096
+H0989,ho-speed8-05,8K,1,Q1,4B,1,SD,TAU40,linearTau11,7,4096
+H0990,ho-speed32-25,32K,1,Q4,4B,1,SD,TAU40,linearTau11,1,4096
+H0991,ho-speed32-25,32K,1,Q4,4B,1,SD,Utility-V3,v3,2,4096
+H0992,ho-speed32-25,32K,1,Q4,4B,1,SD,Fixed,fixed5,3,4096
+H0993,ho-speed32-25,32K,1,Q4,4B,1,SD,S-fast,svip-h24,4,4096
+H0994,ho-speed32-25,32K,1,Q4,4B,1,SD,Draft & Verify,dv,5,4096
+H0995,ho-speed32-25,32K,1,Q4,4B,1,SD,SVIP,svip-tuned,6,4096
+H0996,ho-speed32-25,32K,1,Q4,4B,1,SD,SpecDec++,specpp,7,4096
+H0997,ho-speed8-15,8K,1,Q2,4B,1,SD,Fixed,fixed5,1,4096
+H0998,ho-speed8-15,8K,1,Q2,4B,1,SD,TAU40,linearTau11,2,4096
+H0999,ho-speed8-15,8K,1,Q2,4B,1,SD,Draft & Verify,dv,3,4096
+H1000,ho-speed8-15,8K,1,Q2,4B,1,SD,Utility-V3,v3,4,4096
+H1001,ho-speed8-15,8K,1,Q2,4B,1,SD,SpecDec++,specpp,5,4096
+H1002,ho-speed8-15,8K,1,Q2,4B,1,SD,S-fast,svip-h16,6,4096
+H1003,ho-speed8-15,8K,1,Q2,4B,1,SD,SVIP,svip-tuned,7,4096
+H1004,ho-speed8-29,8K,1,Q4,4B,1,SD,Draft & Verify,dv,1,4096
+H1005,ho-speed8-29,8K,1,Q4,4B,1,SD,Fixed,fixed5,2,4096
+H1006,ho-speed8-29,8K,1,Q4,4B,1,SD,SpecDec++,specpp,3,4096
+H1007,ho-speed8-29,8K,1,Q4,4B,1,SD,TAU40,linearTau11,4,4096
+H1008,ho-speed8-29,8K,1,Q4,4B,1,SD,SVIP,svip-tuned,5,4096
+H1009,ho-speed8-29,8K,1,Q4,4B,1,SD,Utility-V3,v3,6,4096
+H1010,ho-speed8-29,8K,1,Q4,4B,1,SD,S-fast,svip-h16,7,4096
+H1011,ho-speed8-01,8K,1,Q1,4B,1,SD,TAU40,linearTau11,1,4096
+H1012,ho-speed8-01,8K,1,Q1,4B,1,SD,Utility-V3,v3,2,4096
+H1013,ho-speed8-01,8K,1,Q1,4B,1,SD,Fixed,fixed5,3,4096
+H1014,ho-speed8-01,8K,1,Q1,4B,1,SD,S-fast,svip-h16,4,4096
+H1015,ho-speed8-01,8K,1,Q1,4B,1,SD,Draft & Verify,dv,5,4096
+H1016,ho-speed8-01,8K,1,Q1,4B,1,SD,SVIP,svip-tuned,6,4096
+H1017,ho-speed8-01,8K,1,Q1,4B,1,SD,SpecDec++,specpp,7,4096
+H1018,ho-speed8-17,8K,1,Q3,4B,1,SD,Fixed,fixed5,1,4096
+H1019,ho-speed8-17,8K,1,Q3,4B,1,SD,TAU40,linearTau11,2,4096
+H1020,ho-speed8-17,8K,1,Q3,4B,1,SD,Draft & Verify,dv,3,4096
+H1021,ho-speed8-17,8K,1,Q3,4B,1,SD,Utility-V3,v3,4,4096
+H1022,ho-speed8-17,8K,1,Q3,4B,1,SD,SpecDec++,specpp,5,4096
+H1023,ho-speed8-17,8K,1,Q3,4B,1,SD,S-fast,svip-h16,6,4096
+H1024,ho-speed8-17,8K,1,Q3,4B,1,SD,SVIP,svip-tuned,7,4096

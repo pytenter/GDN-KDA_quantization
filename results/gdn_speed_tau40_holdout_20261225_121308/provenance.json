@@ -1,0 +1,13 @@
+{
+  "source_commit": "d119e508256798cd6f01c05acb8aa733e58b8501",
+  "original_kit_manifest_sha256": "10856760a1f1c1425f0224e32d7db9feac4c489a97dc85bf95526a95fad536af",
+  "unchanged_kit_files": 27,
+  "original_export_sha256": "b5ad50b50dcb31c4ee6b1b51ca5d6d4834cb830576550442304deca4320c7f21",
+  "export_manifest_sha256": "253e80349e52760843623d8008fbdead475f1204910cdd23506784cc810647ce",
+  "original_report_sha256": "313a5fa1cac91354e1bba0ea3ce3ace34f9bb3649f00cf2553d06f9f38e1b42b",
+  "runtime_changes": [],
+  "documentation_changes": [
+    "README updated for the repository and the private task brief omitted.",
+    "supplement.py uses the verified original archive digest to regenerate REPORT.zh.md without the ZIP."
+  ]
+}

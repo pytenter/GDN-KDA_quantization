@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 25 日 · Qwen3.5-9B 和 4B 的 SPEED-Bench 独立留出实验
+
+[实验索引](results/gdn_speed_tau40_holdout_20261225_121308/) · [中文报告](results/gdn_speed_tau40_holdout_20261225_121308/REPORT.zh.md) · [八方法主表](results/gdn_speed_tau40_holdout_20261225_121308/SPEED_TAU40_Results/REPORT.md) · [收益与区间](results/gdn_speed_tau40_holdout_20261225_121308/SPEED_TAU40_Results/effects.csv) · [代码与复算](deployment_variants/20261225/gdn_speed_tau40_holdout_20261225_121308/)
+
+高熵 `open_books` 8K、32K 各 32 题，共 1,024 条正式请求。896 条投机输出均与同卡新测 AR 逐 token 一致。TAU40 相对开发集选定固定深度的解码收益依次为 **9B +16.271%、+14.492%** 和 **4B +17.442%、+17.081%**，四个 98.75% 校正区间均高于零。
+
 ## 12 月 24 日 · Qwen3.5-9B 和 4B 的九档阈值敏感性
 
 [实验索引](results/gdn_tau_sensitivity_20261224_234555/INDEX.md) · [中文主表](results/gdn_tau_sensitivity_20261224_234555/tables/REPORT.md) · [阈值差异与区间](results/gdn_tau_sensitivity_20261224_234555/SUPPLEMENT.zh.md) · [逐请求计时](results/gdn_tau_sensitivity_20261224_234555/paired_times.csv) · [代码与复算](deployment_variants/20261224/gdn_tau_sensitivity_20261224_234555/)

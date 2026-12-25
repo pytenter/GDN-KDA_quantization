@@ -1,0 +1,6 @@
+9B 8K TAU40/Fixed gain 16.271% [14.749%, 17.789%]
+4B 8K TAU40/Fixed gain 17.442% [15.435%, 19.426%]
+9B 32K TAU40/Fixed gain 14.492% [10.999%, 18.178%]
+4B 32K TAU40/Fixed gain 17.081% [15.092%, 19.321%]
+PASS 1024 measured rows, 128 blocks, 64 rates, 56 stratified contrasts and all four simultaneous intervals
+PASS 1024 requests, 128 matched groups, all point estimates, paired intervals and traces
