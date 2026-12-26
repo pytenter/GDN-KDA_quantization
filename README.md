@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 26 日 · 单卡 P0-C 选深对照
+
+[TAU40 与 Hibana-style、SVIP、Best Fixed 的对比](results/gdn_p0c_hibana_20261226_1132/) · [论文表格](results/gdn_p0c_hibana_20261226_1132/paper.pdf) · [统计区间](results/gdn_p0c_hibana_20261226_1132/P0_local_results/comparisons.csv) · [代码与复算](deployment_variants/20261226/gdn_p0c_hibana_20261226_1132/)
+
+单张 RTX 4090 完成 4,480 条正式请求。TAU40 相对同引擎 Hibana-style 的四基准等权解码增益为 **9B +7.327%、4B +7.782%**。
+
 ## 12 月 26 日 · Qwen3.5-9B 和 4B 正式主实验与动态选深机制
 
 - [双卡正式主实验](results/gdn_formal_4090_20261225_135850/) · [八方法主表及 BanditSpec 附表](results/gdn_formal_4090_20261225_135850/paper.pdf) · [配对区间与分卡结果](results/gdn_formal_4090_20261225_135850/PAIRED.zh.md) · [实验代码](deployment_variants/20261225/gdn_formal_4090_20261225_135850/)。冻结题单复测 8,064 条，TAU40 相对开发集选定的固定深度，四基准等权解码增益为 **9B +9.326%、4B +8.901%**。

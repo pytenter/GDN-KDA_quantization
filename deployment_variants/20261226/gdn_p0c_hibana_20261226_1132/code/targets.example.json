@@ -1,0 +1,17 @@
+{
+  "sh": {
+    "host": "SHANGHAI_SSH_ALIAS",
+    "home": "/REPLACE/private/p0_sh_new",
+    "previous": "/REPLACE/runs/gdn_p1_p2_20261223_1846_r2",
+    "origin": "/REPLACE/dir_containing_base_sh",
+    "formal": "/REPLACE/runs/gdn_formal_4090_20261225_135850",
+    "env": {"GDN_COMPACT":"1","P0_PORT":"49841"}
+  },
+  "local": {
+    "host": "LOCAL_SSH_ALIAS",
+    "home": "/REPLACE/private/p0_local_new",
+    "previous": "/REPLACE/previous",
+    "origin": "/REPLACE/local_dir_containing_base_sh",
+    "env": {"GDN_COMPACT":"1","P0_PORT":"49841"}
+  }
+}
