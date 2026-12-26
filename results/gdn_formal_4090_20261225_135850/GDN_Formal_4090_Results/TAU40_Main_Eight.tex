@@ -1,0 +1,66 @@
+% Use booktabs and graphicx. For embedding: \def\TAUinline{}\input{TAU40_Main_Eight.tex}
+\ifdefined\TAUinline
+  \let\TAUmainend\relax
+\else
+  \documentclass[10pt,a4paper]{article}
+  \usepackage[margin=16mm]{geometry}
+  \usepackage{booktabs,graphicx}
+  \def\TAUmainend{\end{document}}
+  \begin{document}
+  \pagestyle{empty}
+\fi
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-9B. Decode throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-decode-main-9B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 51.747 (1.000$\times$) & 51.814 (1.000$\times$) & 51.821 (1.000$\times$) & 51.019 (1.000$\times$) & 48.816 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 104.784 (2.028$\times$) & 142.949 (2.757$\times$) & 154.655 (3.001$\times$) & 92.581 (1.799$\times$) & 102.806 (2.100$\times$) & 2.390$\times$ \\
+Draft \& Verify & 102.365 (1.982$\times$) & 141.287 (2.725$\times$) & 161.828 (3.138$\times$) & 94.336 (1.831$\times$) & 107.313 (2.191$\times$) & 2.414$\times$ \\
+SpecDec++ & 98.939 (1.916$\times$) & 130.169 (2.510$\times$) & 157.121 (3.044$\times$) & 96.886 (1.881$\times$) & 106.550 (2.175$\times$) & 2.333$\times$ \\
+SVIP & 104.769 (2.028$\times$) & 143.709 (2.772$\times$) & 166.780 (3.233$\times$) & 102.341 (1.987$\times$) & 112.795 (2.303$\times$) & 2.497$\times$ \\
+OWO & 101.381 (1.963$\times$) & 134.894 (2.602$\times$) & 148.693 (2.879$\times$) & 101.075 (1.962$\times$) & 111.631 (2.279$\times$) & 2.361$\times$ \\
+BanditSpec-15 & 95.242 (1.843$\times$) & 127.817 (2.465$\times$) & 138.769 (2.688$\times$) & 91.080 (1.773$\times$) & 94.982 (1.945$\times$) & 2.182$\times$ \\
+TAU40 (Ours) & \textbf{111.386 (2.156$\times$)} & \textbf{150.258 (2.898$\times$)} & \textbf{171.459 (3.322$\times$)} & \textbf{107.745 (2.092$\times$)} & \textbf{117.836 (2.406$\times$)} & \textbf{2.612$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +6.334\% & +5.128\% & +10.707\% & +16.321\% & +14.553\% & +9.326\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Rates use total decode tokens divided by total decode time. Speedups use the geometric mean of within-GPU ratios. The mean weights the four benchmarks equally and splits the SPEED weight between 8K and 32K. Best Fixed uses development-set depths. Stopping and window policies use native single-chain MTP. Bold marks the highest point estimate.\end{minipage}
+\end{table*}
+
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. Decode throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-decode-main-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 89.754 (1.000$\times$) & 89.939 (1.000$\times$) & 89.983 (1.000$\times$) & 87.305 (1.000$\times$) & 81.131 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 177.802 (1.983$\times$) & 235.199 (2.614$\times$) & 274.588 (3.062$\times$) & 173.908 (2.001$\times$) & 168.504 (2.077$\times$) & 2.385$\times$ \\
+Draft \& Verify & 163.954 (1.828$\times$) & 222.001 (2.467$\times$) & 275.150 (3.067$\times$) & 175.452 (2.028$\times$) & 175.832 (2.166$\times$) & 2.320$\times$ \\
+SpecDec++ & 156.973 (1.750$\times$) & 203.572 (2.261$\times$) & 266.867 (2.977$\times$) & 164.048 (1.896$\times$) & 160.957 (1.982$\times$) & 2.186$\times$ \\
+SVIP & 170.442 (1.900$\times$) & 229.387 (2.549$\times$) & 281.653 (3.141$\times$) & 189.019 (2.179$\times$) & 186.083 (2.292$\times$) & 2.415$\times$ \\
+OWO & 168.247 (1.876$\times$) & 218.350 (2.426$\times$) & 259.302 (2.887$\times$) & 189.512 (2.185$\times$) & 184.501 (2.273$\times$) & 2.326$\times$ \\
+BanditSpec-15 & 160.321 (1.788$\times$) & 206.497 (2.294$\times$) & 244.356 (2.722$\times$) & 164.524 (1.893$\times$) & 154.788 (1.912$\times$) & 2.146$\times$ \\
+TAU40 (Ours) & \textbf{187.838 (2.094$\times$)} & \textbf{246.365 (2.738$\times$)} & \textbf{298.364 (3.323$\times$)} & \textbf{203.585 (2.347$\times$)} & \textbf{197.219 (2.430$\times$)} & \textbf{2.597$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +5.624\% & +4.745\% & +8.532\% & +17.272\% & +16.993\% & +8.901\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Rates use total decode tokens divided by total decode time. Speedups use the geometric mean of within-GPU ratios. The mean weights the four benchmarks equally and splits the SPEED weight between 8K and 32K. Best Fixed uses development-set depths. Stopping and window policies use native single-chain MTP. Bold marks the highest point estimate.\end{minipage}
+\end{table*}
+
+\TAUmainend

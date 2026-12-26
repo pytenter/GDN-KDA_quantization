@@ -1,0 +1,32 @@
+--- before
++++ after
+@@ -42,7 +42,15 @@
+  expected=[x for x in rows(m) if x['stage']==t]
+  actual={f.name for f in (p/'requests').glob('*.json')};wanted=[rid(x)+'.json' for x in expected]
+  assert actual==set(wanted[:len(actual)]) and (partial or len(actual)==len(expected))
+- if not partial and not ar:assert {f.name for f in (p/'rounds').glob('*.json')}==actual
++ if not partial and not ar:
++  warm=set()
++  for g in ['speed8','speed32']:
++   aa=list(dict.fromkeys(x['method']for x in expected if band(x)==g))
++   warm.update(f'early:{g}:warm-{g}:{a}:0.json' for a in aa)
++   if not qa:warm.add(f'early:{g}:warm-long-{g}:{aa[0]}:0.json')
++  files={f.name for f in (p/'rounds').glob('*.json')}
++  assert not (files-actual-warm) and files-warm==actual
++  for name in files & warm:assert all(x['rid']+'.json'==name for x in rd(p/'rounds'/name))
+  tok=rd(root(m)/'input-tokens.json')
+  proto=sha(R/'protocol.json');sig=rd(R/'protocol.json')['models'][m]
+  assert sig['tokens']==sha(root(m)/'input-tokens.json') and sig['frozen']==sha(root(m)/'frozen.json')
+@@ -83,7 +91,11 @@
+     else:
+      assert a in (FULL,STATIC,FORCE,SHUF)
+      side=y['side_k'];assert y['bursts']==[1]*(k-1) and y['decisions']==list(range(1,side)) and y['sync_ns']>0
+-     check_moves(y['raw_words'],y['actions'],side,a==SHUF,y['p12_extend'])
++     raw=y['raw_words']
++     # p12_extend belongs to the most recent positive prediction, not necessarily the last forced decision.
++     positive=[z for z in raw if z>0]
++     assert y.get('p12_extend')==((positive[-1]>15) if positive else None)
++     check_moves(raw,y['actions'],side,a==SHUF,raw[-1]>15 if a==SHUF else y['p12_extend'])
+      if a==FORCE:
+       assert k==15 and len(y['p1b'])==15 and all(0<=v<=1 for v in y['p1b'])
+      else:assert k==side

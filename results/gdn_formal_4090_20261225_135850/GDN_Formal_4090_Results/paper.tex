@@ -1,0 +1,214 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{booktabs,graphicx}
+\setlength{\parindent}{0pt}
+\begin{document}
+\pagestyle{empty}
+{\Large\bfseries Qwen3.5 GDN \quad Decode -- Main results}\par\medskip
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-9B. Decode throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-decode-main-9B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 51.747 (1.000$\times$) & 51.814 (1.000$\times$) & 51.821 (1.000$\times$) & 51.019 (1.000$\times$) & 48.816 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 104.784 (2.028$\times$) & 142.949 (2.757$\times$) & 154.655 (3.001$\times$) & 92.581 (1.799$\times$) & 102.806 (2.100$\times$) & 2.390$\times$ \\
+Draft \& Verify & 102.365 (1.982$\times$) & 141.287 (2.725$\times$) & 161.828 (3.138$\times$) & 94.336 (1.831$\times$) & 107.313 (2.191$\times$) & 2.414$\times$ \\
+SpecDec++ & 98.939 (1.916$\times$) & 130.169 (2.510$\times$) & 157.121 (3.044$\times$) & 96.886 (1.881$\times$) & 106.550 (2.175$\times$) & 2.333$\times$ \\
+SVIP & 104.769 (2.028$\times$) & 143.709 (2.772$\times$) & 166.780 (3.233$\times$) & 102.341 (1.987$\times$) & 112.795 (2.303$\times$) & 2.497$\times$ \\
+OWO & 101.381 (1.963$\times$) & 134.894 (2.602$\times$) & 148.693 (2.879$\times$) & 101.075 (1.962$\times$) & 111.631 (2.279$\times$) & 2.361$\times$ \\
+BanditSpec-15 & 95.242 (1.843$\times$) & 127.817 (2.465$\times$) & 138.769 (2.688$\times$) & 91.080 (1.773$\times$) & 94.982 (1.945$\times$) & 2.182$\times$ \\
+TAU40 (Ours) & \textbf{111.386 (2.156$\times$)} & \textbf{150.258 (2.898$\times$)} & \textbf{171.459 (3.322$\times$)} & \textbf{107.745 (2.092$\times$)} & \textbf{117.836 (2.406$\times$)} & \textbf{2.612$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +6.334\% & +5.128\% & +10.707\% & +16.321\% & +14.553\% & +9.326\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. Decode throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-decode-main-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 89.754 (1.000$\times$) & 89.939 (1.000$\times$) & 89.983 (1.000$\times$) & 87.305 (1.000$\times$) & 81.131 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 177.802 (1.983$\times$) & 235.199 (2.614$\times$) & 274.588 (3.062$\times$) & 173.908 (2.001$\times$) & 168.504 (2.077$\times$) & 2.385$\times$ \\
+Draft \& Verify & 163.954 (1.828$\times$) & 222.001 (2.467$\times$) & 275.150 (3.067$\times$) & 175.452 (2.028$\times$) & 175.832 (2.166$\times$) & 2.320$\times$ \\
+SpecDec++ & 156.973 (1.750$\times$) & 203.572 (2.261$\times$) & 266.867 (2.977$\times$) & 164.048 (1.896$\times$) & 160.957 (1.982$\times$) & 2.186$\times$ \\
+SVIP & 170.442 (1.900$\times$) & 229.387 (2.549$\times$) & 281.653 (3.141$\times$) & 189.019 (2.179$\times$) & 186.083 (2.292$\times$) & 2.415$\times$ \\
+OWO & 168.247 (1.876$\times$) & 218.350 (2.426$\times$) & 259.302 (2.887$\times$) & 189.512 (2.185$\times$) & 184.501 (2.273$\times$) & 2.326$\times$ \\
+BanditSpec-15 & 160.321 (1.788$\times$) & 206.497 (2.294$\times$) & 244.356 (2.722$\times$) & 164.524 (1.893$\times$) & 154.788 (1.912$\times$) & 2.146$\times$ \\
+TAU40 (Ours) & \textbf{187.838 (2.094$\times$)} & \textbf{246.365 (2.738$\times$)} & \textbf{298.364 (3.323$\times$)} & \textbf{203.585 (2.347$\times$)} & \textbf{197.219 (2.430$\times$)} & \textbf{2.597$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +5.624\% & +4.745\% & +8.532\% & +17.272\% & +16.993\% & +8.901\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\small Each GPU processes half of each task. Rates pool tokens and time. Speedups are geometric means of per-GPU ratios. The four benchmarks have equal weight. SPEED 8K and 32K each receive one eighth. Short outputs are capped at 1,024 tokens and long outputs at 4,096. Greedy decoding, batch size 1, two independent RTX 4090 GPUs.\par
+\medskip OWO and BanditSpec are window-selection adaptations. Both BanditSpec variants start fresh on every request and share the same UCB reward and bonus. Only the eligible depths and the resulting initial sweep differ.\par
+\clearpage
+{\Large\bfseries Qwen3.5 GDN \quad Decode -- BanditSpec range sensitivity}\par\medskip
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-9B. Decode throughput (tokens/s) and paired speedup over AR. Action range comparison.}
+\label{tab:gdn-decode-supp-9B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+Best Fixed (dev) & 104.784 (2.028$\times$) & 142.949 (2.757$\times$) & 154.655 (3.001$\times$) & 92.581 (1.799$\times$) & 102.806 (2.100$\times$) & 2.390$\times$ \\
+BanditSpec-15 & 95.242 (1.843$\times$) & 127.817 (2.465$\times$) & 138.769 (2.688$\times$) & 91.080 (1.773$\times$) & 94.982 (1.945$\times$) & 2.182$\times$ \\
+BanditSpec-4 & 100.510 (1.945$\times$) & 128.216 (2.473$\times$) & 134.400 (2.602$\times$) & 92.903 (1.810$\times$) & 96.771 (1.981$\times$) & 2.206$\times$ \\
+TAU40 (Ours) & \textbf{111.386 (2.156$\times$)} & \textbf{150.258 (2.898$\times$)} & \textbf{171.459 (3.322$\times$)} & \textbf{107.745 (2.092$\times$)} & \textbf{117.836 (2.406$\times$)} & \textbf{2.612$\times$} \\
+\midrule
+TAU40 vs. BanditSpec-15 & +16.998\% & +17.579\% & +23.599\% & +18.000\% & +23.679\% & +19.716\% \\
+TAU40 vs. BanditSpec-4 & +10.849\% & +17.181\% & +27.704\% & +15.598\% & +21.411\% & +18.399\% \\
+B4 vs. B15 & +5.548\% & +0.339\% & -3.214\% & +2.078\% & +1.868\% & +1.112\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. Decode throughput (tokens/s) and paired speedup over AR. Action range comparison.}
+\label{tab:gdn-decode-supp-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+Best Fixed (dev) & 177.802 (1.983$\times$) & 235.199 (2.614$\times$) & 274.588 (3.062$\times$) & 173.908 (2.001$\times$) & 168.504 (2.077$\times$) & 2.385$\times$ \\
+BanditSpec-15 & 160.321 (1.788$\times$) & 206.497 (2.294$\times$) & 244.356 (2.722$\times$) & 164.524 (1.893$\times$) & 154.788 (1.912$\times$) & 2.146$\times$ \\
+BanditSpec-4 & 167.526 (1.867$\times$) & 208.386 (2.317$\times$) & 235.356 (2.617$\times$) & 164.002 (1.885$\times$) & 163.026 (2.009$\times$) & 2.166$\times$ \\
+TAU40 (Ours) & \textbf{187.838 (2.094$\times$)} & \textbf{246.365 (2.738$\times$)} & \textbf{298.364 (3.323$\times$)} & \textbf{203.585 (2.347$\times$)} & \textbf{197.219 (2.430$\times$)} & \textbf{2.597$\times$} \\
+\midrule
+TAU40 vs. BanditSpec-15 & +17.147\% & +19.382\% & +22.081\% & +23.985\% & +27.101\% & +20.996\% \\
+TAU40 vs. BanditSpec-4 & +12.145\% & +18.178\% & +26.980\% & +24.488\% & +20.961\% & +19.877\% \\
+B4 vs. B15 & +4.460\% & +1.019\% & -3.858\% & -0.405\% & +5.076\% & +0.934\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\small Each GPU processes half of each task. Rates pool tokens and time. Speedups are geometric means of per-GPU ratios. The four benchmarks have equal weight. SPEED 8K and 32K each receive one eighth. Short outputs are capped at 1,024 tokens and long outputs at 4,096. Greedy decoding, batch size 1, two independent RTX 4090 GPUs.\par
+\medskip OWO and BanditSpec are window-selection adaptations. Both BanditSpec variants start fresh on every request and share the same UCB reward and bonus. Only the eligible depths and the resulting initial sweep differ.\par
+\clearpage
+{\Large\bfseries Qwen3.5 GDN \quad End-to-end -- Main results}\par\medskip
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-9B. End-to-end throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-e2e-main-9B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 51.338 (1.000$\times$) & 51.183 (1.000$\times$) & 50.348 (1.000$\times$) & 49.878 (1.000$\times$) & 44.948 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 102.867 (2.006$\times$) & 137.336 (2.681$\times$) & 140.057 (2.793$\times$) & 88.844 (1.766$\times$) & 86.199 (1.913$\times$) & 2.292$\times$ \\
+Draft \& Verify & 100.384 (1.959$\times$) & 135.063 (2.637$\times$) & 141.990 (2.829$\times$) & 90.447 (1.797$\times$) & 89.315 (1.981$\times$) & 2.291$\times$ \\
+SpecDec++ & 97.034 (1.893$\times$) & 124.911 (2.438$\times$) & 138.574 (2.759$\times$) & 92.772 (1.843$\times$) & 88.777 (1.969$\times$) & 2.219$\times$ \\
+SVIP & 102.711 (2.004$\times$) & 137.372 (2.682$\times$) & 146.112 (2.910$\times$) & 97.777 (1.943$\times$) & 93.086 (2.065$\times$) & 2.366$\times$ \\
+OWO & 99.598 (1.943$\times$) & 129.890 (2.536$\times$) & 135.222 (2.692$\times$) & 96.632 (1.920$\times$) & 92.313 (2.048$\times$) & 2.265$\times$ \\
+BanditSpec-15 & 93.679 (1.827$\times$) & 123.360 (2.408$\times$) & 127.010 (2.530$\times$) & 87.463 (1.742$\times$) & 80.629 (1.793$\times$) & 2.106$\times$ \\
+TAU40 (Ours) & \textbf{109.055 (2.128$\times$)} & \textbf{143.333 (2.798$\times$)} & \textbf{149.403 (2.975$\times$)} & \textbf{102.693 (2.041$\times$)} & \textbf{96.487 (2.140$\times$)} & \textbf{2.467$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +6.045\% & +4.377\% & +6.500\% & +15.535\% & +11.887\% & +7.596\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. End-to-end throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-e2e-main-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 88.455 (1.000$\times$) & 88.005 (1.000$\times$) & 86.460 (1.000$\times$) & 85.335 (1.000$\times$) & 74.874 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 172.310 (1.949$\times$) & 220.913 (2.509$\times$) & 241.214 (2.794$\times$) & 166.333 (1.957$\times$) & 142.077 (1.897$\times$) & 2.265$\times$ \\
+Draft \& Verify & 159.085 (1.800$\times$) & 208.248 (2.365$\times$) & 237.007 (2.744$\times$) & 167.713 (1.982$\times$) & 147.198 (1.965$\times$) & 2.191$\times$ \\
+SpecDec++ & 152.373 (1.724$\times$) & 191.977 (2.179$\times$) & 231.169 (2.679$\times$) & 157.206 (1.858$\times$) & 136.615 (1.823$\times$) & 2.074$\times$ \\
+SVIP & 165.239 (1.869$\times$) & 214.833 (2.440$\times$) & 242.575 (2.809$\times$) & 180.062 (2.122$\times$) & 154.326 (2.060$\times$) & 2.275$\times$ \\
+OWO & 163.342 (1.848$\times$) & 205.999 (2.339$\times$) & 229.418 (2.655$\times$) & 180.542 (2.128$\times$) & 153.272 (2.046$\times$) & 2.212$\times$ \\
+BanditSpec-15 & 155.879 (1.763$\times$) & 195.469 (2.219$\times$) & 217.733 (2.521$\times$) & 157.737 (1.855$\times$) & 132.211 (1.768$\times$) & 2.056$\times$ \\
+TAU40 (Ours) & \textbf{181.462 (2.053$\times$)} & \textbf{229.627 (2.608$\times$)} & \textbf{254.182 (2.941$\times$)} & \textbf{193.221 (2.277$\times$)} & \textbf{161.897 (2.161$\times$)} & \textbf{2.431$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +5.290\% & +3.942\% & +5.250\% & +16.339\% & +13.915\% & +7.309\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\small Each GPU processes half of each task. Rates pool tokens and time. Speedups are geometric means of per-GPU ratios. The four benchmarks have equal weight. SPEED 8K and 32K each receive one eighth. Short outputs are capped at 1,024 tokens and long outputs at 4,096. Greedy decoding, batch size 1, two independent RTX 4090 GPUs.\par
+\medskip OWO and BanditSpec are window-selection adaptations. Both BanditSpec variants start fresh on every request and share the same UCB reward and bonus. Only the eligible depths and the resulting initial sweep differ.\par
+\clearpage
+{\Large\bfseries Qwen3.5 GDN \quad End-to-end -- BanditSpec range sensitivity}\par\medskip
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-9B. End-to-end throughput (tokens/s) and paired speedup over AR. Action range comparison.}
+\label{tab:gdn-e2e-supp-9B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+Best Fixed (dev) & 102.867 (2.006$\times$) & 137.336 (2.681$\times$) & 140.057 (2.793$\times$) & 88.844 (1.766$\times$) & 86.199 (1.913$\times$) & 2.292$\times$ \\
+BanditSpec-15 & 93.679 (1.827$\times$) & 123.360 (2.408$\times$) & 127.010 (2.530$\times$) & 87.463 (1.742$\times$) & 80.629 (1.793$\times$) & 2.106$\times$ \\
+BanditSpec-4 & 98.761 (1.926$\times$) & 123.720 (2.416$\times$) & 123.403 (2.456$\times$) & 89.141 (1.777$\times$) & 81.924 (1.821$\times$) & 2.129$\times$ \\
+TAU40 (Ours) & \textbf{109.055 (2.128$\times$)} & \textbf{143.333 (2.798$\times$)} & \textbf{149.403 (2.975$\times$)} & \textbf{102.693 (2.041$\times$)} & \textbf{96.487 (2.140$\times$)} & \textbf{2.467$\times$} \\
+\midrule
+TAU40 vs. BanditSpec-15 & +16.456\% & +16.207\% & +17.585\% & +17.143\% & +19.395\% & +17.125\% \\
+TAU40 vs. BanditSpec-4 & +10.446\% & +15.840\% & +21.092\% & +14.858\% & +17.522\% & +15.829\% \\
+B4 vs. B15 & +5.441\% & +0.317\% & -2.896\% & +1.989\% & +1.593\% & +1.119\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. End-to-end throughput (tokens/s) and paired speedup over AR. Action range comparison.}
+\label{tab:gdn-e2e-supp-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+Best Fixed (dev) & 172.310 (1.949$\times$) & 220.913 (2.509$\times$) & 241.214 (2.794$\times$) & 166.333 (1.957$\times$) & 142.077 (1.897$\times$) & 2.265$\times$ \\
+BanditSpec-15 & 155.879 (1.763$\times$) & 195.469 (2.219$\times$) & 217.733 (2.521$\times$) & 157.737 (1.855$\times$) & 132.211 (1.768$\times$) & 2.056$\times$ \\
+BanditSpec-4 & 162.663 (1.840$\times$) & 197.174 (2.240$\times$) & 210.577 (2.435$\times$) & 157.252 (1.848$\times$) & 138.159 (1.844$\times$) & 2.075$\times$ \\
+TAU40 (Ours) & \textbf{181.462 (2.053$\times$)} & \textbf{229.627 (2.608$\times$)} & \textbf{254.182 (2.941$\times$)} & \textbf{193.221 (2.277$\times$)} & \textbf{161.897 (2.161$\times$)} & \textbf{2.431$\times$} \\
+\midrule
+TAU40 vs. BanditSpec-15 & +16.394\% & +17.537\% & +16.668\% & +22.697\% & +22.227\% & +18.240\% \\
+TAU40 vs. BanditSpec-4 & +11.573\% & +16.415\% & +20.804\% & +23.173\% & +17.171\% & +17.174\% \\
+B4 vs. B15 & +4.320\% & +0.964\% & -3.424\% & -0.387\% & +4.315\% & +0.910\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\small Each GPU processes half of each task. Rates pool tokens and time. Speedups are geometric means of per-GPU ratios. The four benchmarks have equal weight. SPEED 8K and 32K each receive one eighth. Short outputs are capped at 1,024 tokens and long outputs at 4,096. Greedy decoding, batch size 1, two independent RTX 4090 GPUs.\par
+\medskip OWO and BanditSpec are window-selection adaptations. Both BanditSpec variants start fresh on every request and share the same UCB reward and bonus. Only the eligible depths and the resulting initial sweep differ.\par
+\end{document}

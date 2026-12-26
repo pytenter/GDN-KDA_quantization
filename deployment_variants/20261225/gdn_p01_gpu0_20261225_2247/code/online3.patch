@@ -1,0 +1,141 @@
+--- a/src/online3.py
++++ b/src/online3.py
+@@ -11,6 +11,7 @@
+ from types import SimpleNamespace
+ from statistics import median
+ 
++assert os.environ["P01_UUID"]==os.environ["CUDA_VISIBLE_DEVICES"]==os.environ["MOTIVATION_GPU"]==os.environ["EXT_GPU_UUID"] and os.environ["DEVICE"]=="0"
+ from plan import write
+ from prepare import CAP,DATASETS,file_hash,ids_hash,read
+ 
+@@ -30,6 +31,9 @@
+ def install():
+     import runner
+     import torch
++    assert torch.cuda.device_count()==1
++    gpu=torch.cuda.get_device_properties(0)
++    assert gpu.name=="NVIDIA GeForce RTX 4090" and "GPU-"+str(gpu.uuid).removeprefix("GPU-")==os.environ["P01_UUID"]
+     from sglang.srt.managers.scheduler import Scheduler
+     from sglang.srt.model_executor.forward_context import ForwardContext,forward_context
+     from sglang.srt.models.qwen3_5_mtp import Qwen3_5ForCausalLMMTP
+@@ -86,6 +90,8 @@
+ 
+     from window_policy import Policy, METHODS as window_methods
+     windows={}
++    shuffles=read(Path(os.environ['Q4_JOBS']))[os.environ['TASK']].get('schedules',{})
++    plan_pos=defaultdict(int)
+     window_pending={}
+     hibana_feedback=defaultdict(HibanaFeedback)
+     previous={}
+@@ -164,6 +170,10 @@
+         control['p_values']=segments.values
+         rules=Rules(config,segments.values,segments._graph)
+         rules.warm()
++        from p1_kernel import current
++        segments.p_only[14]=segments._graph(lambda:current(segments,14))
++        assert set(segments.graphs)=={(j,j+1,True) for j in range(14)}
++        assert all((g,a,m) in rules.ready for g in ('speed8','speed32') for a in ('linearTau11','linearStatic11') for m in range(1,15))
+         spec=None
+         if mode=="qualify" or checking:
+             from parity import parity
+@@ -175,7 +185,7 @@
+             from checkgpu import test_scores
+             test_scores(torch,segments,config,rules,root)
+             from checkgpu384 import verify as verify384
+-            verify384(segments,rules,dict(config,methods={g:['linearTau11'] for g in config['methods']}),root)
++            verify384(segments,rules,dict(config,methods={g:['linearTau11','linearStatic11'] for g in config['methods']}),root)
+         write(root/"captures.json",dict(count=segments.graphs_created,decisions=len(rules.ready),target=attention.SPLITS,extend=sorted(control['extend']),widths=list(range(2,17))))
+         if mode in ('qualify','diagnose','online'):
+             checks=rules.check(config['cpu_checks'])
+@@ -289,6 +299,7 @@
+         if replay.get('type') in ('segment','empty','device'):
+             return replay['moves'][m]
+         a=scalar(value)
++        active['raw_words'].append(a)
+         if a>0:
+             active['p12_extend']=a>15
+             if a>15:
+@@ -330,6 +341,39 @@
+             segments.start(active['seed'])
+         if control.get('probe',{}).get('type')=='plain':
+             k=control['probe']['k'];piece(1,k,True)
++        elif method in ('force15','linearTau11','linearStatic11','shuffled'):
++            kind='linearStatic11' if method=='linearStatic11' else 'linearTau11'
++            forced=method=='shuffled'
++            if forced:
++                if control.get('branch_k') is not None: goal=control['branch_k']
++                elif active['key'].startswith('warm-'):goal=5
++                else:
++                    rid=active['rid']
++                    active['plan_index']=plan_pos[rid]
++                    goal=shuffles[rid][plan_pos[rid]]
++                    plan_pos[rid]+=1
++                assert 2<=goal<=15
++            active['raw_words']=[]
++            for m in range(1,15):
++                answer=decision(group,kind,m-1,m)
++                assert answer in (-1,m+1)
++                if forced:
++                    answer=-1 if m<goal-1 else goal
++                active['actions'].append(answer)
++                piece(m,m+1,True)
++                if answer>0:
++                    k=m+1
++                    break
++            else:raise AssertionError('missing final lock')
++            assert active['actions'][-1]==k
++            active['side_k']=k
++            if method=='force15':
++                for j in range(k,15):piece(j,j+1,True)
++                # The extension below happens after locking. No post-lock observation enters a decision.
++                for j in range(k-1,15):segments.p_only[j].replay()
++                k=15
++            if method=='force15' or checking:
++                active['p1b']=segments.values[0,:(15 if method=='force15' else k-1),0].tolist()
+         elif method.startswith("force") and method[5:].isdigit():
+             k=int(method[5:])
+             for v in range(1,k):
+@@ -679,6 +723,9 @@
+     Qwen3_5ForCausalLMMTP.forward=mtp
+     Scheduler.process_batch_result=process
+     Scheduler.get_internal_state=status
++    if checking:
++        from branches import attach
++        attach(eagle,torch,root,control,forward,seeds,last_depth,config,guard_ring,state_hash)
+     if os.getenv('ABL_MODE') in ('q4fork','q4cost'):
+         from fork4 import attach
+         attach(eagle,torch,root,control,forward,seeds,last_depth,config,guard_ring,state_hash)
+@@ -850,7 +897,7 @@
+     else:write(out/"controller.json",cfg)
+     archive=plan["archived_manifest"]
+     options=SimpleNamespace(config="A" if args.suite=="ar" else "B-Replay",eager=False,batch=1,
+-                            port=48542+int(os.environ["DEVICE"]),mem_fraction=.94,phase="speed")
++                            port=int(os.environ['P01_PORT']),mem_fraction=.94,phase="speed")
+     ref=archive["argv"]
+     capacity=int(ref[ref.index("--context-length")+1])
+     argv=runner.flags(options,Path(os.environ["M"]),capacity,capacity+32,4096)
+@@ -860,7 +907,7 @@
+         argv[argv.index("--speculative-num-steps")+1]=str(M)
+         argv[argv.index("--speculative-num-draft-tokens")+1]=str(M+1)
+         argv[argv.index("--linear-replayssm-cache-len")+1]=str(2*(M+1))
+-    argv += ["--encoder-bootstrap-port",str(48690+int(os.environ["DEVICE"]))]
++    argv += ["--encoder-bootstrap-port",str(int(os.environ['P01_ENC']))]
+     parser=ArgumentParser()
+     ServerArgs.add_cli_args(parser)
+     parsed=ServerArgs.from_cli_args(parser.parse_args(argv))
+@@ -940,13 +987,13 @@
+         for g in dict.fromkeys(q['group'] for q in cases):
+             warm=tokens[taskcfg['warm'][g]]
+             for method in methods:
+-                if method not in ('ar','owo','ucbspec','ucbref') and method not in cfg['methods'][g]:continue
++                if method.startswith('fixed') and not any(q['group']==g and a==method for q,a,r in jobs):continue
+                 if args.suite=="qualify":
+                     print("EARLY_WARM",g,method,flush=True)
+                 request(e,f"early:{g}:warm-{g}:{method}:0",warm["input_ids"][:256],16)
+                 e.get_server_info()
+             if phase!='p1check':
+-                method='ar' if args.suite=='ar' else next(m for m in methods if m in cfg['methods'][g])
++                method='ar' if args.suite=='ar' else next(a for q,a,r in jobs if q['group']==g)
+                 request(e,f"early:{g}:warm-long-{g}:{method}:0",warm["input_ids"],16)
+                 e.get_server_info()
+         for c,m,rep in jobs:

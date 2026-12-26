@@ -1,0 +1,33 @@
+model,band,sample,turn,k,L15,widths,match
+9B,speed32,q32,0,3,1,4 4 3 4 5 6 9 13 16,1
+9B,speed32,q32,2,2,0,3 3 3 8 15,1
+9B,speed32,q32,6,4,2,5 5 3 8 15,1
+9B,speed32,q32long,0,3,1,4 4 3 4 5 6 9 13 16,1
+9B,speed32,q32long,2,8,1,9 9 3 8 15,1
+9B,speed32,q32long,6,3,1,4 4 3 8 15,1
+9B,speed8,q8long,0,4,2,5 5 3 4 5 6 9 13 16,1
+9B,speed8,q8long,2,15,3,16 16 3 8 15,1
+9B,speed8,q8long,6,7,7,8 8 3 8 15,1
+9B,speed8,qchain,0,11,1,12 12 3 4 5 6 9 13 16,1
+9B,speed8,qchain,2,12,15,13 13 3 8 15,1
+9B,speed8,qchain,6,14,14,15 15 3 8 15,1
+9B,speed8,qmix,0,3,2,4 4 3 4 5 6 9 13 16,1
+9B,speed8,qmix,2,3,2,4 4 3 8 15,1
+9B,speed8,qmix,6,2,0,3 3 3 8 15,1
+9B,speed8,qzero,0,6,4,7 7 3 4 5 6 9 13 16,1
+4B,speed32,q32,0,2,2,3 3 3 4 5 6 9 13 16,1
+4B,speed32,q32,2,2,0,3 3 3 8 15,1
+4B,speed32,q32,6,2,3,3 3 3 8 15,1
+4B,speed32,q32long,0,2,3,3 3 3 4 5 6 9 13 16,1
+4B,speed32,q32long,2,4,4,5 5 3 8 15,1
+4B,speed32,q32long,6,2,1,3 3 3 8 15,1
+4B,speed8,q8long,0,4,2,5 5 3 4 5 6 9 13 16,1
+4B,speed8,q8long,2,3,8,4 4 3 8 15,1
+4B,speed8,q8long,6,2,0,3 3 3 8 15,1
+4B,speed8,qchain,0,4,11,5 5 3 4 5 6 9 13 16,1
+4B,speed8,qchain,2,8,6,9 9 3 8 15,1
+4B,speed8,qchain,6,11,15,12 12 3 8 15,1
+4B,speed8,qmix,0,3,1,4 4 3 4 5 6 9 13 16,1
+4B,speed8,qmix,2,2,2,3 3 3 8 15,1
+4B,speed8,qmix,6,2,1,3 3 3 8 15,1
+4B,speed8,qzero,0,7,5,8 8 3 4 5 6 9 13 16,1

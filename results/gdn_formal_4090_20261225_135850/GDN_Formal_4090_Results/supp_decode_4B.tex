@@ -1,0 +1,23 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. Decode throughput (tokens/s) and paired speedup over AR. Action range comparison.}
+\label{tab:gdn-decode-supp-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+Best Fixed (dev) & 177.802 (1.983$\times$) & 235.199 (2.614$\times$) & 274.588 (3.062$\times$) & 173.908 (2.001$\times$) & 168.504 (2.077$\times$) & 2.385$\times$ \\
+BanditSpec-15 & 160.321 (1.788$\times$) & 206.497 (2.294$\times$) & 244.356 (2.722$\times$) & 164.524 (1.893$\times$) & 154.788 (1.912$\times$) & 2.146$\times$ \\
+BanditSpec-4 & 167.526 (1.867$\times$) & 208.386 (2.317$\times$) & 235.356 (2.617$\times$) & 164.002 (1.885$\times$) & 163.026 (2.009$\times$) & 2.166$\times$ \\
+TAU40 (Ours) & \textbf{187.838 (2.094$\times$)} & \textbf{246.365 (2.738$\times$)} & \textbf{298.364 (3.323$\times$)} & \textbf{203.585 (2.347$\times$)} & \textbf{197.219 (2.430$\times$)} & \textbf{2.597$\times$} \\
+\midrule
+TAU40 vs. BanditSpec-15 & +17.147\% & +19.382\% & +22.081\% & +23.985\% & +27.101\% & +20.996\% \\
+TAU40 vs. BanditSpec-4 & +12.145\% & +18.178\% & +26.980\% & +24.488\% & +20.961\% & +19.877\% \\
+B4 vs. B15 & +4.460\% & +1.019\% & -3.858\% & -0.405\% & +5.076\% & +0.934\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}

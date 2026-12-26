@@ -1,5 +1,10 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 26 日 · Qwen3.5-9B 和 4B 正式主实验与动态选深机制
+
+- [双卡正式主实验](results/gdn_formal_4090_20261225_135850/) · [八方法主表及 BanditSpec 附表](results/gdn_formal_4090_20261225_135850/paper.pdf) · [配对区间与分卡结果](results/gdn_formal_4090_20261225_135850/PAIRED.zh.md) · [实验代码](deployment_variants/20261225/gdn_formal_4090_20261225_135850/)。冻结题单复测 8,064 条，TAU40 相对开发集选定的固定深度，四基准等权解码增益为 **9B +9.326%、4B +8.901%**。
+- [单卡 P0-1 机制实验](results/gdn_p01_gpu0_20261225_2247/) · [同预算与自然生成结果](results/gdn_p01_gpu0_20261225_2247/P01_GPU0_Results/REPORT.md) · [实验代码](deployment_variants/20261225/gdn_p01_gpu0_20261225_2247/)。独立统计 32 道已曝光开发题。在相同前缀和相同题内草稿预算下，TAU40 相对随机置换每轮平均多交付 **0.883～1.049** 枚 token。
+
 ## 12 月 25 日 · Qwen3.5-9B 和 4B 的窗口选深试跑与 TAU40 P1
 
 - [单卡窗口试跑](results/gdn_window_pilot_gpu0_20261225_185945/) · [五法主表](results/gdn_window_pilot_gpu0_20261225_185945/GDN_Window_Pilot_Results/REPORT.md) · [480 条计时](results/gdn_window_pilot_gpu0_20261225_185945/GDN_Window_Pilot_Results/requests.csv)。四任务等权解码吞吐相对 Best Fixed 提高 **9B 8.859%、4B 7.829%**。本轮仅用 GPU 0，属于开发集小样本试跑。

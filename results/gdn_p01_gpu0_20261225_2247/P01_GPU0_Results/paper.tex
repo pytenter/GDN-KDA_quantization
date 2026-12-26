@@ -1,0 +1,14 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{booktabs,graphicx}
+\pagestyle{empty}
+\begin{document}
+\section*{Prefix allocation at a fixed draft budget}
+\input{A}
+\paragraph{Protocol.} Each common prefix is taken from a forced 15-draft trajectory. The subscript $p$ indicates the exact within-prompt permutation expectation. The tail excludes starts with 16 or fewer remaining tokens. Mean delivery $D$ includes one additional target token. Effects in this table measure allocation, not wall-clock performance.
+\clearpage
+\section*{Natural generation on one RTX 4090}
+\input{B_9B}
+\input{B_4B}
+\paragraph{Protocol.} Each model uses the same 32 development prompts. Decoding is greedy up to EOS or 4,096 output tokens. FULL40 and SHUFFLED run three times per prompt. All other methods run once. The randomized plan uses six other-fold calibration prompts matched by model, input length band and entropy. Realized budgets may differ. Times for control and switching are included.
+\end{document}

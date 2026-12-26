@@ -1,0 +1,25 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. End-to-end throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-e2e-main-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 88.455 (1.000$\times$) & 88.005 (1.000$\times$) & 86.460 (1.000$\times$) & 85.335 (1.000$\times$) & 74.874 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 172.310 (1.949$\times$) & 220.913 (2.509$\times$) & 241.214 (2.794$\times$) & 166.333 (1.957$\times$) & 142.077 (1.897$\times$) & 2.265$\times$ \\
+Draft \& Verify & 159.085 (1.800$\times$) & 208.248 (2.365$\times$) & 237.007 (2.744$\times$) & 167.713 (1.982$\times$) & 147.198 (1.965$\times$) & 2.191$\times$ \\
+SpecDec++ & 152.373 (1.724$\times$) & 191.977 (2.179$\times$) & 231.169 (2.679$\times$) & 157.206 (1.858$\times$) & 136.615 (1.823$\times$) & 2.074$\times$ \\
+SVIP & 165.239 (1.869$\times$) & 214.833 (2.440$\times$) & 242.575 (2.809$\times$) & 180.062 (2.122$\times$) & 154.326 (2.060$\times$) & 2.275$\times$ \\
+OWO & 163.342 (1.848$\times$) & 205.999 (2.339$\times$) & 229.418 (2.655$\times$) & 180.542 (2.128$\times$) & 153.272 (2.046$\times$) & 2.212$\times$ \\
+BanditSpec-15 & 155.879 (1.763$\times$) & 195.469 (2.219$\times$) & 217.733 (2.521$\times$) & 157.737 (1.855$\times$) & 132.211 (1.768$\times$) & 2.056$\times$ \\
+TAU40 (Ours) & \textbf{181.462 (2.053$\times$)} & \textbf{229.627 (2.608$\times$)} & \textbf{254.182 (2.941$\times$)} & \textbf{193.221 (2.277$\times$)} & \textbf{161.897 (2.161$\times$)} & \textbf{2.431$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +5.290\% & +3.942\% & +5.250\% & +16.339\% & +13.915\% & +7.309\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}

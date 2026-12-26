@@ -1,0 +1,119 @@
+{
+  "SPEED": "frozen high-entropy open_books panel, repeat",
+  "arms": [
+    "ar",
+    "fixed",
+    "dv",
+    "specpp",
+    "svip-tuned",
+    "owo",
+    "ucbspec",
+    "linearTau11",
+    "ucb4"
+  ],
+  "batch": 1,
+  "caps": {
+    "short": 1024,
+    "speed": 4096
+  },
+  "compact": false,
+  "counts": {
+    "short": {
+      "A1": 768,
+      "output_tokens": 2441916,
+      "packets": 857006,
+      "requests": 6912,
+      "rounds": 579538,
+      "second_turn": 1152
+    },
+    "speed": {
+      "A1": 128,
+      "output_tokens": 2751642,
+      "packets": 1049353,
+      "requests": 1152,
+      "rounds": 742591,
+      "second_turn": 0
+    }
+  },
+  "dev_fixed": {
+    "4B": {
+      "32K": 5,
+      "8K": 5,
+      "GSM": 5,
+      "HE": 7,
+      "MT": 3
+    },
+    "9B": {
+      "32K": 4,
+      "8K": 5,
+      "GSM": 5,
+      "HE": 8,
+      "MT": 3
+    }
+  },
+  "gpu": "2 x RTX 4090 TP1",
+  "greedy": true,
+  "jobs_sha256": "96f26c2cb7170d5e5e5a07ab91e3343e3a4e823575981bd46e902e246895d21d",
+  "main": 7168,
+  "measurement": "natural, fresh paired AR per GPU, one run per method, model and input",
+  "models": [
+    "9B",
+    "4B"
+  ],
+  "policy": {
+    "owo": {
+      "cap": 0.98,
+      "cost": "rolling affine total cost vs k-1, positive slope retained on rank loss",
+      "history": 8,
+      "initial": [
+        2,
+        5
+      ]
+    },
+    "ucb4": {
+      "action_range": [
+        1,
+        4
+      ],
+      "bonus_log_multiplier": 15,
+      "confidence": 0.05,
+      "initial": "ascending once",
+      "radius_scale_tps": 15.0,
+      "reward": "(accepted+1)/s"
+    },
+    "ucbspec": {
+      "action_range": [
+        1,
+        15
+      ],
+      "bonus_log_multiplier": 15,
+      "confidence": 0.05,
+      "initial": "ascending once",
+      "radius_scale_tps": 15.0,
+      "reward": "(accepted+1)/s"
+    }
+  },
+  "protocols": {
+    "short": "ae050a235f668dd97c6a1ca0cdeb92a24197b441e00f55b0e1a22230090c4822",
+    "speed": "db9efac0272f8683e4b516f15040ac800107e181a9853cb6575a24a8065aaee2"
+  },
+  "revision": "d212a163265c71e4757d1772ff93dac642b896c9",
+  "runtime": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  },
+  "seed": 1,
+  "single_chain": true,
+  "source_package": "4ff3531751f8c3101907eaed6144c366e76f38a42386b1431951ed86e6427c7f",
+  "stats": {
+    "bootstrap": 50000,
+    "primary": "TAU40/Best Fixed decode, 10 simultaneous two-sided 99.5% percentile intervals. All remaining intervals descriptive 95%.",
+    "seed": 446,
+    "strata": "task x GPU, MT category or SPEED length quartile within GPU",
+    "unit": "question / MT dialogue"
+  },
+  "supplementary": 896
+}

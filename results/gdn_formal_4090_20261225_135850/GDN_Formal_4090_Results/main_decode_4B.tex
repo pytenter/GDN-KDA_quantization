@@ -1,0 +1,25 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Qwen3.5-4B. Decode throughput (tokens/s) and paired speedup over AR.}
+\label{tab:gdn-decode-main-4B}
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & MT-Bench & GSM8K & HumanEval & SPEED 8K & SPEED 32K & Mean \\
+\midrule
+AR & 89.754 (1.000$\times$) & 89.939 (1.000$\times$) & 89.983 (1.000$\times$) & 87.305 (1.000$\times$) & 81.131 (1.000$\times$) & 1.000$\times$ \\
+Best Fixed (dev) & 177.802 (1.983$\times$) & 235.199 (2.614$\times$) & 274.588 (3.062$\times$) & 173.908 (2.001$\times$) & 168.504 (2.077$\times$) & 2.385$\times$ \\
+Draft \& Verify & 163.954 (1.828$\times$) & 222.001 (2.467$\times$) & 275.150 (3.067$\times$) & 175.452 (2.028$\times$) & 175.832 (2.166$\times$) & 2.320$\times$ \\
+SpecDec++ & 156.973 (1.750$\times$) & 203.572 (2.261$\times$) & 266.867 (2.977$\times$) & 164.048 (1.896$\times$) & 160.957 (1.982$\times$) & 2.186$\times$ \\
+SVIP & 170.442 (1.900$\times$) & 229.387 (2.549$\times$) & 281.653 (3.141$\times$) & 189.019 (2.179$\times$) & 186.083 (2.292$\times$) & 2.415$\times$ \\
+OWO & 168.247 (1.876$\times$) & 218.350 (2.426$\times$) & 259.302 (2.887$\times$) & 189.512 (2.185$\times$) & 184.501 (2.273$\times$) & 2.326$\times$ \\
+BanditSpec-15 & 160.321 (1.788$\times$) & 206.497 (2.294$\times$) & 244.356 (2.722$\times$) & 164.524 (1.893$\times$) & 154.788 (1.912$\times$) & 2.146$\times$ \\
+TAU40 (Ours) & \textbf{187.838 (2.094$\times$)} & \textbf{246.365 (2.738$\times$)} & \textbf{298.364 (3.323$\times$)} & \textbf{203.585 (2.347$\times$)} & \textbf{197.219 (2.430$\times$)} & \textbf{2.597$\times$} \\
+\midrule
+TAU40 vs. Best Fixed (dev) & +5.624\% & +4.745\% & +8.532\% & +17.272\% & +16.993\% & +8.901\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}

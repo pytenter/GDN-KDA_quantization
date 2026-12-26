@@ -1,0 +1,17 @@
+\begin{table*}[htbp]
+\centering
+\caption{Paired depth allocation on FORCE15 prefixes. Within-prompt permutations preserve the entire depth histogram. Estimates weight prompts equally.}
+\label{tab:p01-A}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Model & Input & Units & Starts & Tail & $k$ & $k_{p}$ & $L$ & $L_{p}$ & $D$ & $D_{p}$ & $\Delta D$ & 95\% CI & Gain (\%) \\
+\midrule
+9B & 8K & 16 & 5359 & 69 & 5.494 & 5.494 & 4.038 & 3.133 & 5.038 & 4.133 & +0.904 & [+0.509, +1.292] & +21.879 \\
+9B & 32K & 16 & 5663 & 56 & 4.769 & 4.769 & 3.197 & 2.314 & 4.197 & 3.314 & +0.883 & [+0.562, +1.231] & +26.627 \\
+4B & 8K & 16 & 5245 & 48 & 5.326 & 5.326 & 3.814 & 2.765 & 4.814 & 3.765 & +1.049 & [+0.620, +1.489] & +27.851 \\
+4B & 32K & 16 & 6384 & 64 & 6.806 & 6.806 & 5.235 & 4.285 & 6.235 & 5.285 & +0.949 & [+0.625, +1.296] & +17.960 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
