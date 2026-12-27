@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 27 日 · Qwen3.5-9B 和 4B 的 2,048 token 任务质量复测
+
+[质量主表](results/gdn_quality_dual2048_20261226_2229/) · [论文 PDF](results/gdn_quality_dual2048_20261226_2229/delivered/paper.pdf) · [代码与独立复算](deployment_variants/20261226/gdn_quality_dual2048_20261226_2229/)
+
+GSM8K 与 HumanEval 共 11,864 次正式生成。Fixed 和 TAU40 的 **5,932/5,932** 次投机输出均与同卡 aligned2 普通解码逐 token 一致。原版普通解码与 aligned2 的四组配对差值及区间另列。
+
 ## 12 月 26 日 · 单卡 P0-C 选深对照
 
 [TAU40 与 Hibana-style、SVIP、Best Fixed 的对比](results/gdn_p0c_hibana_20261226_1132/) · [论文表格](results/gdn_p0c_hibana_20261226_1132/paper.pdf) · [统计区间](results/gdn_p0c_hibana_20261226_1132/P0_local_results/comparisons.csv) · [代码与复算](deployment_variants/20261226/gdn_p0c_hibana_20261226_1132/)

@@ -1,0 +1,5 @@
+model,task,n,both_right,both_wrong,A0_only,A1_only,delta_pp,low95_pp,high95_pp,mcnemar_exact,A1_vs_A0_decode_pct
+9B,GSM8K,1319,1157,146,6,10,0.303,-0.303,0.910,0.454498,-4.635
+9B,HumanEval,164,136,26,2,0,-1.220,-3.049,0.000,0.5,-4.619
+4B,GSM8K,1319,1125,164,14,16,0.152,-0.682,0.986,0.855536,-5.582
+4B,HumanEval,164,124,37,2,1,-0.610,-3.049,1.220,1,-5.571

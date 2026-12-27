@@ -1,0 +1,66 @@
+{
+  "9B": {
+    "gpu": 0,
+    "qualification": 8,
+    "max_input": 436,
+    "formal": 5932,
+    "per_method": {
+      "A1_GSM": 1319,
+      "A1_HE": 164,
+      "A0_GSM": 1319,
+      "A0_HE": 164,
+      "Fixed_GSM": 1319,
+      "TAU40_GSM": 1319,
+      "Fixed_HE": 164,
+      "TAU40_HE": 164
+    },
+    "match_A1": {
+      "A0_GSM": 757,
+      "A0_HE": 148,
+      "Fixed_GSM": 1319,
+      "TAU40_GSM": 1319,
+      "Fixed_HE": 164,
+      "TAU40_HE": 164
+    },
+    "peak_MiB": {
+      "A1": 20104,
+      "A0": 20124,
+      "Spec": 22820
+    },
+    "started": "2026-12-26T22:32:06+08:00",
+    "finished": "2026-12-27T05:47:28+08:00",
+    "elapsed_seconds": 26122.847
+  },
+  "4B": {
+    "gpu": 1,
+    "qualification": 8,
+    "max_input": 436,
+    "formal": 5932,
+    "per_method": {
+      "A1_GSM": 1319,
+      "A1_HE": 164,
+      "A0_GSM": 1319,
+      "A0_HE": 164,
+      "Fixed_GSM": 1319,
+      "TAU40_GSM": 1319,
+      "TAU40_HE": 164,
+      "Fixed_HE": 164
+    },
+    "match_A1": {
+      "A0_GSM": 690,
+      "A0_HE": 147,
+      "Fixed_GSM": 1319,
+      "TAU40_GSM": 1319,
+      "TAU40_HE": 164,
+      "Fixed_HE": 164
+    },
+    "peak_MiB": {
+      "A1": 11231,
+      "A0": 11251,
+      "Spec": 13685
+    },
+    "started": "2026-12-26T22:32:06+08:00",
+    "finished": "2026-12-27T03:02:57+08:00",
+    "elapsed_seconds": 16251.215
+  }
+}

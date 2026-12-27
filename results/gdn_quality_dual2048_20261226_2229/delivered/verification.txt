@@ -1,0 +1,5 @@
+9B GSM8K validated 5276 scores and paired interval
+9B HumanEval validated 656 scores and paired interval
+4B GSM8K validated 5276 scores and paired interval
+4B HumanEval validated 656 scores and paired interval
+PASS: release SHA-256, 11864 unique scores, 5932 audited speculative outputs, 16 aggregates and 4 paired contrasts.
