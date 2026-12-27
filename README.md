@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 27 日 · 四张 RTX 4090 的 Snapshot、ReplaySSM 与 TAU40 实验
+
+[阶段汇总](results/gdn_p0_batch_20261227_1020/) · [全表](results/gdn_p0_batch_20261227_1020/TABLES.md) · [批量选深分析](results/gdn_p0_batch_20261227_1020/ANALYSIS.zh.md) · [复算代码](deployment_variants/20261227/gdn_p0_batch_20261227_1020/)
+
+已归档上海单请求 P0-A/B、本地 4B 多请求完整结果和上海 9B 固定 3 枚对照。9B 开发扫描快照包含双卡已配齐的 97 个组合，正式多请求自适应对照待验收。
+
 ## 12 月 27 日 · Qwen3.5-9B 和 4B 的 2,048 token 任务质量复测
 
 [质量主表](results/gdn_quality_dual2048_20261226_2229/) · [论文 PDF](results/gdn_quality_dual2048_20261226_2229/delivered/paper.pdf) · [代码与独立复算](deployment_variants/20261226/gdn_quality_dual2048_20261226_2229/)

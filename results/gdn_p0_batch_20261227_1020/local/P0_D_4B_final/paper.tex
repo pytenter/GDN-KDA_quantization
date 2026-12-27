@@ -1,0 +1,163 @@
+\documentclass[10pt]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{tikz,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{102B48}
+\definecolor{curve}{HTML}{007F77}
+\definecolor{light}{HTML}{D5DFE5}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\begin{document}\color{ink}
+{\large P0-D \quad GDN \quad Qwen3.5-4B \hfill GSM8K \quad RTX 4090}\par
+\section*{Fixed depth 3 \quad Paired batch effect}
+All 256 prompts have a fixed 256-token continuation. Intervals resample whole batches within device, retaining all three repetitions. The curve shows the equal-card geometric mean of paired decode ratios.\\[1em]
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[light] (0,0)--(13.6,0); \node[left] at (0,0) {-1.0\%};
+\draw[light] (0,1)--(13.6,1); \node[left] at (0,1) {1.4\%};
+\draw[light] (0,2)--(13.6,2); \node[left] at (0,2) {3.8\%};
+\draw[light] (0,3)--(13.6,3); \node[left] at (0,3) {6.2\%};
+\draw[light] (0,4)--(13.6,4); \node[left] at (0,4) {8.6\%};
+\draw[light] (0,5)--(13.6,5); \node[left] at (0,5) {11.0\%};
+\draw[dashed] (0,0.4166666666666667)--(13.6,0.4166666666666667);
+\draw[ink,thick] (1.54,0.7529166666666667)--(1.54,0.7575); \fill[curve] (1.54,0.7554166666666666) circle (2.7pt); \node[below] at (1.54,0){1};
+\draw[curve,thick] (1.54,0.7554166666666666)--(9.999999999999998,4.152916666666667);
+\draw[ink,thick] (9.999999999999998,4.079583333333333)--(9.999999999999998,4.204583333333333); \fill[curve] (9.999999999999998,4.152916666666667) circle (2.7pt); \node[below] at (9.999999999999998,0){10};
+\node at (6.8,-.8) {Initial requests per card};
+\end{tikzpicture}\par\medskip
+\begin{tabular}{rrrrrr}\toprule B & AR & Snapshot & Replay & Gain (\%) & 95\% CI (\%)\\\midrule
+1 & 93.361 & 215.601 & 217.353 & 0.813 & [0.807, 0.818]\\
+10 & 815.272 & 1185.145 & 1291.423 & 8.967 & [8.791, 9.091]\\
+\bottomrule\end{tabular}\end{center}
+Rates are tokens per second pooled over card-seconds. The ratio is computed separately on each card. Complete and incomplete input batches are included. Negative gains favor Snapshot.
+\newpage\section*{Development scan \quad decode throughput}
+\subsection*{Snapshot}\begin{center}\begin{tikzpicture}[x=1.02cm,y=.69cm,font=\scriptsize]
+\node at (1,0) {1};
+\node at (2,0) {2};
+\node at (3,0) {3};
+\node at (4,0) {4};
+\node at (5,0) {5};
+\node at (6,0) {6};
+\node at (7,0) {7};
+\node at (8,0) {8};
+\node at (9,0) {9};
+\node at (10,0) {10};
+\node at (11,0) {11};
+\node at (12,0) {12};
+\node at (13,0) {13};
+\node at (14,0) {14};
+\node at (15,0) {15};
+\node at (0,0) {B / $k$};
+\node at (0,-1){1};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (1,-1){157};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (2,-1){194};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (3,-1){215};
+\node[fill=curve!8!white,minimum width=.96cm,minimum height=.63cm] at (4,-1){225};
+\node[fill=curve!8!white,minimum width=.96cm,minimum height=.63cm] at (5,-1){\textbf{225}};
+\node[fill=curve!8!white,minimum width=.96cm,minimum height=.63cm] at (6,-1){223};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (7,-1){216};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (8,-1){208};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (9,-1){200};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (10,-1){191};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (11,-1){182};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (12,-1){174};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (13,-1){166};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (14,-1){159};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (15,-1){152};
+\node at (0,-2){10};
+\node[fill=curve!37!white,minimum width=.96cm,minimum height=.63cm] at (1,-2){1033};
+\node[fill=curve!45!white,minimum width=.96cm,minimum height=.63cm] at (2,-2){\textbf{1234}};
+\node[fill=curve!41!white,minimum width=.96cm,minimum height=.63cm] at (3,-2){1148};
+\node[fill=curve!40!white,minimum width=.96cm,minimum height=.63cm] at (4,-2){1100};
+\node[fill=curve!39!white,minimum width=.96cm,minimum height=.63cm] at (5,-2){1097};
+\node[fill=curve!36!white,minimum width=.96cm,minimum height=.63cm] at (6,-2){999};
+\node[fill=curve!35!white,minimum width=.96cm,minimum height=.63cm] at (7,-2){967};
+\node[fill=curve!32!white,minimum width=.96cm,minimum height=.63cm] at (8,-2){881};
+\node[fill=curve!29!white,minimum width=.96cm,minimum height=.63cm] at (9,-2){808};
+\node[fill=curve!28!white,minimum width=.96cm,minimum height=.63cm] at (10,-2){777};
+\node[fill=curve!25!white,minimum width=.96cm,minimum height=.63cm] at (11,-2){709};
+\node[fill=curve!23!white,minimum width=.96cm,minimum height=.63cm] at (12,-2){656};
+\node[fill=curve!23!white,minimum width=.96cm,minimum height=.63cm] at (13,-2){634};
+\node[fill=curve!21!white,minimum width=.96cm,minimum height=.63cm] at (14,-2){586};
+\node[fill=curve!20!white,minimum width=.96cm,minimum height=.63cm] at (15,-2){567};
+\end{tikzpicture}\end{center}
+\subsection*{ReplaySSM}\begin{center}\begin{tikzpicture}[x=1.02cm,y=.69cm,font=\scriptsize]
+\node at (1,0) {1};
+\node at (2,0) {2};
+\node at (3,0) {3};
+\node at (4,0) {4};
+\node at (5,0) {5};
+\node at (6,0) {6};
+\node at (7,0) {7};
+\node at (8,0) {8};
+\node at (9,0) {9};
+\node at (10,0) {10};
+\node at (11,0) {11};
+\node at (12,0) {12};
+\node at (13,0) {13};
+\node at (14,0) {14};
+\node at (15,0) {15};
+\node at (0,0) {B / $k$};
+\node at (0,-1){1};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (1,-1){156};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (2,-1){195};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (3,-1){216};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (4,-1){227};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (5,-1){\textbf{229}};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (6,-1){227};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (7,-1){220};
+\node[fill=curve!7!white,minimum width=.96cm,minimum height=.63cm] at (8,-1){212};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (9,-1){205};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (10,-1){195};
+\node[fill=curve!6!white,minimum width=.96cm,minimum height=.63cm] at (11,-1){187};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (12,-1){178};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (13,-1){170};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (14,-1){163};
+\node[fill=curve!5!white,minimum width=.96cm,minimum height=.63cm] at (15,-1){156};
+\node at (0,-2){10};
+\node[fill=curve!37!white,minimum width=.96cm,minimum height=.63cm] at (1,-2){1112};
+\node[fill=curve!45!white,minimum width=.96cm,minimum height=.63cm] at (2,-2){\textbf{1341}};
+\node[fill=curve!41!white,minimum width=.96cm,minimum height=.63cm] at (3,-2){1247};
+\node[fill=curve!40!white,minimum width=.96cm,minimum height=.63cm] at (4,-2){1194};
+\node[fill=curve!40!white,minimum width=.96cm,minimum height=.63cm] at (5,-2){1199};
+\node[fill=curve!36!white,minimum width=.96cm,minimum height=.63cm] at (6,-2){1085};
+\node[fill=curve!35!white,minimum width=.96cm,minimum height=.63cm] at (7,-2){1060};
+\node[fill=curve!32!white,minimum width=.96cm,minimum height=.63cm] at (8,-2){962};
+\node[fill=curve!29!white,minimum width=.96cm,minimum height=.63cm] at (9,-2){881};
+\node[fill=curve!28!white,minimum width=.96cm,minimum height=.63cm] at (10,-2){850};
+\node[fill=curve!25!white,minimum width=.96cm,minimum height=.63cm] at (11,-2){773};
+\node[fill=curve!23!white,minimum width=.96cm,minimum height=.63cm] at (12,-2){715};
+\node[fill=curve!23!white,minimum width=.96cm,minimum height=.63cm] at (13,-2){692};
+\node[fill=curve!21!white,minimum width=.96cm,minimum height=.63cm] at (14,-2){639};
+\node[fill=curve!20!white,minimum width=.96cm,minimum height=.63cm] at (15,-2){619};
+\end{tikzpicture}\end{center}
+Heatmap annotations round tok/s for readability. Bold marks the fastest measured depth in each row. Dashes indicate absent cells. Complete values are in rates.csv.
+\newpage\section*{Adaptive versus frozen fixed depth}
+\begin{center}\begin{tabular}{rlrrrrr}\toprule B & Arm & tok/s & E2E & $k$ & Delivered & Pad (\%)\\\midrule
+1 & S5 & 227.294 & 217.791 & 5.000 & 4.384 & 0.000\\
+1 & Stau & 229.123 & 217.961 & 5.660 & 4.935 & 16.960\\
+1 & R5 & 230.568 & 220.698 & 5.000 & 4.384 & 0.000\\
+1 & Rtau & 232.536 & 220.851 & 5.660 & 4.935 & 16.960\\
+10 & S2 & 1283.190 & 1249.475 & 2.000 & 2.744 & 0.000\\
+10 & Stau & 651.676 & 641.087 & 5.642 & 4.926 & 49.670\\
+10 & R2 & 1398.163 & 1355.900 & 2.000 & 2.744 & 0.000\\
+10 & Rtau & 684.515 & 672.898 & 5.642 & 4.926 & 49.670\\
+\bottomrule\end{tabular}\par\bigskip\begin{tabular}{rlrrrr}\toprule B & Contrast & Gain (\%) & 95\% CI & GPU 0 & GPU 1\\\midrule
+1 & best S-TAU/S-Fixed & 0.805 & [0.301, 1.306] & 0.722 & 0.889\\
+1 & best R-TAU/R-Fixed & 0.854 & [0.350, 1.354] & 0.775 & 0.933\\
+1 & best interaction & 0.048 & [0.020, 0.076] & 0.053 & 0.044\\
+1 & best R-TAU/S-TAU & 1.489 & [1.463, 1.516] & 1.499 & 1.480\\
+1 & common3 S-TAU/S-Fixed & 6.274 & [5.649, 6.915] & 5.996 & 6.552\\
+1 & common3 R-TAU/R-Fixed & 6.987 & [6.341, 7.637] & 6.698 & 7.276\\
+1 & common3 interaction & 0.671 & [0.643, 0.699] & 0.662 & 0.680\\
+1 & common3 R-TAU/S-TAU & 1.489 & [1.464, 1.516] & 1.499 & 1.480\\
+10 & best S-TAU/S-Fixed & -49.213 & [-50.021, -48.037] & -49.706 & -48.715\\
+10 & best R-TAU/R-Fixed & -51.041 & [-51.831, -49.785] & -51.637 & -50.437\\
+10 & best interaction & -3.600 & [-3.819, -3.355] & -3.840 & -3.358\\
+10 & best R-TAU/S-TAU & 5.039 & [4.964, 5.107] & 5.086 & 4.991\\
+10 & common3 S-TAU/S-Fixed & -45.012 & [-45.519, -44.390] & -45.216 & -44.807\\
+10 & common3 R-TAU/R-Fixed & -46.994 & [-47.523, -46.339] & -47.225 & -46.762\\
+10 & common3 interaction & -3.605 & [-3.700, -3.486] & -3.668 & -3.542\\
+10 & common3 R-TAU/S-TAU & 5.039 & [4.967, 5.109] & 5.086 & 4.991\\
+\bottomrule\end{tabular}\end{center} The interaction divides the adaptive speedup on ReplaySSM by the corresponding speedup on Snapshot. Best uses the frozen depth of each backend. Common3 uses depth three on both.
+\end{document}

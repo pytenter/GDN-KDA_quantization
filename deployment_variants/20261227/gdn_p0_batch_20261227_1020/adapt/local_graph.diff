@@ -1,0 +1,101 @@
+diff -ru before/src/archive_d.py src/archive_d.py
+--- before/src/archive_d.py	2026-12-27 10:21:07
++++ src/archive_d.py	2026-12-27 10:34:56
+@@ -38,9 +38,9 @@
+     rows=[];requests=[];matrix=[]
+     plan=read(ops/'protocol.json')
+     receipt(d/'protocol.json',plan)
+-    receipt(d/'lineage.json',dict(site=plan['site'],profile=profile,legacy_profile=PARENT_ID if plan['site']=='sh' else None,
++    receipt(d/'lineage.json',dict(site=plan['site'],profile=profile,predecessor=PRIOR,fixed_and_ar_blocks=len(inherited()['blocks']),legacy_profile=PARENT_ID if plan['site']=='sh' else None,
+       copied_blocks=len(legacy()['blocks']) if plan['site']=='sh' else 0,
+-      scope='Only prior 9B batches with sealed, verified digests retained. Audit-only numeric histogram roundtrip correction; timing, model, method and inputs frozen.'))
++      scope='Reused sealed non-adaptive blocks only, per-block protocol_id retained. Rebuilt adaptive draft attention metadata for each capture size. All TAU40 qualification and measurements use this revision.'))
+     receipt(d/'panel.json',read(home/'data'/(model+'.panel.json')))
+     if which=='final':receipt(d/'freeze.json',read(ops/model/'freeze.json'))
+     for ok in sorted((home/'raw'/model).rglob('ok.json')):
+diff -ru before/src/decide_batch.py src/decide_batch.py
+--- before/src/decide_batch.py	2026-12-27 10:21:07
++++ src/decide_batch.py	2026-12-27 10:34:56
+@@ -71,6 +71,17 @@
+         with (d.draft_tp_context(d.draft_runner.tp_group),
+               self.eagle.speculative_moe_backend_context(),self.eagle.speculative_moe_a2a_backend_context(),
+               self.forward_context(self.ForwardContext(attn_backend=self.backend))):
++            # Rebind each segment to the native per-size metadata, not the
++            # views left over from the last native capture (normally B=1).
++            assert self.static.batch_size==self.b and len(self.backend.attn_backends)==14
++            before=[a.forward_metadata.kv_indptr.numel() for a in self.backend.attn_backends]
++            self.backend.init_forward_metadata_out_graph(self.static,in_capture=True)
++            self.static.mark_forward_metadata_ready()
++            for step,a in enumerate(self.backend.attn_backends):
++                ptr=a.forward_metadata.kv_indptr
++                assert ptr.numel()==self.b+1 and ptr.data_ptr()==self.backend.kv_indptr[step].data_ptr()
++                assert a.forward_metadata.kv_indices.data_ptr()==self.backend.cuda_graph_kv_indices[step].data_ptr()
++            print("D_CAPTURE_KV",self.b,"before",sorted(set(before)),"after",self.b+1,"steps",14,flush=True)
+             for j in range(14):
+                 self.step[j]=self._graph(lambda:self.advance(j))
+                 self.predict[j+1]=self._graph(lambda:self.choose(j+1))
+diff -ru before/src/logic_d.py src/logic_d.py
+--- before/src/logic_d.py	2026-12-27 10:21:55
++++ src/logic_d.py	2026-12-27 10:34:56
+@@ -26,6 +26,8 @@
+             obj['summary'][name]={int(k):v for k,v in hist.items()}
+         # Exact byte-level roundtrip guarantees neither values nor keys were lost.
+         assert canonical(obj)==gzip.decompress(raw)
++        if obj['protocol']==PRIOR:
++            assert inherited()['batches'][str(f.resolve().relative_to(ROOT))]==sig(raw)
+         if obj['protocol']==PARENT_ID:
+             assert f.resolve().is_relative_to(ROOT/'raw') or f.resolve().is_relative_to(ROOT/'history')
+             assert legacy()['batches'][str(f.resolve().relative_to(ROOT))]==sig(raw)
+@@ -39,7 +41,17 @@
+     info=json.loads((ROOT/'data/parent_seal.json').read_bytes())
+     assert info['protocol']==PARENT_ID and info['source']=='46bc108fa31b703f782cde4694895eff42c2d6256c8add18a42a3a143165e47b'
+     return info
++PRIOR='d9c7e0ef681b15667b2883073d148d6e174a197aea97e54ecfbb3fd83c518cca'
++@lru_cache(None)
++def inherited():
++    m=json.loads((ROOT/'data/prev_seal.json').read_bytes())
++    assert m['protocol']==PRIOR and m['engine']=='5de026b633a08aefa692e1283fd4f50a9242af526e170c162273130cd1019420'
++    return m
+ def check_block(ok,actual,profile):
++    if actual==PRIOR:
++        assert profile==sig((ROOT/'ops/protocol.json').read_bytes())
++        assert inherited()['blocks'][str(ok.relative_to(ROOT))]==sig(ok.read_bytes())
++        return
+     if actual==profile:return
+     assert actual==PARENT_ID and profile==sig((ROOT/'ops/protocol.json').read_bytes())
+     assert legacy()['blocks'][str(ok.relative_to(ROOT))]==sig(ok.read_bytes())
+@@ -140,9 +152,10 @@
+     fields=('batch','model','gpu','group','limit','split','rep')
+     if rec['protocol']!=ref['protocol']:
+         # Only the original same-device A0 with a verified immutable digest may be reused.
+-        assert rec['protocol']==sig((ROOT/'ops/protocol.json').read_bytes())
+-        assert ref['protocol']==PARENT_ID and ref['backend']=='A' and ref['model']=='9B'
+-        path=ROOT/'raw'/key('9B',ref['batch'],ref['gpu'],ref['split'],'A',0,ref['rep'])/("batch%04d.json.gz"%ref['group'])
++        assert rec['protocol'] in (PRIOR,sig((ROOT/'ops/protocol.json').read_bytes()))
++        assert ref['protocol'] in (PRIOR,PARENT_ID) and ref['backend']=='A'
++        assert ref['model']==('9B' if os.environ['D_SITE']=='sh' else '4B')
++        path=ROOT/'raw'/key(ref['model'],ref['batch'],ref['gpu'],ref['split'],'A',0,ref['rep'])/("batch%04d.json.gz"%ref['group'])
+         assert canonical(read(path))==canonical(ref)
+     assert all(rec[f]==ref[f] for f in fields)
+     for a,b in zip(rec['requests'],ref['requests'],strict=True):
+diff -ru before/src/queue_d.py src/queue_d.py
+--- before/src/queue_d.py	2026-12-27 10:21:07
++++ src/queue_d.py	2026-12-27 10:34:56
+@@ -96,7 +96,16 @@
+         oldfiles=names(HOME/'history/live.sha256'); newfiles=names(OPS/'live.sha256')
+         changes={k for k in oldfiles.keys() | newfiles.keys() if oldfiles.get(k)!=newfiles.get(k)}
+         allowed={'src/'+s+'.py' for s in ('logic_d','gate','queue_d','archive_d','admit_d','selftest_d')}
+-        assert changes<=allowed|{'data/parent_seal.json'},changes
++        assert changes<=allowed|{'data/parent_seal.json','src/decide_batch.py','data/prev_seal.json'},changes
++    parent_file=HOME/'audit_parent/protocol.json'
++    parent_meta=read(parent_file)
++    assert sha(parent_file)==PRIOR and parent_meta['engine']==sha(HOME/'audit_parent/live.sha256')==inherited()['engine']
++    assert parent_meta['site']==SITE and parent_meta['assigned']==ASSIGNED[SITE]
++    assert parent_meta['devices']==sig(canonical(devices)) and parent_meta['versions']==state['versions']
++    assert parent_meta['parent']==sha(p/'protocol.json') and canonical(parent_meta['settings'])==canonical(plan())
++    def filemap(path):return {s[66:]:s[:64] for s in path.read_text().splitlines()}
++    f,g=filemap(HOME/'audit_parent/live.sha256'),filemap(OPS/'live.sha256')
++    assert {k for k in f.keys()|g.keys() if f.get(k)!=g.get(k)}=={'src/decide_batch.py','src/logic_d.py','src/queue_d.py','src/archive_d.py','data/prev_seal.json'}
+     frozen=dict(settings=plan(),site=SITE,assigned=ASSIGNED[SITE],engine=sha(OPS/'live.sha256'),parent=sha(p/'protocol.json'),devices=sig(canonical(devices)),
+        origin_commit='1a8b1a713a327bfa47b5356f184cdaacecff4d1e',versions=state['versions'],command='src/entry.sh')
+     receipt(OPS/'protocol.json',frozen)
