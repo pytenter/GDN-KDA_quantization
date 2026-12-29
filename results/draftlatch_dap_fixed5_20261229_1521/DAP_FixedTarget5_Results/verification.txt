@@ -1,0 +1,18 @@
+P1 9B 8K all 5359 PASS
+P1 9B 8K reach4 1697 PASS
+P1 9B 32K all 5663 PASS
+P1 9B 32K reach4 1755 PASS
+P1 4B 8K all 5245 PASS
+P1 4B 8K reach4 1701 PASS
+P1 4B 32K all 6384 PASS
+P1 4B 32K reach4 3019 PASS
+P0-1 9B 8K all 5359 PASS
+P0-1 9B 8K reach4 1697 PASS
+P0-1 9B 32K all 5663 PASS
+P0-1 9B 32K reach4 1755 PASS
+P0-1 4B 8K all 5245 PASS
+P0-1 4B 8K reach4 1701 PASS
+P0-1 4B 32K all 6384 PASS
+P0-1 4B 32K reach4 3019 PASS
+PASS 2 archives, 16 cells, 10000 paired draws per cell, 22651 eligible rounds counted once.
+PASS CPU: tied scores, degenerate labels, duplicated requests, clipping

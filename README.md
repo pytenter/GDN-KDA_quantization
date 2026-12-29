@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 29 日 · DraftLatch 的固定五枚接受预测
+
+[中文报告](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/REPORT.zh.md) · [预测曲线](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/figure_dap_dynamic.pdf) · [论文表格](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/table_dap_dynamic.tex) · [分析与复算代码](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/) · [脱敏结果包](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results.zip)
+
+在 SPEED-Bench 的 32 道已曝光开发题上，Qwen3.5-9B 和 4B 共保留 **22,651 个有效轮次**。始终预测前五枚草稿能否连续被接受。观察从 1 枚增加至 4 枚时，四组 AUROC 均逐步提高，累计提高 0.056–0.079，Brier 分数均逐步下降，累计下降 0.074–0.090。该分析只衡量预测质量。
+
 ## 12 月 27 日 · 四张 RTX 4090 的 Snapshot、ReplaySSM 与 TAU40 实验
 
 [阶段汇总](results/gdn_p0_batch_20261227_1020/) · [全表](results/gdn_p0_batch_20261227_1020/TABLES.md) · [批量选深分析](results/gdn_p0_batch_20261227_1020/ANALYSIS.zh.md) · [复算代码](deployment_variants/20261227/gdn_p0_batch_20261227_1020/)

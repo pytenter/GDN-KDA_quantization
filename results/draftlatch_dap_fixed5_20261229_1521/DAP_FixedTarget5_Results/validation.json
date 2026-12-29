@@ -1,0 +1,141 @@
+{
+  "source": "P1",
+  "model_hashes": {
+    "9B": "7e36b8b6cdfa27d21170196c86ba734c4af0648349749062892dfae7679d6816",
+    "4B": "054a4ec4162978d96052dadd67fe9d8f567bd0cb23ad3068aefe3f34e578a9f1"
+  },
+  "panel_sha256": "fed000ab7256805534cccf4b7707eeee8b69044f3bdf602a00685f9e3c066fc1",
+  "jobs_sha256": "db7a2c79417237ceb7bb59c5da2b04de71463f0b883baf16c0048a65948a275d",
+  "protocol_sha256": "00178dab8126b5fceed53d6243e74648083d26f0a86cb7267440eb56e2d21009",
+  "archive_sha256": "30e4a2fd9bf4b873ac83b17e5db8e986e823546fdec9606eddcc013c05c94a1b",
+  "reference_function_equal": true,
+  "suffix_nan_invariance": true,
+  "original_scores_sha256": "a02b25742639d7a18b4d27daa8880a70c0b888fe89b97ebe73eb08f757d6202f",
+  "r2_matched": true,
+  "numpy": "2.3.5",
+  "python": "3.11.16",
+  "bootstrap": 10000,
+  "seed": 446,
+  "device": "cpu",
+  "cells": [
+    {
+      "source": "P1",
+      "model": "9B",
+      "context": "8K",
+      "N": 5359,
+      "positive": 1596,
+      "reachable": 1697,
+      "reachable_positive": 1402,
+      "counts_match": true,
+      "m3_auroc": 0.9591334834561823,
+      "m3_brier": 0.07585653152499817,
+      "m3_auroc_reference": 0.959133,
+      "m3_brier_reference": 0.075857,
+      "m3_validated": true,
+      "public_pairs": 21436,
+      "max_abs_vs_scores": 0.0,
+      "m3_max_abs_vs_scores": 0.0,
+      "force_side_depth_mismatches": null,
+      "comparison": {
+        "label": "849657e4e31ba2418b238f0bb823a047fe3604de0ec0760f0a7b3824177c9b1e",
+        "feature": "66901f9cc104bf0e8c0842d36cf38fe7e3f0a10bfea5ede91a147d6ad995faf6",
+        "pred": "def615084cc038846a193741ca7cd534d0a5711d8090305efc116ae56746d6b6",
+        "reach": "f34911282f5bd45946e66f8e3b350fa101ea211fde515b581bf5add45ca0f3c3"
+      }
+    },
+    {
+      "source": "P1",
+      "model": "9B",
+      "context": "32K",
+      "N": 5663,
+      "positive": 1599,
+      "reachable": 1755,
+      "reachable_positive": 1300,
+      "counts_match": true,
+      "m3_auroc": 0.9263282169466153,
+      "m3_brier": 0.09834008204389351,
+      "m3_auroc_reference": 0.926328,
+      "m3_brier_reference": 0.09834,
+      "m3_validated": true,
+      "public_pairs": 22652,
+      "max_abs_vs_scores": 0.0,
+      "m3_max_abs_vs_scores": 0.0,
+      "force_side_depth_mismatches": null,
+      "comparison": {
+        "label": "c88690a36f0d040fc243d1a1b39dcc87ac9c0f1f11f56bd4fbfc109c86a48633",
+        "feature": "01b54babb55b92d9530bd85bc7a28d6aee08b3c63f23f8b42436374de7b03311",
+        "pred": "b5ad297c069901a2c1646215d232003d0d477dd967d63e466ebfaa0293e5ca56",
+        "reach": "7842cd2b83a0f8863b25aeeb18247bb94dd78eb0d8d4fbc6fb5be24c6ec595cd"
+      }
+    },
+    {
+      "source": "P1",
+      "model": "4B",
+      "context": "8K",
+      "N": 5245,
+      "positive": 1623,
+      "reachable": 1701,
+      "reachable_positive": 1406,
+      "counts_match": true,
+      "m3_auroc": 0.9545966271021923,
+      "m3_brier": 0.08269938377566408,
+      "m3_auroc_reference": 0.954597,
+      "m3_brier_reference": 0.082699,
+      "m3_validated": true,
+      "public_pairs": 20980,
+      "max_abs_vs_scores": 0.0,
+      "m3_max_abs_vs_scores": 0.0,
+      "force_side_depth_mismatches": null,
+      "comparison": {
+        "label": "8c6635f419490a6b5904f2684821d744c6ed2bdeb843eece8be333f556632f31",
+        "feature": "a49bf10980224d2074634287adffd8dc255f0c2a206a58521521df9d4b3c1080",
+        "pred": "c3d3cb2bf98d7e0c73f8612867f25e69af8a41a9f4cf3a60857e138f01e61425",
+        "reach": "d453d4266e98c15849a04e50c70acf5ec5751efeafa385d8270894085b1c4e37"
+      }
+    },
+    {
+      "source": "P1",
+      "model": "4B",
+      "context": "32K",
+      "N": 6384,
+      "positive": 2617,
+      "reachable": 3019,
+      "reachable_positive": 2366,
+      "counts_match": true,
+      "m3_auroc": 0.9277102634659192,
+      "m3_brier": 0.10839881653244754,
+      "m3_auroc_reference": 0.92771,
+      "m3_brier_reference": 0.108399,
+      "m3_validated": true,
+      "public_pairs": 25536,
+      "max_abs_vs_scores": 0.0,
+      "m3_max_abs_vs_scores": 0.0,
+      "force_side_depth_mismatches": null,
+      "comparison": {
+        "label": "489c3b3779e8edcd19f98c91e780a319ca36bb56b62c7d5ce8d7a18328238e39",
+        "feature": "c77f7084936fead19e2ad44e159636eba3d5f5088dbf59ca06507cc718ce680a",
+        "pred": "ea874e2628f63c59d7bf00d2de42e09726ffd28d9eb9dc06ad47684a2f5dea0f",
+        "reach": "61e8f2d14b0bbf3c9e35830ace08c01640ead6f2028bf4540ed48f56187c5e56"
+      }
+    }
+  ],
+  "verified": true,
+  "cross_archive": {
+    "secondary": "P0-1",
+    "primary": "P1",
+    "pooled": false,
+    "matches_by_cell": 4,
+    "keys": [
+      "label",
+      "feature",
+      "pred",
+      "reach"
+    ],
+    "p01_ols_mismatch_total": 0,
+    "secondary_direct_predictor_check": "not requested on second archive, same frozen hash checked"
+  },
+  "published_snapshot": "adff779",
+  "m3_checked": 22651,
+  "analysis_sha256": "743edf5fa322a323affb1c910b5eebe0baad77b357bf56531b5aa3c932ada11e",
+  "qc_note": "Published anonymous identifiers restored in historical sorted order. All labels and public scores subsequently matched."
+}
