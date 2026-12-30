@@ -1,0 +1,5 @@
+model,dataset,pairs,A1_single104_equal,scored,confirmed_correct,pending,limit,unparsed_gsm
+9B,GSM,1319,1319,1319,1161,0,6,0
+4B,GSM,1319,1319,1319,1136,0,9,1
+9B,HE,164,164,146,123,18,0,
+4B,HE,164,164,143,113,21,1,

@@ -1,0 +1,11 @@
+--- formal/v3_segments.py
++++ DL20556/v3_segments.py
+@@ -136,7 +136,7 @@
+             self.carry.copy_(self.static.spec_info.hidden_states)
+             M=self.depth
+             assert M in (7,15)
+-            pieces=[(a,b) for a in range(M-1) for b in range(a+1,M)]
++            pieces=[(a,a+1) for a in range(M-1)]
+             plain=[]
+             observations=[(a,b) for b in range(1,M) for a in range(b) if a==0 or b-a<=6]
+             for k,l in pieces:

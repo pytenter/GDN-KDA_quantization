@@ -1,0 +1,9 @@
+stage,model,lane,old_requests,new_requests,old_graph_count,new_graph_count,old_adjacent,new_adjacent,old_extra,new_extra,new_policy_graphs,same_config_without_method_list,normalized_args_identical,common_settings_hash,target_split,extend_split
+short,4B,0,1536,1728,379,315,14,14,91,0,27,True,True,37c93ca34fad59237edf1540c0d032c2321792a7e83ac60ccbe418336db940ba,32,32
+short,4B,1,1536,1728,379,315,14,14,91,0,27,True,True,37c93ca34fad59237edf1540c0d032c2321792a7e83ac60ccbe418336db940ba,32,32
+short,9B,0,1536,1728,379,315,14,14,91,0,27,True,True,a173b0c19885d58d1403a9e36c1048475c72658b936f9ed99def8c56deefe229,32,32
+short,9B,1,1536,1728,379,315,14,14,91,0,27,True,True,a173b0c19885d58d1403a9e36c1048475c72658b936f9ed99def8c56deefe229,32,32
+speed,4B,0,256,224,379,301,14,14,91,0,13,True,True,37c93ca34fad59237edf1540c0d032c2321792a7e83ac60ccbe418336db940ba,32,32
+speed,4B,1,256,224,379,301,14,14,91,0,13,True,True,37c93ca34fad59237edf1540c0d032c2321792a7e83ac60ccbe418336db940ba,32,32
+speed,9B,0,256,224,379,301,14,14,91,0,13,True,True,a173b0c19885d58d1403a9e36c1048475c72658b936f9ed99def8c56deefe229,32,32
+speed,9B,1,256,224,379,301,14,14,91,0,13,True,True,a173b0c19885d58d1403a9e36c1048475c72658b936f9ed99def8c56deefe229,32,32

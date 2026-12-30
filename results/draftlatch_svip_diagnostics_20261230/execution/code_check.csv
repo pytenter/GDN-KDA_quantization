@@ -1,0 +1,21 @@
+model,fn,old_line,new_line,ast_identical,difference
+4B,decision,222,234,True,
+4B,scalar,215,227,True,
+4B,request,692,709,True,
+4B,select,210,222,True,
+4B,piece,315,327,True,
+4B,draft,378,393,True,
+4B,verify,398,413,False,06_cost only: clone draft_token
+4B,process,610,626,True,
+4B,segmented_chain,322,334,False,only dispatch methods in route
+4B,ev,191,203,True,
+9B,decision,222,234,True,
+9B,scalar,215,227,True,
+9B,request,692,709,True,
+9B,select,210,222,True,
+9B,piece,315,327,True,
+9B,draft,378,393,True,
+9B,verify,398,413,False,06_cost only: clone draft_token
+9B,process,610,626,True,
+9B,segmented_chain,322,334,False,only dispatch methods in route
+9B,ev,191,203,True,

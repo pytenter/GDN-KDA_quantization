@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 30 日 · DraftLatch single104 双 RTX 4090 D 实测
+
+[中文报告与八方法表](results/draftlatch_single104_20261229_2330/REPORT.zh.md) · [逐请求数据与复算](results/draftlatch_single104_20261229_2330/) · [同题开销与时间线](results/draftlatch_svip_diagnostics_20261230/) · [脱敏下载包](results/DraftLatch_DL20556_GPU_checked.zip)
+
+两卡共 **20,556 条正式请求**，另有 464 条资格。9B 和 4B 的综合解码吞吐相对开发集最佳固定深度分别提升 **9.723% 和 9.346%**，相对 SVIP 分别提升 **1.696% 和 3.010%**。GPU 队列已审计，HumanEval 任务质量有 39 项待隔离判题。普通 RTX 4090 的执行诊断单独列出。
+
 ## 12 月 30 日 · DraftLatch 双 RTX 4090 补测
 
 [结果与限制](results/draftlatch_p0_20261229_183729/) · [中文报告](results/draftlatch_p0_20261229_183729/DraftLatch_P0_Results/REPORT.zh.md) · [实验代码](deployment_variants/20261229/draftlatch_p0_20261229_183729/) · [脱敏结果包](results/draftlatch_p0_20261229_183729/DraftLatch_P0_Results.zip)

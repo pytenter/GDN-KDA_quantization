@@ -1,0 +1,11 @@
+workload,k
+4B/32K,4
+4B/8K,4
+4B/GSM,5
+4B/HE,7
+4B/MT,3
+9B/32K,4
+9B/8K,5
+9B/GSM,5
+9B/HE,8
+9B/MT,3
