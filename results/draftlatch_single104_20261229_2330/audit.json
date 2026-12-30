@@ -41,9 +41,8 @@
   "jobs_sha256": "e26006c5ea1f7c64a19dc81b620f6525b17345f27767d5c57c528f44f50b293c",
   "measurement_package_sha256": "c8c844bdd098db1ee1d1b84544e78964c4c4ef53ef03930eafcbe989d0261c15",
   "queue_audited": true,
-  "scored": false,
-  "quality_pending": 39,
-  "pending_reason": "39 HumanEval pairs require original isolated runtime",
+  "scored": true,
+  "quality_pending": 0,
   "main": 7168,
   "ablation_members": 3328,
   "seconds_qual_to_audit": 59960.536064,
@@ -60,5 +59,10 @@
       73,
       74
     ]
-  }
+  },
+  "scored_pairs": 2966,
+  "previously_graded_unchanged": 2927,
+  "human_eval_rescored": 39,
+  "unchanged_preexisting_csv": 23,
+  "upstream_review_sha256": "4551e9cae119c7ff08cb3e29ac785e0570c8d4bb359e1ff8032fc40a153c7935"
 }

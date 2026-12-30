@@ -159,19 +159,45 @@ def check():
     pairs,costs=cost([r for r in rows if r["phase"]=="06_cost"])
     compare("cost_pairs",pairs)
     compare("cost",costs)
-    q=load("quality_pairs_partial.csv")
-    refs={r["ref_ar"] for r in q}
-    need(len(q)==len(refs)==2966 and refs=={r["ref_ar"]for r in rows if r["phase"]=="08_quality"},"quality pairs")
+    q=load("quality_pairs.csv")
+    need(meta["queue_audited"] and meta["scored"] and meta["quality_pending"]==0,"stage status")
+    evidence=json.loads((base/"sandbox_check.json").read_text())
+    need(evidence["image"]=="b073606a73178ba2c1c10f32312ad92e97ef2cbc6cd790e871f9dda07cd4ff02" and evidence["rc"]==0 and evidence["reference_passed"]==164 and evidence["new_cases"]==39,"isolated grading")
+    rq=group([z for z in rows if z["phase"]=="08_quality"],["model","unit"])
+    known=set()
+    new=collections.Counter()
     for x in q:
-        need(x["a1_equals_single104"]=="1" and all(index[x["ref_ar"]][k]==x[k] for k in ("model","dataset","unit","stop")),"quality join")
-        need((x["correct"]=="" and x["dataset"]=="HE" and x["status"]=="pending") or (x["correct"] in ("0","1") and x["status"]!="pending"),"score")
-    need(sum(x["correct"]=="" for x in q)==39,"pending")
+        key=(x["model"],x["unit"])
+        need(key not in known and key in rq,"quality key")
+        known.add(key)
+        pair=rq[key]
+        need(len(pair)==2 and {r["arm"] for r in pair}=={"ar","single104"},"quality arms")
+        need(all(r["cap"]=="2048" and r["dataset"]==x["dataset"] and r["stop"]==x["stop"] and r["ids_equal"]==x["a1_equals_single104"]=="1" for r in pair),"quality consistency")
+        need(x["correct"] in ("0","1") and x["status"]!="pending","complete score")
+        if x["dataset"]=="HE":
+            need(x["correct"]==str(int(x["status"]=="passed")) and x["score_source"] in {"archived_A1_exact","isolated_rescore"},"HE outcomes")
+            if x["score_source"]=="isolated_rescore":new[x["status"]]+=1
+        else:need(x["dataset"]=="GSM" and x["score_source"] in {"gsm_rescored","archived_A1_exact"},"GSM outcomes")
+    need(known==set(rq) and len(q)==2966,"quality coverage")
+    codes={"41":"passed","42":"syntax","43":"failed","44":"runtime","142":"timeout","152":"timeout"}
+    counts=collections.Counter()
+    for k,v in evidence["status_counts"].items():counts[codes[k]]+=v
+    need(new==counts,"HE runtime counts")
+    print("Isolated scoring 164 reference checks and 39 additional cases OK")
     grid=group(q,["model","dataset"])
-    for cell in load("quality_partial.csv"):
-        sub=grid[cell["model"],cell["dataset"]]
+    need(len(grid)==4 and len(load("quality.csv"))==4,"quality cells")
+    for cell in load("quality.csv"):
+        m,d=cell["model"],cell["dataset"]
+        sub=grid.pop((m,d))
         n=len(sub)
-        pending=sum(x["correct"]=="" for x in sub)
-        for k,v in dict(pairs=n,A1_single104_equal=n,scored=n-pending,confirmed_correct=sum(x["correct"]=="1"for x in sub),pending=pending,limit=sum(x["stop"]=="length"for x in sub)).items():
+        n_ok=sum(int(x["correct"]) for x in sub)
+        need(n=={"GSM":1319,"HE":164}[d],"task coverage")
+        for k,v in dict(n=n,correct=n_ok,reused=sum(x["score_source"]=="archived_A1_exact"for x in sub),length=sum(x["stop"]=="length"for x in sub)).items():
             need(int(cell[k])==v,k)
-    print("Quality aggregation OK; 39 HumanEval scores pending. No private outputs executed.")
+        need(int(cell["reused"])==({"9B":146,"4B":143}[m] if d=="HE" else {"9B":717,"4B":649}[m]),"archive counts")
+        for k in ("A1_pct","single104_pct"):need(math.isclose(100*n_ok/n,float(cell[k]),abs_tol=1e-9),"accuracy")
+        need(float(cell["match_pct"])==100,"pairing")
+        print(m,d,n_ok,n,"%.3f%%"%(100*n_ok/n))
+    need(not grid,"all quality groups")
+    print("Quality 2,966 pairs fully scored. No model-generated programs run in public recomputation.")
 if __name__=="__main__": check()

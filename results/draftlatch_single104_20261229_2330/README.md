@@ -1,8 +1,8 @@
 # DraftLatch single104 · 两张 RTX 4090 D
 
-[中文报告与完整八方法表](REPORT.zh.md) · [逐请求记录](requests.csv) · [审计摘要](audit.json) · [任务质量进度](quality_partial.csv) · [单目标决策实现](controller104.py) · [复算脚本](recompute.py) · [独立执行开销诊断](../draftlatch_svip_diagnostics_20261230/)
+[中文报告与完整八方法表](REPORT.zh.md) · [逐请求记录](requests.csv) · [审计摘要](audit.json) · [任务质量结果](quality.csv) · [单目标决策实现](controller104.py) · [复算脚本](recompute.py)
 
-**GPU 队列已通过审计，HumanEval 仍有 39 项待判。** 每张卡完成 10,278 条正式请求，两卡共 20,556 条，另有 464 条资格请求。自资格开始至最后阶段审计约 16 小时 39 分钟。16,310 条正式投机记录与本批对应 A1 核验通过。主表、消融和成本复算不依赖 HumanEval 的代码通过率。
+**GPU 队列与任务质量评分均已通过核验，没有待判题。** 每张卡完成 10,278 条正式请求，两卡共 20,556 条，另有 464 条资格请求。自资格开始至最后阶段审计约 16 小时 39 分钟。16,310 条正式投机记录与本批对应 A1 核验通过。主表、消融和成本复算不依赖 HumanEval 的代码通过率。
 
 |模型|对 A1 的综合解码倍率|对开发集最佳 Fixed 的解码增益|对 SVIP 的解码增益|对 SVIP 的端到端增益|
 |---|---:|---:|---:|---:|
@@ -28,7 +28,7 @@
 - [资格记录](qualification.csv) 单列。正式记录的前 17 列可重建原始 jobs.csv，按原顺序、UTF-8 和 LF 写出后与冻结摘要一致。ref_ar 和 mt_history 指向同批的参考请求。depth_hist 按 1–15 枚顺序记录轮数。耗时单位为秒。
 - main、abl、cf、tau 各自包含 rates、comparisons、depth、by_gpu 四份 CSV。区间按题分层配对，前三个大面板 main、abl、tau 各重采样 50,000 次，cf 和开销各 10,000 次。每题单次主测无法估计同题反复测速的波动。
 - [固定开销](cost.csv) 使用同轨迹额外读回的秒差和实际验证次数。cf_oof、cf_brier、p1_actions、p1_replay 是历史 22,651 个有效起点的预测诊断，不能充当这批在线速度。
-- [逐题质量](quality_pairs_partial.csv) 中每行代表一对输出。GSM8K 使用原评分器复算，HumanEval 仅复用完全匹配的历史评分。待判项 correct 留空，9B 有 18 项，4B 有 21 项。缺少原隔离容器环境，未生成完整评分凭据。
+- [逐题质量](quality_pairs.csv) 每行代表一对输出。HumanEval 复用 289 个精确匹配的评分，原隔离镜像补判 39 个，其余为 GSM8K。详见 [补判结果](HumanEval_new39.csv)。
 - 仅发布汇总、脱敏测量值和核验标记。原文、token 序列、头参数、设备 UUID 和原始日志留在授权环境。
 
 ## 复算
@@ -40,4 +40,4 @@ sha256sum -c SHA256SUMS
 python3 -B recompute.py
 ```
 
-脚本验证题单摘要、配对、计数和固定深度，并重算上述四组在线面板、成本表及当前质量覆盖。完整 token、候选链和历史评分可复用性由授权服务器核验，公开文件无法独立重做这些私有检查。export.sha256 记录服务器本次脱敏导出的原始文件摘要，SHA256SUMS 覆盖整个发布目录。
+脚本验证题单摘要、配对、计数和固定深度，并重算上述四组在线面板、成本表和完整质量表。完整 token、候选链和历史评分可复用性由授权服务器核验，公开文件无法独立重做这些私有检查。SHA256SUMS 覆盖本目录其余全部文件。

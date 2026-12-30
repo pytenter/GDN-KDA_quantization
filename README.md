@@ -2,9 +2,18 @@
 
 ## 12 月 30 日 · DraftLatch single104 双 RTX 4090 D 实测
 
-[中文报告与八方法表](results/draftlatch_single104_20261229_2330/REPORT.zh.md) · [逐请求数据与复算](results/draftlatch_single104_20261229_2330/) · [同题开销与时间线](results/draftlatch_svip_diagnostics_20261230/) · [脱敏下载包](results/DraftLatch_DL20556_GPU_checked.zip)
+[中文报告与八方法表](results/draftlatch_single104_20261229_2330/REPORT.zh.md) · [逐请求数据与复算](results/draftlatch_single104_20261229_2330/) · [同题开销与时间线](results/draftlatch_svip_diagnostics_20261230/) · [最终评分](results/draftlatch_single104_20261229_2330/quality.csv) · [39 题补判明细](results/draftlatch_single104_20261229_2330/HumanEval_new39.csv) · [最终结果包](results/DL20556_Final.zip)
 
-两卡共 **20,556 条正式请求**，另有 464 条资格。9B 和 4B 的综合解码吞吐相对开发集最佳固定深度分别提升 **9.723% 和 9.346%**，相对 SVIP 分别提升 **1.696% 和 3.010%**。GPU 队列已审计，HumanEval 任务质量有 39 项待隔离判题。普通 RTX 4090 的执行诊断单独列出。
+两卡共 **20,556 条正式请求**，另有 464 条资格。9B 和 4B 的综合解码吞吐相对开发集最佳固定深度分别提升 **9.723% 和 9.346%**，相对 SVIP 分别提升 **1.696% 和 3.010%**。GPU 队列与任务质量评分均已通过核验。普通 RTX 4090 的执行诊断单独列出。
+
+**2,966 对质量输出逐 token 一致，全部判分完成。** 本批 A1 与 single104 在同一模型上取得相同分数。HumanEval 新补判了 9B 的 18 题和 4B 的 21 题。
+
+| 模型 | GSM8K Accuracy | HumanEval chat pass@1 |
+|---|---:|---:|
+| Qwen3.5-9B | 1,161/1,319（88.021%） | 137/164（83.537%） |
+| Qwen3.5-4B | 1,136/1,319（86.126%） | 125/164（76.220%） |
+
+[补判前的历史包](results/DraftLatch_DL20556_GPU_checked.zip) 保留当时的评分进度和独立执行诊断。最终评分以 [DL20556_Final.zip](results/DL20556_Final.zip) 为准。
 
 ## 12 月 30 日 · DraftLatch 双 RTX 4090 补测
 

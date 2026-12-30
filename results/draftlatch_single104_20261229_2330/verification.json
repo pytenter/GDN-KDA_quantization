@@ -1,0 +1,149 @@
+{
+  "formal": 20556,
+  "qualification": 464,
+  "main": 7168,
+  "abl": 3328,
+  "cost": 256,
+  "quality": 2966,
+  "verified_token_pairs": 16310,
+  "sensors": {
+    "samples": 5945,
+    "warnings": 0,
+    "multiple_process_samples": 0,
+    "peak_mib": [
+      22970,
+      22970
+    ],
+    "max_celsius": [
+      73,
+      74
+    ]
+  },
+  "fixed": {
+    "4B/32K": 4,
+    "4B/8K": 4,
+    "4B/GSM": 5,
+    "4B/HE": 7,
+    "4B/MT": 3,
+    "9B/32K": 4,
+    "9B/8K": 5,
+    "9B/GSM": 5,
+    "9B/HE": 8,
+    "9B/MT": 3
+  },
+  "plan": "e26006c5ea1f7c64a19dc81b620f6525b17345f27767d5c57c528f44f50b293c",
+  "stage_records": [
+    {
+      "stage": "00_qual",
+      "gpu": "0",
+      "requests": 232,
+      "ar": 8,
+      "matched_sd": 224
+    },
+    {
+      "stage": "00_qual",
+      "gpu": "1",
+      "requests": 232,
+      "ar": 8,
+      "matched_sd": 224
+    },
+    {
+      "stage": "01_dev",
+      "gpu": "0",
+      "requests": 2048,
+      "ar": 128,
+      "matched_sd": 1920
+    },
+    {
+      "stage": "01_dev",
+      "gpu": "1",
+      "requests": 2048,
+      "ar": 128,
+      "matched_sd": 1920
+    },
+    {
+      "stage": "02_eval",
+      "gpu": "0",
+      "requests": 4352,
+      "ar": 448,
+      "matched_sd": 3904
+    },
+    {
+      "stage": "02_eval",
+      "gpu": "1",
+      "requests": 4352,
+      "ar": 448,
+      "matched_sd": 3904
+    },
+    {
+      "stage": "03_devabl",
+      "gpu": "0",
+      "requests": 96,
+      "ar": 0,
+      "matched_sd": 96
+    },
+    {
+      "stage": "03_devabl",
+      "gpu": "1",
+      "requests": 96,
+      "ar": 0,
+      "matched_sd": 96
+    },
+    {
+      "stage": "05_cf",
+      "gpu": "0",
+      "requests": 64,
+      "ar": 0,
+      "matched_sd": 64
+    },
+    {
+      "stage": "05_cf",
+      "gpu": "1",
+      "requests": 64,
+      "ar": 0,
+      "matched_sd": 64
+    },
+    {
+      "stage": "06_cost",
+      "gpu": "0",
+      "requests": 272,
+      "ar": 16,
+      "matched_sd": 256
+    },
+    {
+      "stage": "06_cost",
+      "gpu": "1",
+      "requests": 272,
+      "ar": 16,
+      "matched_sd": 256
+    },
+    {
+      "stage": "07_tau",
+      "gpu": "0",
+      "requests": 480,
+      "ar": 48,
+      "matched_sd": 432
+    },
+    {
+      "stage": "07_tau",
+      "gpu": "1",
+      "requests": 480,
+      "ar": 48,
+      "matched_sd": 432
+    },
+    {
+      "stage": "08_quality",
+      "gpu": "0",
+      "requests": 2966,
+      "ar": 1483,
+      "matched_sd": 1483
+    },
+    {
+      "stage": "08_quality",
+      "gpu": "1",
+      "requests": 2966,
+      "ar": 1483,
+      "matched_sd": 1483
+    }
+  ]
+}

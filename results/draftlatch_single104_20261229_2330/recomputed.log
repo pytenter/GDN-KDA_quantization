@@ -1,0 +1,26 @@
+Plan, stage, pairing and depth counts OK
+fixed 10 OK
+main_rates 192 OK
+main_comparisons 168 OK
+main_depth 70 OK
+main_by_gpu 320 OK
+abl_rates 96 OK
+abl_comparisons 72 OK
+abl_depth 30 OK
+abl_by_gpu 160 OK
+cf_rates 24 OK
+cf_comparisons 12 OK
+cf_depth 8 OK
+cf_by_gpu 32 OK
+tau_rates 240 OK
+tau_comparisons 216 OK
+tau_depth 90 OK
+tau_by_gpu 400 OK
+cost_pairs 256 OK
+cost 16 OK
+Isolated scoring 164 reference checks and 39 additional cases OK
+4B GSM 1136 1319 86.126%
+4B HE 125 164 76.220%
+9B GSM 1161 1319 88.021%
+9B HE 137 164 83.537%
+Quality 2,966 pairs fully scored. No model-generated programs run in public recomputation.

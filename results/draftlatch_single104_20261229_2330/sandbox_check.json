@@ -1,0 +1,14 @@
+{
+  "rc": 0,
+  "inspects": 1,
+  "probes": 2,
+  "reference_passed": 164,
+  "new_cases": 39,
+  "status_counts": {
+    "41": 26,
+    "44": 2,
+    "43": 11
+  },
+  "seconds": 91.226,
+  "image": "b073606a73178ba2c1c10f32312ad92e97ef2cbc6cd790e871f9dda07cd4ff02"
+}
