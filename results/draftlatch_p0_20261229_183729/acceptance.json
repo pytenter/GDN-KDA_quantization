@@ -1,0 +1,90 @@
+{
+  "cost": 1056,
+  "extra_collection": 0,
+  "gpu1_monitor_coverage": 1812,
+  "gpu1_possible_overlap_jobs": [
+    "4B.0.cost.sd.0157",
+    "4B.0.cost.sd.0189",
+    "4B.0.cost.sd.0195",
+    "4B.0.cost.sd.0211",
+    "4B.0.cost.sd.0212",
+    "4B.0.main.ar.0007",
+    "4B.0.main.sd.0040",
+    "4B.0.main.sd.0121",
+    "4B.0.main.sd.0407",
+    "4B.0.main.sd.0408",
+    "4B.0.main.sd.0409",
+    "4B.0.main.sd.0490",
+    "4B.0.main.sd.0492",
+    "4B.0.main.sd.0493",
+    "4B.0.main.sd.0494",
+    "4B.0.qual.sd.0035",
+    "4B.1.cost.sd.0002",
+    "4B.1.cost.sd.0016",
+    "4B.1.cost.sd.0027",
+    "4B.1.cost.sd.0028",
+    "4B.1.cost.sd.0047",
+    "4B.1.cost.sd.0071",
+    "4B.1.cost.sd.0120",
+    "4B.1.cost.sd.0125",
+    "4B.1.cost.sd.0161",
+    "4B.1.cost.sd.0177",
+    "4B.1.cost.sd.0189",
+    "4B.1.cost.sd.0190",
+    "4B.1.cost.sd.0191",
+    "4B.1.cost.sd.0205",
+    "4B.1.cost.sd.0212",
+    "4B.1.cost.sd.0213",
+    "4B.1.cost.sd.0214",
+    "4B.1.cost.sd.0225",
+    "4B.1.cost.sd.0241",
+    "4B.1.main.sd.0430"
+  ],
+  "main": 2176,
+  "per_card": {
+    "0": {
+      "cost": 528,
+      "main": 1088,
+      "profile": 64,
+      "qual": 132
+    },
+    "1": {
+      "cost": 528,
+      "main": 1088,
+      "profile": 64,
+      "qual": 132
+    }
+  },
+  "per_gpu": 1812,
+  "private_verify_exit": 0,
+  "profile": 128,
+  "protocol": {
+    "batch": 1,
+    "cap": 15,
+    "compact": true,
+    "context": [
+      "8K",
+      "32K"
+    ],
+    "dev_source": "p1",
+    "jobs": "4c2ed6f1969db7496cfa6352349c18ebc98ee3725b71602ea3c88561bfa0c0fb",
+    "package": "84d9a5c526e03f2aeff37099ccdec3b74bb613d44d10c6c8fa7dc579c61e0546",
+    "price": 0.4,
+    "rep_cost": 2,
+    "repo": "8cee6eda6b91598b894d2e509201af7c1daf0707",
+    "ring": 32,
+    "seed": 1,
+    "tp": 1
+  },
+  "protocol_sha256": "279561970e9e296bc691a2144de7770dd275b03fde0aaefc4d2c8cda5148b153",
+  "qual": 264,
+  "requests": 3624,
+  "routing": {
+    "4B": 1,
+    "9B": 0
+  },
+  "speculative_matches": 3456,
+  "verified": true,
+  "wall_seconds_to_done": 34937.386,
+  "zip_sha256": "31d10a522c8c6592a8aa5757944c37e0f113cf99cadac79fbc571b3136d91f3d"
+}

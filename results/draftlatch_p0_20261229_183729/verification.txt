@@ -1,0 +1,13 @@
+Local CPU recomputation 3.12.15 NumPy 1.26.4
+PASS CPU rules, schedules, paired controls, critical thresholds, round paths and report tests. No GPU measurements.
+PASS CPU admission tests
+PASS archive, engine, protocol and queue fingerprints
+PASS 3624 jobs, main matched lengths and stops, all overlap flags retained
+PASS 1516240 emitting rounds reconciled with request totals
+PASS rates: 68 rows, max absolute numeric difference 7.28e-12
+PASS paired: 64 rows, max absolute numeric difference 2.49e-14
+PASS stages: 16 rows, max absolute numeric difference 0
+PASS per_gpu: 136 rows, max absolute numeric difference 0
+PASS trajectory: 64 rows, max absolute numeric difference 0
+PASS joint_comparison: 24 rows, max absolute numeric difference 0
+PASS byte-identical report and LaTeX tables

@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 30 日 · DraftLatch 双 RTX 4090 补测
+
+[结果与限制](results/draftlatch_p0_20261229_183729/) · [中文报告](results/draftlatch_p0_20261229_183729/DraftLatch_P0_Results/REPORT.zh.md) · [实验代码](deployment_variants/20261229/draftlatch_p0_20261229_183729/) · [脱敏结果包](results/draftlatch_p0_20261229_183729/DraftLatch_P0_Results.zip)
+
+9B 和 4B 各完成 1,812 条请求。SPEED-Bench 8K、32K 四组中，动态上限 15 相对开发集冻结固定深度的解码增益为 **14.637%～18.326%**。原冻结头的单目标与多目标方案在 128 个模型与输入配对中选深轨迹全部一致。4B 的外部活动重叠标记随结果保留。
+
 ## 12 月 29 日 · DraftLatch 的固定五枚接受预测
 
 [中文报告](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/REPORT.zh.md) · [预测曲线](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/figure_dap_dynamic.pdf) · [论文表格](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/table_dap_dynamic.tex) · [分析与复算代码](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results/) · [脱敏结果包](results/draftlatch_dap_fixed5_20261229_1521/DAP_FixedTarget5_Results.zip)
