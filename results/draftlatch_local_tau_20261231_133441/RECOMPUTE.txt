@@ -1,0 +1,8 @@
+Verified the original kit's 18 scripts and configuration template.
+Matched 38 ZIP members, 4,736 requests and 790,309 delivered rounds.
+screen 900 points, intervals, card and leave-one-benchmark comparisons passed
+retest 144 points, intervals, card and leave-one-benchmark comparisons passed
+Verified paired coverage, top three, retest order, seen and added subsets
+screen 540 card/clock/round aggregates verified
+retest 80 card/clock/round aggregates verified
+OK. GPU-only checks are recorded in audit.json, not repeated by this program.

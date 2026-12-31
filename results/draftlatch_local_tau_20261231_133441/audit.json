@@ -1,0 +1,46 @@
+{
+  "panel": "fast",
+  "sampled_models": 2,
+  "label": "LocalTau",
+  "stages": {
+    "00_qual": {
+      "count": 448,
+      "phase_sec": 1469.231299,
+      "per_card": 224
+    },
+    "07_tau": {
+      "count": 3712,
+      "phase_sec": 18790.852258,
+      "per_card": 1856
+    },
+    "09_retest": {
+      "count": 1024,
+      "phase_sec": 4210.429978,
+      "per_card": 512
+    }
+  },
+  "shortlist": [
+    "0.60",
+    "0.37",
+    "0.47"
+  ],
+  "points_error_pct": 3.064215547965432e-14,
+  "edge": true,
+  "phase_replays": 4,
+  "qualified_plus_queue_sec": 24470.513535,
+  "ar": 256,
+  "repeated_sequences": 768,
+  "trajectory_changes": 0,
+  "sd": 4480,
+  "rounds": 790309,
+  "dispatches": {
+    "00_qual": 12,
+    "07_tau": 24,
+    "09_retest": 8
+  },
+  "mtime_vs_mono_max_s": 0.4718573944410309,
+  "warnings": 0,
+  "max_gap_s": 300.145612,
+  "shared_samples": 1420,
+  "telemetry_samples": 2330
+}

@@ -1,0 +1,13 @@
+stage,gpu,model,method,n,overlaps,nearby
+07_tau,0,4B,ar,64,29,35
+07_tau,0,4B,single104,864,198,425
+07_tau,0,9B,ar,64,0,0
+07_tau,0,9B,single104,864,0,0
+07_tau,1,4B,ar,64,46,64
+07_tau,1,4B,single104,864,205,380
+07_tau,1,9B,ar,64,0,0
+07_tau,1,9B,single104,864,0,0
+09_retest,0,4B,single104,256,74,214
+09_retest,0,9B,single104,256,0,0
+09_retest,1,4B,single104,256,79,229
+09_retest,1,9B,single104,256,0,0

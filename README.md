@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 31 日 · DraftLatch 9B 与 4B 的 τ 扫描
+
+[结果与校验](results/draftlatch_local_tau_20261231_133441/) · [中文报告](results/draftlatch_local_tau_20261231_133441/REPORT.zh.md) · [25 档初筛](results/draftlatch_local_tau_20261231_133441/tables/screen_ranking.csv) · [四档复测](results/draftlatch_local_tau_20261231_133441/tables/retest_ranking.csv) · [代码与复算](deployment_variants/20261231/draftlatch_local_tau_20261231_133441/)
+
+本地双 RTX 4090 的 fast 开发集实验共 4,736 条正式请求，另有 448 条资格检查。复测中 τ=0.47 相对 0.40 的综合解码收益为 **+0.310%**，配对 95% 区间为 [−1.520%, +2.270%]。部分 4B 计时有共卡干扰，保留默认值 0.40。
+
 ## 12 月 30 日 · DraftLatch Diagnosis V2 执行开销诊断
 
 [诊断归档](results/draftlatch_diagnosis_v2_20261230_215401/) · [中文报告](results/draftlatch_diagnosis_v2_20261230_215401/REPORT.zh.md) · [四路开销分表](results/draftlatch_diagnosis_v2_20261230_215401/MEASUREMENTS.zh.md) · [CPU/GPU 时间线](results/draftlatch_diagnosis_v2_20261230_215401/timeline.html) · [复算记录](results/draftlatch_diagnosis_v2_20261230_215401/RECOMPUTE.txt)

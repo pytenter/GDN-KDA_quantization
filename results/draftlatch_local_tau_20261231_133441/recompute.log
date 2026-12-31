@@ -1,0 +1,5 @@
+screen 900 points, intervals, card and leave-one-benchmark comparisons passed
+retest 144 points, intervals, card and leave-one-benchmark comparisons passed
+Verified paired coverage, top three, retest order, seen and added subsets
+screen 540 card/clock/round aggregates verified
+retest 80 card/clock/round aggregates verified
