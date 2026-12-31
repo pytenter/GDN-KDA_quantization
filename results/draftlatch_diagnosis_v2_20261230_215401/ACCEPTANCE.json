@@ -1,0 +1,38 @@
+{
+  "version": "DraftLatch_Diagnosis_V2",
+  "timestamp_start_utc": "2026-12-30T14:03:49.364389Z",
+  "stage_complete_utc": {
+    "4B": "2026-12-30T14:34:09.033198Z",
+    "9B": "2026-12-30T14:53:25.303032Z"
+  },
+  "main_driver_return": {
+    "4B": 0,
+    "9B": 0
+  },
+  "main_stages": 12,
+  "measured": 378,
+  "probes": 126,
+  "total": 504,
+  "extra_probes_not_counted": {
+    "4B_MTP": 1,
+    "4B_AR": 1
+  },
+  "4B_MTP_probe_return": 0,
+  "4B_AR_probe_return": 0,
+  "num_devices": 2,
+  "binding_verified": true,
+  "peak_sampled_MiB": [
+    22942,
+    13282
+  ],
+  "exit_gpu_used_MiB": [
+    1,
+    1
+  ],
+  "exit_gpu_util_pct": [
+    0,
+    0
+  ],
+  "postcheck_recovery": "first-SD on both devices. Only validation resumed. No repeated timing or exclusion.",
+  "audit_scope": "Observed token-by-token token equality in the private engine against AR on this diagnostic panel. Public archive omits private predictions."
+}

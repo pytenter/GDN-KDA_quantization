@@ -1,0 +1,44 @@
+DraftLatch Diagnosis V2 | CPU release verification
+Python 3.11.17
+Original ZIP: CRC, SHA-256, all 121 payload hashes and 10 nested hashes checked.
+Original and public CPU outputs compared. No GPU or private inference required.
+SHA256SUMS: OK
+AR subset rates checked 98
+verified history, interactions and units
+verified 504 observations 378 unprobed 82252 matched SD emitting rounds
+calibrated traces 126 max bracket/2 us 5.2555 emitting probes AR/SD 20439 20563
+Matched units, k=15 control and separate component trace OK
+Receipt counts, stage, binding, stop and graph checks: OK
+Verified archived summaries, timing statistics and CPU/GPU traces.
+
+504 unique observations, 96 AR + 408 SD, 378 timed + 126 instrumented.
+Panel, bindings, lengths, stops and recorded AR equality flags match.
+82,252 emitting rounds (61,689 timed + 20,563 instrumented), matched A-D decisions.
+9B tok/s AR=52.710 A=133.717 SVIP=130.215 Step=131.325
+  A/SVIP +2.690%
+  A/Step +1.822%
+  B-A 9.103 us/trigger
+  C-A 632.907 us/trigger
+  D-B 658.005 us/trigger
+  D-A 667.108 us/trigger
+  D-C 34.201 us/trigger
+4B tok/s AR=94.851 A=215.965 SVIP=211.275 Step=217.181
+  A/SVIP +2.220%
+  A/Step -0.560%
+  B-A 10.684 us/trigger
+  C-A 635.756 us/trigger
+  D-B 651.456 us/trigger
+  D-A 662.140 us/trigger
+  D-C 26.384 us/trigger
+2 independent 4B probes, LM head 1286.557 us, 81.161% of measured steps.
+Independent release checks passed.
+
+passed view checks 24
+
+Publication checks
+Validated the source ZIP against the saved digest and local public files.
+Changed files are mapped in PUBLICATION.json. The original attestation is retained.
+Checked the staged paths, text files, 67 CSV schemas and values, gzip contents,
+41,026 structured event rows, and local-only timeline regeneration.
+The public outputs contain AR equality flags, counts and timings.
+Checking private token sequences again requires the private deployment.

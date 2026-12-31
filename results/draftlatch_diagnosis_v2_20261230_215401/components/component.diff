@@ -1,0 +1,71 @@
+--- a/v3_segments.py
++++ b/v3_segments.py
+@@ -77,6 +77,29 @@
+         self.graphs={}
+         self.parts_graphs={}
+         self.graphs_created=0
++        self.markers=[[torch.cuda.Event(enable_timing=True,external=True) for j in range(7)]for i in range(depth-1)]
++        self.trace_i=None
++        from sglang.srt.layers.logits_processor import LogitsProcessor
++        lm=LogitsProcessor._compute_lm_head
++        capture=self
++        def lm_probe(processor,*args,**kw):
++            if capture.trace_i is None:return lm(processor,*args,**kw)
++            events=capture.markers[capture.trace_i]
++            events[1].record()
++            y=lm(processor,*args,**kw)
++            events[2].record()
++            return y
++        LogitsProcessor._compute_lm_head=lm_probe
++    def probe_summary(self,k):
++        if k<2:return []
++        self.markers[k-2][-1].synchronize()
++        rows=[]
++        for m in range(k-1):
++            es=self.markers[m]
++            v=[es[i].elapsed_time(es[i+1])*1000 for i in range(6)]
++            assert min(v)>=0 and v[0]>0 and v[1]>0
++            rows.append(v)
++        return rows
+ 
+     def _forward_piece(self,start,end,keep):
+         fb=copy(self.static)
+@@ -87,20 +110,28 @@
+         locations=self.eagle.per_step_draft_out_cache_loc(self.static.out_cache_loc,1,1,self.depth)
+         carry=self.static.spec_info.hidden_states if start==0 else self.carry
+         for i in range(start,end):
++            self.trace_i=i
++            events=self.markers[i]
++            events[0].record()
+             fb.input_ids=self.tokens[:,i].flatten()
+             fb.out_cache_loc=locations[i]
+             fb.spec_info.hidden_states=carry
+             with self.forward_context(self.ForwardContext(attn_backend=self.backend.attn_backends[i])):
+                 out=self.draft.draft_runner.forward(fb).logits_output
++            events[3].record()
++            self.trace_i=None
+             if keep:
+                 self.logits[i+1].copy_(out.next_token_logits[0])
+                 if self.hidden is not None:
+                     own=self.head_ref()
+                     assert own is not None and own.shape[-1]==self.hidden.shape[-1]
+                     self.hidden[i+1].copy_(own[0])
++            events[4].record()
+             self.eagle.draft_topk1_postprocess(out.next_token_logits,fb.positions,self.tokens,i+1)
++            events[5].record()
+             carry=out.hidden_states
+         self.carry.copy_(carry)
++        events[6].record()
+ 
+     def _stats(self,left,right):
+         assert 0<=left<right<=self.depth
+--- a/online3.py
++++ b/online3.py
+@@ -461,6 +461,7 @@
+             active["candidates"]=info.draft_token.tolist()
+             active["verify_positions"]=info.positions.tolist()
+         result=ev("target_verify",lambda:native_verify(self,batch,*a,**kw))
++        if "ticks" in active:active["mtp_probe"]=segments.probe_summary(width-1)
+         if "ticks" in active and active["method"] in ("extraB","extraD") and width<16:
+             # The entropy and threshold buffers belong to this step. Clone only AFTER verify.
+             j=width-1;g=active["group"]

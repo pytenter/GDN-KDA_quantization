@@ -1,0 +1,152 @@
+--- formal/online3.py
++++ DL20556/online3.py
+@@ -54,6 +54,7 @@
+     checking=mode in ('qualify','diagnose') or os.getenv('ABL_MODE')=='p1check'
+     profiling=checking or os.getenv('ABL_MODE')=='p1profile'
+     trace=mode=="timeline"
++    dl_track=os.environ['P12_PHASE']=='06_cost'
+     debug_stages=os.environ.get("EARLY_SYNC_DIAGNOSTIC")=="1"
+     torch.set_float32_matmul_precision("highest")
+     runner.install()
+@@ -149,7 +150,7 @@
+ 
+     @wraps(native_init)
+     def init(self):
+-        nonlocal segments,rules,spec
++        nonlocal segments,rules,spec,dl
+         native_init(self)
+         if mode=="native-only":
+             return
+@@ -164,6 +165,15 @@
+         control['p_values']=segments.values
+         rules=Rules(config,segments.values,segments._graph)
+         rules.warm()
++        from controller104 import Policy as DLPolicy
++        plan=read(Path(os.environ['Q4_JOBS']))[os.environ['TASK']]
++        route.update(plan['route'])
++        if route:
++            cf=None
++            if any(a.endswith('_cf') for a,t in route.values()):
++                cf=read(Path(os.environ['DL_P1_CACHE']))['cf'][plan['fold']]['heads']
++            dl=DLPolicy(segments,config,list(route.values()),cf,checking)
++        write(root/'dl-dispatch.json',dict(route=route,fold=plan['fold'],graphs=len(dl.graphs) if dl else 0))
+         assert segments.carry.shape==(1,2560) and segments.carry.dtype==torch.bfloat16
+         spec=Predictor.load(config['paper'],segments,Path(os.environ['ABL_PANEL']))
+         write(root/'classifier.json',dict(**config['paper'],carry_dim=segments.carry.shape[-1],start=2,graph=True))
+@@ -188,6 +198,8 @@
+         control["apply"](self,3)
+         print("EARLY_SEGMENTS_READY",segments.graphs_created,len(segments.graphs),len(segments.parts_graphs),flush=True)
+ 
++    dl=None
++    route={}
+     def ev(label,fn):
+         with trace_range("early/stage/"+label):
+             if not profiling and not control.get('events'):
+@@ -332,6 +344,9 @@
+             segments.start(active['seed'])
+         if control.get('probe',{}).get('type')=='plain':
+             k=control['probe']['k'];piece(1,k,True)
++        elif method in route:
++            arm,tau=route[method]
++            k=dl.chain(arm,tau,active,ev,scalar,piece)
+         elif method.startswith("force") and method[5:].isdigit():
+             k=int(method[5:])
+             for v in range(1,k):
+@@ -401,6 +416,7 @@
+         info=batch.spec_info
+         width=active["k"]+1
+         assert info.draft_token.numel()==info.draft_token_num==width
++        if dl_track:active['dl_chain']=info.draft_token.detach().clone()
+         if control.get('capture_tokens'):control['mr_tokens']=info.draft_token
+         if control.get('force') is not None:
+             info.draft_token.copy_(info.draft_token.new_tensor(control['force']).view_as(info.draft_token))
+@@ -645,6 +661,7 @@
+             torch.cuda.synchronize()
+         for rid,batches in records.items():
+             for log in batches:
++                if dl_track:log['dl_chain']=log['dl_chain'].reshape(-1).tolist()
+                 markers=log.pop("events")
+                 if markers:
+                     t0,t1=log.pop("edge")
+@@ -852,9 +869,12 @@
+     else:write(out/"controller.json",cfg)
+     archive=plan["archived_manifest"]
+     options=SimpleNamespace(config="A" if args.suite=="ar" else "B-Replay",eager=False,batch=1,
+-                            port=48542+int(os.environ["DEVICE"]),mem_fraction=.94,phase="speed")
++                            port=int(os.environ['DL_PORT'])+int(os.environ["DEVICE"]),mem_fraction=.94,phase="speed")
+     ref=archive["argv"]
+     capacity=int(ref[ref.index("--context-length")+1])
++    if os.environ['P12_PHASE']=='08_quality':
++        assert capacity>=8192 and int(os.environ['Q4_LIMIT'])==2048
++        capacity=8192
+     argv=runner.flags(options,Path(os.environ["M"]),capacity,capacity+32,4096)
+     if args.suite=="ar":
+         argv+=["--enable-linear-replayssm","--linear-replayssm-cache-len","32"]
+@@ -862,47 +882,18 @@
+         argv[argv.index("--speculative-num-steps")+1]=str(M)
+         argv[argv.index("--speculative-num-draft-tokens")+1]=str(M+1)
+         argv[argv.index("--linear-replayssm-cache-len")+1]=str(2*(M+1))
+-    argv += ["--encoder-bootstrap-port",str(48690+int(os.environ["DEVICE"]))]
++    argv += ["--encoder-bootstrap-port",str(int(os.environ['DL_PORT'])+10+int(os.environ["DEVICE"]))]
+     parser=ArgumentParser()
+     ServerArgs.add_cli_args(parser)
+     parsed=ServerArgs.from_cli_args(parser.parse_args(argv))
+     gpu=torch.cuda.get_device_properties(0)
+-    assert torch.cuda.device_count()==1 and gpu.name==archive["gpu"]
++    assert torch.cuda.device_count()==1 and gpu.name.replace("4090 D","4090D")=="NVIDIA GeForce RTX 4090D"
+     uuid="GPU-"+str(gpu.uuid).removeprefix("GPU-")
+     assert uuid==os.environ["MOTIVATION_GPU"]==os.environ["EXT_GPU_UUID"]
+     cap={"qualify":int(os.environ.get("QUAL_CAP","64")),"diagnose":384}.get(args.suite,CAP)
+     reps=[args.repeat] if args.repeat is not None else ([0] if args.suite in ("qualify","diagnose") else [0,1,2])
+     phase=os.environ['ABL_MODE']
+-    def methods_in(g):
+-        if args.suite=='ar':return ['ar']
+-        ms=cfg['methods'][g]
+-        if args.suite=='diagnose':return cfg['methods'][g]
+-        if args.suite=='qualify':
+-            return list(dict.fromkeys(['force'+str(k) for k in range(1,16)]+['fixed'+str(k) for k in range(1,16)]+ms))
+-        if phase=='hi':return ms
+-        if phase=='gp':return [m for m in cfg['mr_qa'] if m!='ar']
+-        if phase=='cost':return ['v3']
+-        if phase=='div':return ['lean','svip-tuned']
+-        return cfg['mr_refs']
+-    methods=sorted(set(m for g in DATASETS for m in methods_in(g)))
+-    jobs=[(c,m,rep) for rep in reps for c,m in order_of(cases,methods,rep) if m in methods_in(c["group"])]
+-    phase=os.getenv("ABL_MODE")
+-    if args.suite=='online':
+-        order=lambda word:sha256(('446|'+word).encode()).digest()
+-        jobs=[]
+-        for c in sorted(cases,key=lambda x:order(phase+x['key'])):
+-            mm=sorted(methods_in(c['group']),key=lambda a:order(c['key']+a))
+-            if args.repeat:mm=mm[1:]+mm[:1]
+-            for method in mm:jobs.append((c,method,args.repeat))
+-        if phase=='smoke':cap=96
+     ring=2*(M+1)
+-    if phase=='hi':
+-        jobs=[]
+-        for c in sorted(cases,key=lambda x:order(str(args.repeat)+phase+x['key'])):
+-            actual=set(task_cfg[c['key']].values())
+-            assert actual<=set(cfg['methods'][c['group']])
+-            for m in sorted(actual,key=lambda m:order(str(args.repeat)+c["key"]+m)):
+-                jobs.append((c,m,args.repeat))
+     bykey={q['key']:q for q in cases}
+     jobs=[(bykey[k],m,r) for k,m,r in taskcfg['jobs']]
+     reps=sorted(set(r for c,m,r in jobs))
+@@ -942,14 +933,14 @@
+         for g in dict.fromkeys(q['group'] for q in cases):
+             warm=tokens[taskcfg['warm'][g]]
+             for method in methods:
+-                if method not in ('ar','owo','ucbspec','ucb4') and method not in cfg['methods'][g]:continue
++                if not any(z['group']==g and a==method for z,a,r in jobs):continue
+                 if args.suite=="qualify":
+                     print("EARLY_WARM",g,method,flush=True)
+                 request(e,f"early:{g}:warm-{g}:{method}:0",warm["input_ids"][:256],16)
+                 e.get_server_info()
+             if phase!='p1check':
+-                method='ar' if args.suite=='ar' else next(m for m in methods if m in cfg['methods'][g])
+-                request(e,f"early:{g}:warm-long-{g}:{method}:0",warm["input_ids"],16)
++                method=next(a for z,a,r in jobs if z['group']==g)
++                request(e,f"early:{g}:warm-long-{g}:{method}:0",warm["input_ids"][:4096] if os.environ["P12_PHASE"]=="08_quality" else warm["input_ids"],16)
+                 e.get_server_info()
+         for c,m,rep in jobs:
+             if c.get('turn')==2 and m=='ar':turn.prepare(c)

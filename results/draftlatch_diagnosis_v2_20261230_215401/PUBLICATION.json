@@ -1,0 +1,115 @@
+{
+  "batch": "draftlatch_diagnosis_v2_20261230_215401",
+  "original_zip_sha256": "d68b2efcc302a5ccc15442fcb3e8c79ba5daed1300a5a5af1a3bd105d576de23",
+  "original_zip_bytes": 34651574,
+  "original_manifest_sha256": "dfd330fcf5b460d86e67900aeab1b09e62a320ef2b4d7f08d9a115fd3574d678",
+  "original_entries": 121,
+  "unchanged_entries": 100,
+  "public_edits": {
+    "ACCEPTANCE.json": {
+      "reason": "remove host-specific metadata",
+      "source_sha256": "384eddaa72e99495ba5337f988d44b1586480afc2561fa4b485549e745c17a60",
+      "public_sha256": "c0f90ade8e93f4ccd0cc2140b31ae2b34211418a57d65f167d4679e0866bd963"
+    },
+    "ENVIRONMENT.zh.md": {
+      "reason": "remove local work area, location and host-specific configuration",
+      "source_sha256": "5205664cd9f242cbdfb51e4802d98192efb9956cc40a0709a0c569cee0755cd8",
+      "public_sha256": "67da2b667424c9d23b96e97149ce64b0e0989765868033973d154e748a81c686"
+    },
+    "HISTORY.zh.md": {
+      "reason": "use anonymous cohort labels and public deployment instructions",
+      "source_sha256": "5bcb968d56e4b17dc02d8d075179fbc2d74ed2dff1d4e54e48f47b174ab8e987",
+      "public_sha256": "59e15bbfc8ee622cf66df63caa218ced8e1900554ded4535a05020a75d3fca7d"
+    },
+    "MEASUREMENTS.zh.md": {
+      "reason": "regenerate without host load column",
+      "source_sha256": "5349ab20bc582c87952e4af0d724f22d266431813169bdbb5b6ba93acd3c5d60",
+      "public_sha256": "b56ebcf498690e0b48b8c8750d6f4651a0aba4f06a539d94552d66eddf8ec4f0"
+    },
+    "REPORT.zh.md": {
+      "reason": "use anonymous cohort labels and public deployment instructions",
+      "source_sha256": "845ff414238c849ea4b672f64f641a2fe06f4ab25d173e505c472a74d48c2f61",
+      "public_sha256": "50cc9aeb6afec27455c25e6f4cb0d09d97b0d52e907b85a86d9f9a2e0d42ff3d"
+    },
+    "REPRODUCE.zh.md": {
+      "reason": "use anonymous cohort labels and public deployment instructions",
+      "source_sha256": "554edfeef64251deb058ea9c03ac7c23481b653672457882d715ef5d2e65ce11",
+      "public_sha256": "9a00b397e145a0efb2135a87d62a471965257e2f89c7c4a7c943d348e313306d"
+    },
+    "archive_check.json": {
+      "reason": "remove host-specific metadata",
+      "source_sha256": "9d281dadf614847969c695f4165cbc43ceb9c84e56f51651aa98e8a5fa1231e6",
+      "public_sha256": "492bff488f6d80dc70f6a69fc3648945999ab55bbad53728d0b8ce9b2b2bde2a"
+    },
+    "fix/drive_fix.py": {
+      "reason": "use generic loopback name",
+      "source_sha256": "8cfffdb9eb925db800540be3fae2809dea43f32cf71183f47815ad800d7eac84",
+      "public_sha256": "d7741cb725b0f1dec038c6a2dd2be04e970bde52222b39e3abfef8cd1f2f1297"
+    },
+    "fix/start_fix.sh": {
+      "reason": "parameterize private service port",
+      "source_sha256": "80d13789cc19cc1c2cc64e5b9480ba39351b81778846196018365a203e556b62",
+      "public_sha256": "8986ef465e818abcad92f36b810c03aa180c652f649d44aa839f64649ac81f6f"
+    },
+    "raw/SHA256SUMS": {
+      "reason": "refresh public telemetry checksum",
+      "source_sha256": "28882c0f7ee29a10b969b301cc13079ccbd5ecee94806f0ee5660e13f511d8d8",
+      "public_sha256": "d8ac873330c6f97dcaa76763daadbc67bb39e4c45dda3939b7c94ca04b841b0d"
+    },
+    "raw/telemetry.csv": {
+      "reason": "drop host load column, preserve GPU measurements",
+      "source_sha256": "24040c521a526b0eef2f08a76f16905b40ae9dabb76c43127e55445083d60876",
+      "public_sha256": "a9266cbb7cb3ec5f323e395f80e36251374990c2201ecbcf34b056c417182529"
+    },
+    "src/drive.py": {
+      "reason": "use generic loopback name",
+      "source_sha256": "8e9342d97f5aab19cc86cd7f2b916903f288dcb3d1b689712bcbd2d18976ef4a",
+      "public_sha256": "f7c582ca7cf48660bd5930886b42958cbc2b5aea0ffbf244d22f3b9fee2a6b91"
+    },
+    "src/start.sh": {
+      "reason": "parameterize private service port",
+      "source_sha256": "20fe9d9aa7436ca608b69759977d4f86ba4b8aec12da30b126bfe0fc5579bf04",
+      "public_sha256": "5799bc83204ac4cc7752e6bb7582f7fc0f8310dd8fa85962a48666538c79a534"
+    },
+    "stats/telemetry_active.csv": {
+      "reason": "drop host load column, preserve GPU measurements",
+      "source_sha256": "8e2a8a8cd47fad0ad050af866e44d09525f5718e66a4c219819e22c7c756917b",
+      "public_sha256": "0d524536f77a0909ab28b808aa44ecbaf7af9fcc31fce5c4b7a8fce2ad9218ba"
+    },
+    "tools/ar.sh": {
+      "reason": "parameterize private service port",
+      "source_sha256": "4e3d3b6a34160734cacfc72b7839e19717b1e05aff639ad9c7eb97e2702ef96e",
+      "public_sha256": "0806ef81410b61d4f8c2eeda39a58cb2fd5f9b6f9ee8de1f4013dc2ab4e86d65"
+    },
+    "tools/export.py": {
+      "reason": "omit host load on export",
+      "source_sha256": "954b709ab13ddee6272d32a76a37e348d90e9614ac813d74febfdf979664f86d",
+      "public_sha256": "9ed0a303ed35166b9bb1df0ff704a1d3b97a5177ac42035df06ff5fbff865524"
+    },
+    "tools/old_archive.py": {
+      "reason": "omit archived device driver from export",
+      "source_sha256": "466874a30e3501e40791ccd5f69ca1b278ba69d32af0ded447302c593d1f96fb",
+      "public_sha256": "12506131e4999f1270e92583760efb117c8515ca88856194729ae469de8cece0"
+    },
+    "tools/one.sh": {
+      "reason": "parameterize private service port",
+      "source_sha256": "35a2429170a8883f64d3710dd772f75bf0839d2ce5de97daa53f53da1c553020",
+      "public_sha256": "b524ed84fff06ef7d9b49639e0078dfd39e43f1c8396e3996868b35d0486be3d"
+    },
+    "tools/recompute.py": {
+      "reason": "check original source attestations and published file mappings separately",
+      "source_sha256": "b4deb4e2302868e29b444f8cd7e120df58c775dc2914629eac7effe89f52af16",
+      "public_sha256": "a8e818154662d44b705b133376acaead21d67ffb1871a8d65e63388364230a28"
+    },
+    "tools/tables.py": {
+      "reason": "omit host load column",
+      "source_sha256": "abc4d5c5f3c74539d15de1b3279a7e189f5391dbaa67ab5751042c1cbd037e8e",
+      "public_sha256": "be374d6f693972df1c4ba3ab37f3c821dc98d91f4d3d3de82fddef1c9a945b7f"
+    },
+    "tools/timeline.py": {
+      "reason": "omit host load from aggregation",
+      "source_sha256": "5d2b585a17361598655ddbdd09a9bc62420c5c7c096cc830da9e09b4a6a32d2e",
+      "public_sha256": "d79c5870834921d440f22e91e3fa6bf993fc80a2f35c918620661403b34f5276"
+    }
+  }
+}

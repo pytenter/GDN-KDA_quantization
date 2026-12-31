@@ -1,0 +1,17 @@
+model,arm,against_old,n,same_advance_k_L_width,same_incl_actions,pc_new_same_io
+4B,DL,pc,448,448,448,206
+4B,DL,new,448,26,13,206
+4B,SVIP,pc,448,448,448,206
+4B,SVIP,new,448,40,40,206
+4B,fixed,pc,448,448,448,206
+4B,fixed,new,448,106,106,206
+4B,dv,new,448,27,27,206
+4B,specpp,new,448,21,21,206
+9B,DL,pc,448,448,448,200
+9B,DL,new,448,43,24,200
+9B,SVIP,pc,448,448,448,200
+9B,SVIP,new,448,66,66,200
+9B,fixed,pc,448,448,448,200
+9B,fixed,new,448,128,128,200
+9B,dv,new,448,49,49,200
+9B,specpp,new,448,49,49,200

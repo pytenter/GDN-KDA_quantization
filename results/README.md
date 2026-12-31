@@ -1,5 +1,11 @@
 # GDN / KDA 实验结果
 
+## 12 月 30 日 · DraftLatch Diagnosis V2 执行开销诊断
+
+[诊断归档](draftlatch_diagnosis_v2_20261230_215401/) · [中文报告](draftlatch_diagnosis_v2_20261230_215401/REPORT.zh.md) · [四路开销分表](draftlatch_diagnosis_v2_20261230_215401/MEASUREMENTS.zh.md) · [CPU/GPU 时间线](draftlatch_diagnosis_v2_20261230_215401/timeline.html) · [复算记录](draftlatch_diagnosis_v2_20261230_215401/RECOMPUTE.txt)
+
+本次开发题诊断共 504 条请求、82,252 个投机交付轮，另有 2 条独立探针。每次触发时，仅增加末枚计算的代价为 9B / 4B **9.103 / 10.684 μs**，仅等待末枚完成的代价为 **632.907 / 635.756 μs**。诊断结果与 [DL20556 正式主实验](draftlatch_single104_20261229_2330/) 分开统计。
+
 ## 12 月 26 日 · 单卡 P0-C 选深对照
 
 [TAU40 与 Hibana-style、SVIP、Best Fixed 的对比](gdn_p0c_hibana_20261226_1132/) · [论文表格](gdn_p0c_hibana_20261226_1132/paper.pdf) · [统计区间](gdn_p0c_hibana_20261226_1132/P0_local_results/comparisons.csv) · [代码与复算](../deployment_variants/20261226/gdn_p0c_hibana_20261226_1132/)

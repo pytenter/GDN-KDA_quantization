@@ -1,0 +1,4 @@
+model,scope,inputs,units,equal_paths
+9B,six,52,45,52
+4B,six,12,10,12
+9B,expanded14,224,192,224

@@ -1,0 +1,13 @@
+dataset,unit,turn,cap,rep4way,card_9B,card_4B
+MT,MT-95,1,1024,1,0,1
+MT,MT-95,2,1024,0,0,1
+MT,MT-84,1,1024,0,0,1
+MT,MT-84,2,1024,0,0,1
+GSM,GSM-412,1,1024,1,0,1
+GSM,GSM-327,1,1024,0,0,1
+HE,HE-HumanEval_131,1,1024,1,0,1
+HE,HE-HumanEval_77,1,1024,0,0,1
+8K,he-speed8-14,1,4096,1,0,1
+8K,v3-speed8-102,1,4096,0,0,1
+32K,v3-speed32-098,1,4096,1,0,1
+32K,he-speed32-05,1,4096,0,0,1

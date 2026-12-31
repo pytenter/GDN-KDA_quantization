@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 12 月 30 日 · DraftLatch Diagnosis V2 执行开销诊断
+
+[诊断归档](results/draftlatch_diagnosis_v2_20261230_215401/) · [中文报告](results/draftlatch_diagnosis_v2_20261230_215401/REPORT.zh.md) · [四路开销分表](results/draftlatch_diagnosis_v2_20261230_215401/MEASUREMENTS.zh.md) · [CPU/GPU 时间线](results/draftlatch_diagnosis_v2_20261230_215401/timeline.html) · [复算记录](results/draftlatch_diagnosis_v2_20261230_215401/RECOMPUTE.txt)
+
+本次开发题诊断共 504 条请求、82,252 个投机交付轮，另有 2 条独立探针。每次触发时，仅增加末枚计算的代价为 9B / 4B **9.103 / 10.684 μs**，仅等待末枚完成的代价为 **632.907 / 635.756 μs**。诊断结果与 [DL20556 正式主实验](results/draftlatch_single104_20261229_2330/) 分开统计。
+
 ## 12 月 30 日 · DraftLatch single104 双 RTX 4090 D 实测
 
 [中文报告与八方法表](results/draftlatch_single104_20261229_2330/REPORT.zh.md) · [逐请求数据与复算](results/draftlatch_single104_20261229_2330/) · [同题开销与时间线](results/draftlatch_svip_diagnostics_20261230/) · [最终评分](results/draftlatch_single104_20261229_2330/quality.csv) · [39 题补判明细](results/draftlatch_single104_20261229_2330/HumanEval_new39.csv) · [最终结果包](results/DL20556_Final.zip)

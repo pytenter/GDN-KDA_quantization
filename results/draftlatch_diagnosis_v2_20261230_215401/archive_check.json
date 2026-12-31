@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "model": "9B",
+      "dataset": "MT",
+      "n": 128,
+      "exact": 128,
+      "input": 128,
+      "history": 128,
+      "ids": 128,
+      "finish": 128
+    },
+    {
+      "model": "9B",
+      "dataset": "GSM",
+      "n": 128,
+      "exact": 128,
+      "input": 128,
+      "history": 128,
+      "ids": 128,
+      "finish": 128
+    },
+    {
+      "model": "9B",
+      "dataset": "HE",
+      "n": 128,
+      "exact": 128,
+      "input": 128,
+      "history": 128,
+      "ids": 128,
+      "finish": 128
+    },
+    {
+      "model": "9B",
+      "dataset": "8K",
+      "n": 32,
+      "exact": 32,
+      "input": 32,
+      "history": 32,
+      "ids": 32,
+      "finish": 32
+    },
+    {
+      "model": "9B",
+      "dataset": "32K",
+      "n": 32,
+      "exact": 32,
+      "input": 32,
+      "history": 32,
+      "ids": 32,
+      "finish": 32
+    },
+    {
+      "model": "4B",
+      "dataset": "MT",
+      "n": 128,
+      "exact": 128,
+      "input": 128,
+      "history": 128,
+      "ids": 128,
+      "finish": 128
+    },
+    {
+      "model": "4B",
+      "dataset": "GSM",
+      "n": 128,
+      "exact": 128,
+      "input": 128,
+      "history": 128,
+      "ids": 128,
+      "finish": 128
+    },
+    {
+      "model": "4B",
+      "dataset": "HE",
+      "n": 128,
+      "exact": 128,
+      "input": 128,
+      "history": 128,
+      "ids": 128,
+      "finish": 128
+    },
+    {
+      "model": "4B",
+      "dataset": "8K",
+      "n": 32,
+      "exact": 32,
+      "input": 32,
+      "history": 32,
+      "ids": 32,
+      "finish": 32
+    },
+    {
+      "model": "4B",
+      "dataset": "32K",
+      "n": 32,
+      "exact": 32,
+      "input": 32,
+      "history": 32,
+      "ids": 32,
+      "finish": 32
+    }
+  ],
+  "power": [
+    {
+      "stage": "short",
+      "card": 0,
+      "n": 100,
+      "mean_W": 248.9579,
+      "min_W": 187.63,
+      "max_W": 283.92
+    },
+    {
+      "stage": "short",
+      "card": 1,
+      "n": 97,
+      "mean_W": 264.1224742268041,
+      "min_W": 217.75,
+      "max_W": 305.42
+    },
+    {
+      "stage": "speed",
+      "card": 0,
+      "n": 139,
+      "mean_W": 268.24978417266186,
+      "min_W": 217.22,
+      "max_W": 436.69
+    },
+    {
+      "stage": "speed",
+      "card": 1,
+      "n": 142,
+      "mean_W": 278.85457746478875,
+      "min_W": 233.26,
+      "max_W": 452.38
+    }
+  ],
+  "ar_decode_graph": true,
+  "SH_compact": false,
+  "PC_compact": "1"
+}

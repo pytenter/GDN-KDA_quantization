@@ -1,0 +1,151 @@
+--- a/online3.py
++++ b/online3.py
+@@ -196,11 +196,36 @@
+         # Capture predictor shapes at startup. Full vocabulary statistics stay
+         # in their own graphs so the controlled timing can isolate each cost.
+         control["apply"](self,3)
++        fence[0]=torch.cuda.Event(enable_timing=False)
++        fence[0].record()
++        assert len(segments.graphs)==14 and len(segments.entropy)==14
++        for g in ("speed8","speed32"):
++            assert len({rules.ready[g,"svip-tuned",j][1].data_ptr() for j in range(1,15)})>=1
+         print("EARLY_SEGMENTS_READY",segments.graphs_created,len(segments.graphs),len(segments.parts_graphs),flush=True)
+ 
+     dl=None
+     route={}
++    from v2probe import Events
++    rec=Events(torch)
++    fence=[None]
++    from sglang.srt.model_executor.runner_backend.full_cuda_graph_backend import FullCudaGraphBackend
++    from sglang.srt.speculative import eagle_worker_common as common
++    replay0=FullCudaGraphBackend.replay
++    @wraps(replay0)
++    def graph(g,*aa,**kw):
++        if rec.stack and rec.stack[-1] in ("target_verify","draft_extend"):
++            return rec.wrap(active,rec.stack[-1]+"_graph",lambda:replay0(g,*aa,**kw))
++        return replay0(g,*aa,**kw)
++    FullCudaGraphBackend.replay=graph
++    prepare0=common.eagle_prepare_for_verify
++    @wraps(prepare0)
++    def prepare(*aa,**kw):
++        if rec.stack and rec.stack[-1]=="target_verify":
++            return rec.wrap(active,"prepare",lambda:prepare0(*aa,**kw))
++        return prepare0(*aa,**kw)
++    common.eagle_prepare_for_verify=prepare
+     def ev(label,fn):
++        if active is not None and "ticks" in active:return rec.wrap(active,label,fn)
+         with trace_range("early/stage/"+label):
+             if not profiling and not control.get('events'):
+                 return fn()
+@@ -229,6 +254,7 @@
+         with trace_range("early/cpu-scalar"):
+             value=int(tensor.item())
+         active["sync_ns"]+=perf_counter_ns()-t
++        if "ticks" in active:active["reads"].append((t,perf_counter_ns()))
+         return value
+ 
+     def decision(group,kind,left,m,read_host=True):
+@@ -347,6 +373,17 @@
+         elif method in route:
+             arm,tau=route[method]
+             k=dl.chain(arm,tau,active,ev,scalar,piece)
++            if k<15:
++                if method in ("extraB","extraD"):
++                    ev("extra_entropy",segments.entropy[k-1].replay)
++                    extra=ev("extra_threshold",lambda:rules.output(group,"svip-tuned",k))
++                    if method=="extraD":active["extra_read"]=scalar(extra)
++                elif method=="extraC":
++                    if "ticks" in active:tm=perf_counter_ns()
++                    fence[0].record(torch.cuda.current_stream())
++                    fence[0].synchronize()
++                    if "ticks" in active:active["reads"].append((tm,perf_counter_ns()))
++            if "ticks" in active:rec.mark(active,"handoff")
+         elif method.startswith("force") and method[5:].isdigit():
+             k=int(method[5:])
+             for v in range(1,k):
+@@ -416,7 +453,7 @@
+         info=batch.spec_info
+         width=active["k"]+1
+         assert info.draft_token.numel()==info.draft_token_num==width
+-        if dl_track:active['dl_chain']=info.draft_token.detach().clone()
++        if dl_track or "ticks" in active:active['dl_chain']=info.draft_token.detach().clone()
+         if control.get('capture_tokens'):control['mr_tokens']=info.draft_token
+         if control.get('force') is not None:
+             info.draft_token.copy_(info.draft_token.new_tensor(control['force']).view_as(info.draft_token))
+@@ -424,6 +461,11 @@
+             active["candidates"]=info.draft_token.tolist()
+             active["verify_positions"]=info.positions.tolist()
+         result=ev("target_verify",lambda:native_verify(self,batch,*a,**kw))
++        if "ticks" in active and active["method"] in ("extraB","extraD") and width<16:
++            # The entropy and threshold buffers belong to this step. Clone only AFTER verify.
++            j=width-1;g=active["group"]
++            active["extra_snapshot"]=(segments.tokens[0,j-1].clone(),segments.values[0,j-1,4].clone(),rules.ready[g,"svip-tuned",j][1].clone())
++            active["svip_bound"]=float(config["bounds"][g]["svip-tuned"])
+         if checking:
+             import strict
+             _,active['argmax'],active['ties']=strict.inspect_logits(result.logits_output.next_token_logits)
+@@ -505,6 +547,7 @@
+             finally:
+                 active=None
+         start=perf_counter_ns()
++        if cells[-1]=="0" and not key.startswith("warm-"):rec.begin(record)
+         audited=mode=="qualify" and method.startswith(("fixed","force")) and method[5:].isdigit()
+         record["audit"]=audited and (len(records[req.rid])<2 or method in ("force1","force2","fixed1","fixed2"))
+         request_trace=trace and not key.startswith("warm-")
+@@ -609,6 +652,7 @@
+                 record.update(ring_before=ring0,ring_after=after,raw_emitted=emitted)
+                 if record["audit"]:
+                     record["committed_state_sha256"]=state_hash(worker,batch)
++            if "ticks" in record:rec.mark(record,"forward-")
+             record["forward_wall_ns"]=perf_counter_ns()-start
+             record["verify_width"]=used+1
+             record["changed_width"]=last_depth.get(req.rid,used)!=used
+@@ -657,11 +701,12 @@
+     @wraps(native_status)
+     def status(self,*a,**kw):
+         result=native_status(self,*a,**kw)
++        if rec.origin is not None:rec.finish([z for zs in records.values() for z in zs])
+         if profiling and records:
+             torch.cuda.synchronize()
+         for rid,batches in records.items():
+             for log in batches:
+-                if dl_track:log['dl_chain']=log['dl_chain'].reshape(-1).tolist()
++                if dl_track or 'dl_chain' in log:log['dl_chain']=log['dl_chain'].reshape(-1).tolist()
+                 markers=log.pop("events")
+                 if markers:
+                     t0,t1=log.pop("edge")
+@@ -809,6 +854,16 @@
+     assert method=="ar" or all(r['graph'] and 1<=r['k']<=15 and r['draft_graph_steps']==r['k']-1 for r in rows)
+     result['history_sha256']=case.get('history_sha256','')
+     result.update(job_id=meta['job_id'],assignment=meta,phase=os.environ['P12_PHASE'],run_id=os.environ['P12_RUN'],protocol_sha=os.environ['P12_DIGEST'])
++    if rep!=0:
++        ref0=read(out/"requests"/f"early:{g}:{key}:{method}:0.json")
++        assert result["ids"]==ref0["ids"] and result["finish"]==ref0["finish"] and result["input_sha256"]==ref0["input_sha256"]
++    if method!="ar":
++        def sig(z):
++            return (z['before'],z['after'],z['k'],z['accepted'],z['verify_width'],z['actions'],z['decisions'])
++        route0='dl40' if method in ('extraB','extraC','extraD') else method
++        baseline=read(out/'rounds'/f'early:{g}:{key}:{route0}:0.json')
++        assert [sig(x) for x in rows]==[sig(x) for x in baseline]
++        if rep==0:assert all(x["dl_chain"]==y["dl_chain"] for x,y in zip(rows,baseline))
+     write(fn,result)
+     print("EARLY_ONLINE",method,rep,key,result["output_tokens"],round(result["seconds"],3),
+           result.get("graph_steps"),result.get("draft_steps"),flush=True)
+@@ -919,6 +974,8 @@
+     if args.suite=="ar":
+         runner.install()
+         setup_p0(True)
++        from v2probe import install_ar
++        install_ar()
+     else:
+         install()
+     done,thread,device_memory=runner.peak_monitor()
+@@ -962,6 +1019,8 @@
+         import runner
+         runner.install()
+         setup_p0(True)
++        from v2probe import install_ar
++        install_ar()
+     else:
+         install()
+ elif __name__=="__main__":

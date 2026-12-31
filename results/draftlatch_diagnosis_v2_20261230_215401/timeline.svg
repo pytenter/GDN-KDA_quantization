@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="960" viewBox="0 0 1320 960" role="img" aria-label="同一草稿深度下四种末枚处理方式对验证发射时点的影响">
+<rect x="0.00" y="0.00" width="1320.00" height="960.00" fill="#f5f8fb" rx="0"/>
+<text x="44" y="50" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="31" fill="#19334b" font-weight="700">末枚完成前，CPU 能把验证准备做到哪一步？</text>
+<text x="45" y="85" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#485d72" font-weight="400">同题、同候选链，取每个模型首道资格题中首个 k = 3 的交付轮。横轴以末枚完成为零点，单位为毫秒。</text>
+<rect x="47.00" y="111.00" width="17.00" height="15.00" fill="#467ab8" rx="3"/>
+<text x="73" y="125" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">GPU 末枚草稿</text>
+<rect x="280.00" y="111.00" width="17.00" height="15.00" fill="#ebaa53" rx="3"/>
+<text x="306" y="125" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">CPU 末次等待</text>
+<rect x="516.00" y="111.00" width="17.00" height="15.00" fill="#18897c" rx="3"/>
+<text x="542" y="125" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">CPU 准备验证</text>
+<rect x="744.00" y="111.00" width="17.00" height="15.00" fill="#854cad" rx="3"/>
+<text x="770" y="125" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">GPU 目标验证</text>
+<rect x="978.00" y="111.00" width="17.00" height="15.00" fill="#90a7be" rx="3"/>
+<text x="1004" y="125" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">种子与前面各枚未画出</text>
+<rect x="26.00" y="153.00" width="1268.00" height="352.00" fill="white" rx="12"/>
+<text x="48" y="192" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#19334b" font-weight="700">9B</text>
+<text x="108" y="191" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#39556e" font-weight="400">输入 05 · 第 10 轮 · 交付 2 枚</text>
+<text x="1248" y="191" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#354c5f" font-weight="600">末枚结束 → 验证开始</text>
+<line x1="250.0" y1="222" x2="250.0" y2="487" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="250.0" y="214" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">-3</text>
+<line x1="452.0" y1="222" x2="452.0" y2="487" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="452.0" y="214" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">-2</text>
+<line x1="654.0" y1="222" x2="654.0" y2="487" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="654.0" y="214" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">-1</text>
+<line x1="856.0" y1="222" x2="856.0" y2="487" stroke="#264661" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="856.0" y="214" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">0</text>
+<line x1="1058.0" y1="222" x2="1058.0" y2="487" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="1058.0" y="214" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">+1</text>
+<text x="50" y="262" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">A</text>
+<text x="78" y="261" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">原路径</text>
+<text x="233" y="248" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="271" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="325.00" y="236.00" width="153.01" height="15.00" fill="#18897c" rx="3"/>
+<rect x="314.67" y="258.00" width="541.33" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="870.06" y="258.00" width="187.94" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="262" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.070 ms</text>
+<text x="50" y="327" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">B</text>
+<text x="78" y="326" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">只发图</text>
+<text x="233" y="313" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="336" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="333.15" y="301.00" width="148.45" height="15.00" fill="#18897c" rx="3"/>
+<rect x="314.92" y="323.00" width="541.08" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="873.58" y="323.00" width="184.42" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="327" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.087 ms</text>
+<text x="50" y="392" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">C</text>
+<text x="78" y="391" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">只等待</text>
+<text x="233" y="378" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="401" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="318.54" y="366.00" width="538.75" height="15.00" fill="#ebaa53" rx="3"/>
+<rect x="863.37" y="366.00" width="150.65" height="15.00" fill="#18897c" rx="3"/>
+<rect x="314.90" y="388.00" width="541.10" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="1014.45" y="388.00" width="43.55" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="392" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.784 ms</text>
+<text x="50" y="457" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">D</text>
+<text x="78" y="456" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">计算并读回</text>
+<text x="233" y="443" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="466" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="328.49" y="431.00" width="532.69" height="15.00" fill="#ebaa53" rx="3"/>
+<rect x="866.91" y="431.00" width="150.88" height="15.00" fill="#18897c" rx="3"/>
+<rect x="314.81" y="453.00" width="541.19" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="1018.21" y="453.00" width="39.79" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="457" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.803 ms</text>
+<rect x="26.00" y="522.00" width="1268.00" height="352.00" fill="white" rx="12"/>
+<text x="48" y="561" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" fill="#19334b" font-weight="700">4B</text>
+<text x="108" y="560" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#39556e" font-weight="400">输入 05 · 第 5 轮 · 交付 4 枚</text>
+<text x="1248" y="560" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#354c5f" font-weight="600">末枚结束 → 验证开始</text>
+<line x1="250.0" y1="591" x2="250.0" y2="856" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="250.0" y="583" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">-3</text>
+<line x1="452.0" y1="591" x2="452.0" y2="856" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="452.0" y="583" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">-2</text>
+<line x1="654.0" y1="591" x2="654.0" y2="856" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="654.0" y="583" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">-1</text>
+<line x1="856.0" y1="591" x2="856.0" y2="856" stroke="#264661" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="856.0" y="583" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">0</text>
+<line x1="1058.0" y1="591" x2="1058.0" y2="856" stroke="#dde6ec" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="1058.0" y="583" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#314963" font-weight="400">+1</text>
+<text x="50" y="631" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">A</text>
+<text x="78" y="630" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">原路径</text>
+<text x="233" y="617" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="640" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="544.69" y="605.00" width="149.97" height="15.00" fill="#18897c" rx="3"/>
+<rect x="535.40" y="627.00" width="320.60" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="865.93" y="627.00" width="192.07" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="631" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.049 ms</text>
+<text x="50" y="696" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">B</text>
+<text x="78" y="695" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">只发图</text>
+<text x="233" y="682" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="705" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="552.45" y="670.00" width="143.62" height="15.00" fill="#18897c" rx="3"/>
+<rect x="535.71" y="692.00" width="320.29" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="869.24" y="692.00" width="188.76" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="696" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.066 ms</text>
+<text x="50" y="761" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">C</text>
+<text x="78" y="760" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">只等待</text>
+<text x="233" y="747" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="770" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="538.90" y="735.00" width="318.17" height="15.00" fill="#ebaa53" rx="3"/>
+<rect x="862.15" y="735.00" width="144.10" height="15.00" fill="#18897c" rx="3"/>
+<rect x="535.55" y="757.00" width="320.45" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="1006.59" y="757.00" width="51.41" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="761" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.745 ms</text>
+<text x="50" y="826" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#19334b" font-weight="700">D</text>
+<text x="78" y="825" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#19334b" font-weight="400">计算并读回</text>
+<text x="233" y="812" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">CPU</text>
+<text x="233" y="835" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5c7180" font-weight="400">GPU</text>
+<rect x="547.41" y="800.00" width="313.43" height="15.00" fill="#ebaa53" rx="3"/>
+<rect x="865.99" y="800.00" width="144.02" height="15.00" fill="#18897c" rx="3"/>
+<rect x="535.47" y="822.00" width="320.53" height="15.00" fill="#467ab8" rx="3"/>
+<rect x="1010.36" y="822.00" width="47.64" height="15.00" fill="#854cad" rx="3"/>
+<text x="1248" y="826" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" fill="#39264e" font-weight="600">0.764 ms</text>
+<text x="44" y="910" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#42586b" font-weight="400">绿色覆盖从控制返回到验证图调用前的 CPU 区间。紫色只显示目标图开头。未绘制等待前的控制判断和单独的熵图。</text>
+<text x="44" y="938" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#42586b" font-weight="400">这是 rep 0 的实测片段，不能当作三遍无探针计时均值。两条时间线分别对齐，主机时间和 GPU 时间存在重叠。</text>
+</svg>

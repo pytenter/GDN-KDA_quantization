@@ -1,0 +1,9 @@
+{
+ "model": "4B",
+ "input_id": 5,
+ "standalone_ar_probe": true,
+ "steps": 221,
+ "output_matches": true,
+ "sha": "9a1c280657be3ea3c57aae0499551279b5d69d7bb0d300e4730816f6811108a2",
+ "patch": "0da7eecfb079c499c3b43731f9b9dacd2781603a374e6f1bb12cc78bc239ef9d"
+}

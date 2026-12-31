@@ -1,0 +1,11 @@
+{
+ "model": "4B",
+ "input_id": 5,
+ "standalone_graph_probe": true,
+ "rounds": 45,
+ "steps": 196,
+ "output_matches": true,
+ "chains_match": true,
+ "sha": "bbeba9a47caba3a9b567184336859c905c21522582ec4dfcf1b1035b386d3867",
+ "patch": "6efc316b543abcf9e732929509d890067ea6cfa2ee039cea526ca8460421c44e"
+}
