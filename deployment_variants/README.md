@@ -1,5 +1,12 @@
 # 服务器上的调度版本
 
+## 2027 年 1 月 1 日 · DraftLatch Table 2 组件消融
+
+[结果与复核包](../results/draftlatch_table2_4090_20270101_171938/) · [中文报告](../results/draftlatch_table2_4090_20270101_171938/review/REPORT.zh.md) · [Table 2 PDF](../results/draftlatch_table2_4090_20270101_171938/review/Table2.pdf) · [实验代码与复算](../deployment_variants/20270101/draftlatch_table2_4090_20270101_171938/)
+
+五任务等权解码吞吐相对 Static-5 提升 **9B 14.017%、4B 15.544%**，相对 Stepwise 提升 **0.454%、2.068%**。普通 RTX 4090 新测 1,536 条，另复用 2,048 条历史计时，仅合并相对变化。
+
+
 [2027-01-01 DraftLatch 八方法吞吐对比与 CPU 复算](20270101/draftlatch_dl8_4090_20270101_095500/) · [实验结果](../results/draftlatch_dl8_4090_20270101_095500/)
 
 [2027-01-01 DraftLatch 对 SVIP 的三任务测速与 CPU 复核](20270101/draftlatch_bench4090_20270101_013045/) · [实验结果](../results/draftlatch_bench4090_20270101_013045/)

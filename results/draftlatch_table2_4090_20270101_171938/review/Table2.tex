@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{DraftLatch component ablations.} Changes in percent relative to the denominator. Each workload receives equal weight. Intervals are paired 95\% bootstrap intervals for decoding throughput. S5, Step and DL denote Static-5, Stepwise and DraftLatch.}
+\label{tab:dl_ablation}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Model & Contrast & Tokens/round & ms/round & Calls/1k & Decode & 95\% CI & E2E \\
+\midrule
+9B & Step / S5 & $-1.596$ & $-13.302$ & $-23.903$ & $+13.502$ & $[+13.094, +13.927]$ & $+13.223$ \\
+ & DL / Step & $+3.811$ & $+3.342$ & $-16.041$ & $+0.454$ & $[+0.295, +0.618]$ & $+0.475$ \\
+ & DL / S5 & $+2.154$ & $-10.405$ & $-36.110$ & $+14.017$ & $[+13.633, +14.422]$ & $+13.761$ \\
+\midrule
+4B & Step / S5 & $-1.239$ & $-12.757$ & $-24.944$ & $+13.203$ & $[+12.766, +13.657]$ & $+12.876$ \\
+ & DL / Step & $+4.144$ & $+2.034$ & $-15.407$ & $+2.068$ & $[+1.908, +2.232]$ & $+2.048$ \\
+ & DL / S5 & $+2.854$ & $-10.983$ & $-36.508$ & $+15.544$ & $[+15.115, +15.984]$ & $+15.188$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

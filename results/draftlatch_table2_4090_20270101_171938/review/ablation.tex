@@ -1,0 +1,10 @@
+\paragraph{Component ablations.}
+Across five workloads, replacing Static-5 with Stepwise increased decoding throughput by 13.502\% on Qwen3.5-9B and 13.203\% on Qwen3.5-4B.
+Static-5 executes four predictor calls and host readbacks per round.
+Stepwise delivered slightly fewer tokens per round, but reduced round time by 13.302\% and 12.757\%, respectively.
+Adding one-step lookahead reduced calls per 1,000 decoded tokens by 16.041\% and 15.407\%.
+The resulting throughput gains were 0.454\% on 9B (95\% CI $[0.295,0.618]\%$) and 2.068\% on 4B ($[1.908,2.232]\%$).
+On 9B, RoleBench gained 1.196\%, whereas creative writing gained only 0.182\% ($[-0.119,0.484]\%$) because the 5.110\% increase in tokens per round was nearly offset by a 4.919\% increase in round time.
+On 4B, both workloads improved, by 3.172\% and 2.119\%.
+The comparison captures the joint effect of changing the prediction horizon, minimum depth, and stopping rule.
+Overall, DraftLatch improved throughput over Static-5 by 14.017\% on 9B and 15.544\% on 4B.

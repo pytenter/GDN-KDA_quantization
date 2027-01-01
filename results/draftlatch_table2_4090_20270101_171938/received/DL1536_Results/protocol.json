@@ -1,0 +1,24 @@
+{
+  "controller_sha": "f5f1093d48983f195bbf1e22db2cca560bd512e62e8394e4268246facc6aa659",
+  "depth_limit": 15,
+  "devices": {
+    "0": "9B",
+    "1": "4B"
+  },
+  "draws": 50000,
+  "formal": 1536,
+  "legacy": "draftlatch_single104_20261229_2330",
+  "merged": 3584,
+  "package": "dd2be9e5c6f96c72cd08c9d6b9c44b40067721616307cf63edefd99fff382c3f",
+  "protocol": "DL1536-1",
+  "qual": 32,
+  "source": "pytenter/GDN-KDA_quantization@6fe1c592c1f0d818a27785cbf8de667ad20ca786",
+  "tau": 0.4,
+  "versions": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  }
+}

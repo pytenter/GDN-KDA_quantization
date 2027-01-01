@@ -1,0 +1,1 @@
+PASS | 540 changes and 90 paired decode intervals match. Additional intervals are pointwise, stratified, 50,000 draws.

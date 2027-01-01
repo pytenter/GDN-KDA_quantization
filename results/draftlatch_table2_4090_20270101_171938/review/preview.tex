@@ -1,0 +1,36 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.77in,right=0.77in,top=0.74in,bottom=0.74in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,float}
+\definecolor{blueink}{HTML}{125D68}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{7pt}
+\pagestyle{empty}
+\begin{document}
+\setcounter{table}{1}
+{\sffamily\color{blueink}\bfseries DRAFTLATCH \quad / \quad QWEN3.5 \hfill COMPONENT ANALYSIS}\par
+\vspace{2pt}
+{\LARGE\bfseries Where does the speedup come from?}
+\par
+\begingroup
+\renewenvironment{table*}[1][]{\begin{table}[H]}{\end{table}}
+\input{Table2.tex}
+\endgroup
+\input{ablation.tex}
+
+\vspace{4pt}
+{\large\sffamily\bfseries\color{blueink}One-step lookahead by workload}\par
+{\small Relative change in decoding throughput (\%) for DraftLatch versus Stepwise.}
+\par
+{\small\renewcommand{\arraystretch}{1.13}\centering\input{workloads.tex}\par}
+\par
+\vspace{4pt}
+{\sffamily\bfseries\color{blueink}Reading the estimates}\par
+\small
+The analysis combines 2,048 historical RTX 4090 D runs on MT-Bench and GSM8K with 1,536 new RTX 4090 runs on RoleBench, Arena-Hard v2.0 Creative Writing and high-entropy SPEED-Bench 8K. All 1,152 new speculative outputs matched the corresponding greedy reference token for token. The 8K counts differed from historical runs on all 64 model--prompt pairs. The comparisons use the new within-run references.
+
+Within each workload, ratios use pooled counts and times on each device. We take geometric means across devices and then across workloads. Calls/1k counts decisions per 1,000 decoded tokens. End-to-end throughput (E2E) includes prefill. Pointwise intervals use 50,000 stratified paired resamples of prompts, with both turns of each MT-Bench dialogue kept together. Previously examined workloads and the hardware mix limit generalization.
+\end{document}

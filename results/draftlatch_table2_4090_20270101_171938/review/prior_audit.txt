@@ -1,0 +1,12 @@
+PASS original requests.csv SHA256 and 2048/2048 exact historical rows. MT and GSM only.
+9B decode Step/S5, DL/Step, DL/S5 12.1066 0.2675 12.4065
+9B e2e Step/S5, DL/Step, DL/S5 10.4022 0.4169 10.8625
+4B decode Step/S5, DL/Step, DL/S5 10.8251 1.3026 12.2687
+4B e2e Step/S5, DL/Step, DL/S5 9.4862 1.3081 10.9184
+Historical tasks Counter({'MT': 2, 'GSM': 2, 'HE': 2, '8K': 2, '32K': 2, 'Mean': 2})
+9B Step / S5 17.076 4.433 10.887 12.107 10.402
+9B DL / Step 1.388 1.117 -13.678 0.268 0.417
+9B DL / S5 18.701 5.6 -4.28 12.407 10.863
+4B Step / S5 15.872 4.554 8.193 10.825 9.486
+4B DL / Step 1.672 0.365 -13.36 1.303 1.308
+4B DL / S5 17.81 4.936 -6.261 12.269 10.918
