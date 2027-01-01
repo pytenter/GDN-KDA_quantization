@@ -1,0 +1,19 @@
+{
+  "active_sm_mhz": {
+    "0": [
+      2505,
+      2700
+    ],
+    "1": [
+      2655,
+      2730
+    ]
+  },
+  "failures": 0,
+  "max_temp": {
+    "0": 76,
+    "1": 70
+  },
+  "multi_process_samples": 0,
+  "samples": 2770
+}

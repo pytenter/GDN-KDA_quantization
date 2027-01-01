@@ -1,0 +1,6 @@
+PASS: release ZIP matches all 33 original files.
+CPU PASS | two cards | 24 probes + 708 pilot + 1416 holdout | balanced pairs, bad records rejected, intervals checked. No GPU timing.
+PASS: 354 panel entries, assigned methods and order for all 2124 measured jobs.
+PASS: 2,124 timings, 708 matched triplets, 32 rate contrasts and paired 95% intervals, 12 Bonferroni intervals, 12 mechanism rows.
+PASS paired throughput and confidence bounds on 16 contrasts, including 12 adjusted intervals
+PASS: both RoleBench duplicate-rendering sensitivity checks.

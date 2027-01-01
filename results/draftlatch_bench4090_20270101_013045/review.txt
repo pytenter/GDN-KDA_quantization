@@ -1,0 +1,2 @@
+PASS: 2,124 timings, 708 matched triplets, 32 rate contrasts and paired 95% intervals, 12 Bonferroni intervals, 12 mechanism rows.
+PASS paired throughput and confidence bounds on 16 contrasts, including 12 adjusted intervals

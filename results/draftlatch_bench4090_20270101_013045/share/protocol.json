@@ -1,0 +1,25 @@
+{
+  "bootstrap": 50000,
+  "cap": 1024,
+  "controller": "single104",
+  "kmax": 15,
+  "manifest": "c84242edd44dadf97ea9251b41c596ccce1acbf17c301b5bdf50383fc3cffbd5",
+  "model_ids": {
+    "4B": "Qwen/Qwen3.5-4B",
+    "9B": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "package": "e142613c0db02caff9de3ae3cd4771cb9c7fb859f5754330cc37213d29b5bd1b",
+  "panel": "bench4090_single104_446_v1",
+  "svip_tuned_speed8": {
+    "4B": 0.8623298687114018,
+    "9B": 0.8623298687114018
+  },
+  "tau": 0.4,
+  "versions": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  }
+}

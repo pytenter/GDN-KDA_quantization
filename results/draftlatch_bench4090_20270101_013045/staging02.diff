@@ -1,0 +1,42 @@
+--- Bench4090/staging.py	2027-01-01 01:31:12.500354225 +0800
++++ Bench4090_02/staging.py	2027-01-01 01:38:51.725725201 +0800
+@@ -39,12 +39,29 @@
+     docs=sort_inputs.verify(root/'private/messages.jsonl')
+     need(tok.eos_token_id in (248044,248046),'Qwen tokenizer')
+     tokens={};cases=[];folds={};used=set()
++    # Two distinct frozen RoleBench records have the same rendering after
++    # the shipped template trims exactly one leading whitespace character.
++    pair=('RB-00-0932','RB-00-2255')
++    left,right=[next(x for x in docs if x['id']==i) for i in pair]
++    need(all(v['suite']=='RB' and v['split']=='holdout' for v in (left,right)) and left['stratum']==right['stratum'],'unexpected RB cohort')
++    need((left['sha256'],right['sha256'])==('6f99990dd260e86e21594f51781ab82447b4736a2ace819c4de87f146c8cdb21','f49c44b18a98e9f751182e5f02ca6efbb38484ebfda05e14f4b1089d88fa4715'),'RB message drift')
++    a,b=left['messages'],right['messages']
++    need(a[:-1]==b[:-1] and a[-1]['role']==b[-1]['role']=='user' and b[-1]['content'][0].isspace() and b[-1]['content'][1:]==a[-1]['content'],'RB whitespace mismatch')
++    def render(msg):
++        return tok.apply_chat_template(msg,tokenize=False,enable_thinking=False,add_generation_prompt=True)
++    need(render(a)==render(b),'unexpected tokenizer behavior')
++    pair_sig=ih(tok.encode(render(a),add_special_tokens=False))
++    seen_by_hash={}
+     def add(k,msg,warm=False):
+         text=tok.apply_chat_template(msg,tokenize=False,enable_thinking=False,add_generation_prompt=True)
+         ids=tok.encode(text,add_special_tokens=False)
+         need(0<len(ids)<=36638 and all(type(x)==int and 0<=x<248320 for x in ids),'input length or vocabulary '+k)
+         sig=ih(ids)
+-        need(k not in tokens and sig not in used,'duplicate tokenized input '+k)
++        need(k not in tokens,'duplicate id '+k)
++        if sig in used:
++            need(sig==pair_sig and len(seen_by_hash[sig])==1 and set(seen_by_hash[sig]+[k])==set(pair),'duplicate tokenized input '+k)
++            need(ids==tokens[seen_by_hash[sig][0]]['input_ids'],'expected exact paired input equality')
++        seen_by_hash.setdefault(sig,[]).append(k)
+         used.add(sig);tokens[k]=dict(input_ids=ids,input_sha256=sig)
+         if not warm:
+             folds[k]=-1
+@@ -63,6 +80,8 @@
+     capacity=int(arc['argv'][arc['argv'].index('--context-length')+1])
+     need(max(len(z['input_ids']) for z in tokens.values())+1024+16<=capacity,'context too small')
+     need(len(folds)==358 and len(tokens)==359,'panel counts')
++    need(len(used)==358 and set(seen_by_hash[pair_sig])==set(pair),'unexpected collision count')
++    need(len({tokens[r['id']]['input_sha256'] for r in docs if r['split']=='pilot'})==118 and len({tokens[r['id']]['input_sha256'] for r in docs if r['split']=='holdout'})==235,'split token uniqueness')
+     for n,obj in [('input-tokens',tokens),('folds',folds),('warm',warm),('new-test',dict(archived_manifest=arc,prompts=cases))]:
+         write(t/(n+'.json'),obj)
+     return arc['model']

@@ -1,0 +1,282 @@
+[
+  {
+    "tag": "RB",
+    "path": "rolebench-eng/role-generalization/role_specific/test.jsonl",
+    "key": "00",
+    "repository_full_name": "rolellm/RoleBench",
+    "ref": "cd4d18f5abaef48d57326bcd0c8c07f38c71a62b"
+  },
+  {
+    "tag": "AH",
+    "path": "data/arena-hard-v2.0/question.jsonl",
+    "key": "01",
+    "repository_full_name": "Arena-OSS/arena-hard-auto",
+    "ref": "48e797c1eea94d4307f4fe2af00cc2e21cbfd10f"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_20th-century-events.jsonl",
+    "key": "02",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_US-foreign-policy.jsonl",
+    "key": "03",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_accounting.jsonl",
+    "key": "04",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_architecture.jsonl",
+    "key": "05",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_astronomy.jsonl",
+    "key": "06",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_biology.jsonl",
+    "key": "07",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_business-ethics.jsonl",
+    "key": "08",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_celebrities.jsonl",
+    "key": "09",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_chemistry.jsonl",
+    "key": "10",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_clinical-knowledge.jsonl",
+    "key": "11",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_computer-science.jsonl",
+    "key": "12",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_computer-security.jsonl",
+    "key": "13",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_economics.jsonl",
+    "key": "14",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_electrical-engineering.jsonl",
+    "key": "15",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_gaming.jsonl",
+    "key": "16",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_geography.jsonl",
+    "key": "17",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_global-facts.jsonl",
+    "key": "18",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_history.jsonl",
+    "key": "19",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_immigration-law.jsonl",
+    "key": "20",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_international-law.jsonl",
+    "key": "21",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_jurisprudence.jsonl",
+    "key": "22",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_machine-learning.jsonl",
+    "key": "23",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_management.jsonl",
+    "key": "24",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_marketing.jsonl",
+    "key": "25",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_mathematics.jsonl",
+    "key": "26",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_medicine.jsonl",
+    "key": "27",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_moral-disputes.jsonl",
+    "key": "28",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_movies.jsonl",
+    "key": "29",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_music.jsonl",
+    "key": "30",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_philosophy.jsonl",
+    "key": "31",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_physics.jsonl",
+    "key": "32",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_prehistory.jsonl",
+    "key": "33",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_psychology.jsonl",
+    "key": "34",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_public-relations.jsonl",
+    "key": "35",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_sociology.jsonl",
+    "key": "36",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_sports.jsonl",
+    "key": "37",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_virology.jsonl",
+    "key": "38",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  },
+  {
+    "tag": "LF",
+    "path": "longfact/longfact-concepts_gpt4_01-10-2024_noduplicates/longfact-concepts_world-religions.jsonl",
+    "key": "39",
+    "repository_full_name": "google-deepmind/long-form-factuality",
+    "ref": "9d27158d198ced0a9d8271a80147cae580614601"
+  }
+]

@@ -1,0 +1,13 @@
+phase,gpu,model,kind,exit_records,errors
+00_qual,0,9B,AR,1,0
+00_qual,0,9B,SD,1,0
+00_qual,1,4B,AR,1,0
+00_qual,1,4B,SD,1,0
+01_pilot,0,9B,AR,1,0
+01_pilot,0,9B,SD,1,0
+01_pilot,1,4B,AR,1,0
+01_pilot,1,4B,SD,1,0
+02_holdout,0,9B,AR,1,0
+02_holdout,0,9B,SD,1,0
+02_holdout,1,4B,AR,1,0
+02_holdout,1,4B,SD,1,0
