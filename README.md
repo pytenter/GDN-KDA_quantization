@@ -1,5 +1,11 @@
 # GDN 与 KDA 的固定 Hadamard 混合精度写回
 
+## 2027 年 1 月 1 日 · DraftLatch 八方法吞吐对比
+
+[实测结果](results/draftlatch_dl8_4090_20270101_095500/) · [中文报告](results/draftlatch_dl8_4090_20270101_095500/REPORT.zh.md) · [八方法吞吐表](results/draftlatch_dl8_4090_20270101_095500/八方法吞吐对照.csv) · [代码与复算](deployment_variants/20270101/draftlatch_dl8_4090_20270101_095500/)
+
+相对开发集选定的 Fixed-2，DraftLatch 在 RoleBench 上分别慢 0.595% 和 1.166%，在 Arena-Hard v2 创意写作上分别快 3.298% 和 3.448%（9B、4B）。两任务等权解码吞吐相对 SVIP 提升 **4.081% 和 5.796%**。
+
 ## 2027 年 1 月 1 日 · DraftLatch 对 SVIP 的三任务吞吐验证
 
 [实测结果](results/draftlatch_bench4090_20270101_013045/) · [中文复核报告](results/draftlatch_bench4090_20270101_013045/实测复核.md) · [留题增益与区间](results/draftlatch_bench4090_20270101_013045/share/02_holdout_effects.csv) · [代码与复算](deployment_variants/20270101/draftlatch_bench4090_20270101_013045/)

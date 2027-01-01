@@ -1,0 +1,45 @@
+{
+  "arms": {
+    "ar": "Aligned AR",
+    "dv": "Draft & Verify",
+    "fixed_dev": "Best Fixed",
+    "owo": "OWO",
+    "single104": "DraftLatch",
+    "specpp": "SpecDec++",
+    "svip-tuned": "SVIP",
+    "ucbspec": "BanditSpec-15"
+  },
+  "bootstrap": 50000,
+  "cap": 1024,
+  "card_map": {
+    "0": "9B",
+    "1": "4B"
+  },
+  "choices": {
+    "4B/AH": 2,
+    "4B/RB": 2,
+    "9B/AH": 2,
+    "9B/RB": 2
+  },
+  "kmax": 15,
+  "manifest": "90c5de57416a5e4d7363490beac3e1263ea84b504b39fa992d5ec1ac660bd8c1",
+  "package": "a85a6f7172c78affa51d603b2bf16288b87bda6c874d8cb922e516c8d4e73150",
+  "panel": "dl8_4090_rb_ah_446_v1",
+  "stages": {
+    "00_qual": 176,
+    "01_dev": 2560,
+    "02_holdout": 2560
+  },
+  "svip": {
+    "4B": 0.8623298687114018,
+    "9B": 0.8623298687114018
+  },
+  "tau": 0.4,
+  "versions": {
+    "numpy": "2.3.5",
+    "sglang": "0.5.19",
+    "torch": "2.9.1",
+    "transformers": "5.12.1",
+    "triton": "3.5.1"
+  }
+}

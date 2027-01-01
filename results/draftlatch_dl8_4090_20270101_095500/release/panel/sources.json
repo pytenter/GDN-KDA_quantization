@@ -1,0 +1,16 @@
+[
+  {
+    "tag": "RB",
+    "path": "rolebench-eng/role-generalization/role_specific/test.jsonl",
+    "key": "00",
+    "repository_full_name": "rolellm/RoleBench",
+    "ref": "cd4d18f5abaef48d57326bcd0c8c07f38c71a62b"
+  },
+  {
+    "tag": "AH",
+    "path": "data/arena-hard-v2.0/question.jsonl",
+    "key": "01",
+    "repository_full_name": "Arena-OSS/arena-hard-auto",
+    "ref": "48e797c1eea94d4307f4fe2af00cc2e21cbfd10f"
+  }
+]
